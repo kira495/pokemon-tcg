@@ -1,0 +1,31 @@
+# Local machine files
+.DS_Store
+.env
+.env.*
+kaggle.json
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Kaggle-provided/raw data lives locally and can be re-downloaded.
+data/
+
+# Generated match/debug artifacts
+outputs/
+
+# Generated submission packaging artifacts. Keep submission source files, but
+# ignore copied package/data/deck files and local run outputs.
+submissions/**/__pycache__/
+submissions/**/pokemon_tcg_ai/
+submissions/**/EN_Card_Data.csv
+submissions/**/deck.csv
+submissions/**/result.html
+submissions/**/result_*.txt
+submissions/**/result_*.json
+submissions/**/*.tar.gz
