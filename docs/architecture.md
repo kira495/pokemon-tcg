@@ -1,0 +1,296 @@
+# Pokemon TCG AI Architecture
+
+This branch is a from-zero foundation. It keeps card data, runtime game state,
+deck validation, and effect taxonomy separate. It intentionally does not include
+agent policy, action ordering, scoring, or match evaluation logic yet.
+
+## Current Shape
+
+```mermaid
+flowchart TD
+    CSV["data/EN_Card_Data.csv"] --> CardDB["card_db.py"]
+    CardDB --> CardDefs["CardDefinition objects"]
+    CardDB --> Evolution["EvolutionGraph"]
+
+    CardDefs --> Effects["effects.py"]
+    Effects --> EffectDefs["EffectDefinition catalog"]
+
+    Obs["CABT observation"] --> State["state.py"]
+    State --> Snapshot["GameSnapshot"]
+
+    DeckCSV["configs/decks/*.csv"] --> Decks["decks.py"]
+
+    CardDefs --> ValidateDomain["scripts/validate_domain.py"]
+    EffectDefs --> ValidateDomain
+    Evolution --> ValidateDomain
+    Decks --> ValidateDomain
+    Decks --> ValidateDeck["scripts/validate_deck.py"]
+```
+
+## Source Map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/pokemon_tcg_ai/models.py` | Domain objects and enums shared by the rest of the foundation. |
+| `src/pokemon_tcg_ai/card_db.py` | Load CSV rows into immutable card definitions and evolution links. |
+| `src/pokemon_tcg_ai/effects.py` | Classify raw effect text into effect kind, timing, tags, and review confidence. |
+| `src/pokemon_tcg_ai/state.py` | Parse CABT observations into runtime snapshots. |
+| `src/pokemon_tcg_ai/decks.py` | Load, write, summarize, and validate deck CSVs. |
+| `scripts/validate_domain.py` | Validate the card DB, effect catalog, evolution graph, decks, and optional saved observations. |
+| `scripts/validate_deck.py` | Validate one 60-card deck against the card DB. |
+
+## Data Boundaries
+
+The most important rule is that card definitions and runtime state are separate.
+
+```mermaid
+flowchart LR
+    subgraph Immutable["Immutable card data"]
+        CSVRows["CSV rows"] --> CardDefinitions["CardDefinition"]
+        CardDefinitions --> PokemonCard["PokemonCardDefinition"]
+        CardDefinitions --> TrainerCard["TrainerCardDefinition"]
+        CardDefinitions --> EnergyCard["EnergyCardDefinition"]
+        PokemonCard --> Attacks["AttackDefinition"]
+        Attacks --> AttackEffects["EffectDefinition"]
+        TrainerCard --> CardEffects["EffectDefinition"]
+        EnergyCard --> EnergyEffects["EffectDefinition"]
+    end
+
+    subgraph Runtime["Runtime game state"]
+        RawObs["CABT observation"] --> CardInstances["CardInstance"]
+        RawObs --> PokemonInPlay["PokemonInPlay"]
+        PokemonInPlay --> EnergyCards["energy_cards"]
+        PokemonInPlay --> ToolCards["tools"]
+        PokemonInPlay --> EvolutionStack["evolution_stack"]
+        PokemonInPlay --> CardInstances
+    end
+```
+
+## Runtime Identity
+
+Runtime objects use a few identifiers for different jobs:
+
+- `CardDefinition` is immutable card metadata from the CSV, keyed by `card_id`.
+- `CardInstance` is a physical observed card in a match. It keeps the shared
+  `card_id`, plus runtime identity such as `serial`, `player_index`, `zone`,
+  and the original CABT payload.
+- `PokemonInPlay` is a board object built from a card instance plus changing
+  battle state such as HP, attachments, evolution stack, and whether it appeared
+  this turn.
+- `TurnUsageSnapshot` records turn-scoped limits that affect legal actions,
+  such as whether the player has already played a Supporter, attached energy,
+  played a Stadium, or retreated this turn.
+
+## Domain Model
+
+```mermaid
+classDiagram
+    class CardDefinition {
+        int card_id
+        str name
+        str stage_label
+        str rule
+        str category
+        str previous_stage
+        int hp
+        str card_type
+        str weakness
+        str resistance
+        int retreat
+        tuple attacks
+        tuple effects
+    }
+
+    class PokemonCardDefinition
+    class TrainerCardDefinition
+    class EnergyCardDefinition
+
+    class AttackDefinition {
+        str name
+        str cost
+        str damage
+        str effect
+        tuple cost_symbols
+        tuple effects
+    }
+
+    class EffectDefinition {
+        int source_card_id
+        str source_name
+        str source_kind
+        str raw_text
+        EffectKind kind
+        EffectTiming timing
+        tuple tags
+        str confidence
+    }
+
+    class EvolutionGraph {
+        children_by_parent_name
+        children_by_parent_card_id
+    }
+
+    CardDefinition <|-- PokemonCardDefinition
+    CardDefinition <|-- TrainerCardDefinition
+    CardDefinition <|-- EnergyCardDefinition
+    PokemonCardDefinition --> AttackDefinition
+    AttackDefinition --> EffectDefinition
+    TrainerCardDefinition --> EffectDefinition
+    EnergyCardDefinition --> EffectDefinition
+    EvolutionGraph --> CardDefinition
+```
+
+## Runtime Snapshot Model
+
+```mermaid
+classDiagram
+    class GameSnapshot {
+        int active_player
+        int turn
+        PlayerSnapshot us
+        PlayerSnapshot opponent
+        TurnUsageSnapshot turn_usage
+        tuple stadium
+        raw
+    }
+
+    class PlayerSnapshot {
+        int index
+        PokemonInPlay active
+        tuple bench
+        int bench_max
+        tuple hand_cards
+        int hand_count
+        bool hand_visible
+        int deck_count
+        int prizes_left
+        tuple discard
+        tuple prize_cards
+        frozenset statuses
+    }
+
+    class PokemonInPlay {
+        int card_id
+        str name
+        int hp
+        int max_hp
+        tuple energies
+        Zone zone
+        int serial
+        int player_index
+        bool appeared_this_turn
+        tuple energy_cards
+        tuple tools
+        tuple evolution_stack
+    }
+
+    class CardInstance {
+        int card_id
+        int serial
+        int player_index
+        Zone zone
+        raw
+    }
+
+    class TurnUsageSnapshot {
+        int first_player
+        bool supporter_played
+        bool stadium_played
+        bool energy_attached
+        bool retreated
+        int turn_action_count
+    }
+
+    GameSnapshot --> PlayerSnapshot
+    GameSnapshot --> TurnUsageSnapshot
+    PlayerSnapshot --> PokemonInPlay
+    PlayerSnapshot --> CardInstance
+    PokemonInPlay --> CardInstance
+```
+
+## Load Flow
+
+```mermaid
+sequenceDiagram
+    participant CSV as EN_Card_Data.csv
+    participant DB as card_db.py
+    participant FX as effects.py
+    participant M as models.py
+    participant V as validate_domain.py
+
+    CSV->>DB: read row-per-move CSV
+    DB->>DB: group rows by Card ID
+    DB->>FX: classify Effect Explanation text
+    FX-->>DB: EffectDefinition(kind, timing, tags, confidence)
+    DB->>M: create CardDefinition subclasses
+    DB->>M: create EvolutionGraph
+    M-->>V: definitions, effects, evolution links
+    V->>V: check counts and deck references
+```
+
+## Snapshot Flow
+
+```mermaid
+sequenceDiagram
+    participant CABT as CABT observation
+    participant State as state.py
+    participant M as models.py
+    participant Consumer as Future consumer
+
+    CABT->>State: raw obs dict
+    State->>M: CardInstance for visible cards
+    State->>M: PokemonInPlay for active and bench
+    State->>M: PlayerSnapshot for us and opponent
+    State->>M: GameSnapshot with turn usage
+    M-->>Consumer: typed runtime state
+```
+
+## Effect Taxonomy
+
+`effects.py` does not execute effects. It only labels text so later code can
+reason about what kind of effect a card likely has.
+
+```mermaid
+flowchart TD
+    Text["Effect Explanation"] --> Kind["EffectKind"]
+    Text --> Timing["EffectTiming"]
+    Text --> Tags["tags"]
+    Text --> Confidence["confidence"]
+
+    Kind --> Examples["draw, search, attach_energy, evolve, heal, discard"]
+    Timing --> TimingExamples["immediate, passive, on_play, once_per_turn"]
+    Tags --> TagExamples["search_deck, bench_basic, gust_opponent"]
+    Confidence --> Review["inferred or needs_review"]
+```
+
+## What Is Not Here Yet
+
+```mermaid
+flowchart TD
+    Foundation["Current foundation"] --> FutureActions["Legal action adapter"]
+    FutureActions --> FutureIntent["Action meaning layer"]
+    FutureIntent --> FutureFeatures["Board facts"]
+    FutureFeatures --> FuturePolicy["Policy or search"]
+    FuturePolicy --> FutureEval["Evaluation tools"]
+
+    Foundation -. "not implemented yet" .-> FuturePolicy
+```
+
+The next layers should be added only after the domain model feels stable:
+
+1. Legal action adapter from CABT options to typed action objects.
+2. Board facts derived from `GameSnapshot`.
+3. A simple baseline policy.
+4. Match evaluation and debug traces.
+
+## Documentation Style
+
+This repo uses lightweight architecture-as-code:
+
+- Mermaid diagrams in Markdown for fast editing and code review.
+- C4-inspired zoom levels: system flow, modules, domain model, runtime model.
+- ADRs for decisions that future branches should understand before changing.
+
+For bigger systems, teams often move to Structurizr DSL for formal C4 diagrams
+or arc42 for full architecture documentation. For this project, Mermaid plus
+short ADRs is enough and keeps the docs close to the code.

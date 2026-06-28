@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Iterable, Mapping
+from typing import Any, Mapping
 
 
 class CardKind(str, Enum):
@@ -365,43 +365,21 @@ class CardInstance:
 
 
 @dataclass(frozen=True)
-class AttachedEnergy:
-    card: CardInstance
-
-    @property
-    def card_id(self) -> int:
-        return self.card.card_id
-
-
-@dataclass(frozen=True)
-class AttachedTool:
-    card: CardInstance
-
-    @property
-    def card_id(self) -> int:
-        return self.card.card_id
-
-
-@dataclass(frozen=True)
 class PokemonInPlay:
     card_id: int
     name: str
     hp: int
     max_hp: int
     energies: tuple[int, ...] = ()
-    area: str | Zone = Zone.UNKNOWN
+    zone: Zone = Zone.UNKNOWN
     index: int = 0
     serial: int | None = None
     player_index: int | None = None
     appeared_this_turn: bool = False
     energy_cards: tuple[CardInstance, ...] = ()
     tools: tuple[CardInstance, ...] = ()
-    pre_evolution: tuple[CardInstance, ...] = ()
+    evolution_stack: tuple[CardInstance, ...] = ()
     raw: Mapping[str, Any] = field(default_factory=dict)
-
-    @property
-    def zone(self) -> Zone:
-        return Zone.from_area(self.area)
 
     @property
     def damage(self) -> int:
@@ -421,54 +399,7 @@ class PokemonInPlay:
 
 
 @dataclass(frozen=True)
-class BenchState:
-    pokemon: tuple[PokemonInPlay, ...] = ()
-    max_length: int = 5
-
-    def __iter__(self) -> Iterable[PokemonInPlay]:
-        return iter(self.pokemon)
-
-    def __len__(self) -> int:
-        return len(self.pokemon)
-
-    def __getitem__(self, index: int) -> PokemonInPlay:
-        return self.pokemon[index]
-
-    @property
-    def current_length(self) -> int:
-        return len(self.pokemon)
-
-    @property
-    def is_empty(self) -> bool:
-        return not self.pokemon
-
-    @property
-    def available_slots(self) -> int:
-        return max(0, self.max_length - len(self.pokemon))
-
-
-@dataclass(frozen=True)
-class HandSnapshot:
-    cards: tuple[CardInstance, ...] = ()
-    visible: bool = True
-    count: int | None = None
-
-    def __iter__(self) -> Iterable[CardInstance]:
-        return iter(self.cards)
-
-    def __len__(self) -> int:
-        return self.count if self.count is not None else len(self.cards)
-
-    def __getitem__(self, index: int) -> CardInstance:
-        return self.cards[index]
-
-    @property
-    def raw_cards(self) -> tuple[Mapping[str, Any], ...]:
-        return tuple(card.raw for card in self.cards)
-
-
-@dataclass(frozen=True)
-class TurnFlags:
+class TurnUsageSnapshot:
     first_player: int | None = None
     supporter_played: bool = False
     stadium_played: bool = False
@@ -481,8 +412,11 @@ class TurnFlags:
 class PlayerSnapshot:
     index: int
     active: PokemonInPlay | None
-    bench: BenchState
-    hand: HandSnapshot
+    bench: tuple[PokemonInPlay, ...]
+    bench_max: int
+    hand_cards: tuple[CardInstance, ...]
+    hand_count: int
+    hand_visible: bool
     deck_count: int
     prizes_left: int
     discard: tuple[CardInstance, ...]
@@ -491,23 +425,30 @@ class PlayerSnapshot:
     raw: Mapping[str, Any] = field(default_factory=dict)
 
     @property
-    def hand_count(self) -> int:
-        return len(self.hand)
-
-    @property
     def discard_count(self) -> int:
         return len(self.discard)
+
+    @property
+    def raw_hand_cards(self) -> tuple[Mapping[str, Any], ...]:
+        return tuple(card.raw for card in self.hand_cards)
+
+    @property
+    def bench_count(self) -> int:
+        return len(self.bench)
+
+    @property
+    def bench_available_slots(self) -> int:
+        return max(0, self.bench_max - len(self.bench))
 
 
 @dataclass(frozen=True)
 class GameSnapshot:
-    current_player: int
+    active_player: int
     turn: int
     us: PlayerSnapshot
     opponent: PlayerSnapshot
     raw: Mapping[str, Any]
-    turn_flags: TurnFlags = field(default_factory=TurnFlags)
+    turn_usage: TurnUsageSnapshot = field(default_factory=TurnUsageSnapshot)
     stadium: tuple[CardInstance, ...] = ()
     looking: Any = None
     result: int | None = None
-

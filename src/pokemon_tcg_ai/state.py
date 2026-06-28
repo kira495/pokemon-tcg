@@ -5,15 +5,13 @@ from __future__ import annotations
 from typing import Any, Mapping
 
 from .models import (
-    BenchState,
     CardDefinition,
     CardInstance,
     GameSnapshot,
-    HandSnapshot,
     PlayerSnapshot,
     PokemonInPlay,
     StatusCondition,
-    TurnFlags,
+    TurnUsageSnapshot,
     Zone,
 )
 
@@ -70,14 +68,14 @@ def _pokemon_from_raw(
         hp=int(raw.get("hp") or 0),
         max_hp=int(raw.get("maxHp") or raw.get("hp") or 0),
         energies=tuple(int(e) for e in (raw.get("energies") or ())),
-        area=zone,
+        zone=zone,
         index=index,
         serial=int(raw["serial"]) if raw.get("serial") is not None else None,
         player_index=int(raw["playerIndex"]) if raw.get("playerIndex") is not None else None,
         appeared_this_turn=bool(raw.get("appearThisTurn")),
-        energy_cards=_card_instances(raw.get("energyCards"), Zone.ACTIVE),
-        tools=_card_instances(raw.get("tools"), Zone.ACTIVE),
-        pre_evolution=_card_instances(raw.get("preEvolution"), Zone.ACTIVE),
+        energy_cards=_card_instances(raw.get("energyCards"), zone),
+        tools=_card_instances(raw.get("tools"), zone),
+        evolution_stack=_card_instances(raw.get("preEvolution"), zone),
         raw=dict(raw),
     )
 
@@ -97,16 +95,6 @@ def _statuses(raw: Mapping[str, Any]) -> frozenset[StatusCondition]:
     return frozenset(found)
 
 
-def _hand_snapshot(raw: Mapping[str, Any], visible: bool) -> HandSnapshot:
-    cards = _card_instances(raw.get("hand"), Zone.HAND)
-    hand_count = raw.get("handCount")
-    return HandSnapshot(
-        cards=cards,
-        visible=visible,
-        count=int(hand_count) if hand_count is not None else len(cards),
-    )
-
-
 def _player_snapshot(
     raw: Mapping[str, Any],
     index: int,
@@ -121,15 +109,17 @@ def _player_snapshot(
         if (pokemon := _pokemon_from_raw(card, Zone.BENCH, i, cards)) is not None
     )
     prize_cards = _card_instances(raw.get("prize"), Zone.PRIZE)
+    hand_cards = _card_instances(raw.get("hand"), Zone.HAND)
+    hand_count = raw.get("handCount")
 
     return PlayerSnapshot(
         index=index,
         active=active,
-        bench=BenchState(
-            pokemon=bench_cards,
-            max_length=int(raw.get("benchMax") or 5),
-        ),
-        hand=_hand_snapshot(raw, visible_hand),
+        bench=bench_cards,
+        bench_max=int(raw.get("benchMax") or 5),
+        hand_cards=hand_cards,
+        hand_count=int(hand_count) if hand_count is not None else len(hand_cards),
+        hand_visible=visible_hand,
         deck_count=int(raw.get("deckCount") or 0),
         prizes_left=len(raw.get("prize") or ()),
         discard=_card_instances(raw.get("discard"), Zone.DISCARD),
@@ -139,8 +129,8 @@ def _player_snapshot(
     )
 
 
-def _turn_flags(current: Mapping[str, Any]) -> TurnFlags:
-    return TurnFlags(
+def _turn_usage(current: Mapping[str, Any]) -> TurnUsageSnapshot:
+    return TurnUsageSnapshot(
         first_player=int(current["firstPlayer"]) if current.get("firstPlayer") is not None else None,
         supporter_played=bool(current.get("supporterPlayed")),
         stadium_played=bool(current.get("stadiumPlayed")),
@@ -148,6 +138,26 @@ def _turn_flags(current: Mapping[str, Any]) -> TurnFlags:
         retreated=bool(current.get("retreated")),
         turn_action_count=int(current.get("turnActionCount") or 0),
     )
+
+
+def _active_player(current: Mapping[str, Any], perspective_player: int) -> int:
+    for key in (
+        "activePlayer",
+        "activePlayerIndex",
+        "currentPlayer",
+        "currentPlayerIndex",
+        "turnPlayer",
+        "turnPlayerIndex",
+    ):
+        if current.get(key) is not None:
+            return int(current[key])
+
+    first_player = current.get("firstPlayer")
+    turn = current.get("turn")
+    if first_player is not None and turn is not None:
+        return (int(first_player) + int(turn)) % 2
+
+    return perspective_player
 
 
 def parse_snapshot(
@@ -167,12 +177,12 @@ def parse_snapshot(
     us = _player_snapshot(players[player_index], player_index, True, cards)
     opponent = _player_snapshot(players[opponent_index], opponent_index, False, cards)
     return GameSnapshot(
-        current_player=player_index,
+        active_player=_active_player(current, player_index),
         turn=int(current.get("turn") or 0),
         us=us,
         opponent=opponent,
         raw=dict(current),
-        turn_flags=_turn_flags(current),
+        turn_usage=_turn_usage(current),
         stadium=_card_instances(current.get("stadium"), Zone.UNKNOWN),
         looking=current.get("looking"),
         result=int(current["result"]) if current.get("result") is not None else None,
@@ -180,15 +190,15 @@ def parse_snapshot(
 
 
 def card_from_hand(snapshot: GameSnapshot, hand_index: int) -> dict[str, Any] | None:
-    if hand_index < 0 or hand_index >= len(snapshot.us.hand.cards):
+    if hand_index < 0 or hand_index >= len(snapshot.us.hand_cards):
         return None
-    return dict(snapshot.us.hand.cards[hand_index].raw)
+    return dict(snapshot.us.hand_cards[hand_index].raw)
 
 
 def target_from_option(snapshot: GameSnapshot, option: dict[str, Any]) -> PokemonInPlay | None:
     area = option.get("inPlayArea", option.get("area"))
     index = int(option.get("inPlayIndex", option.get("index")) or 0)
-    player_index = option.get("playerIndex", snapshot.us.index)
+    player_index = int(option.get("playerIndex", snapshot.us.index))
     if player_index != snapshot.us.index:
         player = snapshot.opponent
     else:
