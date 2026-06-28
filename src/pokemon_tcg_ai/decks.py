@@ -1,15 +1,11 @@
-"""Deck loading and validation helpers.
-
-Deck files are configuration, not strategy. The policy learns about a deck only
-through current game state and CardInfo metadata.
-"""
+"""Deck loading and validation helpers."""
 
 from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
 
-from .models import CardInfo
+from .models import CardDefinition
 
 
 BASIC_ENERGY_IDS = {1, 2, 3, 4, 5, 6, 7, 8}
@@ -23,7 +19,7 @@ def write_deck(path: str | Path, deck: list[int]) -> None:
     Path(path).write_text("\n".join(str(card_id) for card_id in deck) + "\n", encoding="utf-8")
 
 
-def validate_deck(deck: list[int], cards: dict[int, CardInfo]) -> list[str]:
+def validate_deck(deck: list[int], cards: dict[int, CardDefinition]) -> list[str]:
     errors: list[str] = []
     if len(deck) != 60:
         errors.append(f"deck has {len(deck)} cards, expected 60")
@@ -43,7 +39,7 @@ def validate_deck(deck: list[int], cards: dict[int, CardInfo]) -> list[str]:
     return errors
 
 
-def summarize_deck(deck: list[int], cards: dict[int, CardInfo]) -> str:
+def summarize_deck(deck: list[int], cards: dict[int, CardDefinition]) -> str:
     counts = Counter(deck)
     lines = []
     for card_id, count in sorted(counts.items()):
@@ -52,4 +48,3 @@ def summarize_deck(deck: list[int], cards: dict[int, CardInfo]) -> str:
         stage = card.stage if card else "unknown"
         lines.append(f"{count}x {name} ({card_id}) [{stage}]")
     return "\n".join(lines)
-

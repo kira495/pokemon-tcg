@@ -1,0 +1,140 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+from pokemon_tcg_ai.card_db import build_evolution_graph, load_card_db
+from pokemon_tcg_ai.effects import build_effect_catalog
+
+
+def _non_empty_effect_rows(card_csv: Path) -> int:
+    with card_csv.open(newline="", encoding="utf-8-sig") as f:
+        return sum(
+            1
+            for row in csv.DictReader(f)
+            if (row.get("Effect Explanation") or "").strip() not in {"", "n/a"}
+        )
+
+
+def _deck_ids(path: Path) -> list[int]:
+    ids: list[int] = []
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for row in csv.reader(f):
+            for cell in row:
+                value = cell.strip()
+                if value.isdigit():
+                    ids.append(int(value))
+    return ids
+
+
+def _walk_card_ids(value: Any) -> Iterable[int]:
+    if isinstance(value, dict):
+        card_id = value.get("id")
+        if isinstance(card_id, int):
+            yield card_id
+        for child in value.values():
+            yield from _walk_card_ids(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _walk_card_ids(child)
+
+
+def _resolve_globs(patterns: list[str]) -> list[Path]:
+    paths: list[Path] = []
+    for pattern in patterns:
+        paths.extend(Path(".").glob(pattern))
+    return sorted(path for path in paths if path.is_file())
+
+
+def _validate_decks(deck_paths: list[Path], known_ids: set[int]) -> int:
+    missing = 0
+    for path in deck_paths:
+        ids = _deck_ids(path)
+        unknown = sorted({card_id for card_id in ids if card_id not in known_ids})
+        if unknown:
+            missing += len(unknown)
+            print(f"deck FAIL {path}: unknown ids {unknown}")
+        else:
+            print(f"deck ok   {path}: {len(ids)} cards, {len(set(ids))} unique")
+    return missing
+
+
+def _validate_steps(step_paths: list[Path], known_ids: set[int]) -> int:
+    missing = 0
+    observed = 0
+    for path in step_paths:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        ids = set(_walk_card_ids(data))
+        observed += len(ids)
+        unknown = sorted(card_id for card_id in ids if card_id not in known_ids)
+        if unknown:
+            missing += len(unknown)
+            print(f"steps FAIL {path}: unknown ids {unknown[:20]}")
+        else:
+            print(f"steps ok   {path}: {len(ids)} observed card ids")
+    print(f"runtime observed id references: {observed}")
+    return missing
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validate domain models against CSV, decks, and saved CABT steps.")
+    parser.add_argument("--cards", type=Path, default=Path("data/EN_Card_Data.csv"))
+    parser.add_argument(
+        "--deck-glob",
+        action="append",
+        default=None,
+        help="Glob of deck CSV files to validate. Can be provided multiple times.",
+    )
+    parser.add_argument(
+        "--steps-glob",
+        action="append",
+        default=None,
+        help="Optional glob of saved CABT step files to validate. Can be provided multiple times.",
+    )
+    parser.add_argument("--skip-steps", action="store_true")
+    args = parser.parse_args()
+    deck_globs = args.deck_glob or ["configs/decks/*.csv"]
+    step_globs = args.steps_glob or []
+
+    cards = load_card_db(args.cards)
+    known_ids = set(cards)
+    graph = build_evolution_graph(cards)
+    effects = build_effect_catalog(cards)
+    effect_rows = _non_empty_effect_rows(args.cards)
+
+    print(f"card db ok: {len(cards)} definitions")
+    print(f"effects: {len(effects)} definitions from {effect_rows} non-empty CSV effect rows")
+    print(f"effects needing review: {sum(1 for effect in effects if effect.confidence == 'needs_review')}")
+    print(f"evolution parent names: {len(graph.children_by_parent_name)}")
+
+    failures = 0
+    if len(effects) != effect_rows:
+        print("effects FAIL: effect definition count does not match CSV effect row count")
+        failures += 1
+
+    deck_paths = _resolve_globs(deck_globs)
+    if deck_paths:
+        failures += _validate_decks(deck_paths, known_ids)
+    else:
+        print("deck WARN: no deck files matched")
+
+    if not args.skip_steps and step_globs:
+        step_paths = _resolve_globs(step_globs)
+        if step_paths:
+            failures += _validate_steps(step_paths, known_ids)
+        else:
+            print("steps WARN: no saved step files matched")
+    elif not args.skip_steps:
+        print("steps skipped: pass --steps-glob to validate saved CABT observations")
+
+    if failures:
+        raise SystemExit(1)
+    print("domain validation ok")
+
+
+if __name__ == "__main__":
+    main()
