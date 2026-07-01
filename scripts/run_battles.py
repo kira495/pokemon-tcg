@@ -1,0 +1,446 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import logging
+import random
+import sys
+import time
+from collections import Counter
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from kaggle_agents.registry import AGENTS, AgentSpec, list_agent_specs, load_agent
+from pokemon_tcg_ai.card_db import load_card_db
+from pokemon_tcg_ai.decks import BASIC_ENERGY_IDS, load_deck, validate_deck, write_deck
+from render_battle import write_viewer
+
+
+AgentFn = Callable[[dict[str, Any]], list[int]]
+
+
+@dataclass(frozen=True)
+class AgentChoice:
+    name: str
+    fn: AgentFn
+    deck_path: Path | None = None
+    kaggle_spec: AgentSpec | None = None
+
+
+@dataclass(frozen=True)
+class BattleInputs:
+    p0_agent: AgentChoice
+    p1_agent: AgentChoice
+    p0_deck: list[int]
+    p1_deck: list[int]
+    p0_deck_source: str
+    p1_deck_source: str
+
+
+def _json_default(value: Any) -> Any:
+    if isinstance(value, Path):
+        return str(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
+def _write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(data, indent=2, sort_keys=True, default=_json_default) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _builtin_random_agent(rng: random.Random) -> AgentFn:
+    def agent(obs: dict[str, Any]) -> list[int]:
+        select = obs.get("select")
+        if select is None:
+            raise RuntimeError("deck wrapper should handle initial deck selection")
+        count = int(select["maxCount"])
+        return rng.sample(list(range(len(select["option"]))), count)
+
+    return agent
+
+
+def _builtin_first_agent() -> AgentFn:
+    def agent(obs: dict[str, Any]) -> list[int]:
+        select = obs.get("select")
+        if select is None:
+            raise RuntimeError("deck wrapper should handle initial deck selection")
+        return list(range(int(select["maxCount"])))
+
+    return agent
+
+
+def _with_deck(agent: AgentFn, deck: list[int]) -> AgentFn:
+    def wrapped(obs: dict[str, Any]) -> list[int]:
+        if obs.get("select") is None:
+            return list(deck)
+        return agent(obs)
+
+    return wrapped
+
+
+def resolve_agent(name: str, rng: random.Random) -> AgentChoice:
+    if name == "random":
+        return AgentChoice(name=name, fn=_builtin_random_agent(rng))
+    if name == "first":
+        return AgentChoice(name=name, fn=_builtin_first_agent())
+    if name in AGENTS:
+        spec, fn = load_agent(name)
+        return AgentChoice(name=name, fn=fn, deck_path=spec.deck_path, kaggle_spec=spec)
+    known = ", ".join(["first", "random", *sorted(AGENTS)])
+    raise ValueError(f"unknown agent {name!r}; known agents: {known}")
+
+
+def resolve_patterns(patterns: list[str]) -> list[Path]:
+    paths: list[Path] = []
+    for pattern in patterns:
+        candidate = Path(pattern)
+        if candidate.is_absolute():
+            matches = sorted(candidate.parent.glob(candidate.name))
+        else:
+            matches = sorted(ROOT.glob(pattern))
+        paths.extend(path for path in matches if path.is_file())
+    return sorted(dict.fromkeys(paths))
+
+
+def default_deck_pool() -> list[Path]:
+    return resolve_patterns(["configs/decks/*.csv", "kaggle_agents/*/deck.csv"])
+
+
+def checked_deck(path: Path, cards: dict[int, Any] | None = None) -> list[int]:
+    deck = load_deck(path)
+    if cards is not None:
+        errors = validate_deck(deck, cards)
+        if errors:
+            joined = "; ".join(errors)
+            raise ValueError(f"{path} is not a valid deck: {joined}")
+    return deck
+
+
+def add_limited_copies(
+    deck: list[int],
+    candidates: list[int],
+    count: int,
+    rng: random.Random,
+    max_copies: int = 4,
+) -> None:
+    counts = Counter(deck)
+    while count > 0:
+        available = [card_id for card_id in candidates if counts[card_id] < max_copies]
+        if not available:
+            raise ValueError("not enough candidates to generate a valid deck")
+        card_id = rng.choice(available)
+        deck.append(card_id)
+        counts[card_id] += 1
+        count -= 1
+
+
+def generated_deck(cards: dict[int, Any], rng: random.Random) -> list[int]:
+    basic_pokemon = [card.card_id for card in cards.values() if card.is_basic_pokemon]
+    trainers = [card.card_id for card in cards.values() if card.is_trainer]
+    energies = sorted(BASIC_ENERGY_IDS)
+    deck: list[int] = []
+
+    add_limited_copies(deck, basic_pokemon, 14, rng)
+    add_limited_copies(deck, trainers, 28, rng)
+    for _ in range(18):
+        deck.append(rng.choice(energies))
+    rng.shuffle(deck)
+    return deck
+
+
+def choose_deck(
+    explicit: Path | None,
+    agent: AgentChoice,
+    deck_mode: str,
+    deck_pool: list[Path],
+    cards: dict[int, Any],
+    rng: random.Random,
+) -> tuple[list[int], str]:
+    if explicit is not None:
+        return checked_deck(explicit, cards), str(explicit)
+    if agent.deck_path is not None and agent.deck_path.exists():
+        return checked_deck(agent.deck_path, cards), str(agent.deck_path)
+    if deck_mode == "generated":
+        return generated_deck(cards, rng), "generated"
+    if not deck_pool:
+        raise ValueError("deck pool is empty; pass --deck-pool, explicit decks, or --deck-mode generated")
+    path = rng.choice(deck_pool)
+    return checked_deck(path, cards), str(path)
+
+
+def build_battle_inputs(
+    args: argparse.Namespace,
+    cards: dict[int, Any],
+    rng: random.Random,
+) -> BattleInputs:
+    p0_agent = resolve_agent(args.p0_agent, rng)
+    p1_agent = resolve_agent(args.p1_agent, rng)
+    deck_pool = resolve_patterns(args.deck_pool) if args.deck_pool else default_deck_pool()
+
+    p0_deck, p0_deck_source = choose_deck(
+        args.p0_deck, p0_agent, args.deck_mode, deck_pool, cards, rng
+    )
+    p1_deck, p1_deck_source = choose_deck(
+        args.p1_deck, p1_agent, args.deck_mode, deck_pool, cards, rng
+    )
+
+    return BattleInputs(
+        p0_agent=p0_agent,
+        p1_agent=p1_agent,
+        p0_deck=p0_deck,
+        p1_deck=p1_deck,
+        p0_deck_source=p0_deck_source,
+        p1_deck_source=p1_deck_source,
+    )
+
+
+def run_one_battle(
+    args: argparse.Namespace,
+    battle_index: int,
+    battle_dir: Path,
+    cards: dict[int, Any],
+    rng: random.Random,
+) -> dict[str, Any]:
+    battle_dir.mkdir(parents=True, exist_ok=True)
+    meta: dict[str, Any] = {
+        "battle": battle_index,
+        "agents": {"p0": args.p0_agent, "p1": args.p1_agent},
+        "deck_sources": {"p0": None, "p1": None},
+        "deck_files": {"p0": None, "p1": None},
+        "started_at": datetime.now().isoformat(timespec="seconds"),
+        "error": None,
+    }
+
+    start = time.perf_counter()
+    try:
+        inputs = build_battle_inputs(args, cards, rng)
+        decks_dir = battle_dir / "decks"
+        decks_dir.mkdir(exist_ok=True)
+        write_deck(decks_dir / "p0.csv", inputs.p0_deck)
+        write_deck(decks_dir / "p1.csv", inputs.p1_deck)
+        meta.update(
+            {
+                "agents": {"p0": inputs.p0_agent.name, "p1": inputs.p1_agent.name},
+                "deck_sources": {"p0": inputs.p0_deck_source, "p1": inputs.p1_deck_source},
+                "deck_files": {"p0": decks_dir / "p0.csv", "p1": decks_dir / "p1.csv"},
+            }
+        )
+
+        from kaggle_environments import make
+
+        env = make("cabt", debug=args.verbose)
+        agents = [
+            _with_deck(inputs.p0_agent.fn, inputs.p0_deck),
+            _with_deck(inputs.p1_agent.fn, inputs.p1_deck),
+        ]
+        env.run(agents)
+        replay = env.toJSON()
+        visualize = env.steps[0][0].get("visualize")
+
+        _write_json(battle_dir / "replay.json", replay)
+        if visualize is not None:
+            _write_json(battle_dir / "visualize.json", visualize)
+            if args.html:
+                write_viewer(
+                    battle_dir / "visualize.json",
+                    battle_dir / "viewer.html",
+                    f"CABT battle {battle_index:04d}",
+                )
+
+        rewards = list(replay.get("rewards") or [])
+        statuses = list(replay.get("statuses") or [])
+        winner = winner_from_rewards(rewards)
+        meta.update(
+            {
+                "duration_seconds": round(time.perf_counter() - start, 3),
+                "steps": len(replay.get("steps") or []),
+                "rewards": rewards,
+                "statuses": statuses,
+                "winner": winner,
+                "replay": battle_dir / "replay.json",
+                "visualize": battle_dir / "visualize.json" if visualize is not None else None,
+                "viewer": battle_dir / "viewer.html" if args.html and visualize is not None else None,
+            }
+        )
+    except Exception as exc:
+        meta.update(
+            {
+                "duration_seconds": round(time.perf_counter() - start, 3),
+                "steps": 0,
+                "rewards": [],
+                "statuses": ["ERROR", "ERROR"],
+                "winner": "error",
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+        )
+        logging.exception("battle %s failed", battle_index)
+
+    _write_json(battle_dir / "meta.json", meta)
+    return meta
+
+
+def winner_from_rewards(rewards: list[Any]) -> str:
+    if len(rewards) != 2:
+        return "unknown"
+    if rewards == [1, -1]:
+        return "p0"
+    if rewards == [-1, 1]:
+        return "p1"
+    if rewards == [0, 0]:
+        return "draw"
+    return "unknown"
+
+
+def write_summary(out_dir: Path, rows: list[dict[str, Any]]) -> None:
+    counts = Counter(row.get("winner", "unknown") for row in rows)
+    summary = {
+        "battle_count": len(rows),
+        "wins": dict(sorted(counts.items())),
+        "average_steps": round(sum(int(row.get("steps") or 0) for row in rows) / max(1, len(rows)), 3),
+        "average_duration_seconds": round(
+            sum(float(row.get("duration_seconds") or 0) for row in rows) / max(1, len(rows)),
+            3,
+        ),
+        "battles": rows,
+    }
+    _write_json(out_dir / "summary.json", summary)
+
+    fieldnames = [
+        "battle",
+        "winner",
+        "steps",
+        "duration_seconds",
+        "p0_agent",
+        "p1_agent",
+        "p0_deck_source",
+        "p1_deck_source",
+        "rewards",
+        "statuses",
+        "error",
+        "viewer",
+    ]
+    with (out_dir / "summary.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(
+                {
+                    "battle": row.get("battle"),
+                    "winner": row.get("winner"),
+                    "steps": row.get("steps"),
+                    "duration_seconds": row.get("duration_seconds"),
+                    "p0_agent": row.get("agents", {}).get("p0"),
+                    "p1_agent": row.get("agents", {}).get("p1"),
+                    "p0_deck_source": row.get("deck_sources", {}).get("p0"),
+                    "p1_deck_source": row.get("deck_sources", {}).get("p1"),
+                    "rewards": json.dumps(row.get("rewards")),
+                    "statuses": json.dumps(row.get("statuses")),
+                    "error": row.get("error"),
+                    "viewer": row.get("viewer"),
+                }
+            )
+
+
+def configure_logging(out_dir: Path, verbose: bool) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    handlers: list[logging.Handler] = [
+        logging.FileHandler(out_dir / "run.log", encoding="utf-8"),
+        logging.StreamHandler(),
+    ]
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        handlers=handlers,
+        force=True,
+    )
+
+
+def list_agents() -> None:
+    print("Built-in agents:")
+    print("- first")
+    print("- random")
+    print("\nKaggle reference agents:")
+    for spec in list_agent_specs():
+        print(f"- {spec.name}: {spec.display_name} ({spec.deck_path})")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run local CABT battle evals.")
+    parser.add_argument("--count", type=int, default=1, help="Number of battles to run.")
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--cards", type=Path, default=ROOT / "data" / "EN_Card_Data.csv")
+    parser.add_argument("--p0-agent", default="random")
+    parser.add_argument("--p1-agent", default="random")
+    parser.add_argument("--p0-deck", type=Path, default=None)
+    parser.add_argument("--p1-deck", type=Path, default=None)
+    parser.add_argument("--deck-mode", choices=("pool", "generated"), default="pool")
+    parser.add_argument(
+        "--deck-pool",
+        action="append",
+        default=[],
+        help="Deck glob to sample from. Can be repeated. Defaults to configs and kaggle_agents decks.",
+    )
+    parser.add_argument("--html", dest="html", action="store_true", default=True)
+    parser.add_argument("--no-html", dest="html", action="store_false")
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--list-agents", action="store_true")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    if args.list_agents:
+        list_agents()
+        return
+    if args.count < 1:
+        raise SystemExit("--count must be >= 1")
+
+    run_id = datetime.now().strftime("%Y%m%d-%H%M%S")
+    out_dir = args.out or (ROOT / "outputs" / "evals" / run_id)
+    configure_logging(out_dir, args.verbose)
+
+    rng = random.Random(args.seed)
+    logging.info("loading card database from %s", args.cards)
+    cards = load_card_db(args.cards)
+
+    rows: list[dict[str, Any]] = []
+    for index in range(1, args.count + 1):
+        battle_dir = out_dir / f"battle_{index:04d}"
+        logging.info("running battle %s/%s", index, args.count)
+        row = run_one_battle(args, index, battle_dir, cards, rng)
+        rows.append(row)
+        if row.get("error"):
+            logging.error("battle %s failed: %s", index, row["error"])
+        else:
+            logging.info(
+                "battle %s finished: winner=%s steps=%s rewards=%s",
+                index,
+                row.get("winner"),
+                row.get("steps"),
+                row.get("rewards"),
+            )
+
+    write_summary(out_dir, rows)
+    counts = Counter(row.get("winner", "unknown") for row in rows)
+    print(f"wrote eval run: {out_dir}")
+    print(f"results: {dict(sorted(counts.items()))}")
+    print(f"summary: {out_dir / 'summary.json'}")
+
+
+if __name__ == "__main__":
+    main()

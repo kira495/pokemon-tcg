@@ -1,8 +1,9 @@
 # Pokemon TCG AI Architecture
 
 This branch is a from-zero foundation. It keeps card data, runtime game state,
-deck validation, and effect taxonomy separate. It intentionally does not include
-agent policy, action ordering, scoring, or match evaluation logic yet.
+deck validation, effect taxonomy, and local evaluation tooling separate. The
+core package still does not own policy/search logic; copied Kaggle rule-based
+agents live in an isolated eval-only folder.
 
 ## Current Shape
 
@@ -19,6 +20,17 @@ flowchart TD
     State --> Snapshot["GameSnapshot"]
 
     DeckCSV["configs/decks/*.csv"] --> Decks["decks.py"]
+    KaggleDecks["kaggle_agents/*/deck.csv"] --> Decks
+
+    RunBattles["scripts/run_battles.py"] --> Docker["Docker CABT runtime"]
+    RunBattles --> Decks
+    RunBattles --> KaggleAgents["kaggle_agents/*/agent.py"]
+    KaggleAgents --> CGShim["cg/api.py compatibility shim"]
+    CGShim --> CardDB
+    Docker --> CABTReplay["replay.json + visualize.json"]
+    CABTReplay --> RenderBattle["scripts/render_battle.py"]
+    RenderBattle --> Viewer["viewer.html"]
+    RunBattles --> EvalSummary["summary.json + summary.csv + run.log"]
 
     CardDefs --> ValidateDomain["scripts/validate_domain.py"]
     EffectDefs --> ValidateDomain
@@ -36,6 +48,10 @@ flowchart TD
 | `src/pokemon_tcg_ai/effects.py` | Classify raw effect text into effect kind, timing, tags, and review confidence. |
 | `src/pokemon_tcg_ai/state.py` | Parse CABT observations into runtime snapshots. |
 | `src/pokemon_tcg_ai/decks.py` | Load, write, summarize, and validate deck CSVs. |
+| `cg/api.py` | Minimal compatibility shim for copied Kaggle sample agents that expect `cg.api`. |
+| `kaggle_agents/` | Isolated copied Kaggle rule-based agents and their deck CSVs for eval only. |
+| `scripts/run_battles.py` | Run one or many CABT battles, save replay artifacts, deck copies, logs, and summaries. |
+| `scripts/render_battle.py` | Build a HEROZ replay viewer HTML file from `replay.json` or `visualize.json`. |
 | `scripts/validate_domain.py` | Validate the card DB, effect catalog, evolution graph, decks, and optional saved observations. |
 | `scripts/validate_deck.py` | Validate one 60-card deck against the card DB. |
 
@@ -245,6 +261,60 @@ sequenceDiagram
     M-->>Consumer: typed runtime state
 ```
 
+## Evaluation Flow
+
+The evaluation layer is intentionally script-oriented. It can use simple
+built-in agents, copied Kaggle reference agents, configured deck files, or
+experimental generated decks, but it does not move policy logic into the core
+domain package.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Eval as scripts/run_battles.py
+    participant Registry as kaggle_agents/registry.py
+    participant Shim as cg/api.py
+    participant CABT as Docker CABT runtime
+    participant Render as scripts/render_battle.py
+    participant Out as outputs/evals/*
+
+    User->>Eval: count, agents, decks, seed, output dir
+    Eval->>Registry: resolve named Kaggle agents
+    Registry->>Shim: import compatibility API for sample agents
+    Eval->>CABT: run battle with selected agents and decks
+    CABT-->>Eval: env.toJSON and visualize payload
+    Eval->>Out: replay.json, visualize.json, meta.json, deck copies
+    Eval->>Render: create viewer.html
+    Eval->>Out: summary.json, summary.csv, run.log
+```
+
+## Agent Boundaries
+
+```mermaid
+flowchart LR
+    subgraph Core["src/pokemon_tcg_ai"]
+        Models["models.py"]
+        CardDB["card_db.py"]
+        State["state.py"]
+        Decks["decks.py"]
+        Effects["effects.py"]
+    end
+
+    subgraph Eval["Eval-only code"]
+        Runner["scripts/run_battles.py"]
+        Shim["cg/api.py"]
+        Samples["kaggle_agents/*"]
+        Outputs["outputs/evals/*"]
+    end
+
+    Samples --> Shim
+    Shim --> CardDB
+    Runner --> Decks
+    Runner --> Samples
+    Runner --> Outputs
+    Core -. "no dependency on copied agents" .-> Eval
+```
+
 ## Effect Taxonomy
 
 `effects.py` does not execute effects. It only labels text so later code can
@@ -271,9 +341,10 @@ flowchart TD
     FutureActions --> FutureIntent["Action meaning layer"]
     FutureIntent --> FutureFeatures["Board facts"]
     FutureFeatures --> FuturePolicy["Policy or search"]
-    FuturePolicy --> FutureEval["Evaluation tools"]
+    FuturePolicy --> FutureSubmission["Submission agent"]
 
     Foundation -. "not implemented yet" .-> FuturePolicy
+    Foundation --> EvalHarness["Local eval harness"]
 ```
 
 The next layers should be added only after the domain model feels stable:
@@ -281,7 +352,10 @@ The next layers should be added only after the domain model feels stable:
 1. Legal action adapter from CABT options to typed action objects.
 2. Board facts derived from `GameSnapshot`.
 3. A simple baseline policy.
-4. Match evaluation and debug traces.
+4. Submission-oriented policy/search logic.
+
+The local eval harness now exists, but copied Kaggle agents remain reference
+opponents rather than architecture for our own policy layer.
 
 ## Documentation Style
 
