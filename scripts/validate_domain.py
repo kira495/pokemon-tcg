@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
@@ -80,6 +81,47 @@ def _validate_steps(step_paths: list[Path], known_ids: set[int]) -> int:
     return missing
 
 
+def _validate_trainer_kinds(cards: dict[int, Any]) -> int:
+    expected = {
+        "Item": "item",
+        "Supporter": "supporter",
+        "Stadium": "stadium",
+        "Pokémon Tool": "tool",
+        "Pokemon Tool": "tool",
+    }
+    label_counts = Counter(card.stage_label for card in cards.values())
+    failures = 0
+
+    for label, expected_kind in expected.items():
+        matches = [card for card in cards.values() if card.stage_label == label]
+        bad = [card for card in matches if card.trainer_kind.value != expected_kind]
+        if bad:
+            failures += len(bad)
+            ids = ", ".join(str(card.card_id) for card in bad[:10])
+            print(f"trainer kind FAIL {label}: expected {expected_kind}, bad ids {ids}")
+        elif matches:
+            print(f"trainer kind ok   {label}: {len(matches)} cards")
+
+    tool_cards = [card for card in cards.values() if card.stage_label in {"Pokémon Tool", "Pokemon Tool"}]
+    tool_as_item = [card for card in tool_cards if card.is_item or not card.is_tool]
+    if tool_as_item:
+        failures += len(tool_as_item)
+        ids = ", ".join(str(card.card_id) for card in tool_as_item[:10])
+        print(f"trainer kind FAIL Pokemon Tool cards must be tool, not item: {ids}")
+
+    trainer_labels = {
+        label
+        for label, count in label_counts.items()
+        if count and any(card.stage_label == label and card.is_trainer for card in cards.values())
+    }
+    unknown_trainer_labels = sorted(trainer_labels - set(expected))
+    if unknown_trainer_labels:
+        failures += len(unknown_trainer_labels)
+        print(f"trainer kind FAIL unknown trainer labels: {unknown_trainer_labels}")
+
+    return failures
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate domain models against CSV, decks, and saved CABT steps.")
     parser.add_argument("--cards", type=Path, default=Path("data/EN_Card_Data.csv"))
@@ -115,6 +157,7 @@ def main() -> None:
     if len(effects) != effect_rows:
         print("effects FAIL: effect definition count does not match CSV effect row count")
         failures += 1
+    failures += _validate_trainer_kinds(cards)
 
     deck_paths = _resolve_globs(deck_globs)
     if deck_paths:

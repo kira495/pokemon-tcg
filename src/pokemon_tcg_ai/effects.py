@@ -49,6 +49,7 @@ _TAG_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("damage_counter", ("damage counter", "damage counters")),
     ("prevent_damage", ("prevent all damage",)),
     ("retreat_modifier", ("retreat cost",)),
+    ("tool_removal", ("discard", "tool")),
     ("prize_modifier", ("prize card", "prize cards")),
     ("once_per_turn", ("once during",)),
     ("passive", ("as long as", "whenever", "during pokemon checkup", "during pokémon checkup")),
@@ -109,6 +110,8 @@ def infer_effect_tags(raw_text: str) -> tuple[str, ...]:
         add("search_basic_pokemon")
     if ("basic pokemon" in text or "basic pokémon" in text) and "onto your bench" in text:
         add("bench_basic")
+    if "discard" in text and ("pokemon tool" in text or "pokémon tool" in text):
+        add("tool_removal")
     return tuple(tags)
 
 

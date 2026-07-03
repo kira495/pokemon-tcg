@@ -79,6 +79,7 @@ class TrainerKind(str, Enum):
     ITEM = "item"
     SUPPORTER = "supporter"
     STADIUM = "stadium"
+    # Pokemon Tool is a Trainer subtype, separate from Item.
     TOOL = "tool"
     NOT_TRAINER = "not_trainer"
 
@@ -294,6 +295,22 @@ class CardDefinition:
     @property
     def is_trainer(self) -> bool:
         return self.kind == CardKind.TRAINER
+
+    @property
+    def is_item(self) -> bool:
+        return self.trainer_kind == TrainerKind.ITEM
+
+    @property
+    def is_supporter(self) -> bool:
+        return self.trainer_kind == TrainerKind.SUPPORTER
+
+    @property
+    def is_stadium(self) -> bool:
+        return self.trainer_kind == TrainerKind.STADIUM
+
+    @property
+    def is_tool(self) -> bool:
+        return self.trainer_kind == TrainerKind.TOOL
 
     @property
     def is_ex(self) -> bool:
