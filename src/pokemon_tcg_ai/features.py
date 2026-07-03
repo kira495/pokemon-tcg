@@ -8,7 +8,8 @@ and later ML vectorizers can share.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from pathlib import Path
 
 from .actions import ActionKind
 
@@ -40,6 +41,58 @@ class FeatureSpec:
     group: FeatureGroup
     kind: FeatureKind
     default: float = 0.0
+
+
+@dataclass(frozen=True)
+class FeatureVector:
+    names: tuple[str, ...]
+    values: tuple[float, ...]
+    _index: Mapping[str, int] = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        names = tuple(self.names)
+        values = tuple(float(value) for value in self.values)
+        if len(names) != len(values):
+            raise ValueError(f"feature vector has {len(names)} names but {len(values)} values")
+        duplicates = sorted({name for name in names if names.count(name) > 1})
+        if duplicates:
+            raise ValueError(f"duplicate feature vector names: {', '.join(duplicates[:20])}")
+        object.__setattr__(self, "names", names)
+        object.__setattr__(self, "values", values)
+        object.__setattr__(self, "_index", {name: index for index, name in enumerate(names)})
+
+    def __getitem__(self, name: str) -> float:
+        try:
+            return self.values[self._index[name]]
+        except KeyError as exc:
+            raise KeyError(f"feature {name!r} is not in this vector") from exc
+
+    def get(self, name: str, default: float = 0.0) -> float:
+        index = self._index.get(name)
+        return default if index is None else self.values[index]
+
+    def to_dict(self) -> dict[str, float]:
+        return dict(zip(self.names, self.values, strict=True))
+
+
+@dataclass(frozen=True)
+class VectorSpec:
+    state_names: tuple[str, ...]
+    action_names: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        state_names = tuple(self.state_names)
+        action_names = tuple(self.action_names)
+        _validate_selected_names(state_names, STATE_FEATURE_SPECS, "state")
+        _validate_selected_names(action_names, ACTION_FEATURE_SPECS, "action")
+        object.__setattr__(self, "state_names", state_names)
+        object.__setattr__(self, "action_names", action_names)
+
+    def state_vector(self, values: Mapping[str, float], *, strict: bool = True) -> FeatureVector:
+        return build_feature_vector(values, self.state_names, STATE_FEATURE_SPECS, strict=strict)
+
+    def action_vector(self, values: Mapping[str, float], *, strict: bool = True) -> FeatureVector:
+        return build_feature_vector(values, self.action_names, ACTION_FEATURE_SPECS, strict=strict)
 
 
 SIDES = ("us", "opp")
@@ -641,9 +694,69 @@ def all_feature_specs() -> tuple[FeatureSpec, ...]:
     return STATE_FEATURE_SPECS + BELIEF_FEATURE_SPECS + ACTION_FEATURE_SPECS
 
 
+def specs_by_name(specs: Sequence[FeatureSpec]) -> dict[str, FeatureSpec]:
+    return {spec.name: spec for spec in specs}
+
+
 def vectorize_features(values: Mapping[str, float], specs: Sequence[FeatureSpec]) -> tuple[float, ...]:
     """Return values in registry order, using each spec default when absent."""
     return tuple(float(values.get(spec.name, spec.default)) for spec in specs)
+
+
+def load_feature_names(path: str | Path) -> tuple[str, ...]:
+    """Load an ordered feature-name list from a text file.
+
+    Blank lines and ``#`` comments are ignored. The file only chooses a subset
+    and order from the registry; it does not define new feature names.
+    """
+    names: list[str] = []
+    for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
+        name = raw_line.partition("#")[0].strip()
+        if name:
+            names.append(name)
+    return tuple(names)
+
+
+def load_vector_spec(state_path: str | Path, action_path: str | Path) -> VectorSpec:
+    return VectorSpec(
+        state_names=load_feature_names(state_path),
+        action_names=load_feature_names(action_path),
+    )
+
+
+def build_feature_vector(
+    values: Mapping[str, float],
+    names: Sequence[str],
+    specs: Sequence[FeatureSpec],
+    *,
+    strict: bool = True,
+) -> FeatureVector:
+    selected_names = tuple(names)
+    _validate_selected_names(selected_names, specs, "feature")
+    spec_map = specs_by_name(specs)
+    missing = tuple(name for name in selected_names if name not in values)
+    if strict and missing:
+        raise ValueError(f"missing feature values: {', '.join(missing[:20])}")
+    return FeatureVector(
+        names=selected_names,
+        values=tuple(float(values.get(name, spec_map[name].default)) for name in selected_names),
+    )
+
+
+def _validate_selected_names(
+    names: Sequence[str],
+    specs: Sequence[FeatureSpec],
+    label: str,
+) -> None:
+    selected_names = tuple(names)
+    duplicates = sorted({name for name in selected_names if selected_names.count(name) > 1})
+    if duplicates:
+        raise ValueError(f"duplicate {label} feature names: {', '.join(duplicates[:20])}")
+
+    known = {spec.name for spec in specs}
+    unknown = sorted(name for name in selected_names if name not in known)
+    if unknown:
+        raise ValueError(f"unknown {label} feature names: {', '.join(unknown[:20])}")
 
 
 def validate_feature_specs(specs: Sequence[FeatureSpec] | None = None) -> None:
@@ -691,10 +804,16 @@ __all__ = [
     "KIND_RAW",
     "STATE_FEATURE_SPECS",
     "FeatureSpec",
+    "FeatureVector",
+    "VectorSpec",
     "action_feature_names",
     "all_feature_names",
     "all_feature_specs",
     "belief_feature_names",
+    "build_feature_vector",
+    "load_feature_names",
+    "load_vector_spec",
+    "specs_by_name",
     "state_feature_names",
     "validate_feature_specs",
     "vectorize_features",
