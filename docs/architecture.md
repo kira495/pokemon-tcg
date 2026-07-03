@@ -87,12 +87,14 @@ flowchart LR
 Runtime objects use a few identifiers for different jobs:
 
 - `CardDefinition` is immutable card metadata from the CSV, keyed by `card_id`.
+  Trainer cards keep their subtype through `TrainerKind`: `item`, `supporter`,
+  `stadium`, and `tool`. Pokemon Tool cards are Tools, not Items.
 - `CardInstance` is a physical observed card in a match. It keeps the shared
   `card_id`, plus runtime identity such as `serial`, `player_index`, `zone`,
   and the original CABT payload.
 - `PokemonInPlay` is a board object built from a card instance plus changing
   battle state such as HP, attachments, evolution stack, and whether it appeared
-  this turn.
+  this turn. Attached Pokemon Tool cards live in the `tools` tuple.
 - `TurnUsageSnapshot` records turn-scoped limits that affect legal actions,
   such as whether the player has already played a Supporter, attached energy,
   played a Stadium, or retreated this turn.
@@ -120,6 +122,13 @@ classDiagram
     class PokemonCardDefinition
     class TrainerCardDefinition
     class EnergyCardDefinition
+
+    class TrainerKind {
+        item
+        supporter
+        stadium
+        tool
+    }
 
     class AttackDefinition {
         str name
@@ -149,6 +158,7 @@ classDiagram
     CardDefinition <|-- PokemonCardDefinition
     CardDefinition <|-- TrainerCardDefinition
     CardDefinition <|-- EnergyCardDefinition
+    CardDefinition --> TrainerKind
     PokemonCardDefinition --> AttackDefinition
     AttackDefinition --> EffectDefinition
     TrainerCardDefinition --> EffectDefinition
@@ -329,9 +339,12 @@ flowchart TD
 
     Kind --> Examples["draw, search, attach_energy, evolve, heal, discard"]
     Timing --> TimingExamples["immediate, passive, on_play, once_per_turn"]
-    Tags --> TagExamples["search_deck, bench_basic, gust_opponent"]
+    Tags --> TagExamples["search_deck, bench_basic, gust_opponent, tool_removal"]
     Confidence --> Review["inferred or needs_review"]
 ```
+
+Domain validation checks that CSV Trainer labels map to distinct trainer kinds,
+including that Pokemon Tool cards classify as `tool` rather than `item`.
 
 ## What Is Not Here Yet
 
