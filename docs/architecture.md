@@ -1,9 +1,10 @@
 # Pokemon TCG AI Architecture
 
 This branch is a from-zero foundation. It keeps card data, runtime game state,
-deck validation, effect taxonomy, and local evaluation tooling separate. The
-core package still does not own policy/search logic; copied Kaggle rule-based
-agents live in an isolated eval-only folder.
+deck validation, effect taxonomy, feature schemas, baseline policy logic, and
+local evaluation tooling separate. The core package now owns a small v1
+feature-vector and policy layer; copied Kaggle rule-based agents still live in
+an isolated eval-only folder.
 
 ## Current Shape
 
@@ -19,11 +20,20 @@ flowchart TD
     Obs["CABT observation"] --> State["state.py"]
     State --> Snapshot["GameSnapshot"]
 
+    Actions["CABT legal options"] --> ActionAdapter["actions.py"]
+    ActionAdapter --> ActionOptions["ActionOption objects"]
+    Snapshot --> Features["features.py"]
+    ActionOptions --> Features
+    CardDefs --> Features
+    FeatureRegistry["features_registry.py"] --> Features
+    Features --> Policy["policy.py"]
+
     DeckCSV["configs/decks/*.csv"] --> Decks["decks.py"]
     KaggleDecks["kaggle_agents/*/deck.csv"] --> Decks
 
     RunBattles["scripts/run_battles.py"] --> Docker["Docker CABT runtime"]
     RunBattles --> Decks
+    RunBattles --> Policy
     RunBattles --> KaggleAgents["kaggle_agents/*/agent.py"]
     KaggleAgents --> CGShim["cg/api.py compatibility shim"]
     CGShim --> CardDB
@@ -47,6 +57,10 @@ flowchart TD
 | `src/pokemon_tcg_ai/card_db.py` | Load CSV rows into immutable card definitions and evolution links. |
 | `src/pokemon_tcg_ai/effects.py` | Classify raw effect text into effect kind, timing, tags, and review confidence. |
 | `src/pokemon_tcg_ai/state.py` | Parse CABT observations into runtime snapshots. |
+| `src/pokemon_tcg_ai/actions.py` | Preserve CABT legal options and map known raw action codes to stable action kinds. |
+| `src/pokemon_tcg_ai/features_registry.py` | Define the broad feature schema and vector ordering used by heuristic and future ML policies. |
+| `src/pokemon_tcg_ai/features.py` | Compute the selected v1 state and action feature values from snapshots, legal actions, and card definitions. |
+| `src/pokemon_tcg_ai/policy.py` | Score legal actions with the modular v1 lexicographic baseline policy. |
 | `src/pokemon_tcg_ai/decks.py` | Load, write, summarize, and validate deck CSVs. |
 | `cg/api.py` | Minimal compatibility shim for copied Kaggle sample agents that expect `cg.api`. |
 | `kaggle_agents/` | Isolated copied Kaggle rule-based agents and their deck CSVs for eval only. |
@@ -271,29 +285,77 @@ sequenceDiagram
     M-->>Consumer: typed runtime state
 ```
 
+## Feature And Policy Flow
+
+The feature registry names the possible vector space; the v1 feature config
+chooses a small ordered subset for the current baseline. The computed feature
+module fills that subset from visible game state and legal CABT options. Policy
+code then scores each legal action; it does not mutate game state or execute
+card effects.
+
+For the current lexicographic keys, scoring meanings, and debug workflow, see
+[`docs/policy.md`](policy.md).
+
+```mermaid
+sequenceDiagram
+    participant CABT as CABT observation
+    participant State as state.py
+    participant Actions as actions.py
+    participant Registry as features_registry.py
+    participant Features as features.py
+    participant Policy as policy.py
+    participant Agent as v1 runner agent
+
+    CABT->>State: parse_snapshot(obs, cards)
+    CABT->>Actions: parse_action_options(obs)
+    Registry->>Features: v1 ordered feature names
+    State-->>Features: GameSnapshot
+    Actions-->>Features: tuple[ActionOption, ...]
+    Features-->>Policy: state/action FeatureVector values
+    Policy-->>Agent: ranked ActionScore rows
+    Agent-->>CABT: selected legal option indexes
+```
+
+Current policy boundaries:
+
+- Prize picks stay blind; hidden prize options receive the same forced-prize
+  score and use only stable tie-breaking.
+- CABT remains the source of truth for legality. `actions.py` only names known
+  raw code triples, including context `4` switch/promote selections.
+- The v1 policy is intentionally heuristic and lexicographic. It has separate
+  subkeys for main actions, promotion, setup, benching, card picks, discard, and
+  energy discard.
+- Action features include target Pokemon facts for decisions such as promotion
+  and energy attachment: target existence, HP, HP ratio, energy count, best
+  attack damage, energy shortfall, and tool presence.
+
 ## Evaluation Flow
 
 The evaluation layer is intentionally script-oriented. It can use simple
-built-in agents, copied Kaggle reference agents, configured deck files, or
-experimental generated decks, but it does not move policy logic into the core
-domain package.
+built-in agents, the core `v1` policy agent, copied Kaggle reference agents,
+configured deck files, or experimental generated decks. It runs policy code from
+the core package but keeps battle orchestration, generated outputs, and copied
+sample agents outside the domain model.
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Eval as scripts/run_battles.py
     participant Registry as kaggle_agents/registry.py
+    participant CorePolicy as pokemon_tcg_ai/policy.py
     participant Shim as cg/api.py
     participant CABT as Docker CABT runtime
     participant Render as scripts/render_battle.py
     participant Out as outputs/evals/*
 
     User->>Eval: count, agents, decks, seed, output dir
+    Eval->>CorePolicy: resolve v1 built-in agent
     Eval->>Registry: resolve named Kaggle agents
     Registry->>Shim: import compatibility API for sample agents
     Eval->>CABT: run battle with selected agents and decks
     CABT-->>Eval: env.toJSON and visualize payload
     Eval->>Out: replay.json, visualize.json, meta.json, deck copies
+    Eval->>Out: optional p0_policy.jsonl / p1_policy.jsonl
     Eval->>Render: create viewer.html
     Eval->>Out: summary.json, summary.csv, run.log
 ```
@@ -306,6 +368,10 @@ flowchart LR
         Models["models.py"]
         CardDB["card_db.py"]
         State["state.py"]
+        Actions["actions.py"]
+        Registry["features_registry.py"]
+        Features["features.py"]
+        Policy["policy.py"]
         Decks["decks.py"]
         Effects["effects.py"]
     end
@@ -320,6 +386,12 @@ flowchart LR
     Samples --> Shim
     Shim --> CardDB
     Runner --> Decks
+    Runner --> Policy
+    Policy --> Features
+    Features --> Registry
+    Features --> Actions
+    Features --> State
+    Features --> CardDB
     Runner --> Samples
     Runner --> Outputs
     Core -. "no dependency on copied agents" .-> Eval
@@ -350,25 +422,30 @@ including that Pokemon Tool cards classify as `tool` rather than `item`.
 
 ```mermaid
 flowchart TD
-    Foundation["Current foundation"] --> FutureActions["Legal action adapter"]
-    FutureActions --> FutureIntent["Action meaning layer"]
-    FutureIntent --> FutureFeatures["Board facts"]
-    FutureFeatures --> FuturePolicy["Policy or search"]
-    FuturePolicy --> FutureSubmission["Submission agent"]
+    Foundation["Current foundation"] --> Actions["Known action adapter"]
+    Actions --> Features["V1 factual feature vectors"]
+    Features --> V1Policy["V1 lexicographic baseline"]
+    V1Policy --> FutureEffects["Effect resolution / simulation"]
+    FutureEffects --> FutureBelief["Belief features"]
+    FutureBelief --> FutureSearch["Search or learned policy"]
+    FutureSearch --> FutureSubmission["Submission agent"]
 
-    Foundation -. "not implemented yet" .-> FuturePolicy
     Foundation --> EvalHarness["Local eval harness"]
 ```
 
-The next layers should be added only after the domain model feels stable:
+The next layers should build on the current v1 baseline without turning it into
+an unbounded rule dump:
 
-1. Legal action adapter from CABT options to typed action objects.
-2. Board facts derived from `GameSnapshot`.
-3. A simple baseline policy.
-4. Submission-oriented policy/search logic.
+1. Expand known CABT action codes from real battle logs.
+2. Add effect-aware feature computation and eventually lightweight state
+   transition estimates.
+3. Add belief features for hidden information only after factual features are
+   reliable.
+4. Add submission-oriented policy/search logic or learned scoring on top of the
+   stable `model.predict(state_vector, action_vector)` shape.
 
-The local eval harness now exists, but copied Kaggle agents remain reference
-opponents rather than architecture for our own policy layer.
+The local eval harness and v1 policy now exist, but copied Kaggle agents remain
+reference opponents rather than architecture for our own policy layer.
 
 ## Documentation Style
 
