@@ -7,6 +7,7 @@ import logging
 import random
 import sys
 import time
+from collections.abc import Mapping
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
@@ -50,6 +51,14 @@ class BattleInputs:
     p1_deck: list[int]
     p0_deck_source: str
     p1_deck_source: str
+
+
+@dataclass(frozen=True)
+class ClassifiedResult:
+    winner: str
+    reason: str
+    adjudication_step: int | None = None
+    adjudication_score: dict[str, Any] | None = None
 
 
 def _json_default(value: Any) -> Any:
@@ -319,14 +328,17 @@ def run_one_battle(
 
         rewards = list(replay.get("rewards") or [])
         statuses = list(replay.get("statuses") or [])
-        winner = winner_from_rewards(rewards)
+        result = classify_result(rewards, statuses, replay)
         meta.update(
             {
                 "duration_seconds": round(time.perf_counter() - start, 3),
                 "steps": len(replay.get("steps") or []),
                 "rewards": rewards,
                 "statuses": statuses,
-                "winner": winner,
+                "winner": result.winner,
+                "winner_reason": result.reason,
+                "adjudication_step": result.adjudication_step,
+                "adjudication_score": result.adjudication_score,
                 "replay": battle_dir / "replay.json",
                 "visualize": battle_dir / "visualize.json" if visualize is not None else None,
                 "viewer": battle_dir / "viewer.html" if args.html and visualize is not None else None,
@@ -340,6 +352,9 @@ def run_one_battle(
                 "rewards": [],
                 "statuses": ["ERROR", "ERROR"],
                 "winner": "error",
+                "winner_reason": "runner_error",
+                "adjudication_step": None,
+                "adjudication_score": None,
                 "error": f"{type(exc).__name__}: {exc}",
             }
         )
@@ -350,22 +365,189 @@ def run_one_battle(
 
 
 def winner_from_rewards(rewards: list[Any]) -> str:
+    return classify_result(rewards, [], {}).winner
+
+
+def classify_result(
+    rewards: list[Any],
+    statuses: list[Any],
+    replay: Mapping[str, Any],
+) -> ClassifiedResult:
     if len(rewards) != 2:
-        return "unknown"
-    if rewards == [1, -1]:
-        return "p0"
-    if rewards == [-1, 1]:
-        return "p1"
-    if rewards == [0, 0]:
-        return "draw"
-    return "unknown"
+        return ClassifiedResult("unknown", "unknown_unclear")
+
+    p0_reward, p1_reward = rewards
+    if p0_reward is not None and p1_reward is not None:
+        if p0_reward > p1_reward:
+            return ClassifiedResult("p0", "reward")
+        if p1_reward > p0_reward:
+            return ClassifiedResult("p1", "reward")
+        return ClassifiedResult("draw", "reward")
+
+    adjudicated = _classify_from_pre_error_board(replay)
+    if adjudicated is not None:
+        return adjudicated
+    return ClassifiedResult("unknown", "unknown_unclear")
+
+
+def _classify_from_pre_error_board(replay: Mapping[str, Any]) -> ClassifiedResult | None:
+    frame = _find_adjudication_frame(replay)
+    if frame is None:
+        return None
+
+    step_index, current = frame
+    players = current.get("players") or ()
+    if len(players) < 2:
+        return None
+
+    p0 = _board_stats(players[0])
+    p1 = _board_stats(players[1])
+
+    if p0["pokemon_count"] <= 0 < p1["pokemon_count"]:
+        return _adjudicated_result("p1", "pre_error_no_pokemon", step_index, p0, p1)
+    if p1["pokemon_count"] <= 0 < p0["pokemon_count"]:
+        return _adjudicated_result("p0", "pre_error_no_pokemon", step_index, p0, p1)
+
+    if p0["prizes_left"] != p1["prizes_left"]:
+        winner = "p0" if p0["prizes_left"] < p1["prizes_left"] else "p1"
+        return _adjudicated_result(winner, "pre_error_prizes", step_index, p0, p1)
+
+    margin = p0["board_score"] - p1["board_score"]
+    if abs(margin) >= 120.0:
+        winner = "p0" if margin > 0 else "p1"
+        return _adjudicated_result(winner, "pre_error_board_margin", step_index, p0, p1)
+
+    return ClassifiedResult(
+        winner="unknown",
+        reason="unknown_unclear",
+        adjudication_step=step_index,
+        adjudication_score=_adjudication_score(p0, p1),
+    )
+
+
+def _adjudicated_result(
+    winner: str,
+    reason: str,
+    step_index: int,
+    p0: Mapping[str, Any],
+    p1: Mapping[str, Any],
+) -> ClassifiedResult:
+    return ClassifiedResult(
+        winner=f"{winner}_error_win",
+        reason=reason,
+        adjudication_step=step_index,
+        adjudication_score=_adjudication_score(p0, p1),
+    )
+
+
+def _adjudication_score(p0: Mapping[str, Any], p1: Mapping[str, Any]) -> dict[str, Any]:
+    p0_score = float(p0["board_score"])
+    p1_score = float(p1["board_score"])
+    return {
+        "p0": round(p0_score, 3),
+        "p1": round(p1_score, 3),
+        "margin": round(p0_score - p1_score, 3),
+        "p0_prizes_left": p0["prizes_left"],
+        "p1_prizes_left": p1["prizes_left"],
+        "p0_pokemon_count": p0["pokemon_count"],
+        "p1_pokemon_count": p1["pokemon_count"],
+    }
+
+
+def _find_adjudication_frame(replay: Mapping[str, Any]) -> tuple[int, Mapping[str, Any]] | None:
+    steps = replay.get("steps") or ()
+    for allow_pending in (False, True):
+        for step_index in range(len(steps) - 1, -1, -1):
+            cells = steps[step_index] or ()
+            if any(cell.get("status") == "ERROR" for cell in cells if isinstance(cell, Mapping)):
+                continue
+            if not allow_pending and _step_has_pending_resolution(cells):
+                continue
+            current = _current_from_step(cells)
+            if current is not None:
+                return step_index, current
+    return None
+
+
+def _step_has_pending_resolution(cells: Any) -> bool:
+    pending_contexts = {3, 4, 7}
+    for cell in cells or ():
+        if not isinstance(cell, Mapping) or cell.get("status") != "ACTIVE":
+            continue
+        obs = cell.get("observation") or {}
+        select = obs.get("select") or {}
+        if select.get("context") in pending_contexts:
+            return True
+    return False
+
+
+def _current_from_step(cells: Any) -> Mapping[str, Any] | None:
+    for cell in cells or ():
+        if not isinstance(cell, Mapping):
+            continue
+        obs = cell.get("observation") or {}
+        current = obs.get("current")
+        if _has_valid_players(current):
+            return current
+    return None
+
+
+def _has_valid_players(current: Any) -> bool:
+    if not isinstance(current, Mapping):
+        return False
+    players = current.get("players") or ()
+    return len(players) >= 2 and all(isinstance(player, Mapping) for player in players[:2])
+
+
+def _board_stats(player: Mapping[str, Any]) -> dict[str, float | int]:
+    active = _pokemon_list(player.get("active"))
+    bench = _pokemon_list(player.get("bench"))
+    pokemon = active + bench
+    active_pokemon = active[0] if active else {}
+    prizes_left = len(player.get("prize") or ())
+    pokemon_count = len(pokemon)
+    total_hp = sum(_int(pokemon.get("hp")) for pokemon in pokemon)
+    total_energy = sum(len(pokemon.get("energies") or ()) for pokemon in pokemon)
+    active_hp = _int(active_pokemon.get("hp"))
+    active_energy = len(active_pokemon.get("energies") or ()) if active_pokemon else 0
+    board_score = (
+        (6 - prizes_left) * 1000.0
+        + (150.0 if active else 0.0)
+        + pokemon_count * 40.0
+        + total_hp
+        + total_energy * 35.0
+        + active_hp * 0.5
+        + active_energy * 25.0
+    )
+    return {
+        "prizes_left": prizes_left,
+        "pokemon_count": pokemon_count,
+        "total_hp": total_hp,
+        "total_energy": total_energy,
+        "active_hp": active_hp,
+        "active_energy": active_energy,
+        "board_score": board_score,
+    }
+
+
+def _pokemon_list(raw: Any) -> list[Mapping[str, Any]]:
+    return [pokemon for pokemon in (raw or ()) if isinstance(pokemon, Mapping) and pokemon.get("id") is not None]
+
+
+def _int(value: Any) -> int:
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def write_summary(out_dir: Path, rows: list[dict[str, Any]]) -> None:
     counts = Counter(row.get("winner", "unknown") for row in rows)
+    reason_counts = Counter(row.get("winner_reason", "unknown_unclear") for row in rows)
     summary = {
         "battle_count": len(rows),
         "wins": dict(sorted(counts.items())),
+        "winner_reasons": dict(sorted(reason_counts.items())),
         "average_steps": round(sum(int(row.get("steps") or 0) for row in rows) / max(1, len(rows)), 3),
         "average_duration_seconds": round(
             sum(float(row.get("duration_seconds") or 0) for row in rows) / max(1, len(rows)),
@@ -378,6 +560,9 @@ def write_summary(out_dir: Path, rows: list[dict[str, Any]]) -> None:
     fieldnames = [
         "battle",
         "winner",
+        "winner_reason",
+        "adjudication_step",
+        "adjudication_score",
         "steps",
         "duration_seconds",
         "p0_agent",
@@ -397,6 +582,9 @@ def write_summary(out_dir: Path, rows: list[dict[str, Any]]) -> None:
                 {
                     "battle": row.get("battle"),
                     "winner": row.get("winner"),
+                    "winner_reason": row.get("winner_reason"),
+                    "adjudication_step": row.get("adjudication_step"),
+                    "adjudication_score": json.dumps(row.get("adjudication_score")),
                     "steps": row.get("steps"),
                     "duration_seconds": row.get("duration_seconds"),
                     "p0_agent": row.get("agents", {}).get("p0"),
