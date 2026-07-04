@@ -1,820 +1,429 @@
-"""Feature schema registry for policy and future vector models.
-
-This module names the feature space. It intentionally does not try to compute
-all features yet; the registry is the stable contract that heuristic policies
-and later ML vectorizers can share.
-"""
+"""Computed feature values for snapshots and legal actions."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
-from pathlib import Path
+from collections.abc import Mapping
+from typing import Any
 
-from .actions import ActionKind
-
-
-FeatureKind = str
-FeatureGroup = str
+from .actions import ActionKind, ActionOption
+from .card_db import best_damage, parse_damage
+from .models import CardDefinition, CardInstance, GameSnapshot, PlayerSnapshot, PokemonInPlay
+from .state import AREA_ACTIVE, AREA_BENCH, AREA_HAND, target_from_option
 
 
-KIND_RAW = "raw"
-KIND_DERIVED = "derived"
-KIND_BELIEF = "belief"
-KIND_MASK = "mask"
-KIND_DEBUG = "debug"
+AREA_DISCARD = 6
+AREA_PRIZE = 7
 
-VALID_KINDS = frozenset(
-    {
-        KIND_RAW,
-        KIND_DERIVED,
-        KIND_BELIEF,
-        KIND_MASK,
-        KIND_DEBUG,
+
+def build_state_feature_values(
+    snapshot: GameSnapshot,
+    legal_actions: tuple[ActionOption, ...],
+    cards: Mapping[int, CardDefinition],
+) -> dict[str, float]:
+    """Compute factual v1 state feature values."""
+    us = snapshot.us
+    opp = snapshot.opponent
+    us_active = us.active
+    opp_active = opp.active
+
+    values: dict[str, float] = {
+        "is_us_turn": _bool(snapshot.active_player == us.index),
+        "turn_number": float(snapshot.turn),
+        "turn_action_count": float(snapshot.turn_usage.turn_action_count),
+        "us_prizes_left": float(us.prizes_left),
+        "opp_prizes_left": float(opp.prizes_left),
+        "delta_prizes_left": float(us.prizes_left - opp.prizes_left),
+        "us_deck_count": float(us.deck_count),
+        "opp_deck_count": float(opp.deck_count),
+        "delta_deck_count": float(us.deck_count - opp.deck_count),
+        "us_hand_count": float(us.hand_count),
+        "opp_hand_count": float(opp.hand_count),
+        "delta_hand_count": float(us.hand_count - opp.hand_count),
+        "us_bench_count": float(us.bench_count),
+        "opp_bench_count": float(opp.bench_count),
+        "delta_bench_count": float(us.bench_count - opp.bench_count),
+        "us_bench_open_slots": float(us.bench_available_slots),
+        "opp_bench_open_slots": float(opp.bench_available_slots),
+        "us_energy_attached_this_turn": _bool(snapshot.turn_usage.energy_attached),
+        "us_supporter_played_this_turn": _bool(snapshot.turn_usage.supporter_played),
+        "us_stadium_played_this_turn": _bool(snapshot.turn_usage.stadium_played),
+        "us_retreat_used_this_turn": _bool(snapshot.turn_usage.retreated),
     }
-)
 
-
-@dataclass(frozen=True)
-class FeatureSpec:
-    name: str
-    group: FeatureGroup
-    kind: FeatureKind
-    default: float = 0.0
-
-
-@dataclass(frozen=True)
-class FeatureVector:
-    names: tuple[str, ...]
-    values: tuple[float, ...]
-    _index: Mapping[str, int] = field(init=False, repr=False, compare=False)
-
-    def __post_init__(self) -> None:
-        names = tuple(self.names)
-        values = tuple(float(value) for value in self.values)
-        if len(names) != len(values):
-            raise ValueError(f"feature vector has {len(names)} names but {len(values)} values")
-        duplicates = sorted({name for name in names if names.count(name) > 1})
-        if duplicates:
-            raise ValueError(f"duplicate feature vector names: {', '.join(duplicates[:20])}")
-        object.__setattr__(self, "names", names)
-        object.__setattr__(self, "values", values)
-        object.__setattr__(self, "_index", {name: index for index, name in enumerate(names)})
-
-    def __getitem__(self, name: str) -> float:
-        try:
-            return self.values[self._index[name]]
-        except KeyError as exc:
-            raise KeyError(f"feature {name!r} is not in this vector") from exc
-
-    def get(self, name: str, default: float = 0.0) -> float:
-        index = self._index.get(name)
-        return default if index is None else self.values[index]
-
-    def to_dict(self) -> dict[str, float]:
-        return dict(zip(self.names, self.values, strict=True))
-
-
-@dataclass(frozen=True)
-class VectorSpec:
-    state_names: tuple[str, ...]
-    action_names: tuple[str, ...]
-
-    def __post_init__(self) -> None:
-        state_names = tuple(self.state_names)
-        action_names = tuple(self.action_names)
-        _validate_selected_names(state_names, STATE_FEATURE_SPECS, "state")
-        _validate_selected_names(action_names, ACTION_FEATURE_SPECS, "action")
-        object.__setattr__(self, "state_names", state_names)
-        object.__setattr__(self, "action_names", action_names)
-
-    def state_vector(self, values: Mapping[str, float], *, strict: bool = True) -> FeatureVector:
-        return build_feature_vector(values, self.state_names, STATE_FEATURE_SPECS, strict=strict)
-
-    def action_vector(self, values: Mapping[str, float], *, strict: bool = True) -> FeatureVector:
-        return build_feature_vector(values, self.action_names, ACTION_FEATURE_SPECS, strict=strict)
-
-
-SIDES = ("us", "opp")
-BENCH_SLOTS = tuple(f"bench_{index}" for index in range(5))
-POKEMON_SLOTS = ("active",) + BENCH_SLOTS
-
-ENERGY_TYPES = (
-    "grass",
-    "fire",
-    "water",
-    "lightning",
-    "psychic",
-    "fighting",
-    "darkness",
-    "metal",
-    "dragon",
-    "colorless",
-    "any",
-    "unknown",
-)
-
-CARD_CATEGORIES = (
-    "pokemon",
-    "basic_pokemon",
-    "stage1",
-    "stage2",
-    "evolution",
-    "energy",
-    "basic_energy",
-    "special_energy",
-    "trainer",
-    "item",
-    "supporter",
-    "stadium",
-    "tool",
-)
-
-STATUS_CONDITIONS = (
-    "asleep",
-    "burned",
-    "confused",
-    "paralyzed",
-    "poisoned",
-)
-
-EFFECT_TAGS = (
-    "draw",
-    "search",
-    "search_deck",
-    "search_pokemon",
-    "search_basic_pokemon",
-    "search_energy",
-    "attach_energy",
-    "accelerate_energy",
-    "recover_discard",
-    "discard_cost",
-    "discard_opponent",
-    "evolve",
-    "switch_self",
-    "gust_opponent",
-    "heal",
-    "status_condition",
-    "coin_flip",
-    "damage_modifier",
-    "damage_counter",
-    "prevent_damage",
-    "retreat_modifier",
-    "tool_removal",
-    "prize_modifier",
-    "once_per_turn",
-    "passive",
-    "turn_ends",
-)
-
-VISIBLE_CARD_ZONES = ("discard", "deck_known", "prize_known")
-US_CARD_ZONES = ("hand",) + VISIBLE_CARD_ZONES
-OPP_CARD_ZONES = VISIBLE_CARD_ZONES
-
-ALLOWED_STATE_PREFIXES = (
-    "us_",
-    "opp_",
-    "delta_",
-    "turn_",
-    "half_turn_",
-    "is_",
-    "game_",
-    "result_",
-    "active_player_",
-    "stadium_",
-    "last_turn_",
-    "state_",
-)
-
-
-def _spec(name: str, group: str, kind: str = KIND_DERIVED, default: float = 0.0) -> FeatureSpec:
-    return FeatureSpec(name=name, group=group, kind=kind, default=default)
-
-
-def _side_specs(
-    suffixes: Sequence[tuple[str, str, str] | tuple[str, str, str, float]],
-) -> tuple[FeatureSpec, ...]:
-    specs: list[FeatureSpec] = []
-    for side in SIDES:
-        for item in suffixes:
-            suffix, group, kind, *rest = item
-            default = float(rest[0]) if rest else 0.0
-            specs.append(_spec(f"{side}_{suffix}", group, kind, default))
-    return tuple(specs)
-
-
-def _delta_specs(names: Sequence[tuple[str, str]]) -> tuple[FeatureSpec, ...]:
-    return tuple(_spec(f"delta_{name}", group, KIND_DERIVED) for name, group in names)
-
-
-def _build_state_specs() -> tuple[FeatureSpec, ...]:
-    specs: list[FeatureSpec] = [
-        _spec("turn_number", "turn", KIND_RAW),
-        _spec("half_turn_number", "turn", KIND_DERIVED),
-        _spec("turn_action_count", "turn", KIND_RAW),
-        _spec("is_us_turn", "turn", KIND_DERIVED),
-        _spec("is_opp_turn", "turn", KIND_DERIVED),
-        _spec("is_first_turn", "turn", KIND_DERIVED),
-        _spec("is_setup_phase", "turn", KIND_DERIVED),
-        _spec("game_has_result", "result", KIND_RAW),
-        _spec("result_is_win", "result", KIND_DERIVED),
-        _spec("result_is_loss", "result", KIND_DERIVED),
-        _spec("result_is_draw", "result", KIND_DERIVED),
-        _spec("active_player_index", "debug", KIND_DEBUG, -1.0),
-        _spec("stadium_in_play", "stadium", KIND_RAW),
-        _spec("stadium_card_id", "stadium", KIND_RAW, -1.0),
-        _spec("stadium_owner_is_us", "stadium", KIND_DERIVED),
-        _spec("stadium_owner_is_opp", "stadium", KIND_DERIVED),
-        _spec("stadium_turns_in_play", "stadium", KIND_DERIVED),
-    ]
-
-    specs.extend(
-        _side_specs(
-            (
-                ("player_index", "debug", KIND_DEBUG, -1.0),
-                ("is_active_player", "turn", KIND_DERIVED),
-                ("is_first_player", "turn", KIND_DERIVED),
-                ("prizes_left", "prize", KIND_RAW),
-                ("prizes_taken", "prize", KIND_DERIVED),
-                ("deck_count", "deck", KIND_RAW),
-                ("deckout_risk_next_turn", "deck", KIND_DERIVED),
-                ("turns_until_deckout_estimate", "deck", KIND_DERIVED),
-                ("pokemon_in_play_count", "board", KIND_DERIVED),
-                ("no_pokemon_loss_risk", "board", KIND_DERIVED),
-                ("hand_count", "hand", KIND_RAW),
-                ("hand_visible_mask", "hand", KIND_MASK),
-                ("discard_count", "discard", KIND_RAW),
-                ("prize_known_count", "prize", KIND_RAW),
-                ("unknown_prize_count", "prize", KIND_DERIVED),
-                ("bench_count", "bench", KIND_RAW),
-                ("bench_open_slots", "bench", KIND_DERIVED),
-                ("total_hp", "board", KIND_DERIVED),
-                ("total_max_hp", "board", KIND_DERIVED),
-                ("total_damage", "board", KIND_DERIVED),
-                ("total_hp_ratio", "board", KIND_DERIVED),
-                ("total_energy_in_play", "energy", KIND_DERIVED),
-                ("energy_on_active", "energy", KIND_DERIVED),
-                ("energy_on_bench", "energy", KIND_DERIVED),
-                ("attack_ready_count", "attack", KIND_DERIVED),
-                ("damaged_pokemon_count", "board", KIND_DERIVED),
-                ("prize_liability_total", "prize", KIND_DERIVED),
-                ("two_prize_liability_count", "prize", KIND_DERIVED),
-                ("final_prize_liability_count", "prize", KIND_DERIVED),
-                ("energy_at_risk_active", "energy", KIND_DERIVED),
-                ("energy_at_risk_board", "energy", KIND_DERIVED),
-                ("setup_score", "tempo", KIND_DERIVED),
-                ("tempo_score", "tempo", KIND_DERIVED),
-                ("pressure_score", "tempo", KIND_DERIVED),
-                ("resource_score", "tempo", KIND_DERIVED),
-                ("development_score", "tempo", KIND_DERIVED),
-            )
-        )
+    values.update(_active_features("us", us_active, opp_active, cards, legal_actions))
+    values.update(_active_features("opp", opp_active, us_active, cards, ()))
+    values.update(
+        {
+            "delta_active_hp": values["us_active_hp"] - values["opp_active_hp"],
+            "delta_active_damage": values["us_active_damage"] - values["opp_active_damage"],
+            "delta_active_energy_count": values["us_active_energy_count"]
+            - values["opp_active_energy_count"],
+            "us_total_energy_in_play": float(_energy_in_play(us)),
+            "opp_total_energy_in_play": float(_energy_in_play(opp)),
+            "us_tool_attached_count": float(_tool_count(us)),
+            "opp_tool_attached_count": float(_tool_count(opp)),
+            "us_tool_open_slots_count": float(_tool_open_slots(us)),
+        }
+    )
+    values["delta_total_energy_in_play"] = (
+        values["us_total_energy_in_play"] - values["opp_total_energy_in_play"]
+    )
+    values["delta_active_best_attack_damage"] = (
+        values["us_active_best_attack_damage"] - values["opp_active_best_attack_damage"]
     )
 
-    specs.extend(
-        _side_specs(
-            (
-                ("energy_attached_this_turn", "turn_usage", KIND_RAW),
-                ("can_attach_energy_this_turn", "turn_usage", KIND_DERIVED),
-                ("supporter_played_this_turn", "turn_usage", KIND_RAW),
-                ("can_play_supporter_this_turn", "turn_usage", KIND_DERIVED),
-                ("stadium_played_this_turn", "turn_usage", KIND_RAW),
-                ("can_play_stadium_this_turn", "turn_usage", KIND_DERIVED),
-                ("retreat_used_this_turn", "turn_usage", KIND_RAW),
-                ("can_retreat_this_turn", "turn_usage", KIND_DERIVED),
-                ("has_attacked_this_turn", "turn_usage", KIND_DERIVED),
-                ("can_end_turn", "legal_action", KIND_DERIVED),
-                ("can_attack", "legal_action", KIND_DERIVED),
-                ("can_play_card", "legal_action", KIND_DERIVED),
-                ("can_use_ability", "legal_action", KIND_DERIVED),
-                ("can_choose_prize", "legal_action", KIND_DERIVED),
-            )
-        )
-    )
-
-    slot_suffixes = (
-        ("exists", "pokemon_slot", KIND_MASK),
-        ("card_id", "pokemon_slot", KIND_RAW, -1.0),
-        ("serial", "debug", KIND_DEBUG, -1.0),
-        ("player_index", "debug", KIND_DEBUG, -1.0),
-        ("is_active", "pokemon_slot", KIND_DERIVED),
-        ("is_bench", "pokemon_slot", KIND_DERIVED),
-        ("hp", "hp", KIND_RAW),
-        ("max_hp", "hp", KIND_RAW),
-        ("damage", "hp", KIND_DERIVED),
-        ("hp_ratio", "hp", KIND_DERIVED),
-        ("damage_ratio", "hp", KIND_DERIVED),
-        ("damage_counters", "hp", KIND_DERIVED),
-        ("is_damaged", "hp", KIND_DERIVED),
-        ("is_full_hp", "hp", KIND_DERIVED),
-        ("is_koed", "hp", KIND_DERIVED),
-        ("within_10_damage_of_ko", "hp", KIND_DERIVED),
-        ("within_20_damage_of_ko", "hp", KIND_DERIVED),
-        ("within_30_damage_of_ko", "hp", KIND_DERIVED),
-        ("within_50_damage_of_ko", "hp", KIND_DERIVED),
-        ("stage_level", "identity", KIND_DERIVED, -1.0),
-        ("is_basic", "identity", KIND_DERIVED),
-        ("is_stage1", "identity", KIND_DERIVED),
-        ("is_stage2", "identity", KIND_DERIVED),
-        ("is_evolution", "identity", KIND_DERIVED),
-        ("is_ex", "identity", KIND_DERIVED),
-        ("has_rule_box", "identity", KIND_DERIVED),
-        ("prize_value", "prize", KIND_DERIVED),
-        ("appeared_this_turn", "evolution", KIND_RAW),
-        ("turns_in_play", "evolution", KIND_DERIVED),
-        ("can_evolve_this_turn", "evolution", KIND_DERIVED),
-        ("has_evolution_in_hand", "evolution", KIND_DERIVED),
-        ("has_evolution_in_deck_known", "evolution", KIND_DERIVED),
-        ("evolution_stage_distance_to_final", "evolution", KIND_DERIVED),
-        ("next_evolution_hp_gain", "evolution", KIND_DERIVED),
-        ("is_fully_evolved", "evolution", KIND_DERIVED),
-        ("energy_count", "energy", KIND_DERIVED),
-        ("basic_energy_count", "energy", KIND_DERIVED),
-        ("special_energy_count", "energy", KIND_DERIVED),
-        ("has_energy_attached", "energy", KIND_DERIVED),
-        ("energy_overattached_count", "energy", KIND_DERIVED),
-        ("energy_shortfall_cheapest_attack", "energy", KIND_DERIVED),
-        ("energy_shortfall_best_attack", "energy", KIND_DERIVED),
-        ("retreat_cost", "retreat", KIND_DERIVED),
-        ("can_pay_retreat", "retreat", KIND_DERIVED),
-        ("retreat_energy_surplus", "retreat", KIND_DERIVED),
-        ("attack_count", "attack", KIND_DERIVED),
-        ("cheapest_attack_cost", "attack", KIND_DERIVED, -1.0),
-        ("best_attack_cost", "attack", KIND_DERIVED, -1.0),
-        ("best_attack_damage", "attack", KIND_DERIVED),
-        ("best_raw_damage", "attack", KIND_DERIVED),
-        ("can_use_any_attack", "attack", KIND_DERIVED),
-        ("can_use_cheapest_attack", "attack", KIND_DERIVED),
-        ("can_use_best_attack", "attack", KIND_DERIVED),
-        ("turns_to_cheapest_attack", "attack", KIND_DERIVED),
-        ("turns_to_best_attack", "attack", KIND_DERIVED),
-        ("can_attack_opp_active_for_ko", "attack", KIND_DERIVED),
-        ("can_attack_opp_bench_for_ko", "attack", KIND_DERIVED),
-        ("can_take_prize_now", "prize", KIND_DERIVED),
-        ("max_prizes_takeable_now", "prize", KIND_DERIVED),
-        ("has_ability", "ability", KIND_DERIVED),
-        ("available_ability_count", "ability", KIND_DERIVED),
-        ("once_per_turn_ability_available_count", "ability", KIND_DERIVED),
-        ("has_tool", "tool", KIND_DERIVED),
-        ("tool_count", "tool", KIND_DERIVED),
-        ("tool_card_id", "tool", KIND_DERIVED, -1.0),
-        ("tool_open_slot", "tool", KIND_DERIVED),
-        ("can_attach_tool", "tool", KIND_DERIVED),
-        ("damage_modifier_outgoing", "modifier", KIND_DERIVED),
-        ("damage_modifier_incoming", "modifier", KIND_DERIVED),
-        ("has_damage_reduction", "modifier", KIND_DERIVED),
-        ("has_damage_boost", "modifier", KIND_DERIVED),
-        ("has_no_retreat", "modifier", KIND_DERIVED),
-        ("cannot_retreat", "modifier", KIND_DERIVED),
-        ("cannot_attack", "modifier", KIND_DERIVED),
-    )
-    for side in SIDES:
-        for slot in POKEMON_SLOTS:
-            for suffix, group, kind, *rest in slot_suffixes:
-                default = float(rest[0]) if rest else 0.0
-                specs.append(_spec(f"{side}_{slot}_{suffix}", group, kind, default))
-            for energy_type in ENERGY_TYPES:
-                specs.append(_spec(f"{side}_{slot}_energy_{energy_type}_count", "energy", KIND_DERIVED))
-                specs.append(_spec(f"{side}_{slot}_type_{energy_type}", "identity", KIND_DERIVED))
-
-    for side in SIDES:
-        specs.extend(
-            [
-                _spec(f"{side}_active_has_any_status", "status", KIND_DERIVED),
-                _spec(f"{side}_active_status_count", "status", KIND_DERIVED),
-                _spec(f"{side}_active_can_attack_after_status", "status", KIND_DERIVED),
-                _spec(f"{side}_active_can_retreat_after_status", "status", KIND_DERIVED),
-                _spec(f"{side}_active_checkup_damage_expected", "status", KIND_DERIVED),
-                _spec(f"{side}_active_checkup_ko_risk", "status", KIND_DERIVED),
-                _spec(f"{side}_active_can_attack_after_manual_energy", "attack", KIND_DERIVED),
-                _spec(f"{side}_active_can_ko_opp_active", "attack", KIND_DERIVED),
-                _spec(f"{side}_active_can_take_final_prize", "prize", KIND_DERIVED),
-                _spec(f"{side}_active_attack_damage_to_opp_active", "attack", KIND_DERIVED),
-                _spec(f"{side}_active_attack_damage_shortfall_to_ko", "attack", KIND_DERIVED),
-                _spec(f"{side}_active_best_attack_is_lethal", "attack", KIND_DERIVED),
-                _spec(f"{side}_active_best_attack_prizes_taken", "prize", KIND_DERIVED),
-            ]
-        )
-        for condition in STATUS_CONDITIONS:
-            specs.append(_spec(f"{side}_active_is_{condition}", "status", KIND_RAW))
-
-    for side in SIDES:
-        for zone in US_CARD_ZONES if side == "us" else OPP_CARD_ZONES:
-            for category in CARD_CATEGORIES:
-                specs.append(_spec(f"{side}_{zone}_{category}_count", zone, KIND_DERIVED))
-        if side == "opp":
-            for category in CARD_CATEGORIES:
-                specs.append(_spec(f"opp_hand_visible_{category}_count", "hand", KIND_RAW))
-
-    for side in SIDES:
-        for zone in US_CARD_ZONES if side == "us" else OPP_CARD_ZONES:
-            for tag in EFFECT_TAGS:
-                specs.append(_spec(f"{side}_{zone}_{tag}_effect_count", "effect", KIND_DERIVED))
-        if side == "opp":
-            for tag in EFFECT_TAGS:
-                specs.append(_spec(f"opp_hand_visible_{tag}_effect_count", "effect", KIND_DERIVED))
-        for tag in EFFECT_TAGS:
-            specs.append(_spec(f"{side}_in_play_{tag}_ability_count", "ability", KIND_DERIVED))
-            specs.append(_spec(f"{side}_in_play_{tag}_passive_effect_count", "effect", KIND_DERIVED))
-
-    specs.extend(
-        _side_specs(
-            (
-                ("bench_damaged_count", "bench", KIND_DERIVED),
-                ("bench_energy_count", "bench", KIND_DERIVED),
-                ("bench_attack_ready_count", "bench", KIND_DERIVED),
-                ("bench_can_attack_next_turn_count", "bench", KIND_DERIVED),
-                ("bench_pivot_candidate_count", "bench", KIND_DERIVED),
-                ("bench_low_retreat_candidate_count", "bench", KIND_DERIVED),
-                ("bench_support_pokemon_count", "bench", KIND_DERIVED),
-                ("bench_liability_count", "bench", KIND_DERIVED),
-                ("bench_two_prize_liability_count", "bench", KIND_DERIVED),
-                ("bench_average_hp", "bench", KIND_DERIVED),
-                ("bench_min_hp", "bench", KIND_DERIVED),
-                ("bench_max_hp", "bench", KIND_DERIVED),
-                ("bench_total_hp", "bench", KIND_DERIVED),
-                ("active_under_ko_threat", "threat", KIND_DERIVED),
-                ("active_under_two_shot_threat", "threat", KIND_DERIVED),
-                ("active_under_status_lock_threat", "threat", KIND_DERIVED),
-                ("bench_has_easy_prize_liability", "threat", KIND_DERIVED),
-                ("board_has_two_prize_liability", "threat", KIND_DERIVED),
-                ("board_has_final_prize_liability", "threat", KIND_DERIVED),
-                ("must_respond_to_threat", "threat", KIND_DERIVED),
-                ("can_remove_threat_by_ko", "threat", KIND_DERIVED),
-                ("can_remove_threat_by_retreat", "threat", KIND_DERIVED),
-                ("can_remove_threat_by_switch", "threat", KIND_DERIVED),
-                ("can_remove_threat_by_heal", "threat", KIND_DERIVED),
-                ("can_take_1_prize_this_turn", "prize", KIND_DERIVED),
-                ("can_take_2_prizes_this_turn", "prize", KIND_DERIVED),
-                ("can_take_3_prizes_this_turn", "prize", KIND_DERIVED),
-                ("can_take_multiple_prizes_this_turn", "prize", KIND_DERIVED),
-                ("final_prize_target_available", "prize", KIND_DERIVED),
-                ("lowest_hp_prize_target_hp", "prize", KIND_DERIVED),
-                ("best_prize_target_slot_id", "prize", KIND_DERIVED, -1.0),
-                ("prize_race_turns_to_win_estimate", "prize", KIND_DERIVED),
-                ("can_evolve_any", "evolution", KIND_DERIVED),
-                ("evolution_available_count", "evolution", KIND_DERIVED),
-                ("evolution_targets_in_play_count", "evolution", KIND_DERIVED),
-                ("dead_evolution_cards_in_hand_count", "evolution", KIND_DERIVED),
-                ("basic_without_evolution_count", "evolution", KIND_DERIVED),
-                ("stage1_without_stage2_count", "evolution", KIND_DERIVED),
-                ("can_play_item", "trainer", KIND_DERIVED),
-                ("can_play_supporter", "trainer", KIND_DERIVED),
-                ("can_play_stadium", "trainer", KIND_DERIVED),
-                ("can_play_tool", "trainer", KIND_DERIVED),
-                ("item_count_playable", "trainer", KIND_DERIVED),
-                ("supporter_count_playable", "trainer", KIND_DERIVED),
-                ("stadium_count_playable", "trainer", KIND_DERIVED),
-                ("tool_count_playable", "trainer", KIND_DERIVED),
-                ("tool_attached_count", "tool", KIND_DERIVED),
-                ("tool_open_slots_count", "tool", KIND_DERIVED),
-                ("has_free_retreat_pivot", "retreat", KIND_DERIVED),
-                ("best_retreat_target_slot_id", "retreat", KIND_DERIVED, -1.0),
-                ("retreat_improves_survival", "retreat", KIND_DERIVED),
-                ("retreat_improves_damage", "retreat", KIND_DERIVED),
-                ("retreat_enables_attack", "retreat", KIND_DERIVED),
-                ("retreat_cures_status", "retreat", KIND_DERIVED),
-                ("retreat_preserves_prizes", "retreat", KIND_DERIVED),
-                ("switch_effect_available", "retreat", KIND_DERIVED),
-                ("switch_better_than_retreat", "retreat", KIND_DERIVED),
-                ("can_recover_energy", "recovery", KIND_DERIVED),
-                ("can_recover_pokemon", "recovery", KIND_DERIVED),
-                ("can_recover_trainer", "recovery", KIND_DERIVED),
-                ("recovery_targets_count", "recovery", KIND_DERIVED),
-                ("recovery_value_estimate", "recovery", KIND_DERIVED),
-            )
-        )
-    )
-
-    specs.extend(
-        [
-            _spec("delta_prizes_left", "prize", KIND_DERIVED),
-            _spec("delta_prizes_taken", "prize", KIND_DERIVED),
-            _spec("delta_deck_count", "deck", KIND_DERIVED),
-            _spec("delta_hand_count", "hand", KIND_DERIVED),
-            _spec("delta_discard_count", "discard", KIND_DERIVED),
-            _spec("delta_bench_count", "bench", KIND_DERIVED),
-            _spec("delta_pokemon_in_play_count", "board", KIND_DERIVED),
-            _spec("delta_total_hp", "board", KIND_DERIVED),
-            _spec("delta_total_damage", "board", KIND_DERIVED),
-            _spec("delta_total_energy_in_play", "energy", KIND_DERIVED),
-            _spec("delta_attack_ready_count", "attack", KIND_DERIVED),
-            _spec("delta_prize_liability_total", "prize", KIND_DERIVED),
-            _spec("delta_setup_score", "tempo", KIND_DERIVED),
-            _spec("delta_tempo_score", "tempo", KIND_DERIVED),
-            _spec("delta_pressure_score", "tempo", KIND_DERIVED),
-            _spec("delta_resource_score", "tempo", KIND_DERIVED),
-            _spec("delta_development_score", "tempo", KIND_DERIVED),
-            _spec("delta_active_hp", "active_combat", KIND_DERIVED),
-            _spec("delta_active_damage", "active_combat", KIND_DERIVED),
-            _spec("delta_active_energy_count", "active_combat", KIND_DERIVED),
-            _spec("delta_active_best_attack_damage", "active_combat", KIND_DERIVED),
-            _spec("delta_active_prize_liability", "active_combat", KIND_DERIVED),
-            _spec("last_turn_us_action_count", "history", KIND_DERIVED),
-            _spec("last_turn_opp_action_count", "history", KIND_DERIVED),
-            _spec("last_turn_us_damage_dealt", "history", KIND_DERIVED),
-            _spec("last_turn_opp_damage_dealt", "history", KIND_DERIVED),
-            _spec("last_turn_us_prizes_taken", "history", KIND_DERIVED),
-            _spec("last_turn_opp_prizes_taken", "history", KIND_DERIVED),
-            _spec("last_turn_us_energy_attached", "history", KIND_DERIVED),
-            _spec("last_turn_opp_energy_attached", "history", KIND_DERIVED),
-            _spec("last_turn_us_supporter_played", "history", KIND_DERIVED),
-            _spec("last_turn_opp_supporter_played", "history", KIND_DERIVED),
-            _spec("last_turn_us_active_koed", "history", KIND_DERIVED),
-            _spec("last_turn_opp_active_koed", "history", KIND_DERIVED),
-        ]
-    )
-
-    for tag in EFFECT_TAGS:
-        specs.append(_spec(f"stadium_has_{tag}_effect", "stadium", KIND_DERIVED))
-
-    return tuple(specs)
+    action_card_cache = {action.index: _action_card(cards, snapshot, action) for action in legal_actions}
+    values.update(_legal_action_features(legal_actions, action_card_cache))
+    values.update(_hand_features(us.hand_cards, cards))
+    return values
 
 
-def _build_belief_specs() -> tuple[FeatureSpec, ...]:
-    specs: list[FeatureSpec] = []
+def build_action_feature_values(
+    snapshot: GameSnapshot,
+    action: ActionOption,
+    cards: Mapping[int, CardDefinition],
+) -> dict[str, float]:
+    """Compute factual v1 action feature values for one legal CABT option."""
+    raw = action.raw
+    card = _action_card(cards, snapshot, action)
+    target = target_from_option(snapshot, raw)
+    target_best_damage = _active_best_damage(target, cards)
+    target_energy_shortfall = _energy_shortfall_best_attack(target, cards)
+    area = _optional_int(raw.get("area"))
+    in_play_area = _optional_int(raw.get("inPlayArea"))
+    target_area = in_play_area if in_play_area is not None else area
+    target_slot = _optional_int(raw.get("inPlayIndex", raw.get("index")))
+    is_attack = action.kind == ActionKind.ATTACK
+    attack_damage = _active_best_damage(snapshot.us.active, cards) if is_attack else 0
+    ko_active = bool(is_attack and snapshot.opponent.active and attack_damage >= snapshot.opponent.active.hp)
 
-    for category in CARD_CATEGORIES:
-        specs.append(_spec(f"opp_hand_{category}_probability", "belief_hand", KIND_BELIEF))
-        specs.append(_spec(f"opp_deck_{category}_expected_count", "belief_deck", KIND_BELIEF))
-        specs.append(_spec(f"us_prize_{category}_expected_count", "belief_prize", KIND_BELIEF))
-        specs.append(_spec(f"opp_prize_{category}_expected_count", "belief_prize", KIND_BELIEF))
-
-    for tag in EFFECT_TAGS:
-        specs.append(_spec(f"opp_hand_{tag}_effect_probability", "belief_hand", KIND_BELIEF))
-        specs.append(_spec(f"opp_deck_{tag}_effect_expected_count", "belief_deck", KIND_BELIEF))
-        specs.append(_spec(f"us_next_draw_{tag}_effect_probability", "belief_draw", KIND_BELIEF))
-        specs.append(_spec(f"opp_next_draw_{tag}_effect_probability", "belief_draw", KIND_BELIEF))
-
-    for draw_count in (1, 2, 3, 5, 7):
-        for target in ("energy", "basic_pokemon", "evolution", "supporter", "switch", "gust", "search"):
-            specs.append(_spec(f"us_draw_{draw_count}_hits_{target}_probability", "belief_draw", KIND_BELIEF))
-            specs.append(_spec(f"opp_draw_{draw_count}_hits_{target}_probability", "belief_draw", KIND_BELIEF))
-
-    specs.extend(
-        _spec(name, group, KIND_BELIEF)
-        for name, group in (
-            ("opp_hand_brick_probability", "belief_hand"),
-            ("opp_hand_has_playable_card_probability", "belief_hand"),
-            ("opp_hand_can_improve_hand_probability", "belief_hand"),
-            ("opp_hand_can_find_energy_probability", "belief_hand"),
-            ("opp_hand_can_find_attacker_probability", "belief_hand"),
-            ("opp_hand_can_find_evolution_probability", "belief_hand"),
-            ("opp_hand_can_unbrick_probability", "belief_hand"),
-            ("opp_can_ko_us_active_next_turn_probability", "belief_threat"),
-            ("opp_can_ko_us_bench_liability_next_turn_probability", "belief_threat"),
-            ("opp_can_take_final_prize_next_turn_probability", "belief_threat"),
-            ("opp_can_gust_for_game_next_turn_probability", "belief_threat"),
-            ("opp_can_switch_and_attack_next_turn_probability", "belief_threat"),
-            ("opp_can_evolve_and_attack_next_turn_probability", "belief_threat"),
-            ("opp_can_attach_and_attack_next_turn_probability", "belief_threat"),
-            ("opp_can_recover_energy_and_attack_next_turn_probability", "belief_threat"),
-            ("opp_can_disrupt_us_hand_next_turn_probability", "belief_threat"),
-            ("us_main_attacker_prized_probability", "belief_prize"),
-            ("us_key_evolution_prized_probability", "belief_prize"),
-            ("us_key_energy_prized_probability", "belief_prize"),
-            ("us_switch_card_prized_probability", "belief_prize"),
-            ("us_gust_card_prized_probability", "belief_prize"),
-            ("us_draw_supporter_prized_probability", "belief_prize"),
-            ("us_stadium_prized_probability", "belief_prize"),
-            ("opp_main_attacker_prized_probability", "belief_prize"),
-            ("opp_key_evolution_prized_probability", "belief_prize"),
-            ("opp_key_energy_prized_probability", "belief_prize"),
-            ("opp_gust_card_prized_probability", "belief_prize"),
-            ("us_search_basic_target_available_probability", "belief_search"),
-            ("us_search_evolution_target_available_probability", "belief_search"),
-            ("us_search_energy_target_available_probability", "belief_search"),
-            ("us_search_main_attacker_available_probability", "belief_search"),
-            ("us_search_pivot_available_probability", "belief_search"),
-            ("us_search_gust_target_available_probability", "belief_search"),
-            ("opp_archetype_fast_aggro_probability", "belief_archetype"),
-            ("opp_archetype_stage2_setup_probability", "belief_archetype"),
-            ("opp_archetype_control_probability", "belief_archetype"),
-            ("opp_archetype_single_prize_probability", "belief_archetype"),
-            ("opp_archetype_big_basic_probability", "belief_archetype"),
-            ("opp_archetype_energy_accel_probability", "belief_archetype"),
-            ("opp_archetype_spread_damage_probability", "belief_archetype"),
-            ("opp_archetype_status_lock_probability", "belief_archetype"),
-            ("opp_archetype_unknown_probability", "belief_archetype"),
-            ("opp_likely_setting_up_big_attacker_probability", "belief_plan"),
-            ("opp_likely_trying_to_gust_bench_probability", "belief_plan"),
-            ("opp_likely_trying_to_deck_us_out_probability", "belief_plan"),
-            ("opp_likely_trying_to_stall_probability", "belief_plan"),
-            ("opp_likely_trying_to_trade_single_prizers_probability", "belief_plan"),
-            ("opp_likely_trying_to_race_prizes_probability", "belief_plan"),
-            ("opp_likely_preserving_energy_probability", "belief_plan"),
-            ("opp_likely_sacrificing_active_probability", "belief_plan"),
-            ("if_bench_low_hp_pokemon_opp_can_gust_ko_probability", "belief_response"),
-            ("if_promote_active_opp_can_ko_probability", "belief_response"),
-            ("if_leave_active_damaged_opp_can_finish_probability", "belief_response"),
-            ("if_attach_energy_to_active_energy_lost_next_turn_probability", "belief_response"),
-            ("if_play_stadium_opp_can_bump_probability", "belief_response"),
-            ("if_take_prize_opp_return_ko_probability", "belief_response"),
-            ("if_do_not_ko_opp_active_opp_can_snowball_probability", "belief_response"),
-        )
-    )
-
-    return tuple(specs)
-
-
-def _build_action_specs() -> tuple[FeatureSpec, ...]:
-    specs: list[FeatureSpec] = [
-        _spec("action_index", "action_raw", KIND_RAW, -1.0),
-        _spec("action_select_type", "action_raw", KIND_RAW, -1.0),
-        _spec("action_context", "action_raw", KIND_RAW, -1.0),
-        _spec("action_raw_type", "action_raw", KIND_RAW, -1.0),
-        _spec("action_is_known", "action_kind", KIND_DERIVED),
-        _spec("action_is_unknown", "action_kind", KIND_DERIVED),
-        _spec("action_has_card_id", "action_target", KIND_MASK),
-        _spec("action_card_id", "action_target", KIND_RAW, -1.0),
-        _spec("action_has_target_slot", "action_target", KIND_MASK),
-        _spec("action_target_slot_id", "action_target", KIND_RAW, -1.0),
-        _spec("action_has_source_slot", "action_target", KIND_MASK),
-        _spec("action_source_slot_id", "action_target", KIND_RAW, -1.0),
-        _spec("action_targets_active", "action_target", KIND_DERIVED),
-        _spec("action_targets_bench", "action_target", KIND_DERIVED),
-        _spec("action_targets_hand", "action_target", KIND_DERIVED),
-        _spec("action_targets_discard", "action_target", KIND_DERIVED),
-        _spec("action_targets_prize", "action_target", KIND_DERIVED),
-        _spec("action_targets_energy", "action_target", KIND_DERIVED),
-        _spec("action_target_has_tool", "action_target", KIND_DERIVED),
-        _spec("action_would_consume_manual_energy_attach", "action_cost", KIND_DERIVED),
-        _spec("action_would_consume_supporter", "action_cost", KIND_DERIVED),
-        _spec("action_would_consume_retreat", "action_cost", KIND_DERIVED),
-        _spec("action_would_consume_tool_slot", "action_cost", KIND_DERIVED),
-        _spec("action_would_end_turn", "action_cost", KIND_DERIVED),
-        _spec("action_would_attack", "action_outcome", KIND_DERIVED),
-        _spec("action_would_attach_tool", "action_outcome", KIND_DERIVED),
-        _spec("action_would_take_prize", "action_outcome", KIND_DERIVED),
-        _spec("action_would_ko_opp_active", "action_outcome", KIND_DERIVED),
-        _spec("action_would_improve_hand", "action_outcome", KIND_DERIVED),
-        _spec("action_would_develop_board", "action_outcome", KIND_DERIVED),
-        _spec("action_would_increase_energy_in_play", "action_outcome", KIND_DERIVED),
-        _spec("action_would_reduce_threat", "action_outcome", KIND_DERIVED),
-    ]
+    values: dict[str, float] = {
+        "action_index": float(action.index),
+        "action_select_type": _float_or_default(action.select_type),
+        "action_context": _float_or_default(action.context),
+        "action_raw_type": _float_or_default(action.raw_type),
+        "action_is_known": _bool(action.kind != ActionKind.UNKNOWN),
+        "action_is_unknown": _bool(action.kind == ActionKind.UNKNOWN),
+        "action_has_card_id": _bool(card is not None),
+        "action_card_id": float(card.card_id if card else -1),
+        "action_has_target_slot": _bool(target_slot is not None),
+        "action_target_slot_id": _float_or_default(target_slot),
+        "action_target_exists": _bool(target is not None),
+        "action_targets_active": _bool(target_area == AREA_ACTIVE),
+        "action_targets_bench": _bool(target_area == AREA_BENCH),
+        "action_targets_hand": _bool(area == AREA_HAND),
+        "action_targets_discard": _bool(area == AREA_DISCARD),
+        "action_targets_prize": _bool(area == AREA_PRIZE),
+        "action_targets_energy": _bool(action.kind in {ActionKind.SELECT_ENERGY, ActionKind.DISCARD_ENERGY}),
+        "action_target_hp": float(target.hp if target else 0),
+        "action_target_max_hp": float(target.max_hp if target else 0),
+        "action_target_hp_ratio": _hp_ratio(target),
+        "action_target_energy_count": float(target.energy_count if target else 0),
+        "action_target_best_attack_damage": float(target_best_damage),
+        "action_target_energy_shortfall_best_attack": float(target_energy_shortfall),
+        "action_target_has_tool": _bool(bool(target and target.tools)),
+        "action_would_end_turn": _bool(action.kind == ActionKind.END_TURN),
+        "action_would_attack": _bool(is_attack),
+        "action_would_take_prize": _bool(ko_active),
+        "action_would_ko_opp_active": _bool(ko_active),
+        "action_would_reduce_threat": _bool(ko_active or action.kind == ActionKind.RETREAT),
+    }
 
     for kind in ActionKind:
-        specs.append(_spec(f"action_kind_{kind.value}", "action_kind", KIND_DERIVED))
+        values[f"action_kind_{kind.value}"] = _bool(action.kind == kind)
 
-    for category in CARD_CATEGORIES:
-        specs.append(_spec(f"action_card_is_{category}", "action_card", KIND_DERIVED))
+    values.update(_action_card_type_features(card))
+    values.update(_action_card_effect_features(card))
 
-    for energy_type in ENERGY_TYPES:
-        specs.append(_spec(f"action_card_energy_{energy_type}", "action_card", KIND_DERIVED))
-
-    for tag in EFFECT_TAGS:
-        specs.append(_spec(f"action_card_has_{tag}_effect", "action_effect", KIND_DERIVED))
-        specs.append(_spec(f"action_enables_{tag}", "action_effect", KIND_DERIVED))
-
-    return tuple(specs)
-
-
-STATE_FEATURE_SPECS = _build_state_specs()
-BELIEF_FEATURE_SPECS = _build_belief_specs()
-ACTION_FEATURE_SPECS = _build_action_specs()
-
-
-def state_feature_names() -> tuple[str, ...]:
-    return tuple(spec.name for spec in STATE_FEATURE_SPECS)
-
-
-def belief_feature_names() -> tuple[str, ...]:
-    return tuple(spec.name for spec in BELIEF_FEATURE_SPECS)
-
-
-def action_feature_names() -> tuple[str, ...]:
-    return tuple(spec.name for spec in ACTION_FEATURE_SPECS)
-
-
-def all_feature_names() -> tuple[str, ...]:
-    return tuple(spec.name for spec in all_feature_specs())
-
-
-def all_feature_specs() -> tuple[FeatureSpec, ...]:
-    return STATE_FEATURE_SPECS + BELIEF_FEATURE_SPECS + ACTION_FEATURE_SPECS
-
-
-def specs_by_name(specs: Sequence[FeatureSpec]) -> dict[str, FeatureSpec]:
-    return {spec.name: spec for spec in specs}
-
-
-def vectorize_features(values: Mapping[str, float], specs: Sequence[FeatureSpec]) -> tuple[float, ...]:
-    """Return values in registry order, using each spec default when absent."""
-    return tuple(float(values.get(spec.name, spec.default)) for spec in specs)
-
-
-def load_feature_names(path: str | Path) -> tuple[str, ...]:
-    """Load an ordered feature-name list from a text file.
-
-    Blank lines and ``#`` comments are ignored. The file only chooses a subset
-    and order from the registry; it does not define new feature names.
-    """
-    names: list[str] = []
-    for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
-        name = raw_line.partition("#")[0].strip()
-        if name:
-            names.append(name)
-    return tuple(names)
-
-
-def load_vector_spec(state_path: str | Path, action_path: str | Path) -> VectorSpec:
-    return VectorSpec(
-        state_names=load_feature_names(state_path),
-        action_names=load_feature_names(action_path),
+    card_is_energy = bool(card and card.is_energy)
+    card_is_tool = bool(card and card.is_tool)
+    improves_hand = any(
+        values.get(name, 0.0)
+        for name in (
+            "action_card_has_draw_effect",
+            "action_card_has_search_effect",
+            "action_card_has_search_pokemon_effect",
+            "action_card_has_search_energy_effect",
+        )
+    )
+    develops_board = action.kind in {
+        ActionKind.SETUP_BENCH,
+        ActionKind.CARD_TO_POKEMON,
+    } or bool(
+        (action.kind == ActionKind.PLAY_CARD and card and card.is_basic_pokemon)
+        or (action.kind == ActionKind.ATTACH_ENERGY and (card_is_energy or card_is_tool))
     )
 
-
-def build_feature_vector(
-    values: Mapping[str, float],
-    names: Sequence[str],
-    specs: Sequence[FeatureSpec],
-    *,
-    strict: bool = True,
-) -> FeatureVector:
-    selected_names = tuple(names)
-    _validate_selected_names(selected_names, specs, "feature")
-    spec_map = specs_by_name(specs)
-    missing = tuple(name for name in selected_names if name not in values)
-    if strict and missing:
-        raise ValueError(f"missing feature values: {', '.join(missing[:20])}")
-    return FeatureVector(
-        names=selected_names,
-        values=tuple(float(values.get(name, spec_map[name].default)) for name in selected_names),
+    values.update(
+        {
+            "action_would_consume_manual_energy_attach": _bool(
+                action.kind == ActionKind.ATTACH_ENERGY and card_is_energy
+            ),
+            "action_would_consume_supporter": _bool(
+                action.kind == ActionKind.PLAY_CARD and bool(card and card.is_supporter)
+            ),
+            "action_would_consume_retreat": _bool(action.kind == ActionKind.RETREAT),
+            "action_would_consume_tool_slot": _bool(
+                action.kind == ActionKind.ATTACH_ENERGY and card_is_tool
+            ),
+            "action_would_attach_tool": _bool(action.kind == ActionKind.ATTACH_ENERGY and card_is_tool),
+            "action_would_improve_hand": _bool(improves_hand),
+            "action_would_develop_board": _bool(develops_board),
+            "action_would_increase_energy_in_play": _bool(
+                action.kind == ActionKind.ATTACH_ENERGY and card_is_energy
+            ),
+        }
     )
+    return values
 
 
-def _validate_selected_names(
-    names: Sequence[str],
-    specs: Sequence[FeatureSpec],
-    label: str,
-) -> None:
-    selected_names = tuple(names)
-    duplicates = sorted({name for name in selected_names if selected_names.count(name) > 1})
-    if duplicates:
-        raise ValueError(f"duplicate {label} feature names: {', '.join(duplicates[:20])}")
+def _active_features(
+    side: str,
+    active: PokemonInPlay | None,
+    opposing_active: PokemonInPlay | None,
+    cards: Mapping[int, CardDefinition],
+    legal_actions: tuple[ActionOption, ...],
+) -> dict[str, float]:
+    damage = _active_best_damage(active, cards)
+    shortfall = _energy_shortfall_best_attack(active, cards)
+    can_attack = side == "opp" or any(action.kind == ActionKind.ATTACK for action in legal_actions)
+    lethal = bool(can_attack and opposing_active and damage >= opposing_active.hp)
+    return {
+        f"{side}_active_hp": float(active.hp if active else 0),
+        f"{side}_active_max_hp": float(active.max_hp if active else 0),
+        f"{side}_active_damage": float(active.damage if active else 0),
+        f"{side}_active_hp_ratio": _hp_ratio(active),
+        f"{side}_active_energy_count": float(active.energy_count if active else 0),
+        f"{side}_active_best_attack_damage": float(damage),
+        f"{side}_active_energy_shortfall_best_attack": float(shortfall),
+        f"{side}_active_attack_damage_shortfall_to_ko": float(
+            max(0, (opposing_active.hp if opposing_active else 0) - damage)
+        ),
+        f"{side}_active_best_attack_is_lethal": _bool(lethal),
+        f"{side}_active_has_tool": _bool(bool(active and active.tools)),
+    }
 
-    known = {spec.name for spec in specs}
-    unknown = sorted(name for name in selected_names if name not in known)
-    if unknown:
-        raise ValueError(f"unknown {label} feature names: {', '.join(unknown[:20])}")
+
+def _legal_action_features(
+    legal_actions: tuple[ActionOption, ...],
+    action_cards: Mapping[int, CardDefinition | None],
+) -> dict[str, float]:
+    values = {
+        "us_can_attach_energy_this_turn": 0.0,
+        "us_can_play_supporter_this_turn": 0.0,
+        "us_can_play_stadium_this_turn": 0.0,
+        "us_can_retreat_this_turn": 0.0,
+        "us_can_attack": 0.0,
+        "us_can_play_card": 0.0,
+        "us_can_use_ability": 0.0,
+        "us_can_end_turn": 0.0,
+    }
+    for action in legal_actions:
+        card = action_cards.get(action.index)
+        if action.kind == ActionKind.ATTACH_ENERGY and card and card.is_energy:
+            values["us_can_attach_energy_this_turn"] = 1.0
+        elif action.kind == ActionKind.RETREAT:
+            values["us_can_retreat_this_turn"] = 1.0
+        elif action.kind == ActionKind.ATTACK:
+            values["us_can_attack"] = 1.0
+        elif action.kind == ActionKind.PLAY_CARD:
+            values["us_can_play_card"] = 1.0
+            if card and card.is_supporter:
+                values["us_can_play_supporter_this_turn"] = 1.0
+            if card and card.is_stadium:
+                values["us_can_play_stadium_this_turn"] = 1.0
+        elif action.kind == ActionKind.USE_ABILITY:
+            values["us_can_use_ability"] = 1.0
+        elif action.kind == ActionKind.END_TURN:
+            values["us_can_end_turn"] = 1.0
+    return values
 
 
-def validate_feature_specs(specs: Sequence[FeatureSpec] | None = None) -> None:
-    """Raise ValueError if the registry contains duplicate or misplaced specs."""
-    selected = tuple(specs) if specs is not None else all_feature_specs()
-    names = [spec.name for spec in selected]
-    duplicates = sorted({name for name in names if names.count(name) > 1})
-    if duplicates:
-        raise ValueError(f"duplicate feature names: {', '.join(duplicates[:20])}")
+def _hand_features(
+    hand: tuple[CardInstance, ...],
+    cards: Mapping[int, CardDefinition],
+) -> dict[str, float]:
+    values = {
+        "us_hand_energy_count": 0.0,
+        "us_hand_basic_pokemon_count": 0.0,
+        "us_hand_item_count": 0.0,
+        "us_hand_supporter_count": 0.0,
+        "us_hand_stadium_count": 0.0,
+        "us_hand_tool_count": 0.0,
+        "us_hand_draw_effect_count": 0.0,
+        "us_hand_search_effect_count": 0.0,
+        "us_hand_search_pokemon_effect_count": 0.0,
+        "us_hand_search_energy_effect_count": 0.0,
+        "us_hand_switch_self_effect_count": 0.0,
+        "us_hand_gust_opponent_effect_count": 0.0,
+        "us_hand_attach_energy_effect_count": 0.0,
+        "us_hand_hand_refresh_effect_count": 0.0,
+        "us_hand_heal_effect_count": 0.0,
+    }
+    for instance in hand:
+        card = cards.get(instance.card_id)
+        if card is None:
+            continue
+        values["us_hand_energy_count"] += _bool(card.is_energy)
+        values["us_hand_basic_pokemon_count"] += _bool(card.is_basic_pokemon)
+        values["us_hand_item_count"] += _bool(card.is_item)
+        values["us_hand_supporter_count"] += _bool(card.is_supporter)
+        values["us_hand_stadium_count"] += _bool(card.is_stadium)
+        values["us_hand_tool_count"] += _bool(card.is_tool)
+        tags = _effect_tags(card)
+        for tag in (
+            "draw",
+            "search",
+            "search_pokemon",
+            "search_energy",
+            "switch_self",
+            "gust_opponent",
+            "attach_energy",
+            "hand_refresh",
+            "heal",
+        ):
+            values[f"us_hand_{tag}_effect_count"] += _bool(tag in tags)
+    return values
 
-    for spec in selected:
-        if not spec.name:
-            raise ValueError("feature name cannot be empty")
-        if spec.kind not in VALID_KINDS:
-            raise ValueError(f"{spec.name} has invalid kind {spec.kind!r}")
-        if not spec.group:
-            raise ValueError(f"{spec.name} has empty group")
-        if spec.kind != KIND_BELIEF and spec.name.endswith(("_probability", "_expected_count")):
-            raise ValueError(f"{spec.name} looks like a belief feature but has kind {spec.kind!r}")
 
-    for spec in STATE_FEATURE_SPECS:
-        if spec.kind == KIND_BELIEF:
-            raise ValueError(f"belief feature leaked into state specs: {spec.name}")
-        if not spec.name.startswith(ALLOWED_STATE_PREFIXES):
-            raise ValueError(f"state feature has unsupported prefix: {spec.name}")
+def _action_card_type_features(card: CardDefinition | None) -> dict[str, float]:
+    return {
+        "action_card_is_pokemon": _bool(bool(card and card.is_pokemon)),
+        "action_card_is_basic_pokemon": _bool(bool(card and card.is_basic_pokemon)),
+        "action_card_is_evolution": _bool(bool(card and (card.is_stage1 or card.is_stage2))),
+        "action_card_is_energy": _bool(bool(card and card.is_energy)),
+        "action_card_is_basic_energy": _bool(bool(card and card.is_basic_energy)),
+        "action_card_is_special_energy": _bool(bool(card and card.is_special_energy)),
+        "action_card_is_trainer": _bool(bool(card and card.is_trainer)),
+        "action_card_is_item": _bool(bool(card and card.is_item)),
+        "action_card_is_supporter": _bool(bool(card and card.is_supporter)),
+        "action_card_is_stadium": _bool(bool(card and card.is_stadium)),
+        "action_card_is_tool": _bool(bool(card and card.is_tool)),
+    }
 
-    for spec in BELIEF_FEATURE_SPECS:
-        if spec.kind != KIND_BELIEF:
-            raise ValueError(f"belief spec must have belief kind: {spec.name}")
 
-    for spec in ACTION_FEATURE_SPECS:
-        if spec.kind == KIND_BELIEF:
-            raise ValueError(f"belief feature leaked into action specs: {spec.name}")
-        if not spec.name.startswith("action_"):
-            raise ValueError(f"action feature has unsupported prefix: {spec.name}")
+def _action_card_effect_features(card: CardDefinition | None) -> dict[str, float]:
+    tags = _effect_tags(card)
+    values: dict[str, float] = {}
+    for tag in (
+        "draw",
+        "search",
+        "search_pokemon",
+        "search_energy",
+        "switch_self",
+        "gust_opponent",
+        "attach_energy",
+        "hand_refresh",
+        "discard_cost",
+        "heal",
+        "tool_removal",
+    ):
+        values[f"action_card_has_{tag}_effect"] = _bool(tag in tags)
+    return values
+
+
+def _action_card(
+    cards: Mapping[int, CardDefinition],
+    snapshot: GameSnapshot,
+    action: ActionOption,
+) -> CardDefinition | None:
+    raw = action.raw
+    for key in ("cardId", "cardID", "id"):
+        if raw.get(key) is not None:
+            return cards.get(int(raw[key]))
+
+    area = _optional_int(raw.get("area"))
+    index = _optional_int(raw.get("index"))
+    player_index = _optional_int(raw.get("playerIndex"))
+    if (
+        area == AREA_HAND
+        and index is not None
+        and (player_index is None or player_index == snapshot.us.index)
+        and 0 <= index < len(snapshot.us.hand_cards)
+    ):
+        return cards.get(snapshot.us.hand_cards[index].card_id)
+
+    if (
+        action.kind in {ActionKind.PLAY_CARD, ActionKind.ATTACH_ENERGY, ActionKind.CARD_TO_POKEMON}
+        and index is not None
+        and 0 <= index < len(snapshot.us.hand_cards)
+    ):
+        return cards.get(snapshot.us.hand_cards[index].card_id)
+    return None
+
+
+def _active_best_damage(active: PokemonInPlay | None, cards: Mapping[int, CardDefinition]) -> int:
+    return best_damage(cards.get(active.card_id)) if active else 0
+
+
+def _energy_shortfall_best_attack(
+    active: PokemonInPlay | None,
+    cards: Mapping[int, CardDefinition],
+) -> int:
+    if not active:
+        return 0
+    card = cards.get(active.card_id)
+    if not card or not card.attacks:
+        return 0
+    damaging_costs = [
+        attack.energy_cost.total
+        for attack in card.attacks
+        if parse_damage(attack.damage) == best_damage(card)
+    ]
+    if not damaging_costs:
+        return 0
+    return max(0, min(damaging_costs) - active.energy_count)
+
+
+def _effect_tags(card: CardDefinition | None) -> frozenset[str]:
+    if card is None:
+        return frozenset()
+    tags: set[str] = set()
+    for effect in card.effects:
+        tags.update(effect.tags)
+        tags.add(effect.kind.value)
+    for attack in card.attacks:
+        for effect in attack.effects:
+            tags.update(effect.tags)
+            tags.add(effect.kind.value)
+    return frozenset(tags)
+
+
+def _energy_in_play(player: PlayerSnapshot) -> int:
+    return sum(pokemon.energy_count for pokemon in _all_pokemon(player))
+
+
+def _tool_count(player: PlayerSnapshot) -> int:
+    return sum(len(pokemon.tools) for pokemon in _all_pokemon(player))
+
+
+def _tool_open_slots(player: PlayerSnapshot) -> int:
+    return sum(1 for pokemon in _all_pokemon(player) if not pokemon.tools)
+
+
+def _all_pokemon(player: PlayerSnapshot) -> tuple[PokemonInPlay, ...]:
+    return tuple(pokemon for pokemon in (player.active, *player.bench) if pokemon is not None)
+
+
+def _hp_ratio(pokemon: PokemonInPlay | None) -> float:
+    if not pokemon or pokemon.max_hp <= 0:
+        return 0.0
+    return max(0.0, min(1.0, pokemon.hp / pokemon.max_hp))
+
+
+def _optional_int(value: Any) -> int | None:
+    return int(value) if value is not None else None
+
+
+def _float_or_default(value: Any, default: float = -1.0) -> float:
+    return float(default if value is None else value)
+
+
+def _bool(value: bool) -> float:
+    return 1.0 if value else 0.0
 
 
 __all__ = [
-    "ACTION_FEATURE_SPECS",
-    "BELIEF_FEATURE_SPECS",
-    "KIND_BELIEF",
-    "KIND_DEBUG",
-    "KIND_DERIVED",
-    "KIND_MASK",
-    "KIND_RAW",
-    "STATE_FEATURE_SPECS",
-    "FeatureSpec",
-    "FeatureVector",
-    "VectorSpec",
-    "action_feature_names",
-    "all_feature_names",
-    "all_feature_specs",
-    "belief_feature_names",
-    "build_feature_vector",
-    "load_feature_names",
-    "load_vector_spec",
-    "specs_by_name",
-    "state_feature_names",
-    "validate_feature_specs",
-    "vectorize_features",
+    "build_action_feature_values",
+    "build_state_feature_values",
 ]

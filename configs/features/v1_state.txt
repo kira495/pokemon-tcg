@@ -1,5 +1,5 @@
 # V1 factual state feature subset.
-# This file chooses an ordered subset from src/pokemon_tcg_ai/features.py.
+# This file chooses an ordered subset from src/pokemon_tcg_ai/features_registry.py.
 
 is_us_turn
 turn_number
@@ -79,6 +79,7 @@ us_hand_search_energy_effect_count
 us_hand_switch_self_effect_count
 us_hand_gust_opponent_effect_count
 us_hand_attach_energy_effect_count
+us_hand_hand_refresh_effect_count
 us_hand_heal_effect_count
 
 us_active_has_tool

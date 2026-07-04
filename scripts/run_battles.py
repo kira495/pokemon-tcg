@@ -22,8 +22,12 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from kaggle_agents.registry import AGENTS, AgentSpec, list_agent_specs, load_agent
+from pokemon_tcg_ai.actions import parse_action_options
 from pokemon_tcg_ai.card_db import load_card_db
 from pokemon_tcg_ai.decks import BASIC_ENERGY_IDS, load_deck, validate_deck, write_deck
+from pokemon_tcg_ai.features_registry import load_vector_spec
+from pokemon_tcg_ai.policy import LexicographicPriorityPredictor, score_actions
+from pokemon_tcg_ai.state import parse_snapshot
 from render_battle import write_viewer
 
 
@@ -83,6 +87,48 @@ def _builtin_first_agent() -> AgentFn:
     return agent
 
 
+def _builtin_v1_agent(cards: dict[int, Any], debug_path: Path | None = None) -> AgentFn:
+    vector_spec = load_vector_spec(
+        ROOT / "configs" / "features" / "v1_state.txt",
+        ROOT / "configs" / "features" / "v1_action.txt",
+    )
+    predictor = LexicographicPriorityPredictor()
+
+    def agent(obs: dict[str, Any]) -> list[int]:
+        select = obs.get("select")
+        if select is None:
+            raise RuntimeError("deck wrapper should handle initial deck selection")
+
+        max_count = int(select["maxCount"])
+        fallback = list(range(min(max_count, len(select.get("option") or ()))))
+        snapshot = parse_snapshot(obs, cards)
+        actions = parse_action_options(obs)
+        if snapshot is None or not actions or max_count <= 0:
+            return fallback
+
+        rows = score_actions(snapshot, actions, cards, vector_spec, predictor)
+        chosen = [row.action.index for row in rows[:max_count]]
+        if debug_path is not None:
+            debug_path.parent.mkdir(parents=True, exist_ok=True)
+            record = {
+                "turn": snapshot.turn,
+                "active_player": snapshot.active_player,
+                "your_index": snapshot.us.index,
+                "select": {
+                    "type": select.get("type"),
+                    "context": select.get("context"),
+                    "max_count": max_count,
+                },
+                "chosen": chosen,
+                "ranked_actions": [row.to_debug_dict() for row in rows],
+            }
+            with debug_path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(record, sort_keys=True, default=_json_default) + "\n")
+        return chosen
+
+    return agent
+
+
 def _with_deck(agent: AgentFn, deck: list[int]) -> AgentFn:
     def wrapped(obs: dict[str, Any]) -> list[int]:
         if obs.get("select") is None:
@@ -92,15 +138,22 @@ def _with_deck(agent: AgentFn, deck: list[int]) -> AgentFn:
     return wrapped
 
 
-def resolve_agent(name: str, rng: random.Random) -> AgentChoice:
+def resolve_agent(
+    name: str,
+    rng: random.Random,
+    cards: dict[int, Any],
+    debug_path: Path | None = None,
+) -> AgentChoice:
     if name == "random":
         return AgentChoice(name=name, fn=_builtin_random_agent(rng))
     if name == "first":
         return AgentChoice(name=name, fn=_builtin_first_agent())
+    if name == "v1":
+        return AgentChoice(name=name, fn=_builtin_v1_agent(cards, debug_path))
     if name in AGENTS:
         spec, fn = load_agent(name)
         return AgentChoice(name=name, fn=fn, deck_path=spec.deck_path, kaggle_spec=spec)
-    known = ", ".join(["first", "random", *sorted(AGENTS)])
+    known = ", ".join(["first", "random", "v1", *sorted(AGENTS)])
     raise ValueError(f"unknown agent {name!r}; known agents: {known}")
 
 
@@ -186,9 +239,12 @@ def build_battle_inputs(
     args: argparse.Namespace,
     cards: dict[int, Any],
     rng: random.Random,
+    battle_dir: Path,
 ) -> BattleInputs:
-    p0_agent = resolve_agent(args.p0_agent, rng)
-    p1_agent = resolve_agent(args.p1_agent, rng)
+    p0_debug = battle_dir / "p0_policy.jsonl" if args.debug_policy and args.p0_agent == "v1" else None
+    p1_debug = battle_dir / "p1_policy.jsonl" if args.debug_policy and args.p1_agent == "v1" else None
+    p0_agent = resolve_agent(args.p0_agent, rng, cards, p0_debug)
+    p1_agent = resolve_agent(args.p1_agent, rng, cards, p1_debug)
     deck_pool = resolve_patterns(args.deck_pool) if args.deck_pool else default_deck_pool()
 
     p0_deck, p0_deck_source = choose_deck(
@@ -227,7 +283,7 @@ def run_one_battle(
 
     start = time.perf_counter()
     try:
-        inputs = build_battle_inputs(args, cards, rng)
+        inputs = build_battle_inputs(args, cards, rng, battle_dir)
         decks_dir = battle_dir / "decks"
         decks_dir.mkdir(exist_ok=True)
         write_deck(decks_dir / "p0.csv", inputs.p0_deck)
@@ -373,6 +429,7 @@ def list_agents() -> None:
     print("Built-in agents:")
     print("- first")
     print("- random")
+    print("- v1")
     print("\nKaggle reference agents:")
     for spec in list_agent_specs():
         print(f"- {spec.name}: {spec.display_name} ({spec.deck_path})")
@@ -397,6 +454,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--html", dest="html", action="store_true", default=True)
     parser.add_argument("--no-html", dest="html", action="store_false")
+    parser.add_argument("--debug-policy", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--list-agents", action="store_true")
     return parser.parse_args()

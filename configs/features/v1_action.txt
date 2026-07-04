@@ -1,5 +1,5 @@
 # V1 legal-action feature subset.
-# This file chooses an ordered subset from src/pokemon_tcg_ai/features.py.
+# This file chooses an ordered subset from src/pokemon_tcg_ai/features_registry.py.
 
 action_index
 action_select_type
@@ -27,12 +27,19 @@ action_has_card_id
 action_card_id
 action_has_target_slot
 action_target_slot_id
+action_target_exists
 action_targets_active
 action_targets_bench
 action_targets_hand
 action_targets_discard
 action_targets_prize
 action_targets_energy
+action_target_hp
+action_target_max_hp
+action_target_hp_ratio
+action_target_energy_count
+action_target_best_attack_damage
+action_target_energy_shortfall_best_attack
 action_target_has_tool
 
 action_card_is_pokemon
@@ -54,6 +61,8 @@ action_card_has_search_energy_effect
 action_card_has_switch_self_effect
 action_card_has_gust_opponent_effect
 action_card_has_attach_energy_effect
+action_card_has_hand_refresh_effect
+action_card_has_discard_cost_effect
 action_card_has_heal_effect
 action_card_has_tool_removal_effect
 

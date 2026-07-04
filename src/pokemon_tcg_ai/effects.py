@@ -37,6 +37,8 @@ _TAG_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("attach_energy", ("attach", "energy")),
     ("accelerate_energy", ("attach", "from your deck", "from your discard pile")),
     ("recover_discard", ("discard pile", "into your hand")),
+    ("hand_refresh", ("shuffle your hand",)),
+    ("hand_refresh", ("discard your hand",)),
     ("discard_cost", ("only if you discard", "discard another card", "discard your hand")),
     ("discard_opponent", ("opponent discards", "discard up to", "from your opponent")),
     ("evolve", ("evolve",)),
@@ -110,6 +112,8 @@ def infer_effect_tags(raw_text: str) -> tuple[str, ...]:
         add("search_basic_pokemon")
     if ("basic pokemon" in text or "basic pokémon" in text) and "onto your bench" in text:
         add("bench_basic")
+    if "shuffle your hand" in text or "discard your hand" in text:
+        add("hand_refresh")
     if "discard" in text and ("pokemon tool" in text or "pokémon tool" in text):
         add("tool_removal")
     return tuple(tags)
