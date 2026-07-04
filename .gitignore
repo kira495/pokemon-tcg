@@ -23,9 +23,12 @@ outputs/
 # ignore copied package/data/deck files and local run outputs.
 submissions/**/__pycache__/
 submissions/**/pokemon_tcg_ai/
+submissions/**/configs/
+submissions/**/data/
 submissions/**/EN_Card_Data.csv
 submissions/**/deck.csv
 submissions/**/result.html
 submissions/**/result_*.txt
 submissions/**/result_*.json
+submissions/*.tar.gz
 submissions/**/*.tar.gz
