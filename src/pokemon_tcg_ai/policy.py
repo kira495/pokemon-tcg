@@ -86,6 +86,7 @@ class LexicographicPriorityPredictor:
                 "preserves_supporter",
                 "preserves_tool",
                 "preserves_pokemon",
+                "preserves_evolution",
             )
         elif self._is_energy_discard_context(action):
             names = (
@@ -124,9 +125,10 @@ class LexicographicPriorityPredictor:
         elif self._is_search_or_pick_context(action):
             names = (
                 "forced_action_priority",
-                "picks_energy_to_attack_now",
                 "picks_basic_if_bench_open",
-                "picks_draw_or_search_card",
+                "picks_energy_to_attack_now",
+                "picks_evolution_for_board",
+                "picks_draw_or_search_when_hand_is_bad",
                 "picks_switch_or_gust",
                 "picks_high_general_value_card",
             )
@@ -134,19 +136,24 @@ class LexicographicPriorityPredictor:
             names = (
                 "forced_action_priority",
                 "wins_now",
-                "prevents_loss",
                 "takes_prize",
                 "kos_opp_active",
                 "attacks_with_lethal",
-                "reduces_threat",
-                "attaches_energy_productively",
-                "plays_targeted_search",
-                "develops_board",
-                "plays_simple_draw",
+                "prevents_loss",
+                "guards_against_board_wipe",
+                "creates_attack_backup",
+                "convert_pressure_attack",
+                "not_end_turn",
+                "active_attach_enables_attack",
                 "plays_hand_refresh_when_hand_is_bad",
+                "plays_targeted_search_when_needed",
+                "develops_board_when_needed",
+                "plays_simple_draw_when_needed",
+                "bench_attach_creates_ready_backup",
+                "bench_attach_creates_near_backup",
+                "safe_retreat",
                 "avoids_wasting_once_per_turn_resource",
                 "attacks_productively",
-                "ends_turn_penalty",
             )
         return tuple(name for name, value in zip(names, score, strict=False) if value > 0)
 
@@ -156,18 +163,63 @@ class LexicographicPriorityPredictor:
         kos_opp_active = action["action_would_ko_opp_active"]
         wins_now = 1.0 if takes_prize and state["opp_prizes_left"] <= 1 else 0.0
         opponent_lethal = state["opp_active_best_attack_is_lethal"]
-        prevents_loss = 1.0 if opponent_lethal and action["action_would_reduce_threat"] else 0.0
+        retreats = action["action_kind_retreat"]
+        retreat_has_bench = 1.0 if state["us_bench_count"] > 0 else 0.0
+        useful_retreat = retreats * opponent_lethal * retreat_has_bench
+        prevents_loss_by_ko = 1.0 if opponent_lethal and action["action_would_ko_opp_active"] else 0.0
         attacks_with_lethal = action["action_kind_attack"] * state["us_active_best_attack_is_lethal"]
-        reduces_threat = action["action_would_reduce_threat"]
         attaches_energy = action["action_would_consume_manual_energy_attach"]
         target_shortfall = action["action_target_energy_shortfall_best_attack"]
-        active_unlock = (
+        target_damage = action["action_target_best_attack_damage"]
+        active_damage = state["us_active_best_attack_damage"]
+        opponent_hp = max(state["opp_active_hp"], 1.0)
+        board_wipe_risk = opponent_lethal and state["us_bench_count"] <= 0
+        ready_backup_exists = state["us_bench_attack_ready_count"] > 0
+        one_attach_backup_exists = (
+            state["us_bench_can_attack_next_turn_count"] > state["us_bench_attack_ready_count"]
+            and state["us_hand_energy_count"] > 0
+        )
+        functional_backup_exists = ready_backup_exists or one_attach_backup_exists
+        backup_needed = opponent_lethal and not functional_backup_exists
+        board_wipe_guard = (
+            action["action_would_develop_board"]
+            * action["action_card_is_basic_pokemon"]
+            * (1.0 if board_wipe_risk else 0.0)
+        )
+        active_attach_enables_attack = (
             attaches_energy
             and action["action_targets_active"]
-            and target_shortfall > 0
-            and target_shortfall <= 1
+            and target_shortfall == 1
+            and target_damage > 0
         )
-        attach_productive = 2.0 if active_unlock else 1.0 if attaches_energy and target_shortfall > 0 else 0.0
+        active_attach_enables_ko = active_attach_enables_attack and target_damage >= opponent_hp
+        active_attach_is_high_value = (
+            active_attach_enables_ko
+            or (active_attach_enables_attack and not state["us_can_attack"])
+        )
+        bench_attach_creates_ready_backup = (
+            attaches_energy
+            and action["action_targets_bench"]
+            and target_shortfall == 1
+            and target_damage > 0
+        )
+        bench_attach_creates_near_backup = (
+            attaches_energy
+            and action["action_targets_bench"]
+            and target_shortfall == 2
+            and target_damage > 0
+        )
+        bench_attach_is_high_value = (
+            (bench_attach_creates_ready_backup and not ready_backup_exists)
+            or (bench_attach_creates_near_backup and backup_needed)
+        )
+        creates_attack_backup = 1.0 if backup_needed and bench_attach_is_high_value else 0.0
+        convert_pressure_attack = (
+            action["action_kind_attack"]
+            * (1.0 - max(wins_now, takes_prize, attacks_with_lethal, prevents_loss_by_ko))
+            * (1.0 if state["us_can_attack"] and active_damage > 0 else 0.0)
+            * (1.0 if not board_wipe_risk and not backup_needed else 0.0)
+        )
         targeted_search = max(
             action["action_card_has_search_effect"],
             action["action_card_has_search_pokemon_effect"],
@@ -180,16 +232,32 @@ class LexicographicPriorityPredictor:
         )
         hand_is_bad = 1.0 if state["us_hand_count"] <= 3 else 0.0
         hand_refresh = action["action_card_has_hand_refresh_effect"] * hand_is_bad
+        setup_is_needed = max(
+            board_wipe_guard,
+            creates_attack_backup,
+            hand_is_bad,
+            1.0 if not state["us_can_attack"] else 0.0,
+            1.0 if backup_needed else 0.0,
+        )
+        targeted_search_if_needed = targeted_search * setup_is_needed
+        develops_board_if_needed = develops_board * setup_is_needed
+        simple_draw_if_needed = simple_draw * max(hand_is_bad, 1.0 if not state["us_can_attack"] else 0.0)
+        safe_retreat = useful_retreat * (1.0 if not state["us_can_attack"] else 0.0)
         useful_payoff = max(
             wins_now,
             takes_prize,
             kos_opp_active,
-            reduces_threat,
-            attach_productive,
-            targeted_search,
-            develops_board,
-            simple_draw,
+            prevents_loss_by_ko,
+            board_wipe_guard,
+            creates_attack_backup,
+            convert_pressure_attack,
+            active_attach_is_high_value,
+            bench_attach_is_high_value,
+            targeted_search_if_needed,
+            develops_board_if_needed,
+            simple_draw_if_needed,
             hand_refresh,
+            safe_retreat,
         )
         consumes_once_per_turn = max(
             action["action_would_consume_manual_energy_attach"],
@@ -200,26 +268,31 @@ class LexicographicPriorityPredictor:
         avoids_waste = 0.0 if consumes_once_per_turn and not useful_payoff else 1.0
         attacks_productively = (
             action["action_kind_attack"]
-            * (1.0 - attacks_with_lethal)
-            * min(1.0, state["us_active_best_attack_damage"] / 100.0)
+            * (1.0 - max(attacks_with_lethal, convert_pressure_attack, takes_prize))
+            * (1.0 if active_damage > 0 else 0.0)
         )
-        ends_turn_penalty = -1.0 if action["action_kind_end_turn"] else 0.0
+        not_end_turn = 1.0 - action["action_kind_end_turn"]
         return (
             forced,
             wins_now,
-            prevents_loss,
             takes_prize,
             kos_opp_active,
             attacks_with_lethal,
-            reduces_threat,
-            attach_productive,
-            targeted_search,
-            develops_board,
-            simple_draw,
+            prevents_loss_by_ko,
+            board_wipe_guard,
+            creates_attack_backup,
+            convert_pressure_attack,
+            not_end_turn,
+            1.0 if active_attach_is_high_value else 0.0,
             hand_refresh,
+            targeted_search_if_needed,
+            develops_board_if_needed,
+            simple_draw_if_needed,
+            1.0 if bench_attach_creates_ready_backup and not ready_backup_exists else 0.0,
+            1.0 if bench_attach_creates_near_backup and backup_needed else 0.0,
+            safe_retreat,
             avoids_waste,
             attacks_productively,
-            ends_turn_penalty,
         )
 
     def _discard_priority(self, state: FeatureVector, action: FeatureVector) -> Score:
@@ -230,14 +303,16 @@ class LexicographicPriorityPredictor:
         is_basic = action["action_card_is_basic_pokemon"]
         is_pokemon = action["action_card_is_pokemon"]
         is_low_value_trainer = 1.0 if max(action["action_card_is_item"], action["action_card_is_stadium"]) else 0.0
+        bench_is_full = state["us_bench_open_slots"] <= 0
         return (
             1.0,
             is_low_value_trainer,
-            1.0 if is_basic and state["us_bench_open_slots"] <= 0 else 0.0,
+            1.0 if is_basic and bench_is_full else 0.0,
             1.0 - is_energy,
             1.0 - is_supporter,
             1.0 - is_tool,
             1.0 - max(is_pokemon, is_evolution),
+            1.0 - is_evolution,
         )
 
     def _energy_discard_priority(self, state: FeatureVector, action: FeatureVector) -> Score:
@@ -295,11 +370,15 @@ class LexicographicPriorityPredictor:
         )
 
     def _pick_to_hand_priority(self, state: FeatureVector, action: FeatureVector) -> Score:
+        board_is_thin = state["us_bench_count"] <= 1
+        hand_is_bad = state["us_hand_count"] <= 3
+        active_shortfall = state["us_active_energy_shortfall_best_attack"]
         return (
             self._forced_action_priority(action),
-            action["action_card_is_energy"] if state["us_active_energy_shortfall_best_attack"] > 0 else 0.0,
-            action["action_card_is_basic_pokemon"] if state["us_bench_open_slots"] > 0 else 0.0,
-            max(action["action_card_has_draw_effect"], action["action_card_has_search_effect"]),
+            action["action_card_is_basic_pokemon"] if board_is_thin and state["us_bench_open_slots"] > 0 else 0.0,
+            action["action_card_is_energy"] if active_shortfall == 1 or state["us_hand_energy_count"] <= 0 else 0.0,
+            action["action_card_is_evolution"] if state["us_bench_count"] > 0 else 0.0,
+            max(action["action_card_has_draw_effect"], action["action_card_has_search_effect"]) if hand_is_bad else 0.0,
             max(action["action_card_has_switch_self_effect"], action["action_card_has_gust_opponent_effect"]),
             max(action["action_card_is_supporter"], action["action_card_is_item"], action["action_card_is_energy"]),
         )

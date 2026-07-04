@@ -58,6 +58,8 @@ def build_state_feature_values(
             "delta_active_damage": values["us_active_damage"] - values["opp_active_damage"],
             "delta_active_energy_count": values["us_active_energy_count"]
             - values["opp_active_energy_count"],
+            "us_bench_attack_ready_count": float(_bench_attack_ready_count(us, cards)),
+            "us_bench_can_attack_next_turn_count": float(_bench_can_attack_next_turn_count(us, cards)),
             "us_total_energy_in_play": float(_energy_in_play(us)),
             "opp_total_energy_in_play": float(_energy_in_play(opp)),
             "us_tool_attached_count": float(_tool_count(us)),
@@ -354,6 +356,24 @@ def _action_card(
 
 def _active_best_damage(active: PokemonInPlay | None, cards: Mapping[int, CardDefinition]) -> int:
     return best_damage(cards.get(active.card_id)) if active else 0
+
+
+def _bench_attack_ready_count(player: PlayerSnapshot, cards: Mapping[int, CardDefinition]) -> int:
+    return sum(
+        1
+        for pokemon in player.bench
+        if _active_best_damage(pokemon, cards) > 0
+        and _energy_shortfall_best_attack(pokemon, cards) <= 0
+    )
+
+
+def _bench_can_attack_next_turn_count(player: PlayerSnapshot, cards: Mapping[int, CardDefinition]) -> int:
+    return sum(
+        1
+        for pokemon in player.bench
+        if _active_best_damage(pokemon, cards) > 0
+        and _energy_shortfall_best_attack(pokemon, cards) <= 1
+    )
 
 
 def _energy_shortfall_best_attack(

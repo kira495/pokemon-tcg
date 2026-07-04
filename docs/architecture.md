@@ -325,6 +325,9 @@ Current policy boundaries:
 - The v1 policy is intentionally heuristic and lexicographic. It has separate
   subkeys for main actions, promotion, setup, benching, card picks, discard, and
   energy discard.
+- State features now include bench attacker readiness counts. The current policy
+  uses those counts to decide when to convert pressure with an attack, when to
+  create a backup attacker, and when to guard against immediate board wipe.
 - Action features include target Pokemon facts for decisions such as promotion
   and energy attachment: target existence, HP, HP ratio, energy count, best
   attack damage, energy shortfall, and tool presence.

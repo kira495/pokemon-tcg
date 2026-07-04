@@ -22,6 +22,8 @@ opp_bench_count
 delta_bench_count
 us_bench_open_slots
 opp_bench_open_slots
+us_bench_attack_ready_count
+us_bench_can_attack_next_turn_count
 
 us_active_hp
 us_active_max_hp

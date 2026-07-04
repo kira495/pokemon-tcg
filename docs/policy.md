@@ -51,10 +51,11 @@ The policy reads ordered v1 feature subsets from:
 The broad registry and vector ordering live in `features_registry.py`; computed
 values live in `features.py`.
 
-Important state features include prizes, deck and hand counts, active HP,
-active energy, total energy in play, once-per-turn usage flags, legal-action
-flags, active best attack damage, active energy shortfall, and simple hand
-effect counts.
+Important state features include prizes, deck and hand counts, bench size and
+open slots, ready and one-attach bench attacker counts, active HP, active
+energy, total energy in play, once-per-turn usage flags, legal-action flags,
+active best attack damage, active energy shortfall, and simple hand effect
+counts.
 
 Important action features include CABT action kind, raw select context, card
 type, effect tags, whether the action consumes a turn resource, whether it can
@@ -115,41 +116,67 @@ Used for normal turn actions.
 main_priority = (
     forced_action_priority,
     wins_now,
-    prevents_loss,
     takes_prize,
     kos_opp_active,
     attacks_with_lethal,
-    reduces_threat,
-    attaches_energy_productively,
-    plays_targeted_search,
-    develops_board,
-    plays_simple_draw,
+    prevents_loss,
+    guards_against_board_wipe,
+    creates_attack_backup,
+    convert_pressure_attack,
+    not_end_turn,
+    active_attach_enables_attack,
     plays_hand_refresh_when_hand_is_bad,
+    plays_targeted_search_when_needed,
+    develops_board_when_needed,
+    plays_simple_draw_when_needed,
+    bench_attach_creates_ready_backup,
+    bench_attach_creates_near_backup,
+    safe_retreat,
     avoids_wasting_once_per_turn_resource,
     attacks_productively,
-    ends_turn_penalty,
 )
 ```
 
 Current meaning:
 
 - `wins_now`: attack takes final prize.
-- `prevents_loss`: opponent active appears lethal and action reduces threat.
-- `takes_prize` / `kos_opp_active`: our attack KOs opponent active.
-- `attaches_energy_productively`: manual attach targets a Pokemon that still
-  needs energy; active attack unlocks score higher than generic development.
-- `plays_targeted_search`: card has search/search Pokemon/search Energy tags.
-- `develops_board`: benches/plays Pokemon, attaches energy, or attaches Tool.
-- `plays_simple_draw`: draw effect that is not hand refresh or discard-cost.
+- `takes_prize` / `kos_opp_active`: our action KOs opponent active and takes a
+  prize.
+- `attacks_with_lethal`: attack is already lethal into opponent active.
+- `prevents_loss`: opponent active appears lethal and our action KOs it.
+- `guards_against_board_wipe`: if our active is threatened and we have no
+  bench, prefer benching a Basic Pokemon before other setup.
+- `creates_attack_backup`: if our active is threatened and we have no ready or
+  near-ready bench attacker, prefer the bench energy attach that creates one.
+- `convert_pressure_attack`: once attacking is legal and nonzero, prefer
+  attacking over extra setup when board wipe and backup needs are covered.
+- `not_end_turn`: still keeps doing legal work before ending the turn, but only
+  after the high-priority prize, loss-prevention, backup, and pressure checks.
+- `active_attach_enables_attack`: active manual attach scores when it unlocks an
+  attack now or creates an immediate KO.
 - `plays_hand_refresh_when_hand_is_bad`: hand refresh only scores when hand
   count is at most 3.
+- `plays_targeted_search_when_needed`: search/search Pokemon/search Energy only
+  scores when setup is needed, such as no attack, board wipe risk, bad hand, or
+  missing backup.
+- `develops_board_when_needed`: board development is gated by the same setup
+  need instead of always outranking attack conversion.
+- `plays_simple_draw_when_needed`: non-refresh draw scores when hand is bad or
+  no attack is ready.
+- `bench_attach_creates_ready_backup`: bench energy attach scores when it turns
+  a bench attacker on and no ready backup already exists.
+- `bench_attach_creates_near_backup`: bench energy attach scores when it creates
+  a near-ready backup while a backup is urgently needed.
+- `safe_retreat`: retreat only scores as a defensive action when opponent active
+  is lethal, we have a bench, and we cannot already attack.
 - `avoids_wasting_once_per_turn_resource`: avoids using energy/supporter/retreat
   or Tool slot when the action has no useful payoff.
-- `attacks_productively`: nonlethal attack scaled by active best damage.
-- `ends_turn_penalty`: end turn receives `-1`.
+- `attacks_productively`: nonlethal attack with positive damage after stronger
+  attack reasons have already been considered.
 
-Attacking is intentionally near the end unless it wins, takes a prize, or
-prevents loss, because attacking usually ends the turn.
+The important behavior change is pressure conversion: the policy no longer
+keeps developing forever once a legal attack is available and the board already
+has enough protection from immediate wipeout.
 
 ### Choose Prize Priority
 
@@ -176,6 +203,7 @@ discard_priority = (
     preserves_supporter,
     preserves_tool,
     preserves_pokemon,
+    preserves_evolution,
 )
 ```
 
@@ -285,9 +313,10 @@ Used for constrained card-pick/search contexts that select a card into hand.
 ```python
 pick_to_hand_priority = (
     forced_action_priority,
-    picks_energy_to_attack_now,
     picks_basic_if_bench_open,
-    picks_draw_or_search_card,
+    picks_energy_to_attack_now,
+    picks_evolution_for_board,
+    picks_draw_or_search_when_hand_is_bad,
     picks_switch_or_gust,
     picks_high_general_value_card,
 )
@@ -295,9 +324,12 @@ pick_to_hand_priority = (
 
 Current meaning:
 
-- Pick Energy if our active has an energy shortfall.
-- Pick Basic Pokemon if bench has room.
-- Prefer draw/search cards, then switch/gust effects.
+- Pick Basic Pokemon if the board is thin and bench has room.
+- Pick Energy if our active is one energy short of attacking, or if hand has no
+  energy.
+- Pick evolution cards when we have a bench to evolve.
+- Prefer draw/search cards only when hand count is at most 3.
+- Prefer switch/gust effects after the more direct setup needs.
 - General value currently means Supporter, Item, or Energy.
 
 ## Debugging Workflow
