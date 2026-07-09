@@ -1,0 +1,82 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 18,
+    "total": 60,
+    "trainer": 32,
+    "unique": 39,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    5,
+    80,
+    162,
+    186,
+    222,
+    274,
+    277,
+    280,
+    521,
+    523,
+    744,
+    752,
+    765,
+    816,
+    880,
+    970,
+    1039,
+    1077,
+    1086,
+    1091,
+    1102,
+    1105,
+    1106,
+    1108,
+    1114,
+    1117,
+    1121,
+    1122,
+    1130,
+    1138,
+    1149,
+    1150,
+    1153,
+    1160,
+    1163,
+    1180,
+    1182,
+    1227,
+    1254
+  ],
+  "deck_id": "coverage_006_psychic_iron_crown_ex",
+  "energy_mix": {
+    "{P}": 10
+  },
+  "pokemon_mix": {
+    "basic": 18,
+    "ex": 3
+  },
+  "primary_type": "{P}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "ex_attacker",
+    "basic",
+    "ability"
+  ],
+  "trainer_mix": {
+    "item": 22,
+    "stadium": 1,
+    "supporter": 6,
+    "tool": 3
+  },
+  "validation_errors": []
+}

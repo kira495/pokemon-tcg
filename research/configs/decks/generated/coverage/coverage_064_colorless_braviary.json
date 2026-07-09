@@ -1,0 +1,66 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 20,
+    "total": 60,
+    "trainer": 30,
+    "unique": 26,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    9,
+    11,
+    13,
+    65,
+    66,
+    309,
+    632,
+    633,
+    760,
+    761,
+    841,
+    842,
+    1007,
+    1008,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "coverage_064_colorless_braviary",
+  "energy_mix": {
+    "{C}": 10
+  },
+  "pokemon_mix": {
+    "basic": 13,
+    "ex": 0,
+    "stage_1": 7
+  },
+  "primary_type": "{C}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "stage1"
+  ],
+  "trainer_mix": {
+    "item": 16,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

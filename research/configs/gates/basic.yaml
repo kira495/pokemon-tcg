@@ -1,0 +1,9 @@
+schema_version: research.v1
+gate_id: basic
+reject_if:
+  runner_error_rate_gt: 0
+  our_error_rate_gt: 0
+  unknown_result_rate_gt: 0.2
+promote_if:
+  requires_baseline: true
+  clean_win_rate_delta_gt: 0

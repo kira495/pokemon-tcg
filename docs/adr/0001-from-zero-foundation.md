@@ -4,6 +4,12 @@
 
 Accepted.
 
+2026-07 update: this ADR records the initial foundation reset. The repo has
+since added the v1 policy, low-level evaluator, and research layer on top of
+that foundation. The original boundary still stands: reusable domain objects
+stay in `src/pokemon_tcg_ai`, while evaluation, research schedules, generated
+deck corpora, and analysis tooling live outside the core package.
+
 ## Context
 
 The previous branch mixed card metadata, runtime state, action interpretation,

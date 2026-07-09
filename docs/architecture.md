@@ -2,9 +2,12 @@
 
 This branch is a from-zero foundation. It keeps card data, runtime game state,
 deck validation, effect taxonomy, feature schemas, baseline policy logic, and
-local evaluation tooling separate. The core package now owns a small v1
-feature-vector and policy layer; copied Kaggle rule-based agents still live in
-an isolated eval-only folder.
+local evaluation tooling separate. The core package owns the reusable agent
+brain: domain models, feature vectors, deck validation, and policy scoring.
+The `research/` layer is the lab around that brain: schedules, arena runs,
+trace normalization, loss mining, reports, gates, and leaderboards. Copied
+Kaggle rule-based agents still live in an isolated eval-only folder and are
+referenced by research configs rather than imported by core.
 
 ## Current Shape
 
@@ -29,6 +32,9 @@ flowchart TD
     Features --> Policy["policy.py"]
 
     DeckCSV["configs/decks/*.csv"] --> Decks["decks.py"]
+    DeckGen["scripts/generate_research_decks.py"] --> ResearchDecks["research/configs/decks/*"]
+    CardDefs --> DeckGen
+    ResearchDecks --> Decks
     KaggleDecks["kaggle_agents/*/deck.csv"] --> Decks
 
     RunBattles["scripts/run_battles.py"] --> Docker["Docker CABT runtime"]
@@ -41,6 +47,22 @@ flowchart TD
     CABTReplay --> RenderBattle["scripts/render_battle.py"]
     RenderBattle --> Viewer["viewer.html"]
     RunBattles --> EvalSummary["summary.json + summary.csv + run.log"]
+
+    ResearchLoop["scripts/run_research_loop.py"] --> Matchmaker["research/runners/matchmaker.py"]
+    ResearchLoop --> Arena["research/runners/arena.py"]
+    Arena --> RunBattles
+    Matchmaker --> ResearchConfigs["research/configs/*"]
+    EvalSummary --> TraceStore["research/stores/trace_store.py"]
+    TraceStore --> Analysis["research/analysis/*"]
+    Analysis --> ResearchOut["outputs/research/*"]
+    ResearchLoop --> Leaderboard["research/stores/leaderboard_store.py"]
+    Leaderboard --> ResearchOut
+
+    AnalyzeLosses["scripts/analyze_losses.py"] --> TraceStore
+    AnalyzeLosses --> Analysis
+    MineUnknown["scripts/mine_unknown_actions.py"] --> ActionAdapter
+    MineUnknown --> CABTReplay
+    MineUnknown --> ResearchOut
 
     CardDefs --> ValidateDomain["scripts/validate_domain.py"]
     EffectDefs --> ValidateDomain
@@ -65,9 +87,20 @@ flowchart TD
 | `cg/api.py` | Minimal compatibility shim for copied Kaggle sample agents that expect `cg.api`. |
 | `kaggle_agents/` | Isolated copied Kaggle rule-based agents and their deck CSVs for eval only. |
 | `scripts/run_battles.py` | Run one or many CABT battles, save replay artifacts, deck copies, logs, and summaries. |
+| `scripts/analyze_losses.py` | Analyze legacy or research runs and write versioned metrics, labels, traces, and reports. |
+| `scripts/generate_research_decks.py` | Deterministically generate the static research deck corpus and coverage reports. |
+| `scripts/mine_unknown_actions.py` | Mine unresolved CABT action triples from policy traces and render compact debug replay sets. |
+| `scripts/run_research_loop.py` | Run a configured research schedule through the arena, analyzer, gate, and leaderboard. |
 | `scripts/render_battle.py` | Build a HEROZ replay viewer HTML file from `replay.json` or `visualize.json`. |
 | `scripts/validate_domain.py` | Validate the card DB, effect catalog, evolution graph, decks, and optional saved observations. |
 | `scripts/validate_deck.py` | Validate one 60-card deck against the card DB. |
+| `research/configs/` | Experiment, opponent, gate, and future search-space configs for research runs. |
+| `research/configs/decks/` | Generated quality and coverage deck corpus plus deck index and card coverage report. |
+| `research/runners/` | Research schedule expansion and arena wrappers around the low-level evaluator. |
+| `research/stores/` | Normalized game/decision trace loading, JSONL writing, and leaderboard records. |
+| `research/analysis/` | Metrics, matchup reports, heuristic loss labels, suspicious-decision mining, and regression helpers. |
+| `outputs/evals/` | Historical and low-level evaluator outputs. Treat as source data, not as research reports. |
+| `outputs/research/` | Versioned research analysis outputs, run manifests, metrics, gates, reports, and leaderboard records. |
 
 ## Data Boundaries
 
@@ -321,7 +354,12 @@ Current policy boundaries:
 - Prize picks stay blind; hidden prize options receive the same forced-prize
   score and use only stable tie-breaking.
 - CABT remains the source of truth for legality. `actions.py` only names known
-  raw code triples, including context `4` switch/promote selections.
+  raw code triples, including switch/promote selections and confirmed
+  card-effect prompts such as discard costs, deck-to-bench choices,
+  attach-effect source/target choices, attack targets, damage-counter movement,
+  energy movement, fossil play-as-Pokemon actions, attack-disabling prompts,
+  prize reset/inspection, Rare Candy evolution, optional yes-no effects, and
+  setup number choices.
 - The v1 policy is intentionally heuristic and lexicographic. It has separate
   subkeys for main actions, promotion, setup, benching, card picks, discard, and
   energy discard.
@@ -363,6 +401,81 @@ sequenceDiagram
     Eval->>Out: summary.json, summary.csv, run.log
 ```
 
+`scripts/run_battles.py` remains the stable low-level evaluator. The research
+layer wraps it instead of replacing it, so old eval commands and artifacts stay
+useful.
+
+## Research Deck Corpus
+
+The low-level deck runtime format remains a simple 60-line card-ID CSV consumed
+by `src/pokemon_tcg_ai/decks.py`. Research adds a static generated corpus above
+that format:
+
+```text
+research/configs/decks/
+  index.yaml
+  coverage_report.md
+  generated/
+    quality/   # 30 coherent benchmark decks
+    coverage/  # coherent coverage decks; every DB card appears at least once
+```
+
+`scripts/generate_research_decks.py` is deterministic. It is used to create or
+refresh the corpus, not during normal battle execution. `research/runners`
+expands `candidate.deck_manifest` entries into explicit `MatchSpec` rows with
+`candidate_deck_id`, `candidate_deck_bucket`, and `candidate_deck_tags` so
+analysis never infers candidate deck identity from p0/p1 filenames.
+
+Current generated-deck experiments:
+
+```text
+deck_quality_v1.yaml   # 30 quality decks x 4 Kaggle opponents x 2 seats = 240 games
+deck_coverage_v1.yaml  # 134 coverage decks x 4 Kaggle opponents x candidate seat 0 = 536 games
+```
+
+## Research Flow
+
+The research layer repeatedly asks whether a policy/config/run is actually
+better across explicit opponents, seats, decks, and seeds. It can analyze old
+`outputs/evals/*` runs or produce new `outputs/research/*` runs. It does not
+own game rules or feature computation.
+
+```mermaid
+flowchart TD
+    Candidate["candidate policy/config"] --> Smoke["smoke checks and small schedule"]
+    Smoke --> Matchmaker["research/runners/matchmaker.py"]
+    OppConfigs["research/configs/opponents/*.yaml"] --> Matchmaker
+    DeckIndex["research/configs/decks/index.yaml"] --> Matchmaker
+    GateConfig["research/configs/gates/*.yaml"] --> Gate
+    Experiment["research/configs/experiments/*.yaml"] --> Matchmaker
+
+    Matchmaker --> Schedule["MatchSpec list with candidate/opponent seats and candidate deck ids"]
+    Schedule --> Arena["research/runners/arena.py"]
+    Arena --> RunBattles["scripts/run_battles.py"]
+    RunBattles --> LowLevelOut["game summaries, replays, optional policy JSONL"]
+
+    LowLevelOut --> TraceStore["research/stores/trace_store.py"]
+    TraceStore --> Normalized["GameRecord + DecisionTrace JSONL"]
+    Normalized --> Taxonomy["research/analysis/loss_taxonomy.py"]
+    Normalized --> Miner["research/analysis/decision_miner.py"]
+    Normalized --> Matchups["research/analysis/matchup_report.py"]
+
+    Taxonomy --> Reports["diagnostic_report.md + loss_taxonomy.json"]
+    Miner --> Reports
+    Matchups --> Metrics["metrics.json"]
+    Metrics --> Gate["basic promotion gate"]
+    Gate --> Archive["leaderboard.jsonl"]
+    Reports --> ResearchOut["outputs/research/<run_id>/"]
+    Metrics --> ResearchOut
+    Archive --> ResearchOut
+
+    TraceStore --> UnknownMine["scripts/mine_unknown_actions.py"]
+    UnknownMine --> UnknownDebug["unknown triple reports + replay HTML"]
+    UnknownDebug --> ResearchOut
+```
+
+For a full research-layer reference, see [`docs/research.md`](research.md).
+
 ## Agent Boundaries
 
 ```mermaid
@@ -386,6 +499,14 @@ flowchart LR
         Outputs["outputs/evals/*"]
     end
 
+    subgraph Research["research"]
+        ResearchConfigs["configs/*.yaml"]
+        ResearchRunners["runners/*"]
+        ResearchStores["stores/*"]
+        ResearchAnalysis["analysis/*"]
+        ResearchOutputs["outputs/research/*"]
+    end
+
     Samples --> Shim
     Shim --> CardDB
     Runner --> Decks
@@ -397,7 +518,14 @@ flowchart LR
     Features --> CardDB
     Runner --> Samples
     Runner --> Outputs
+    ResearchRunners --> Runner
+    ResearchConfigs --> ResearchRunners
+    Outputs --> ResearchStores
+    ResearchStores --> ResearchAnalysis
+    ResearchAnalysis --> ResearchOutputs
+    ResearchRunners --> ResearchOutputs
     Core -. "no dependency on copied agents" .-> Eval
+    Core -. "no dependency on research" .-> Research
 ```
 
 ## Effect Taxonomy
@@ -434,6 +562,9 @@ flowchart TD
     FutureSearch --> FutureSubmission["Submission agent"]
 
     Foundation --> EvalHarness["Local eval harness"]
+    EvalHarness --> ResearchLayer["Research analyzer and arena MVP"]
+    ResearchLayer --> FutureGates["Statistical promotion gates"]
+    ResearchLayer --> FutureSearchSpace["Configurable policy search spaces"]
 ```
 
 The next layers should build on the current v1 baseline without turning it into
@@ -445,10 +576,13 @@ an unbounded rule dump:
 3. Add belief features for hidden information only after factual features are
    reliable.
 4. Add submission-oriented policy/search logic or learned scoring on top of the
-   stable `model.predict(state_vector, action_vector)` shape.
+   stable current policy APIs.
+5. Add configurable policy search spaces only after the analyzer and arena
+   outputs are reliable.
 
-The local eval harness and v1 policy now exist, but copied Kaggle agents remain
-reference opponents rather than architecture for our own policy layer.
+The local eval harness, v1 policy, and research analyzer/arena MVP now exist.
+Copied Kaggle agents remain reference opponents rather than architecture for
+our own policy layer.
 
 ## Documentation Style
 

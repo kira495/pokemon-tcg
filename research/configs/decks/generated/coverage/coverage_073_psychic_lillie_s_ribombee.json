@@ -1,0 +1,72 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 20,
+    "total": 60,
+    "trainer": 30,
+    "unique": 26,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    1,
+    5,
+    8,
+    85,
+    109,
+    237,
+    275,
+    278,
+    279,
+    589,
+    590,
+    594,
+    595,
+    815,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "coverage_073_psychic_lillie_s_ribombee",
+  "energy_mix": {
+    "{G}": 2,
+    "{M}": 2,
+    "{P}": 6
+  },
+  "pokemon_mix": {
+    "basic": 13,
+    "ex": 0,
+    "stage_1": 7
+  },
+  "primary_type": "{P}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{G}",
+    "{M}"
+  ],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "stage1",
+    "ability"
+  ],
+  "trainer_mix": {
+    "item": 16,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

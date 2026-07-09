@@ -1,0 +1,66 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 27,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    3,
+    105,
+    107,
+    156,
+    179,
+    207,
+    241,
+    242,
+    317,
+    418,
+    723,
+    977,
+    1030,
+    1031,
+    1086,
+    1097,
+    1100,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_07_water_black_kyurem_ex_basic_ex",
+  "energy_mix": {
+    "{W}": 11
+  },
+  "pokemon_mix": {
+    "basic": 10,
+    "ex": 9,
+    "stage_1": 6
+  },
+  "primary_type": "{W}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{C}",
+    "{F}"
+  ],
+  "strategy_tags": [
+    "basic_ex",
+    "ex_attacker",
+    "basic"
+  ],
+  "trainer_mix": {
+    "item": 19,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

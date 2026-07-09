@@ -1,0 +1,80 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 18,
+    "total": 60,
+    "trainer": 32,
+    "unique": 39,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    3,
+    35,
+    50,
+    101,
+    157,
+    180,
+    263,
+    359,
+    364,
+    420,
+    508,
+    577,
+    667,
+    720,
+    722,
+    724,
+    803,
+    1078,
+    1086,
+    1087,
+    1099,
+    1109,
+    1121,
+    1137,
+    1151,
+    1155,
+    1161,
+    1164,
+    1182,
+    1190,
+    1193,
+    1202,
+    1212,
+    1221,
+    1222,
+    1227,
+    1230,
+    1241,
+    1262
+  ],
+  "deck_id": "coverage_007_water_wailmer",
+  "energy_mix": {
+    "{W}": 10
+  },
+  "pokemon_mix": {
+    "basic": 18,
+    "ex": 0
+  },
+  "primary_type": "{W}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "basic"
+  ],
+  "trainer_mix": {
+    "item": 14,
+    "stadium": 1,
+    "supporter": 14,
+    "tool": 3
+  },
+  "validation_errors": []
+}

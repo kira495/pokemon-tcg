@@ -3,10 +3,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
 from pokemon_tcg_ai.card_db import build_evolution_graph, load_card_db
 from pokemon_tcg_ai.effects import build_effect_catalog

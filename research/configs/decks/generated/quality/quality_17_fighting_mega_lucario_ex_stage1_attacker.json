@@ -1,0 +1,60 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 24,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    6,
+    526,
+    527,
+    673,
+    674,
+    677,
+    678,
+    979,
+    1046,
+    1047,
+    1056,
+    1086,
+    1097,
+    1100,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_17_fighting_mega_lucario_ex_stage1_attacker",
+  "energy_mix": {
+    "{F}": 11
+  },
+  "pokemon_mix": {
+    "basic": 9,
+    "ex": 7,
+    "stage_1": 7
+  },
+  "primary_type": "{F}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "stage1_attacker",
+    "ex_attacker",
+    "stage1"
+  ],
+  "trainer_mix": {
+    "item": 19,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

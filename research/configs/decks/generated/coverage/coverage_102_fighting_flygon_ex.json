@@ -1,0 +1,64 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 20,
+    "total": 60,
+    "trainer": 30,
+    "unique": 21,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    6,
+    187,
+    189,
+    437,
+    438,
+    439,
+    823,
+    1053,
+    1054,
+    1079,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1210,
+    1227
+  ],
+  "deck_id": "coverage_102_fighting_flygon_ex",
+  "energy_mix": {
+    "{F}": 10
+  },
+  "pokemon_mix": {
+    "basic": 7,
+    "ex": 3,
+    "stage_1": 8,
+    "stage_2": 5
+  },
+  "primary_type": "{F}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "ex_attacker",
+    "stage2",
+    "rare_candy"
+  ],
+  "trainer_mix": {
+    "item": 20,
+    "supporter": 10
+  },
+  "validation_errors": []
+}

@@ -1,0 +1,66 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 29,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    9,
+    11,
+    13,
+    44,
+    65,
+    124,
+    125,
+    176,
+    249,
+    306,
+    470,
+    471,
+    756,
+    848,
+    849,
+    1002,
+    1086,
+    1097,
+    1100,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_25_colorless_bloodmoon_ursaluna_ex_basic_ex",
+  "energy_mix": {
+    "{C}": 11
+  },
+  "pokemon_mix": {
+    "basic": 12,
+    "ex": 12,
+    "stage_1": 4
+  },
+  "primary_type": "{C}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "basic_ex",
+    "ex_attacker",
+    "basic",
+    "ability"
+  ],
+  "trainer_mix": {
+    "item": 19,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

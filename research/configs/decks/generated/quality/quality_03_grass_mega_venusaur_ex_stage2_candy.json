@@ -1,0 +1,65 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 24,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    1,
+    75,
+    236,
+    317,
+    339,
+    340,
+    650,
+    651,
+    652,
+    781,
+    920,
+    1079,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_03_grass_mega_venusaur_ex_stage2_candy",
+  "energy_mix": {
+    "{G}": 11
+  },
+  "pokemon_mix": {
+    "basic": 9,
+    "ex": 7,
+    "stage_1": 4,
+    "stage_2": 3
+  },
+  "primary_type": "{G}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{C}"
+  ],
+  "strategy_tags": [
+    "stage2_candy",
+    "ex_attacker",
+    "stage2",
+    "rare_candy",
+    "ability"
+  ],
+  "trainer_mix": {
+    "item": 20,
+    "supporter": 13
+  },
+  "validation_errors": []
+}

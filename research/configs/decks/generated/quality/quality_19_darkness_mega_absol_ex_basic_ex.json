@@ -1,0 +1,66 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 27,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    7,
+    38,
+    83,
+    139,
+    248,
+    317,
+    388,
+    389,
+    610,
+    687,
+    896,
+    983,
+    984,
+    1062,
+    1086,
+    1097,
+    1100,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_19_darkness_mega_absol_ex_basic_ex",
+  "energy_mix": {
+    "{D}": 11
+  },
+  "pokemon_mix": {
+    "basic": 11,
+    "ex": 11,
+    "stage_1": 5
+  },
+  "primary_type": "{D}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{C}",
+    "{P}"
+  ],
+  "strategy_tags": [
+    "basic_ex",
+    "ex_attacker",
+    "basic"
+  ],
+  "trainer_mix": {
+    "item": 19,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

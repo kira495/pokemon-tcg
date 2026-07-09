@@ -1,0 +1,85 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 18,
+    "total": 60,
+    "trainer": 32,
+    "unique": 41,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    1,
+    14,
+    15,
+    89,
+    95,
+    148,
+    255,
+    394,
+    396,
+    479,
+    482,
+    562,
+    655,
+    706,
+    782,
+    917,
+    1013,
+    1014,
+    1020,
+    1080,
+    1086,
+    1103,
+    1121,
+    1125,
+    1126,
+    1127,
+    1132,
+    1134,
+    1145,
+    1169,
+    1182,
+    1183,
+    1188,
+    1189,
+    1196,
+    1205,
+    1219,
+    1220,
+    1227,
+    1231,
+    1263
+  ],
+  "deck_id": "coverage_002_grass_maractus",
+  "energy_mix": {
+    "{C}": 1,
+    "{G}": 8,
+    "{Team Rocket}{Team Rocket}": 1
+  },
+  "pokemon_mix": {
+    "basic": 18,
+    "ex": 0
+  },
+  "primary_type": "{G}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "basic",
+    "ability"
+  ],
+  "trainer_mix": {
+    "item": 16,
+    "stadium": 1,
+    "supporter": 14,
+    "tool": 1
+  },
+  "validation_errors": []
+}

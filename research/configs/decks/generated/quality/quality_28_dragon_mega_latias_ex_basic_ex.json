@@ -1,0 +1,71 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 30,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    2,
+    4,
+    5,
+    6,
+    62,
+    87,
+    171,
+    193,
+    195,
+    231,
+    303,
+    313,
+    653,
+    754,
+    755,
+    905,
+    906,
+    1086,
+    1097,
+    1100,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_28_dragon_mega_latias_ex_basic_ex",
+  "energy_mix": {
+    "{F}": 3,
+    "{L}": 3,
+    "{P}": 3,
+    "{R}": 2
+  },
+  "pokemon_mix": {
+    "basic": 15,
+    "ex": 7,
+    "stage_1": 1
+  },
+  "primary_type": "\u7adc",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{G}"
+  ],
+  "strategy_tags": [
+    "basic_ex",
+    "ex_attacker",
+    "basic"
+  ],
+  "trainer_mix": {
+    "item": 19,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

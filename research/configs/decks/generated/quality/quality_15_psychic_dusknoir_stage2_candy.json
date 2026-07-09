@@ -1,0 +1,65 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 17,
+    "total": 60,
+    "trainer": 32,
+    "unique": 25,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    5,
+    53,
+    111,
+    131,
+    132,
+    133,
+    184,
+    223,
+    246,
+    315,
+    317,
+    431,
+    1079,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_15_psychic_dusknoir_stage2_candy",
+  "energy_mix": {
+    "{P}": 11
+  },
+  "pokemon_mix": {
+    "basic": 9,
+    "ex": 4,
+    "stage_1": 5,
+    "stage_2": 3
+  },
+  "primary_type": "{P}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{C}"
+  ],
+  "strategy_tags": [
+    "stage2_candy",
+    "stage2",
+    "rare_candy",
+    "ability"
+  ],
+  "trainer_mix": {
+    "item": 20,
+    "supporter": 12
+  },
+  "validation_errors": []
+}

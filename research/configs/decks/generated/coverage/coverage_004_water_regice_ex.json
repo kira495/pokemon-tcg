@@ -1,0 +1,84 @@
+{
+  "bucket": "coverage",
+  "card_counts": {
+    "energy": 10,
+    "pokemon": 18,
+    "total": 60,
+    "trainer": 32,
+    "unique": 41,
+    "unknown": 0
+  },
+  "coherence_notes": [
+    "Coverage deck uses a coherent attacker shell plus rotating one-of coverage cards.",
+    "Some cards are included primarily to ensure local DB coverage."
+  ],
+  "covered_card_ids": [
+    3,
+    18,
+    19,
+    108,
+    154,
+    159,
+    209,
+    369,
+    370,
+    414,
+    423,
+    505,
+    509,
+    583,
+    721,
+    731,
+    867,
+    944,
+    1034,
+    1081,
+    1085,
+    1086,
+    1089,
+    1094,
+    1096,
+    1098,
+    1104,
+    1121,
+    1156,
+    1181,
+    1182,
+    1191,
+    1200,
+    1214,
+    1216,
+    1224,
+    1226,
+    1227,
+    1229,
+    1235,
+    1236
+  ],
+  "deck_id": "coverage_004_water_regice_ex",
+  "energy_mix": {
+    "{G}": 1,
+    "{P}": 1,
+    "{W}": 8
+  },
+  "pokemon_mix": {
+    "basic": 18,
+    "ex": 8
+  },
+  "primary_type": "{W}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "coverage",
+    "coherent_shell",
+    "coverage_shell",
+    "ex_attacker",
+    "basic"
+  ],
+  "trainer_mix": {
+    "item": 15,
+    "supporter": 16,
+    "tool": 1
+  },
+  "validation_errors": []
+}

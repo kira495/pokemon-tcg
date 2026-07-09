@@ -1,0 +1,65 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 17,
+    "total": 60,
+    "trainer": 32,
+    "unique": 27,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    8,
+    84,
+    168,
+    170,
+    190,
+    299,
+    336,
+    547,
+    695,
+    916,
+    988,
+    991,
+    992,
+    993,
+    1086,
+    1097,
+    1100,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_22_metal_mega_mawile_ex_basic_ex",
+  "energy_mix": {
+    "{M}": 11
+  },
+  "pokemon_mix": {
+    "basic": 13,
+    "ex": 11,
+    "stage_1": 4
+  },
+  "primary_type": "{M}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{G}"
+  ],
+  "strategy_tags": [
+    "basic_ex",
+    "ex_attacker",
+    "basic"
+  ],
+  "trainer_mix": {
+    "item": 18,
+    "supporter": 14
+  },
+  "validation_errors": []
+}

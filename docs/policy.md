@@ -41,6 +41,11 @@ outputs/evals/<run>/battle_0001/p0_policy.jsonl
 Each row includes the CABT select context, chosen action indexes, ranked action
 scores, human-readable reasons, and raw CABT action payloads.
 
+The research layer can normalize those legacy debug rows into versioned
+`DecisionTrace` records for loss analysis and future training-data export. See
+[`docs/research.md`](research.md) for the trace schema, metrics, and decision
+miner workflow.
+
 ## Inputs
 
 The policy reads ordered v1 feature subsets from:
@@ -94,8 +99,12 @@ else:
 
 Known forced contexts currently include setup active, setup bench, choose new
 active, switch/promote context `4`, choose prize, energy discard, and choose
-turn order. CABT remains the legality source; these names only help the policy
-score known option types.
+turn order. The action parser also names confirmed card-effect prompts such as
+discard costs, deck-to-bench picks, discard recovery, attach-effect source and
+target choices, attack/effect targets, Rare Candy evolution, optional
+ability/effect yes-no prompts, and setup number choices. CABT remains the
+legality source; these names only help the policy score known option types and
+make traces readable.
 
 ## Lexicographic Scoring
 
@@ -369,6 +378,43 @@ Useful checks:
 - If a result is `unknown` in summary output, inspect rewards/statuses. Current
   runs often show `[1, None]` and `["DONE", "ERROR"]`, meaning p0 received a
   reward but p1 errored, not a clean normal win.
+
+Confirmed card-effect triples now named by `actions.py`:
+
+```text
+(1, 8, 3)   card_discard_cost      # e.g. Ultra Ball discard cost
+(1, 5, 3)   pick_to_bench          # e.g. Precious Trolley deck-to-bench choice
+(1, 9, 3)   recover_from_discard   # e.g. Energy Recycler discard selection
+(1, 10, 3)  bottom_deck_cost       # e.g. ability cost: put a hand card on bottom of deck
+(1, 11, 3)  reset_prizes           # e.g. Redeemable Ticket prize refresh
+(1, 13, 3)  move_damage_source     # damage-counter movement prompt, likely source
+(1, 15, 3)  attack_effect_target   # e.g. attack/effect Pokemon target choice
+(1, 16, 3)  move_damage_target     # damage-counter movement prompt, likely destination
+(1, 18, 3)  evolution_effect_source # choose Pokemon that can be evolved by an effect
+(1, 19, 3)  evolution_effect_card   # choose the next evolution card from deck/effect pool
+(1, 21, 3)  attach_effect_target   # choose Pokemon receiving an effect attach
+(1, 22, 3)  attach_effect_source   # choose card/energy source for effect attach
+(1, 24, 3)  inspect_prize          # inspect an opponent face-down Prize card
+(0, 0, 11)  play_fossil_as_pokemon # e.g. Antique Plume Fossil as a Basic Pokemon
+(4, 31, 6)  return_energy_to_hand  # put energy attached to this Pokemon into hand
+(4, 33, 6)  move_energy_effect     # move energy from one Pokemon to another
+(6, 36, 13) choose_attack_to_disable # choose attack blocked during opponent's next turn
+(7, 37, 9)  effect_evolve          # e.g. Rare Candy evolution choice
+(8, 38, 0)  number_choice          # setup numeric prompt, likely mulligan draw count
+(9, 42, 1)  yes                    # mulligan-related 0/1-style choice
+(9, 42, 2)  no                     # mulligan-related 0/1-style choice
+(9, 43, 1)  yes                    # optional ability/effect yes
+(9, 43, 2)  no                     # optional ability/effect no
+(9, 44, 1)  yes                    # top-deck reorder vs shuffle/bottom choice
+(9, 44, 2)  no                     # top-deck reorder vs shuffle/bottom choice
+```
+
+Damage counters are not a separate HP unit in our model yet. In the TCG, one
+damage counter normally represents 10 damage already on a Pokemon. Effects like
+Alakazam-style movement relocate existing counters between Pokemon; they are not
+the same as dealing fresh attack damage, even though the board HP totals change.
+For now the parser names the prompt family so traces stop being `unknown`; later
+policy work can add specific features for source-vs-destination counter choices.
 
 ## Known Limits
 

@@ -1,0 +1,13 @@
+schema_version: research.v1
+experiment_id: deck_coverage_v1
+candidate:
+  id: v1_deck_coverage
+  agent: v1
+  deck_manifest: research/configs/decks/index.yaml
+  deck_bucket: coverage
+opponent_config: research/configs/opponents/kaggle_train.yaml
+gate_config: research/configs/gates/basic.yaml
+seeds:
+  - 1
+games_per_matchup: 1
+both_seats: false

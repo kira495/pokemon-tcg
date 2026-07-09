@@ -1,0 +1,14 @@
+schema_version: research.v1
+opponents:
+  - id: mega_lucario_ex
+    agent: mega_lucario_ex
+    deck: kaggle_agents/mega_lucario_ex/deck.csv
+  - id: iono
+    agent: iono
+    deck: kaggle_agents/iono/deck.csv
+  - id: dragapult_ex
+    agent: dragapult_ex
+    deck: kaggle_agents/dragapult_ex/deck.csv
+  - id: mega_abomasnow_ex
+    agent: mega_abomasnow_ex
+    deck: kaggle_agents/mega_abomasnow_ex/deck.csv

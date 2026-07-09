@@ -1,0 +1,13 @@
+schema_version: research.v1
+experiment_id: smoke_v1
+candidate:
+  id: v1_baseline
+  agent: v1
+  deck: configs/decks/charizard_fire.csv
+opponent_config: research/configs/opponents/kaggle_train.yaml
+gate_config: research/configs/gates/basic.yaml
+seeds:
+  - 1
+  - 2
+games_per_matchup: 1
+both_seats: true

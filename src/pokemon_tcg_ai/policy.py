@@ -9,10 +9,15 @@ from typing import Protocol
 from .actions import (
     CONTEXT_CHOOSE_NEW_ACTIVE,
     CONTEXT_CHOOSE_PRIZE,
+    CONTEXT_CARD_DISCARD_COST,
     CONTEXT_DISCARD_ENERGY,
+    CONTEXT_EVOLUTION_EFFECT_CARD,
+    CONTEXT_EVOLUTION_EFFECT_SOURCE,
+    CONTEXT_RECOVER_FROM_DISCARD,
     CONTEXT_SETUP_ACTIVE,
     CONTEXT_SETUP_BENCH,
     CONTEXT_SWITCH,
+    CONTEXT_TO_BENCH,
     ActionKind,
     ActionOption,
 )
@@ -21,7 +26,6 @@ from .features_registry import FeatureVector, VectorSpec
 from .models import CardDefinition, GameSnapshot
 
 
-CONTEXT_TO_BENCH = 5
 CONTEXT_TO_HAND = 6
 CONTEXT_DISCARD = 30
 CONTEXT_ATTACH_FROM = 31
@@ -397,7 +401,7 @@ class LexicographicPriorityPredictor:
         return 0.0
 
     def _is_discard_context(self, action: FeatureVector) -> bool:
-        return int(action["action_context"]) == CONTEXT_DISCARD and not action["action_kind_discard_energy"]
+        return int(action["action_context"]) in {CONTEXT_DISCARD, CONTEXT_CARD_DISCARD_COST} and not action["action_kind_discard_energy"]
 
     def _is_energy_discard_context(self, action: FeatureVector) -> bool:
         return bool(action["action_kind_discard_energy"]) or int(action["action_context"]) == CONTEXT_DISCARD_ENERGY
@@ -413,7 +417,13 @@ class LexicographicPriorityPredictor:
 
     def _is_search_or_pick_context(self, action: FeatureVector) -> bool:
         context = int(action["action_context"])
-        return context in {CONTEXT_TO_HAND, CONTEXT_ATTACH_FROM}
+        return context in {
+            CONTEXT_TO_HAND,
+            CONTEXT_ATTACH_FROM,
+            CONTEXT_RECOVER_FROM_DISCARD,
+            CONTEXT_EVOLUTION_EFFECT_SOURCE,
+            CONTEXT_EVOLUTION_EFFECT_CARD,
+        }
 
     def _is_choose_prize_context(self, action: FeatureVector) -> bool:
         return bool(action["action_kind_choose_prize"]) or int(action["action_context"]) == CONTEXT_CHOOSE_PRIZE

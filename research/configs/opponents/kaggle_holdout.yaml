@@ -1,0 +1,8 @@
+schema_version: research.v1
+opponents:
+  - id: dragapult_ex_holdout
+    agent: dragapult_ex
+    deck: kaggle_agents/dragapult_ex/deck.csv
+  - id: mega_lucario_ex_holdout
+    agent: mega_lucario_ex
+    deck: kaggle_agents/mega_lucario_ex/deck.csv

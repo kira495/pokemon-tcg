@@ -116,7 +116,15 @@ def build_action_feature_values(
         "action_targets_hand": _bool(area == AREA_HAND),
         "action_targets_discard": _bool(area == AREA_DISCARD),
         "action_targets_prize": _bool(area == AREA_PRIZE),
-        "action_targets_energy": _bool(action.kind in {ActionKind.SELECT_ENERGY, ActionKind.DISCARD_ENERGY}),
+        "action_targets_energy": _bool(
+            action.kind
+            in {
+                ActionKind.SELECT_ENERGY,
+                ActionKind.DISCARD_ENERGY,
+                ActionKind.MOVE_ENERGY_EFFECT,
+                ActionKind.RETURN_ENERGY_TO_HAND,
+            }
+        ),
         "action_target_hp": float(target.hp if target else 0),
         "action_target_max_hp": float(target.max_hp if target else 0),
         "action_target_hp_ratio": _hp_ratio(target),
@@ -150,7 +158,11 @@ def build_action_feature_values(
     )
     develops_board = action.kind in {
         ActionKind.SETUP_BENCH,
+        ActionKind.PICK_TO_BENCH,
         ActionKind.CARD_TO_POKEMON,
+        ActionKind.EFFECT_EVOLVE,
+        ActionKind.EVOLUTION_EFFECT_CARD,
+        ActionKind.PLAY_FOSSIL_AS_POKEMON,
     } or bool(
         (action.kind == ActionKind.PLAY_CARD and card and card.is_basic_pokemon)
         or (action.kind == ActionKind.ATTACH_ENERGY and (card_is_energy or card_is_tool))

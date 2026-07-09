@@ -1,0 +1,62 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 24,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    6,
+    379,
+    380,
+    381,
+    526,
+    527,
+    677,
+    678,
+    1046,
+    1047,
+    1056,
+    1079,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_18_fighting_cynthia_s_garchomp_ex_stage2_candy",
+  "energy_mix": {
+    "{F}": 11
+  },
+  "pokemon_mix": {
+    "basic": 8,
+    "ex": 6,
+    "stage_1": 5,
+    "stage_2": 3
+  },
+  "primary_type": "{F}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [],
+  "strategy_tags": [
+    "stage2_candy",
+    "ex_attacker",
+    "stage2",
+    "rare_candy"
+  ],
+  "trainer_mix": {
+    "item": 20,
+    "supporter": 13
+  },
+  "validation_errors": []
+}

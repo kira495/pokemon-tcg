@@ -1,0 +1,2176 @@
+schema_version: research.deck.v1
+generated_from: data/EN_Card_Data.csv
+quality_decks: 30
+coverage_decks: 134
+total_cards_in_db: 1267
+covered_cards: 1267
+uncovered_cards: []
+decks:
+- deck_id: quality_01_grass_iron_leaves_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_01_grass_iron_leaves_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_01_grass_iron_leaves_ex_basic_ex.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: quality_02_grass_leafeon_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_02_grass_leafeon_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_02_grass_leafeon_ex_stage1_attacker.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_03_grass_mega_venusaur_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_03_grass_mega_venusaur_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_03_grass_mega_venusaur_ex_stage2_candy.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: quality_04_fire_gouging_fire_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_04_fire_gouging_fire_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_04_fire_gouging_fire_ex_basic_ex.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: quality_05_fire_mega_camerupt_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_05_fire_mega_camerupt_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_05_fire_mega_camerupt_ex_stage1_attacker.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_06_fire_mega_emboar_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_06_fire_mega_emboar_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_06_fire_mega_emboar_ex_stage2_candy.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: quality_07_water_black_kyurem_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_07_water_black_kyurem_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_07_water_black_kyurem_ex_basic_ex.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{C}'
+  - '{F}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: quality_08_water_vaporeon_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_08_water_vaporeon_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_08_water_vaporeon_ex_stage1_attacker.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{C}'
+  - '{F}'
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_09_water_mega_feraligatr_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_09_water_mega_feraligatr_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_09_water_mega_feraligatr_ex_stage2_candy.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: quality_10_lightning_pikachu_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_10_lightning_pikachu_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_10_lightning_pikachu_ex_basic_ex.json
+  primary_type: '{L}'
+  secondary_types:
+  - '{C}'
+  - '{M}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: quality_11_lightning_jolteon_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_11_lightning_jolteon_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_11_lightning_jolteon_ex_stage1_attacker.json
+  primary_type: '{L}'
+  secondary_types:
+  - '{C}'
+  - '{M}'
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_12_lightning_luxray_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_12_lightning_luxray_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_12_lightning_luxray_ex_stage2_candy.json
+  primary_type: '{L}'
+  secondary_types:
+  - '{C}'
+  - '{M}'
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: quality_13_psychic_latias_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_13_psychic_latias_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_13_psychic_latias_ex_basic_ex.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: quality_14_psychic_azumarill_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_14_psychic_azumarill_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_14_psychic_azumarill_stage1_attacker.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage1_attacker
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: quality_15_psychic_dusknoir_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_15_psychic_dusknoir_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_15_psychic_dusknoir_stage2_candy.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - stage2_candy
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: quality_16_fighting_mega_zygarde_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_16_fighting_mega_zygarde_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_16_fighting_mega_zygarde_ex_basic_ex.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: quality_17_fighting_mega_lucario_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_17_fighting_mega_lucario_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_17_fighting_mega_lucario_ex_stage1_attacker.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_18_fighting_cynthia_s_garchomp_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_18_fighting_cynthia_s_garchomp_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_18_fighting_cynthia_s_garchomp_ex_stage2_candy.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: quality_19_darkness_mega_absol_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_19_darkness_mega_absol_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_19_darkness_mega_absol_ex_basic_ex.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{C}'
+  - '{P}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: quality_20_darkness_arven_s_mabosstiff_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_20_darkness_arven_s_mabosstiff_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_20_darkness_arven_s_mabosstiff_ex_stage1_attacker.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{C}'
+  - '{P}'
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_21_darkness_mega_gengar_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_21_darkness_mega_gengar_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_21_darkness_mega_gengar_ex_stage2_candy.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: quality_22_metal_mega_mawile_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_22_metal_mega_mawile_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_22_metal_mega_mawile_ex_basic_ex.json
+  primary_type: '{M}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: quality_23_metal_archaludon_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_23_metal_archaludon_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_23_metal_archaludon_ex_stage1_attacker.json
+  primary_type: '{M}'
+  secondary_types: []
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: quality_24_metal_empoleon_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_24_metal_empoleon_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_24_metal_empoleon_ex_stage2_candy.json
+  primary_type: '{M}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: quality_25_colorless_bloodmoon_ursaluna_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_25_colorless_bloodmoon_ursaluna_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_25_colorless_bloodmoon_ursaluna_ex_basic_ex.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: quality_26_colorless_blissey_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_26_colorless_blissey_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_26_colorless_blissey_ex_stage1_attacker.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: quality_27_colorless_slaking_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_27_colorless_slaking_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_27_colorless_slaking_ex_stage2_candy.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: quality_28_dragon_mega_latias_ex_basic_ex
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_28_dragon_mega_latias_ex_basic_ex.csv
+  metadata_path: research/configs/decks/generated/quality/quality_28_dragon_mega_latias_ex_basic_ex.json
+  primary_type: "\u7ADC"
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - basic_ex
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: quality_29_dragon_alolan_exeggutor_ex_stage1_attacker
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_29_dragon_alolan_exeggutor_ex_stage1_attacker.csv
+  metadata_path: research/configs/decks/generated/quality/quality_29_dragon_alolan_exeggutor_ex_stage1_attacker.json
+  primary_type: "\u7ADC"
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - stage1_attacker
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: quality_30_dragon_mega_dragonite_ex_stage2_candy
+  bucket: quality
+  path: research/configs/decks/generated/quality/quality_30_dragon_mega_dragonite_ex_stage2_candy.csv
+  metadata_path: research/configs/decks/generated/quality/quality_30_dragon_mega_dragonite_ex_stage2_candy.json
+  primary_type: "\u7ADC"
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - stage2_candy
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_001_grass_virizion
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_001_grass_virizion.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_001_grass_virizion.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_002_grass_maractus
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_002_grass_maractus.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_002_grass_maractus.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: coverage_003_psychic_mega_diancie_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_003_psychic_mega_diancie_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_003_psychic_mega_diancie_ex.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: coverage_004_water_regice_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_004_water_regice_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_004_water_regice_ex.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: coverage_005_grass_erika_s_oddish
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_005_grass_erika_s_oddish.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_005_grass_erika_s_oddish.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_006_psychic_iron_crown_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_006_psychic_iron_crown_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_006_psychic_iron_crown_ex.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: coverage_007_water_wailmer
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_007_water_wailmer.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_007_water_wailmer.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_008_fighting_great_tusk
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_008_fighting_great_tusk.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_008_fighting_great_tusk.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_009_darkness_okidogi_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_009_darkness_okidogi_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_009_darkness_okidogi_ex.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: coverage_010_grass_sewaddle
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_010_grass_sewaddle.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_010_grass_sewaddle.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_011_psychic_rotom
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_011_psychic_rotom.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_011_psychic_rotom.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_012_water_seel
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_012_water_seel.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_012_water_seel.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_013_fire_hearthflame_mask_ogerpon_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_013_fire_hearthflame_mask_ogerpon_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_013_fire_hearthflame_mask_ogerpon_ex.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: coverage_014_fighting_paldean_tauros
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_014_fighting_paldean_tauros.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_014_fighting_paldean_tauros.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_015_colorless_lugiaex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_015_colorless_lugiaex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_015_colorless_lugiaex.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: coverage_016_darkness_pecharunt
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_016_darkness_pecharunt.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_016_darkness_pecharunt.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: coverage_017_grass_crustle
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_017_grass_crustle.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_017_grass_crustle.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{F}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_018_psychic_abra
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_018_psychic_abra.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_018_psychic_abra.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: coverage_019_water_tympole
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_019_water_tympole.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_019_water_tympole.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_020_fire_heat_rotom
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_020_fire_heat_rotom.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_020_fire_heat_rotom.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_021_fighting_arven_s_toedscool
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_021_fighting_arven_s_toedscool.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_021_fighting_arven_s_toedscool.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_022_colorless_miltank
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_022_colorless_miltank.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_022_colorless_miltank.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_023_darkness_n_s_zorua
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_023_darkness_n_s_zorua.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_023_darkness_n_s_zorua.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_024_grass_sawsbuck
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_024_grass_sawsbuck.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_024_grass_sawsbuck.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_025_grass_leafeon
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_025_grass_leafeon.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_025_grass_leafeon.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_026_lightning_iron_thorns_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_026_lightning_iron_thorns_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_026_lightning_iron_thorns_ex.json
+  primary_type: '{L}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  - ability
+  validation_status: valid
+- deck_id: coverage_027_psychic_golurk
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_027_psychic_golurk.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_027_psychic_golurk.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_028_water_clawitzer
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_028_water_clawitzer.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_028_water_clawitzer.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_029_grass_erika_s_weepinbell
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_029_grass_erika_s_weepinbell.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_029_grass_erika_s_weepinbell.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_030_fire_darmanitan
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_030_fire_darmanitan.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_030_fire_darmanitan.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_031_fighting_excadrill
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_031_fighting_excadrill.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_031_fighting_excadrill.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_032_metal_togedemaru_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_032_metal_togedemaru_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_032_metal_togedemaru_ex.json
+  primary_type: '{M}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: coverage_033_colorless_yungoos
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_033_colorless_yungoos.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_033_colorless_yungoos.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_034_darkness_mega_sharpedo_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_034_darkness_mega_sharpedo_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_034_darkness_mega_sharpedo_ex.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: coverage_035_grass_thwackey
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_035_grass_thwackey.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_035_grass_thwackey.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{L}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_036_water_beartic
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_036_water_beartic.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_036_water_beartic.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_037_psychic_dachsbun_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_037_psychic_dachsbun_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_037_psychic_dachsbun_ex.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_038_water_abomasnow
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_038_water_abomasnow.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_038_water_abomasnow.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_039_darkness_garbodor
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_039_darkness_garbodor.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_039_darkness_garbodor.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_040_grass_nuzleaf
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_040_grass_nuzleaf.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_040_grass_nuzleaf.json
+  primary_type: '{G}'
+  secondary_types:
+  - "\u7ADC"
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_041_lightning_helioptile
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_041_lightning_helioptile.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_041_lightning_helioptile.json
+  primary_type: '{L}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_042_fighting_medicham
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_042_fighting_medicham.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_042_fighting_medicham.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_043_psychic_slowking
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_043_psychic_slowking.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_043_psychic_slowking.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{C}'
+  - '{M}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_044_fire_camerupt
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_044_fire_camerupt.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_044_fire_camerupt.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_045_water_huntail
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_045_water_huntail.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_045_water_huntail.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_046_darkness_team_rocket_s_honchkrow
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_046_darkness_team_rocket_s_honchkrow.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_046_darkness_team_rocket_s_honchkrow.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{F}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_047_grass_swadloon
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_047_grass_swadloon.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_047_grass_swadloon.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_048_colorless_diggersby
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_048_colorless_diggersby.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_048_colorless_diggersby.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_049_fighting_sandslash
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_049_fighting_sandslash.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_049_fighting_sandslash.json
+  primary_type: '{F}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_050_metal_steelix
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_050_metal_steelix.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_050_metal_steelix.json
+  primary_type: '{M}'
+  secondary_types:
+  - '{F}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_051_psychic_hop_s_trevenant
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_051_psychic_hop_s_trevenant.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_051_psychic_hop_s_trevenant.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_052_fire_arcanine
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_052_fire_arcanine.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_052_fire_arcanine.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_053_darkness_pangoro
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_053_darkness_pangoro.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_053_darkness_pangoro.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{F}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_054_grass_rowlet
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_054_grass_rowlet.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_054_grass_rowlet.json
+  primary_type: '{G}'
+  secondary_types:
+  - "\u7ADC"
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_055_water_seaking
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_055_water_seaking.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_055_water_seaking.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_056_fighting_probopass
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_056_fighting_probopass.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_056_fighting_probopass.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_057_psychic_team_rocket_s_hypno
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_057_psychic_team_rocket_s_hypno.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_057_psychic_team_rocket_s_hypno.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_058_fire_volcarona
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_058_fire_volcarona.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_058_fire_volcarona.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_059_darkness_zweilous
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_059_darkness_zweilous.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_059_darkness_zweilous.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_060_water_walrein
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_060_water_walrein.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_060_water_walrein.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_061_lightning_wugtrio_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_061_lightning_wugtrio_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_061_lightning_wugtrio_ex.json
+  primary_type: '{L}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage1
+  validation_status: valid
+- deck_id: coverage_062_grass_decidueye_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_062_grass_decidueye_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_062_grass_decidueye_ex.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_063_fighting_team_rocket_s_dugtrio
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_063_fighting_team_rocket_s_dugtrio.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_063_fighting_team_rocket_s_dugtrio.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_064_colorless_braviary
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_064_colorless_braviary.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_064_colorless_braviary.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_065_psychic_banette
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_065_psychic_banette.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_065_psychic_banette.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_066_fire_simisear
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_066_fire_simisear.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_066_fire_simisear.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_067_darkness_weavile
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_067_darkness_weavile.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_067_darkness_weavile.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_068_water_seismitoad
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_068_water_seismitoad.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_068_water_seismitoad.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_069_metal_steven_s_metagross_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_069_metal_steven_s_metagross_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_069_metal_steven_s_metagross_ex.json
+  primary_type: '{M}'
+  secondary_types:
+  - '{G}'
+  - '{P}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_070_grass_erika_s_vileplume_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_070_grass_erika_s_vileplume_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_070_grass_erika_s_vileplume_ex.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_071_fighting_lycanroc
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_071_fighting_lycanroc.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_071_fighting_lycanroc.json
+  primary_type: '{F}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_072_colorless_hop_s_dubwool
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_072_colorless_hop_s_dubwool.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_072_colorless_hop_s_dubwool.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_073_psychic_lillie_s_ribombee
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_073_psychic_lillie_s_ribombee.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_073_psychic_lillie_s_ribombee.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{G}'
+  - '{M}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_074_fire_cinderace_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_074_fire_cinderace_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_074_fire_cinderace_ex.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_075_darkness_team_rocket_s_crobat_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_075_darkness_team_rocket_s_crobat_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_075_darkness_team_rocket_s_crobat_ex.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_076_grass_arboliva_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_076_grass_arboliva_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_076_grass_arboliva_ex.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_077_lightning_pawmot
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_077_lightning_pawmot.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_077_lightning_pawmot.json
+  primary_type: '{L}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_078_dragon_raging_bolt_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_078_dragon_raging_bolt_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_078_dragon_raging_bolt_ex.json
+  primary_type: "\u7ADC"
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - basic
+  validation_status: valid
+- deck_id: coverage_079_grass_decidueye
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_079_grass_decidueye.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_079_grass_decidueye.json
+  primary_type: '{G}'
+  secondary_types:
+  - "\u7ADC"
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_080_water_feraligatr
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_080_water_feraligatr.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_080_water_feraligatr.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_081_fighting_mamoswine_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_081_fighting_mamoswine_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_081_fighting_mamoswine_ex.json
+  primary_type: '{F}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_082_metal_escavalier
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_082_metal_escavalier.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_082_metal_escavalier.json
+  primary_type: '{M}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_083_colorless_swellow
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_083_colorless_swellow.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_083_colorless_swellow.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  validation_status: valid
+- deck_id: coverage_084_psychic_elgyem
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_084_psychic_elgyem.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_084_psychic_elgyem.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - basic
+  validation_status: valid
+- deck_id: coverage_085_grass_hydrapple
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_085_grass_hydrapple.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_085_grass_hydrapple.json
+  primary_type: '{G}'
+  secondary_types:
+  - "\u7ADC"
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_086_fire_incineroar_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_086_fire_incineroar_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_086_fire_incineroar_ex.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_087_darkness_team_rocket_s_nidoking_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_087_darkness_team_rocket_s_nidoking_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_087_darkness_team_rocket_s_nidoking_ex.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_088_grass_shiftry
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_088_grass_shiftry.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_088_grass_shiftry.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_089_water_mamoswine
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_089_water_mamoswine.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_089_water_mamoswine.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_090_lightning_mega_eelektross_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_090_lightning_mega_eelektross_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_090_lightning_mega_eelektross_ex.json
+  primary_type: '{L}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_091_fighting_conkeldurr
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_091_fighting_conkeldurr.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_091_fighting_conkeldurr.json
+  primary_type: '{F}'
+  secondary_types:
+  - '{W}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_092_metal_tinkaton
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_092_metal_tinkaton.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_092_metal_tinkaton.json
+  primary_type: '{M}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_093_colorless_gumshoos
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_093_colorless_gumshoos.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_093_colorless_gumshoos.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage1
+  - ability
+  validation_status: valid
+- deck_id: coverage_094_grass_erika_s_victreebel
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_094_grass_erika_s_victreebel.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_094_grass_erika_s_victreebel.json
+  primary_type: '{G}'
+  secondary_types:
+  - "\u7ADC"
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_095_fire_blaziken_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_095_fire_blaziken_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_095_fire_blaziken_ex.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_096_psychic_togekiss
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_096_psychic_togekiss.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_096_psychic_togekiss.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_097_fighting_coalossal
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_097_fighting_coalossal.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_097_fighting_coalossal.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_098_darkness_hydreigon_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_098_darkness_hydreigon_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_098_darkness_hydreigon_ex.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{F}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_099_grass_dustox
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_099_grass_dustox.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_099_grass_dustox.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_100_fire_ethan_s_typhlosion
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_100_fire_ethan_s_typhlosion.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_100_fire_ethan_s_typhlosion.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_101_water_carracosta
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_101_water_carracosta.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_101_water_carracosta.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_102_fighting_flygon_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_102_fighting_flygon_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_102_fighting_flygon_ex.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_103_darkness_tyranitar
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_103_darkness_tyranitar.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_103_darkness_tyranitar.json
+  primary_type: '{D}'
+  secondary_types:
+  - '{F}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_104_colorless_larry_s_staraptor
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_104_colorless_larry_s_staraptor.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_104_colorless_larry_s_staraptor.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_105_grass_serperior
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_105_grass_serperior.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_105_grass_serperior.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_106_fire_emboar
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_106_fire_emboar.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_106_fire_emboar.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_107_lightning_luxray
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_107_lightning_luxray.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_107_lightning_luxray.json
+  primary_type: '{L}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_108_psychic_metagross
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_108_psychic_metagross.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_108_psychic_metagross.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{M}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_109_metal_aegislash
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_109_metal_aegislash.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_109_metal_aegislash.json
+  primary_type: '{M}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_110_fighting_gigalith
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_110_fighting_gigalith.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_110_fighting_gigalith.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_111_darkness_galarian_obstagoon
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_111_darkness_galarian_obstagoon.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_111_darkness_galarian_obstagoon.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_112_dragon_salamence_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_112_dragon_salamence_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_112_dragon_salamence_ex.json
+  primary_type: "\u7ADC"
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_113_grass_leavanny
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_113_grass_leavanny.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_113_grass_leavanny.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_114_fire_talonflame
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_114_fire_talonflame.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_114_fire_talonflame.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_115_water_quaquaval
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_115_water_quaquaval.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_115_water_quaquaval.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_116_psychic_gothitelle
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_116_psychic_gothitelle.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_116_psychic_gothitelle.json
+  primary_type: '{P}'
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_117_fighting_flygon
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_117_fighting_flygon.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_117_fighting_flygon.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_118_darkness_team_rocket_s_nidoqueen
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_118_darkness_team_rocket_s_nidoqueen.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_118_darkness_team_rocket_s_nidoqueen.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_119_metal_hop_s_corviknight
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_119_metal_hop_s_corviknight.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_119_metal_hop_s_corviknight.json
+  primary_type: '{M}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_120_grass_vivillon
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_120_grass_vivillon.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_120_grass_vivillon.json
+  primary_type: '{G}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_121_fire_mega_charizard_y_ex
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_121_fire_mega_charizard_y_ex.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_121_fire_mega_charizard_y_ex.json
+  primary_type: '{R}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - ex_attacker
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_122_water_inteleon
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_122_water_inteleon.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_122_water_inteleon.json
+  primary_type: '{W}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_123_lightning_magnezone
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_123_lightning_magnezone.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_123_lightning_magnezone.json
+  primary_type: '{L}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_124_psychic_reuniclus
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_124_psychic_reuniclus.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_124_psychic_reuniclus.json
+  primary_type: '{P}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_125_colorless_unfezant
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_125_colorless_unfezant.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_125_colorless_unfezant.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_126_fighting_conkeldurr
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_126_fighting_conkeldurr.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_126_fighting_conkeldurr.json
+  primary_type: '{F}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_127_darkness_scolipede
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_127_darkness_scolipede.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_127_darkness_scolipede.json
+  primary_type: '{D}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_128_dragon_haxorus
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_128_dragon_haxorus.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_128_dragon_haxorus.json
+  primary_type: "\u7ADC"
+  secondary_types:
+  - '{G}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_129_grass_butterfree
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_129_grass_butterfree.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_129_grass_butterfree.json
+  primary_type: '{G}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_130_fire_chandelure
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_130_fire_chandelure.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_130_fire_chandelure.json
+  primary_type: '{R}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_131_water_samurott
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_131_water_samurott.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_131_water_samurott.json
+  primary_type: '{W}'
+  secondary_types:
+  - '{C}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid
+- deck_id: coverage_132_lightning_eelektross
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_132_lightning_eelektross.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_132_lightning_eelektross.json
+  primary_type: '{L}'
+  secondary_types:
+  - '{C}'
+  - '{M}'
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_133_metal_n_s_klinklang
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_133_metal_n_s_klinklang.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_133_metal_n_s_klinklang.json
+  primary_type: '{M}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  validation_status: valid
+- deck_id: coverage_134_colorless_team_rocket_s_porygon_z
+  bucket: coverage
+  path: research/configs/decks/generated/coverage/coverage_134_colorless_team_rocket_s_porygon_z.csv
+  metadata_path: research/configs/decks/generated/coverage/coverage_134_colorless_team_rocket_s_porygon_z.json
+  primary_type: '{C}'
+  secondary_types: []
+  strategy_tags:
+  - coverage
+  - coherent_shell
+  - coverage_shell
+  - stage2
+  - rare_candy
+  - ability
+  validation_status: valid

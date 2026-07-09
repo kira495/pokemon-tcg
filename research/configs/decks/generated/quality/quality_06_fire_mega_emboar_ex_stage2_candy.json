@@ -1,0 +1,64 @@
+{
+  "bucket": "quality",
+  "card_counts": {
+    "energy": 11,
+    "pokemon": 16,
+    "total": 60,
+    "trainer": 33,
+    "unique": 24,
+    "unknown": 0
+  },
+  "coherence_notes": [],
+  "covered_card_ids": [
+    2,
+    46,
+    204,
+    239,
+    317,
+    320,
+    567,
+    568,
+    661,
+    662,
+    932,
+    1079,
+    1086,
+    1097,
+    1118,
+    1119,
+    1121,
+    1123,
+    1139,
+    1152,
+    1182,
+    1206,
+    1210,
+    1227
+  ],
+  "deck_id": "quality_06_fire_mega_emboar_ex_stage2_candy",
+  "energy_mix": {
+    "{R}": 11
+  },
+  "pokemon_mix": {
+    "basic": 8,
+    "ex": 7,
+    "stage_1": 5,
+    "stage_2": 3
+  },
+  "primary_type": "{R}",
+  "schema_version": "research.deck.v1",
+  "secondary_types": [
+    "{C}"
+  ],
+  "strategy_tags": [
+    "stage2_candy",
+    "ex_attacker",
+    "stage2",
+    "rare_candy"
+  ],
+  "trainer_mix": {
+    "item": 20,
+    "supporter": 13
+  },
+  "validation_errors": []
+}
