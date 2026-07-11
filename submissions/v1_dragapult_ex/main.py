@@ -53,6 +53,21 @@ def _fallback_choice(select: Mapping[str, Any]) -> list[int]:
     return list(range(min(max_count, len(options))))
 
 
+# Fallback telemetry: silent degradation to CABT first-k order masks bugs and
+# contaminates any data collected from live games, so every fallback is
+# counted and logged to stderr (visible in Kaggle episode logs).
+_FALLBACK_STATS = {"count": 0}
+
+
+def _note_fallback(reason: str) -> None:
+    _FALLBACK_STATS["count"] += 1
+    print(
+        f"pokemon_tcg_ai fallback #{_FALLBACK_STATS['count']}: {reason}",
+        file=sys.stderr,
+        flush=True,
+    )
+
+
 def agent(obs_dict: dict[str, Any], configuration: Any = None) -> list[int]:
     select = obs_dict.get("select")
     if select is None:
@@ -70,6 +85,7 @@ def agent(obs_dict: dict[str, Any], configuration: Any = None) -> list[int]:
         snapshot = parse_snapshot(obs_dict, cards)
         actions = parse_action_options(obs_dict)
         if snapshot is None or not actions:
+            _note_fallback("unparseable_observation")
             return fallback
 
         ranked = score_actions(snapshot, actions, cards, vector_spec, predictor)
@@ -78,5 +94,6 @@ def agent(obs_dict: dict[str, Any], configuration: Any = None) -> list[int]:
             seen = set(chosen)
             chosen.extend(index for index in fallback if index not in seen)
         return chosen[:max_count]
-    except Exception:
+    except Exception as exc:
+        _note_fallback(f"{type(exc).__name__}: {exc}")
         return fallback

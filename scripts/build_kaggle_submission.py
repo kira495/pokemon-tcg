@@ -99,6 +99,48 @@ def _write_archive(out_dir: Path, archive_path: Path) -> None:
             tar.add(out_dir / entry, arcname=entry)
 
 
+def _iter_package_files(base: Path):
+    for path in sorted(base.rglob("*")):
+        if path.is_dir():
+            continue
+        if "__pycache__" in path.parts or path.suffix == ".pyc":
+            continue
+        yield path.relative_to(base)
+
+
+def check_freshness(out_dir: Path) -> list[str]:
+    """Compare the staged bundle against its sources; return drift messages.
+
+    Guards against the bundle silently diverging from src/ (the pre-v1 bundle
+    had exactly this drift). Compared: the vendored package, feature files,
+    deck, and card DB.
+    """
+    problems: list[str] = []
+
+    staged_pkg = out_dir / "pokemon_tcg_ai"
+    src_files = set(_iter_package_files(PACKAGE_SOURCE))
+    staged_files = set(_iter_package_files(staged_pkg)) if staged_pkg.exists() else set()
+    for missing in sorted(src_files - staged_files):
+        problems.append(f"missing from bundle: pokemon_tcg_ai/{missing}")
+    for extra in sorted(staged_files - src_files):
+        problems.append(f"stale extra file in bundle: pokemon_tcg_ai/{extra}")
+    for shared in sorted(src_files & staged_files):
+        if (PACKAGE_SOURCE / shared).read_bytes() != (staged_pkg / shared).read_bytes():
+            problems.append(f"bundle differs from src: pokemon_tcg_ai/{shared}")
+
+    pairs = [
+        (DECK_SOURCE, out_dir / "deck.csv"),
+        (CARD_DB_SOURCE, out_dir / "data" / "EN_Card_Data.csv"),
+        *((source, out_dir / "configs" / "features" / source.name) for source in FEATURE_SOURCES),
+    ]
+    for source, staged in pairs:
+        if not staged.exists():
+            problems.append(f"missing from bundle: {staged.relative_to(out_dir)}")
+        elif source.read_bytes() != staged.read_bytes():
+            problems.append(f"bundle differs from source: {staged.relative_to(out_dir)}")
+    return problems
+
+
 def build_submission(out_dir: Path, archive_path: Path) -> None:
     required = (PACKAGE_SOURCE, DECK_SOURCE, CARD_DB_SOURCE, ENTRYPOINT_SOURCE, *FEATURE_SOURCES)
     for path in required:
@@ -109,6 +151,9 @@ def build_submission(out_dir: Path, archive_path: Path) -> None:
     _copy_package(out_dir)
     _copy_inputs(out_dir)
     _validate_submission(out_dir)
+    problems = check_freshness(out_dir)
+    if problems:
+        raise RuntimeError("bundle not fresh after build: " + "; ".join(problems))
     _write_archive(out_dir, archive_path)
 
 
@@ -116,11 +161,24 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build the Kaggle CABT Dragapult submission bundle.")
     parser.add_argument("--out-dir", type=Path, default=SUBMISSION_DIR)
     parser.add_argument("--archive", type=Path, default=ARCHIVE_PATH)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Only verify the staged bundle matches src/ and inputs; do not rebuild.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    if args.check:
+        problems = check_freshness(args.out_dir)
+        if problems:
+            for problem in problems:
+                print(f"DRIFT: {problem}", file=sys.stderr)
+            raise SystemExit(1)
+        print(f"bundle is fresh: {args.out_dir}")
+        return
     build_submission(args.out_dir, args.archive)
     print(f"staged submission: {args.out_dir}")
     print(f"wrote archive: {args.archive}")

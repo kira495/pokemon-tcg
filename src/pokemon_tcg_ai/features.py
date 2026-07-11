@@ -336,6 +336,15 @@ def _action_card_effect_features(card: CardDefinition | None) -> dict[str, float
     return values
 
 
+def resolve_action_card(
+    cards: Mapping[int, CardDefinition],
+    snapshot: GameSnapshot,
+    action: ActionOption,
+) -> CardDefinition | None:
+    """Public name for the card definition a legal option refers to, if any."""
+    return _action_card(cards, snapshot, action)
+
+
 def _action_card(
     cards: Mapping[int, CardDefinition],
     snapshot: GameSnapshot,
@@ -458,4 +467,5 @@ def _bool(value: bool) -> float:
 __all__ = [
     "build_action_feature_values",
     "build_state_feature_values",
+    "resolve_action_card",
 ]
