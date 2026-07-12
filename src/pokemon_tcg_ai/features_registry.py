@@ -529,6 +529,25 @@ def _build_state_specs() -> tuple[FeatureSpec, ...]:
     for tag in EFFECT_TAGS:
         specs.append(_spec(f"stadium_has_{tag}_effect", "stadium", KIND_DERIVED))
 
+    # v2 modeled block (Iteration 2): tri-state payability, weakness/resistance
+    # adjusted damage estimates, corrected prize values. "modeled_*" features
+    # are hypothetical-readiness estimates and NEVER override CABT legality
+    # (addendum §1); the legality facts stay in the legal_action group.
+    specs.extend(
+        _side_specs(
+            (
+                ("modeled_active_attack_ready_exact", "modeled", KIND_DERIVED),
+                ("modeled_active_attack_ready_optimistic", "modeled", KIND_DERIVED),
+                ("modeled_active_payability_uncertain", "modeled", KIND_DERIVED),
+                ("modeled_active_shortfall_lower", "modeled", KIND_DERIVED),
+                ("modeled_active_shortfall_upper", "modeled", KIND_DERIVED),
+                ("modeled_active_damage_vs_opposing_est", "modeled", KIND_DERIVED),
+                ("modeled_active_damage_is_variable", "modeled", KIND_DERIVED),
+                ("modeled_active_attack_is_lethal_est", "modeled", KIND_DERIVED),
+            )
+        )
+    )
+
     return tuple(specs)
 
 
@@ -673,6 +692,23 @@ def _build_action_specs() -> tuple[FeatureSpec, ...]:
     for tag in EFFECT_TAGS:
         specs.append(_spec(f"action_card_has_{tag}_effect", "action_effect", KIND_DERIVED))
         specs.append(_spec(f"action_enables_{tag}", "action_effect", KIND_DERIVED))
+
+    # v2 modeled block (Iteration 2): estimates, never legality (addendum §1).
+    specs.extend(
+        (
+            _spec("action_modeled_prize_yield", "modeled", KIND_DERIVED),
+            _spec("action_modeled_prize_modifier_present", "modeled", KIND_DERIVED),
+            _spec("action_modeled_wins_by_prizes", "modeled", KIND_DERIVED),
+            _spec("action_modeled_would_ko_est", "modeled", KIND_DERIVED),
+            _spec("action_modeled_damage_vs_opp_est", "modeled", KIND_DERIVED),
+            _spec("action_modeled_damage_is_variable", "modeled", KIND_DERIVED),
+            _spec("action_modeled_target_ready_exact", "modeled", KIND_DERIVED),
+            _spec("action_modeled_target_ready_optimistic", "modeled", KIND_DERIVED),
+            _spec("action_modeled_target_uncertain", "modeled", KIND_DERIVED),
+            _spec("action_modeled_target_shortfall_lower", "modeled", KIND_DERIVED),
+            _spec("action_modeled_target_shortfall_upper", "modeled", KIND_DERIVED),
+        )
+    )
 
     return tuple(specs)
 

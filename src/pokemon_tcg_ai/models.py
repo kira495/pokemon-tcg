@@ -317,7 +317,16 @@ class CardDefinition:
         return "ex" in self.rule.lower()
 
     @property
+    def is_mega_ex(self) -> bool:
+        """The DB's distinct "Mega Pokémon ex" rule class (worth 3 prizes)."""
+        return self.rule == "Mega Pokémon ex"
+
+    @property
     def prize_worth(self) -> int:
+        # Corrected per the MEG rulebook (p.42): Mega Pokémon ex give up 3
+        # Prize cards, Pokémon ex give up 2, everything else 1.
+        if self.is_mega_ex:
+            return 3
         return 2 if self.is_ex else 1
 
     @property
