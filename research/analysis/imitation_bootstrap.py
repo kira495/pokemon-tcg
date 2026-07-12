@@ -49,24 +49,19 @@ def decision_agreements(
 ) -> list[dict[str, Any]]:
     """Per-decision tie-aware top-set agreement records for bootstrap input.
 
-    Mirrors research.training.eval_offline scoring: model argmax over the
-    joint features must lie in the behavior's top tie group. Forced decisions
-    (single option) are excluded.
+    The model argmax (any artifact type via research.training.scoring) must
+    lie in the behavior's top tie group. Forced decisions (single option)
+    are excluded.
     """
-    from research.training.eval_offline import weight_vector
+    from research.training.scoring import row_scorer
 
-    names = list(artifact.params["feature_order"])
-    cached: dict[str, np.ndarray] = {}
+    score_row = row_scorer(artifact)
     records = []
     for row in rows:
         options = row["options"]
         if len(options) <= 1:
             continue
-        context = row["context_key"]
-        if context not in cached:
-            cached[context] = weight_vector(artifact, context, names)
-        scores = np.asarray(row["features"]["joint"], dtype=np.float32) @ cached[context]
-        model_position = int(np.argmax(scores))
+        model_position = int(np.argmax(score_row(row)))
 
         behavior_scores = row["behavior"].get("scores")
         index_to_position = {option["index"]: pos for pos, option in enumerate(options)}
@@ -86,7 +81,7 @@ def decision_agreements(
             {
                 "game_id": row["game_id"],
                 "stratum": stratum_of(row),
-                "context": context,
+                "context": row["context_key"],
                 "agree": int(model_position in top_set),
             }
         )

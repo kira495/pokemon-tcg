@@ -1,0 +1,59 @@
+{
+  "_comment": "MLP stage preregistration (ADR-0006 ladder; opened by the recorded linear_representation_exhausted event, evidence 38b80685...). Frozen BEFORE any MLP training. The stage closes when the success margin is beaten on the pre-stated eval, or with a recorded negative \u2014 no margin shopping.",
+  "architecture": {
+    "activation": "relu",
+    "artifact": "JSON only (ADR-0007, never pickle); pure-Python forward pass in src/pokemon_tcg_ai/policies (Kaggle bundle constraint); numpy offline only",
+    "hidden_layers": [
+      32
+    ],
+    "init": "seeded numpy default_rng; He-scaled normal",
+    "input": "state \u2295 action \u2295 phi \u2295 context_one_hot (CONTEXT_KEYS order)",
+    "output": "scalar score per option; output bias omitted (cancels in pairwise ranking)"
+  },
+  "capacity_proof": {
+    "_note": "ADR-0006 level 1 gate \u2014 runs FIRST; the MLP must be able to express v1 before teacher work counts",
+    "behaviors": [
+      "v1",
+      "v1-stable-ties"
+    ],
+    "floor": 0.95,
+    "metric": "val tie-aware top-set agreement, overall"
+  },
+  "content_hash": "2d8ab8df9cdaf289c6f8b91bcd0b5088435000089f67949cc5bca6404fee6469",
+  "frozen_at": "2026-07-12",
+  "holdout_discipline": "no sealed holdout is generated or read during this stage; the exposure preflight and holdout ledger rules (ADR-0013 \u00a77-8) apply unchanged to any candidate that emerges",
+  "id": "mlp_stage_v1",
+  "opened_by_event": {
+    "evidence_sha256": "38b80685e7140b0e4759df9cd7fe86eab60d8a7f2c64185c8c62d8004b6f28bd",
+    "kind": "linear_representation_exhausted",
+    "model": "teacher_lucario_r5_round2"
+  },
+  "schema": 1,
+  "success_margin": {
+    "_note": "pre-stated; measured with the frozen G3 dev method (game-cluster bootstrap point estimates) on the val split, behaviors mega_lucario_ex",
+    "baseline_artifact": "models/teacher_lucario_r5_round1.policy.json",
+    "baseline_artifact_sha256": "f28648c58c09f282542b77fb1ff972f0ee62c19dea5eea2e372e1706c1f0731a",
+    "baseline_main_point": 0.6371,
+    "baseline_promote_point": 0.7881,
+    "on_failure": "record the negative as a model event and close the stage; deployment wiring never lands for a failed stage",
+    "require": [
+      "main point >= baseline_main_point + 0.05",
+      "promote point >= baseline_promote_point - 0.01"
+    ]
+  },
+  "training": {
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "dataset_feature_set_id": "df37cac0dcad",
+    "early_stop": {
+      "eval_interval_steps": 500,
+      "fold": "same seeded 15% train-game fold as the linear trainer (seed 29)",
+      "rule": "keep the checkpoint with best OVERALL non-forced fold top-set agreement; earliest on ties",
+      "scheme": "global_train_fold_agreement.v1"
+    },
+    "max_steps": 30000,
+    "objective": "weighted pairwise logistic on within-decision score differences",
+    "optimizer": "adam, lr 1e-3, minibatch 1024 pairs, seeded shuffling",
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "train_seed": 41
+  }
+}

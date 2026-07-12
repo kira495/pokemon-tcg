@@ -1,0 +1,351 @@
+"""Pairwise MLP trainer (mlp_stage_v1, frozen 2d8ab8df...).
+
+Trains a single shared ReLU network over state ⊕ action ⊕ φ ⊕ context
+one-hot with the weighted pairwise logistic objective, minibatch Adam, and
+the frozen early-stop rule (global best OVERALL fold top-set agreement on
+the seeded 15% train-game fold, evaluated every 500 steps).
+
+The output-layer bias is omitted — it cancels in pairwise score differences.
+numpy is research-side only; the deployed forward pass is the pure-Python
+``pokemon_tcg_ai.policies.mlp.MLPPolicy`` (a fixtures test pins parity).
+
+Usage:
+    python -m research.training.train_mlp --dataset outputs/datasets/decisions_v2_r5_round2 \
+        --behavior v1 v1-stable-ties --name mlp_distill_v1 --out models/mlp_distill_v1.policy.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+for path in (str(ROOT), str(ROOT / "src")):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from pokemon_tcg_ai.feature_schema import load_manifest
+from pokemon_tcg_ai.policies import PolicyArtifact, save_policy_artifact
+from pokemon_tcg_ai.policies.encoding import CONTEXT_KEYS
+
+from research.training.pairs import PAIRING_SCHEME, PairingConfig, pairs_for_decision
+from research.training.train_linear import early_stop_fold_games, read_rows
+
+
+TRAIN_SCHEME = "mlp_pairwise.v1"
+HIDDEN = 32
+LR = 1e-3
+BATCH = 1024
+MAX_STEPS = 30000
+EVAL_INTERVAL = 500
+TRAIN_SEED = 41
+
+
+def option_input(row: dict, position: int, context_index: dict[str, int]) -> np.ndarray:
+    onehot = np.zeros(len(context_index), dtype=np.float32)
+    slot = context_index.get(row["context_key"])
+    if slot is not None:
+        onehot[slot] = 1.0
+    return np.concatenate(
+        [
+            np.asarray(row["features"]["state"], dtype=np.float32),
+            np.asarray(row["features"]["actions"][position], dtype=np.float32),
+            np.asarray(row["features"]["joint"][position], dtype=np.float32),
+            onehot,
+        ]
+    )
+
+
+def collect_pairs(
+    rows,
+    behaviors: set[str],
+    pairing: PairingConfig,
+    context_index: dict[str, int],
+    allowed_game_ids: set[str] | None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    positives, negatives, weights = [], [], []
+    counts: dict[str, int] = defaultdict(int)
+    for row in rows:
+        if row["behavior"]["policy"] not in behaviors:
+            continue
+        if allowed_game_ids is not None and row["game_id"] not in allowed_game_ids:
+            continue
+        pairs = pairs_for_decision(row, pairing)
+        if not pairs:
+            counts["rows_without_pairs"] += 1
+            continue
+        counts["rows_used"] += 1
+        for pair in pairs:
+            positives.append(option_input(row, pair.positive_position, context_index))
+            negatives.append(option_input(row, pair.negative_position, context_index))
+            weights.append(pair.weight)
+            counts["pairs"] += 1
+    if not positives:
+        raise SystemExit("no training pairs — check --behavior filter and dataset")
+    return (
+        np.stack(positives),
+        np.stack(negatives),
+        np.asarray(weights, dtype=np.float32),
+        dict(counts),
+    )
+
+
+def collect_fold_eval(rows, behaviors: set[str], fold_game_ids: set[str], context_index) -> list[dict]:
+    """Per-decision eval units: option-input matrix + behavior top-set."""
+    units = []
+    for row in rows:
+        if row["behavior"]["policy"] not in behaviors:
+            continue
+        if row["game_id"] not in fold_game_ids:
+            continue
+        options = row["options"]
+        if len(options) <= 1:
+            continue
+        behavior_scores = row["behavior"].get("scores")
+        index_to_position = {option["index"]: pos for pos, option in enumerate(options)}
+        chosen = {
+            index_to_position[i]
+            for i in row["behavior"]["chosen_indices"]
+            if i in index_to_position
+        }
+        if behavior_scores:
+            top = max(behavior_scores)
+            top_set = {pos for pos, s in enumerate(behavior_scores) if s == top}
+        else:
+            top_set = chosen
+        if not top_set:
+            continue
+        units.append(
+            {
+                "x": np.stack(
+                    [option_input(row, pos, context_index) for pos in range(len(options))]
+                ),
+                "top_set": top_set,
+            }
+        )
+    return units
+
+
+def forward_scores(params: dict[str, np.ndarray], x: np.ndarray) -> np.ndarray:
+    h = np.maximum(x @ params["w1"].T + params["b1"], 0.0)
+    return h @ params["w2"][0]
+
+
+def fold_agreement(params: dict[str, np.ndarray], units: list[dict]) -> float:
+    agree = sum(
+        1 for unit in units if int(np.argmax(forward_scores(params, unit["x"]))) in unit["top_set"]
+    )
+    return agree / len(units)
+
+
+def train(
+    positives: np.ndarray,
+    negatives: np.ndarray,
+    weights: np.ndarray,
+    fold_units: list[dict],
+    *,
+    hidden: int = HIDDEN,
+    lr: float = LR,
+    batch: int = BATCH,
+    max_steps: int = MAX_STEPS,
+    eval_interval: int = EVAL_INTERVAL,
+    seed: int = TRAIN_SEED,
+) -> tuple[dict[str, np.ndarray], dict]:
+    rng = np.random.default_rng(seed)
+    dim = positives.shape[1]
+    weights_sum = float(weights.sum())
+    params = {
+        "w1": (rng.standard_normal((hidden, dim)) * np.sqrt(2.0 / dim)).astype(np.float32),
+        "b1": np.zeros(hidden, dtype=np.float32),
+        "w2": (rng.standard_normal((1, hidden)) * np.sqrt(2.0 / hidden)).astype(np.float32),
+    }
+    adam_m = {k: np.zeros_like(v) for k, v in params.items()}
+    adam_v = {k: np.zeros_like(v) for k, v in params.items()}
+    beta1, beta2, eps = 0.9, 0.999, 1e-8
+
+    best = {"agreement": -1.0, "step": 0, "params": {k: v.copy() for k, v in params.items()}}
+    n = positives.shape[0]
+    for step in range(1, max_steps + 1):
+        idx = rng.integers(0, n, size=min(batch, n))
+        xp, xn, w = positives[idx], negatives[idx], weights[idx]
+        w = w / max(w.sum(), 1e-9)
+
+        pre_p = xp @ params["w1"].T + params["b1"]
+        pre_n = xn @ params["w1"].T + params["b1"]
+        h_p, h_n = np.maximum(pre_p, 0.0), np.maximum(pre_n, 0.0)
+        margin = (h_p - h_n) @ params["w2"][0]
+        g = -w / (1.0 + np.exp(np.clip(margin, -30, 30)))  # dL/dmargin
+
+        grad_w2 = (g[:, None] * (h_p - h_n)).sum(axis=0)[None, :]
+        dh_p = g[:, None] * params["w2"][0][None, :] * (pre_p > 0)
+        dh_n = -g[:, None] * params["w2"][0][None, :] * (pre_n > 0)
+        grad_w1 = dh_p.T @ xp + dh_n.T @ xn
+        grad_b1 = (dh_p + dh_n).sum(axis=0)
+        grads = {"w1": grad_w1, "b1": grad_b1, "w2": grad_w2}
+
+        for key in params:
+            adam_m[key] = beta1 * adam_m[key] + (1 - beta1) * grads[key]
+            adam_v[key] = beta2 * adam_v[key] + (1 - beta2) * grads[key] ** 2
+            m_hat = adam_m[key] / (1 - beta1**step)
+            v_hat = adam_v[key] / (1 - beta2**step)
+            params[key] = params[key] - lr * m_hat / (np.sqrt(v_hat) + eps)
+
+        if fold_units and step % eval_interval == 0:
+            agreement = fold_agreement(params, fold_units)
+            if agreement > best["agreement"]:
+                best = {
+                    "agreement": agreement,
+                    "step": step,
+                    "params": {k: v.copy() for k, v in params.items()},
+                }
+
+    if fold_units:
+        stopping = {
+            "scheme": "global_train_fold_agreement.v1",
+            "chosen_step": best["step"],
+            "fold_agreement": round(best["agreement"], 6),
+            "fold_decisions": len(fold_units),
+        }
+        return best["params"], stopping
+    return params, {
+        "scheme": "global_train_fold_agreement.v1",
+        "chosen_step": max_steps,
+        "fold_agreement": None,
+        "fold_decisions": 0,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--split", default="train")
+    parser.add_argument("--behavior", nargs="+", required=True)
+    parser.add_argument("--hidden", type=int, default=HIDDEN)
+    parser.add_argument("--lr", type=float, default=LR)
+    parser.add_argument("--batch", type=int, default=BATCH)
+    parser.add_argument("--max-steps", type=int, default=MAX_STEPS)
+    parser.add_argument("--eval-interval", type=int, default=EVAL_INTERVAL)
+    parser.add_argument("--seed", type=int, default=TRAIN_SEED)
+    parser.add_argument("--early-stop-fraction", type=float, default=0.15)
+    parser.add_argument("--early-stop-seed", type=int, default=29)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--manifests-dir", type=Path, default=ROOT / "configs/features/manifests")
+    args = parser.parse_args()
+
+    dataset_manifest = json.loads(
+        (args.dataset / "dataset_manifest.json").read_text(encoding="utf-8")
+    )
+    manifest, set_id = load_manifest(args.manifests_dir, dataset_manifest["feature_set_id"])
+    state_order = [entry["name"] for entry in manifest["state"]]
+    action_order = [entry["name"] for entry in manifest["action"]]
+    joint_order = action_order + [entry["name"] for entry in manifest["interactions"]]
+    context_index = {key: i for i, key in enumerate(CONTEXT_KEYS)}
+
+    behaviors = set(args.behavior)
+    fold_game_ids = early_stop_fold_games(
+        args.dataset, args.split, behaviors, args.early_stop_fraction, args.early_stop_seed
+    )
+    # Exclude fold games from training (they are the stopping signal).
+    train_rows = (
+        row
+        for row in read_rows(args.dataset, args.split)
+        if row["game_id"] not in fold_game_ids
+    )
+    positives, negatives, weights, counts = collect_pairs(
+        train_rows, behaviors, PairingConfig(), context_index, allowed_game_ids=None
+    )
+    fold_units = collect_fold_eval(
+        read_rows(args.dataset, args.split), behaviors, fold_game_ids, context_index
+    )
+
+    params, stopping = train(
+        positives,
+        negatives,
+        weights,
+        fold_units,
+        hidden=args.hidden,
+        lr=args.lr,
+        batch=args.batch,
+        max_steps=args.max_steps,
+        eval_interval=args.eval_interval,
+        seed=args.seed,
+    )
+
+    training_meta = {
+        "scheme": TRAIN_SCHEME,
+        "stage_config": "research/configs/promotion/mlp_stage_v1.json",
+        "dataset": str(args.dataset),
+        "dataset_feature_set_id": set_id,
+        "split": args.split,
+        "behaviors": sorted(behaviors),
+        "pairing_scheme": PAIRING_SCHEME,
+        "hidden": args.hidden,
+        "lr": args.lr,
+        "batch": args.batch,
+        "max_steps": args.max_steps,
+        "seed": args.seed,
+        "early_stop": {
+            **stopping,
+            "fraction": args.early_stop_fraction,
+            "fold_seed": args.early_stop_seed,
+            "eval_interval_steps": args.eval_interval,
+            "fold_games": len(fold_game_ids),
+        },
+        "counts": counts,
+    }
+    artifact = PolicyArtifact(
+        policy_type="mlp",
+        name=args.name,
+        version="1.0.0",
+        feature_set_id=set_id,
+        params={
+            "layers": [
+                {
+                    "weights": [[round(float(v), 8) for v in row] for row in params["w1"]],
+                    "bias": [round(float(v), 8) for v in params["b1"]],
+                },
+                {
+                    "weights": [[round(float(v), 8) for v in params["w2"][0]]],
+                    "bias": [0.0],
+                },
+            ],
+            "state_order": state_order,
+            "action_order": action_order,
+            "joint_order": joint_order,
+            "context_keys": list(CONTEXT_KEYS),
+        },
+        training=training_meta,
+    )
+    save_policy_artifact(args.out, artifact)
+    print(f"model: {args.out}")
+    print(f"counts: {counts}")
+    print(f"early_stop: {stopping}")
+
+    if args.out.parent.name == "models":
+        from research.records.model_records import ModelRecords
+        from research.records.provenance import file_sha256
+
+        records = ModelRecords(args.out.parent)
+        evidence = {
+            "training_meta": training_meta,
+            "artifact_sha256": file_sha256(args.out),
+            "argv": sys.argv[1:],
+        }
+        digest = records.store_evidence(evidence, kind="training_record")
+        name = args.out.stem.replace(".policy", "")
+        records.append_event(name, kind="created", status="experimental", evidence_sha256s=(digest,))
+        records.regenerate_summary(name)
+        print(f"experiment record: {args.out.parent / (name + '.experiment.json')}")
+
+
+if __name__ == "__main__":
+    main()
+
+
+__all__ = ["collect_pairs", "fold_agreement", "forward_scores", "option_input", "train"]

@@ -121,8 +121,15 @@ def _load_linear(artifact: PolicyArtifact) -> ScoringPolicy:
     return load_linear_policy(artifact)
 
 
+def _load_mlp(artifact: PolicyArtifact) -> ScoringPolicy:
+    from .mlp import load_mlp_policy
+
+    return load_mlp_policy(artifact)
+
+
 register_policy_loader("lexicographic_v1", _load_lexicographic)
 register_policy_loader("linear", _load_linear)
+register_policy_loader("mlp", _load_mlp)
 
 
 __all__ = [

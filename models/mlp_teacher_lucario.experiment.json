@@ -1,0 +1,96 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "mlp_teacher_lucario.policy.json",
+    "sha256": "1a6731d1e9269bf21af2e6edc18595ab165111e73c0859f4822f5afcf53278a5"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T21:44:34",
+      "evidence_sha256s": [
+        "55371c317211ddd553642ec54dfa7532f78a7e761abb725e1a5f7722034e4ee3"
+      ],
+      "git_sha": "4b2f149ce699e169d582048ade496d982597e4c5",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    },
+    {
+      "at": "2026-07-12T21:44:47",
+      "evidence_sha256s": [
+        "fb791cc14e9ed2da41a5f664ffd4f965e93be21fb7c55684b7ee9f776053d136"
+      ],
+      "git_sha": "4b2f149ce699e169d582048ade496d982597e4c5",
+      "kind": "g2_g3_dev_report",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T21:45:49",
+      "evidence_sha256s": [
+        "e5bb03ca6e48a3721b3561b1ecb1392957816c9b00a35fbfe1bb9151437675cb"
+      ],
+      "git_sha": "4b2f149ce699e169d582048ade496d982597e4c5",
+      "kind": "mlp_stage_success",
+      "note": "pre-stated margins beaten (main 0.7478 vs req 0.6871; promote 0.8288 vs req 0.7781); capacity proof 0.9909; exposure preflight PASSES",
+      "status": null
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T21:44:34",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "55371c317211ddd553642ec54dfa7532f78a7e761abb725e1a5f7722034e4ee3"
+    },
+    {
+      "at": "2026-07-12T21:44:47",
+      "attached_by": "g2_g3_dev_report",
+      "kind": "g2_g3_dev_report",
+      "sha256": "fb791cc14e9ed2da41a5f664ffd4f965e93be21fb7c55684b7ee9f776053d136"
+    },
+    {
+      "at": "2026-07-12T21:45:49",
+      "attached_by": "mlp_stage_success",
+      "kind": "stage_verdict",
+      "sha256": "e5bb03ca6e48a3721b3561b1ecb1392957816c9b00a35fbfe1bb9151437675cb"
+    }
+  ],
+  "model": "mlp_teacher_lucario",
+  "status": "experimental",
+  "training": {
+    "batch": 1024,
+    "behaviors": [
+      "mega_lucario_ex"
+    ],
+    "counts": {
+      "pairs": 96705,
+      "rows_used": 19313,
+      "rows_without_pairs": 3003
+    },
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "dataset_feature_set_id": "df37cac0dcad",
+    "early_stop": {
+      "chosen_step": 29000,
+      "eval_interval_steps": 500,
+      "fold_agreement": 0.799549,
+      "fold_decisions": 3547,
+      "fold_games": 68,
+      "fold_seed": 29,
+      "fraction": 0.15,
+      "scheme": "global_train_fold_agreement.v1"
+    },
+    "hidden": 32,
+    "lr": 0.001,
+    "max_steps": 30000,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "scheme": "mlp_pairwise.v1",
+    "seed": 41,
+    "split": "train",
+    "stage_config": "research/configs/promotion/mlp_stage_v1.json"
+  }
+}

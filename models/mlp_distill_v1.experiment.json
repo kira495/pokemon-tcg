@@ -1,0 +1,65 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "mlp_distill_v1.policy.json",
+    "sha256": "0e87b7f163469ac65782bb5ebf6691bc9ec5bf6884ab480aaf68dbbe9c886120"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T21:43:19",
+      "evidence_sha256s": [
+        "4e173c347819d66e45afa9eea7d4c4f0c5e2505025a4cd2957952c39e4958079"
+      ],
+      "git_sha": "4b2f149ce699e169d582048ade496d982597e4c5",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T21:43:19",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "4e173c347819d66e45afa9eea7d4c4f0c5e2505025a4cd2957952c39e4958079"
+    }
+  ],
+  "model": "mlp_distill_v1",
+  "status": "experimental",
+  "training": {
+    "batch": 1024,
+    "behaviors": [
+      "v1",
+      "v1-stable-ties"
+    ],
+    "counts": {
+      "pairs": 40616,
+      "rows_used": 9277,
+      "rows_without_pairs": 6927
+    },
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "dataset_feature_set_id": "df37cac0dcad",
+    "early_stop": {
+      "chosen_step": 27000,
+      "eval_interval_steps": 500,
+      "fold_agreement": 0.995593,
+      "fold_decisions": 5219,
+      "fold_games": 83,
+      "fold_seed": 29,
+      "fraction": 0.15,
+      "scheme": "global_train_fold_agreement.v1"
+    },
+    "hidden": 32,
+    "lr": 0.001,
+    "max_steps": 30000,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "scheme": "mlp_pairwise.v1",
+    "seed": 41,
+    "split": "train",
+    "stage_config": "research/configs/promotion/mlp_stage_v1.json"
+  }
+}

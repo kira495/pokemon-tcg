@@ -39,6 +39,7 @@ from .encoding import (
 from .hybrid import HybridAgentPolicy
 from .lexicographic import LexicographicScoringPolicy
 from .linear import LinearPolicy, load_linear_policy
+from .mlp import MLPPolicy, load_mlp_policy
 from .selection import (
     ActionSelector,
     TIE_BREAK_CABT_INDEX,
@@ -61,7 +62,9 @@ __all__ = [
     "HybridAgentPolicy",
     "LexicographicScoringPolicy",
     "LinearPolicy",
+    "MLPPolicy",
     "PolicyArtifact",
+    "load_mlp_policy",
     "decision_encoder_from_manifest",
     "load_deploy_manifest",
     "load_linear_policy",
