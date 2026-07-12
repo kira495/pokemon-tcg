@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import logging
+import os
 import random
 import sys
 import time
@@ -570,7 +571,7 @@ def run_one_battle(
         statuses = list(replay.get("statuses") or [])
         result = classify_result(rewards, statuses, replay)
         if getattr(args, "trace_v2", False):
-            _append_game_record(battle_dir, inputs, rewards, result, replay)
+            _append_game_record(battle_dir, inputs, rewards, result, replay, args)
         meta.update(
             {
                 "duration_seconds": round(time.perf_counter() - start, 3),
@@ -606,22 +607,42 @@ def run_one_battle(
     return meta
 
 
+_CARD_DB_SHA: str | None = None
+
+
+def _card_db_sha(args: argparse.Namespace) -> str:
+    global _CARD_DB_SHA
+    if _CARD_DB_SHA is None:
+        _CARD_DB_SHA = file_sha256(args.cards)
+    return _CARD_DB_SHA
+
+
 def _append_game_record(
     battle_dir: Path,
     inputs: BattleInputs,
     rewards: list[Any],
     result: ClassifiedResult,
     replay: Mapping[str, Any],
+    args: argparse.Namespace,
 ) -> None:
     run_dir = battle_dir.parent
     game_id = f"{run_dir.name}:{battle_dir.name}"
     replay_path = battle_dir / "replay.json"
+    decks_dir = battle_dir / "decks"
     record = GameRecordV2(
         game_id=game_id,
         run_id=run_dir.name,
         seats={
-            "0": {"policy": inputs.p0_agent.name, "deck_source": inputs.p0_deck_source},
-            "1": {"policy": inputs.p1_agent.name, "deck_source": inputs.p1_deck_source},
+            "0": {
+                "policy": inputs.p0_agent.name,
+                "deck_source": inputs.p0_deck_source,
+                "deck_sha256": file_sha256(decks_dir / "p0.csv") if (decks_dir / "p0.csv").exists() else None,
+            },
+            "1": {
+                "policy": inputs.p1_agent.name,
+                "deck_source": inputs.p1_deck_source,
+                "deck_sha256": file_sha256(decks_dir / "p1.csv") if (decks_dir / "p1.csv").exists() else None,
+            },
         },
         rewards=tuple(rewards),
         winner=result.winner,
@@ -633,6 +654,11 @@ def _append_game_record(
             "module_version": replay.get("module_version"),
             "name": replay.get("name"),
             "version": replay.get("version"),
+            "card_db_sha256": _card_db_sha(args),
+            # Immutable image identity, supplied by the invoking wrapper via
+            # env (run_battles runs INSIDE the container and cannot inspect
+            # its own image). Mutable tags are not identity.
+            "docker_image_id": os.environ.get("POKEMON_CABT_IMAGE_ID"),
         },
     )
     append_game(run_dir / "games.jsonl", record)

@@ -1,0 +1,1 @@
+{"at": "2026-07-12T08:52:29", "evidence_sha256s": ["ee5c7d5f1f7d2a264079abf324a7ac1a69ce501ef200118b3705b1910ce7dca1", "ef2ad79cab216cf9aac8fe3279123787cd97129a6022e55e2f2d14f0b96e5b1b"], "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7", "kind": "backfill", "note": "pipeline diagnostic: first v1 distillation (93.95% val top-set agreement)", "status": "archived"}

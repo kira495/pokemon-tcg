@@ -1,0 +1,1 @@
+{"at": "2026-07-12T08:52:29", "evidence_sha256s": ["3550445d0c007084596e1c08b0694bdffa7eba127952954c7f29db3c694ea59b"], "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7", "kind": "backfill", "note": "learning-curve checkpoint (25-game budget). CAVEAT: budget admits whole runs in file order, not random game samples \u2014 composition-biased", "status": "archived"}

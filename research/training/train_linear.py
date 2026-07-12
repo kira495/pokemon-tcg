@@ -241,6 +241,31 @@ def main() -> None:
     if ablated:
         print(f"ablated {len(ablated)} HEURISTIC features")
 
+    # Experiment record: artifacts born under models/ get a creation event
+    # (training config + dataset provenance as evidence) and start life as
+    # 'experimental'. The artifact itself is immutable from this point on.
+    if args.out.parent.name == "models" or args.out.parent.parent.name == "models":
+        from research.records.model_records import ModelRecords
+        from research.records.provenance import file_sha256
+
+        models_dir = args.out.parent if args.out.parent.name == "models" else args.out.parent.parent
+        records = ModelRecords(models_dir)
+        evidence = {
+            "training_meta": training_meta,
+            "artifact_sha256": file_sha256(args.out),
+            "dataset_manifest_sha256": file_sha256(args.dataset / "dataset_manifest.json")
+            if (args.dataset / "dataset_manifest.json").exists()
+            else None,
+            "argv": sys.argv[1:],
+        }
+        digest = records.store_evidence(evidence, kind="training_record")
+        name = args.out.stem.replace(".policy", "")
+        records.append_event(
+            name, kind="created", status="experimental", evidence_sha256s=(digest,)
+        )
+        records.regenerate_summary(name)
+        print(f"experiment record: {models_dir / (name + '.experiment.json')}")
+
 
 if __name__ == "__main__":
     main()

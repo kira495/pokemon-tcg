@@ -1,0 +1,1 @@
+{"at": "2026-07-12T08:52:29", "evidence_sha256s": ["1781ddcd05098ea750241596dfb0efe2be9b60512fa3f0bd8ef544bf8afddfe9"], "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7", "kind": "backfill", "note": "ablation study: HEURISTIC features removed (agreement 71.4% -> 59.5%)", "status": "archived"}

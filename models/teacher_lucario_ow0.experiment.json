@@ -1,0 +1,62 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "teacher_lucario_ow0.policy.json",
+    "sha256": "cebaa4ad8d4c3232d874ac57dd00d7f3b90805b0e12f40de87675e3c6abd10e2"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T08:52:29",
+      "evidence_sha256s": [
+        "47606ded06608f4d0c980334fa8a33a3c91e5f848c3573a12809e27ed2349e03"
+      ],
+      "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7",
+      "kind": "backfill",
+      "note": "ablation study: outcome-weighted labels, loser weight 0 (heuristic reweighting \u2014 biased at any scale; labeled ablation per D.2)",
+      "status": "archived"
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T08:52:29",
+      "attached_by": "backfill",
+      "kind": "backfill_provenance",
+      "sha256": "47606ded06608f4d0c980334fa8a33a3c91e5f848c3573a12809e27ed2349e03"
+    }
+  ],
+  "model": "teacher_lucario_ow0",
+  "status": "archived",
+  "training": {
+    "ablated_heuristic_features": [],
+    "behaviors": [
+      "mega_lucario_ex"
+    ],
+    "contexts_trained": [
+      "choose_prize",
+      "main",
+      "other",
+      "promote",
+      "setup_active"
+    ],
+    "counts": {
+      "pairs": 57769,
+      "rows_skipped_outcome": 7509,
+      "rows_used": 11212,
+      "rows_without_pairs": 1757
+    },
+    "dataset": "outputs/datasets/decisions_v2_curve1",
+    "dataset_feature_set_id": "31fad3a81399",
+    "epochs": 1200,
+    "l2": 1e-06,
+    "label_scheme": "outcome_weighted",
+    "max_games": null,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "split": "train",
+    "w_loss": 0.0,
+    "w_win": 1.0
+  }
+}

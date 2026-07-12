@@ -13,9 +13,20 @@ aggregate CI spans zero — typically an n problem, not a quality signal).
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from research.analysis.stats import Stratum, noninferiority_ok, stratified_delta
+
+
+# Bump whenever gate logic, strata definitions, or margins change; a
+# promotion verdict requires a calibration report stamped with the SAME
+# version (recalibration discipline, Amendment A10).
+GATE_LOGIC_VERSION = "iut.v1"
+
+PHASE_INTERIM = "interim"
+PHASE_CONFIRMATION = "confirmation"
+
+CLEAN_RESULTS = ("clean_win", "clean_loss", "draw")
 
 
 def iut_promotion_gate(
@@ -66,4 +77,142 @@ def iut_promotion_gate(
     }
 
 
-__all__ = ["iut_promotion_gate"]
+def _stratum_key(game: Mapping) -> str | None:
+    opponent = game.get("opponent_id") or game.get("opponent") or game.get("opponent_agent")
+    seat = game.get("candidate_player_index")
+    if opponent is None or seat is None:
+        return None
+    return f"{opponent}/seat{seat}"
+
+
+def strata_from_game_records(
+    candidate_games: Sequence[Mapping],
+    baseline_games: Sequence[Mapping],
+) -> list[Stratum]:
+    """Opponent x seat strata from research-run game records.
+
+    Only clean (reward-decided) games count; a stratum exists when both arms
+    have at least one clean game in it.
+    """
+
+    def counts(games: Sequence[Mapping]) -> dict[str, tuple[int, int]]:
+        table: dict[str, list[int]] = {}
+        for game in games:
+            key = _stratum_key(game)
+            result = game.get("candidate_result")
+            if key is None or result not in CLEAN_RESULTS:
+                continue
+            wins, clean = table.setdefault(key, [0, 0])
+            table[key][1] = clean + 1
+            if result == "clean_win":
+                table[key][0] = wins + 1
+        return {key: (wins, clean) for key, (wins, clean) in table.items()}
+
+    candidate = counts(candidate_games)
+    baseline = counts(baseline_games)
+    strata = []
+    for key in sorted(set(candidate) & set(baseline)):
+        cw, cg = candidate[key]
+        bw, bg = baseline[key]
+        strata.append(Stratum(key, 1.0, cw, cg, bw, bg))
+    return strata
+
+
+def _calibration_ok(calibration: Mapping | None, target: float = 0.05) -> tuple[bool, str]:
+    if calibration is None:
+        return False, "no_calibration_report"
+    if calibration.get("gate_logic_version") != GATE_LOGIC_VERSION:
+        return False, (
+            f"calibration is for gate logic {calibration.get('gate_logic_version')!r}, "
+            f"current is {GATE_LOGIC_VERSION!r} — recalibrate"
+        )
+    rate = calibration.get("false_promotion_rate")
+    if rate is None or rate > target:
+        return False, f"observed false-promotion rate {rate!r} exceeds target {target}"
+    return True, "ok"
+
+
+def unified_gate(
+    metrics: Mapping,
+    candidate_games: Sequence[Mapping],
+    baseline_games: Sequence[Mapping] | None,
+    phase: str = PHASE_INTERIM,
+    calibration: Mapping | None = None,
+    noninferiority_margin: float = 0.05,
+    compat: Mapping | None = None,
+) -> dict:
+    """The single authoritative promotion path (remediation C1).
+
+    Safety gates first; then the intersection-union test over opponent x seat
+    strata. Verdicts by phase:
+
+    * interim      -> continue_positive_signal | inconclusive | futility_stop
+                      | rejected (safety only). Interim looks can NEVER promote.
+    * confirmation -> promoted | rejected | inconclusive. ``promoted``
+                      additionally requires a current calibration report for
+                      this gate-logic version.
+    """
+    if phase not in (PHASE_INTERIM, PHASE_CONFIRMATION):
+        raise ValueError(f"unknown phase {phase!r}")
+
+    def result(decision: str, reason: str, extra: Mapping | None = None) -> dict:
+        payload = {
+            "gate_logic_version": GATE_LOGIC_VERSION,
+            "phase": phase,
+            "decision": decision,
+            "reason": reason,
+            "noninferiority_margin": noninferiority_margin,
+            "calibration": dict(calibration) if calibration else None,
+            "compat": dict(compat) if compat else None,
+        }
+        if extra:
+            payload.update(extra)
+        return payload
+
+    # Safety gates (never phase-dependent).
+    if metrics.get("runner_error_rate"):
+        return result("rejected", "runner_error_rate_nonzero")
+    if metrics.get("our_error_rate"):
+        return result("rejected", "our_error_rate_nonzero")
+    if metrics.get("unknown_result_rate") and metrics["unknown_result_rate"] > 0.2:
+        return result("rejected", "unknown_result_rate_too_high")
+
+    if baseline_games is None:
+        return result("inconclusive", "no_baseline_comparison")
+
+    strata = strata_from_game_records(candidate_games, baseline_games)
+    if not strata:
+        return result("inconclusive", "no_overlapping_clean_strata")
+
+    iut = iut_promotion_gate(strata, noninferiority_margin=noninferiority_margin)
+    extra = {"iut": iut, "strata_count": len(strata)}
+
+    if phase == PHASE_INTERIM:
+        aggregate = iut["aggregate"]
+        if aggregate["ci95"][1] < 0:
+            return result("futility_stop", "aggregate_ci_negative", extra)
+        if aggregate["ci95"][0] > 0:
+            # Positive signal — still NOT a promotion (interim looks are
+            # futility-only; promotion needs a fresh confirmation run).
+            return result("continue_positive_signal", "aggregate_ci_positive_interim", extra)
+        return result("inconclusive", "aggregate_ci_spans_zero", extra)
+
+    # Confirmation phase.
+    if iut["decision"] == "promoted":
+        ok, why = _calibration_ok(calibration)
+        if not ok:
+            return result("inconclusive", f"calibration_not_current: {why}", extra)
+        return result("promoted", iut["reason"], extra)
+    if iut["decision"] == "rejected":
+        return result("rejected", iut["reason"], extra)
+    return result("inconclusive", iut["reason"], extra)
+
+
+__all__ = [
+    "GATE_LOGIC_VERSION",
+    "PHASE_CONFIRMATION",
+    "PHASE_INTERIM",
+    "iut_promotion_gate",
+    "strata_from_game_records",
+    "unified_gate",
+]

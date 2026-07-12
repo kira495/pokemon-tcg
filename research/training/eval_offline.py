@@ -119,11 +119,29 @@ def main() -> None:
 
     artifact = load_policy_artifact(args.model)
     report = evaluate(artifact, args.dataset, args.split, set(args.behavior))
+    report["_model"] = str(args.model)
+    report["_dataset"] = str(args.dataset)
+    report["_split"] = args.split
+    report["_behaviors"] = sorted(args.behavior)
     text = json.dumps(report, indent=2, sort_keys=True)
     print(text)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(text + "\n", encoding="utf-8")
+
+    # Attach the report to the model's experiment record when the artifact
+    # lives under models/ (evidence blob + append-only event + regenerated
+    # summary) so eval results are never orphaned from their model again.
+    if args.model.parent.name == "models" or args.model.parent.parent.name == "models":
+        from research.records.model_records import ModelRecords
+
+        models_dir = args.model.parent if args.model.parent.name == "models" else args.model.parent.parent
+        records = ModelRecords(models_dir)
+        digest = records.store_evidence(report, kind="offline_eval")
+        name = args.model.stem.replace(".policy", "")
+        records.append_event(name, kind="offline_eval", evidence_sha256s=(digest,))
+        records.regenerate_summary(name)
+        print(f"attached offline eval to experiment record ({digest[:12]})")
 
 
 if __name__ == "__main__":

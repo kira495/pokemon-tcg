@@ -1,0 +1,1 @@
+{"at": "2026-07-12T08:52:29", "evidence_sha256s": ["346e845fb2144db18cb3d4a4d3dd794ec57fc2c06802fd912ed6c736a24f62d2"], "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7", "kind": "backfill", "note": "ablation study: outcome-weighted labels, loser weight 0.3", "status": "archived"}

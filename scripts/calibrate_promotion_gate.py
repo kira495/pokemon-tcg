@@ -26,7 +26,7 @@ for path in (str(ROOT), str(ROOT / "src")):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-from research.analysis.promotion import iut_promotion_gate
+from research.analysis.promotion import GATE_LOGIC_VERSION, iut_promotion_gate
 from research.analysis.stats import Stratum
 from research.stores.game_store import read_games
 
@@ -91,6 +91,11 @@ def simulate(
         if decision == "promoted":
             promoted += 1
     return {
+        # Observed rate over N simulations — NOT a claim of zero true error
+        # (Amendment A10). Recalibrate whenever gate logic, strata, margins,
+        # or the sample-size regime changes; the gate refuses to promote with
+        # a stale gate_logic_version.
+        "gate_logic_version": GATE_LOGIC_VERSION,
         "simulations": simulations,
         "strata_pools": {name: len(pool) for name, pool in usable.items()},
         "decisions": dict(decisions),

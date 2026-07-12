@@ -1,0 +1,70 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "distill_v1.policy.json",
+    "sha256": "46f840cc7196508bea2d106f08c0a05e9bf0fc264d67db7b75b29c995c927309"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T08:52:29",
+      "evidence_sha256s": [
+        "ee5c7d5f1f7d2a264079abf324a7ac1a69ce501ef200118b3705b1910ce7dca1",
+        "ef2ad79cab216cf9aac8fe3279123787cd97129a6022e55e2f2d14f0b96e5b1b"
+      ],
+      "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7",
+      "kind": "backfill",
+      "note": "pipeline diagnostic: first v1 distillation (93.95% val top-set agreement)",
+      "status": "archived"
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T08:52:29",
+      "attached_by": "backfill",
+      "kind": "backfill_provenance",
+      "sha256": "ee5c7d5f1f7d2a264079abf324a7ac1a69ce501ef200118b3705b1910ce7dca1"
+    },
+    {
+      "at": "2026-07-12T08:52:29",
+      "attached_by": "backfill",
+      "kind": "offline_eval",
+      "sha256": "ef2ad79cab216cf9aac8fe3279123787cd97129a6022e55e2f2d14f0b96e5b1b"
+    }
+  ],
+  "model": "distill_v1",
+  "status": "archived",
+  "training": {
+    "ablated_heuristic_features": [],
+    "behaviors": [
+      "v1",
+      "v1-stable-ties"
+    ],
+    "contexts_trained": [
+      "discard",
+      "energy_discard",
+      "main",
+      "promote",
+      "setup_active",
+      "setup_bench"
+    ],
+    "counts": {
+      "pairs": 28847,
+      "rows_used": 6258,
+      "rows_without_pairs": 3625
+    },
+    "dataset": "outputs/datasets/decisions_v2_curve1",
+    "dataset_feature_set_id": "31fad3a81399",
+    "epochs": 400,
+    "l2": 0.0001,
+    "label_scheme": "imitation",
+    "max_games": null,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "split": "train",
+    "w_loss": 0.3,
+    "w_win": 1.0
+  }
+}

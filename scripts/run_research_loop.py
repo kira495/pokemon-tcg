@@ -17,7 +17,16 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from research import SCHEMA_VERSION
-from research.analysis.regression_report import compare_metrics, evaluation_compat_hash
+from research.analysis.promotion import (
+    GATE_LOGIC_VERSION,
+    PHASE_CONFIRMATION,
+    PHASE_INTERIM,
+    unified_gate,
+)
+from research.records.provenance import (
+    collect_provenance,
+    evaluation_compat_hash_v2,
+)
 from research.runners.arena import run_schedule
 from research.runners.matchmaker import expand_schedule, load_experiment
 from research.stores.leaderboard_store import append_record, make_record
@@ -25,8 +34,12 @@ from research.stores.trace_store import write_json
 from scripts.analyze_losses import analyze_run
 
 
+LOCKED_TIER_OPPONENTS = frozenset({"iono"})
+LOCKED_TEST_LEDGER = ROOT / "research" / "records" / "locked_test_ledger.jsonl"
+
+
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the research AutoArena MVP.")
+    parser = argparse.ArgumentParser(description="Run the research AutoArena loop with the unified gate.")
     parser.add_argument("--experiment", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--max-games", type=int, default=None)
@@ -35,10 +48,70 @@ def parse_args() -> argparse.Namespace:
         "--baseline-run",
         type=Path,
         default=None,
-        help="Prior run dir to compare against (must have manifest.json + metrics.json "
-        "with a matching evaluation compat hash).",
+        help="Prior run dir to compare against (manifest.json + games.jsonl).",
+    )
+    parser.add_argument(
+        "--phase",
+        choices=(PHASE_INTERIM, PHASE_CONFIRMATION),
+        default=PHASE_INTERIM,
+        help="Interim looks can never promote; promotion requires a confirmation "
+        "run against a freshly rerun baseline with matching provenance.",
+    )
+    parser.add_argument(
+        "--calibration-report",
+        type=Path,
+        default=None,
+        help="Gate-calibration report (scripts/calibrate_promotion_gate.py); "
+        "required for a promoted verdict.",
     )
     return parser.parse_args()
+
+
+def _read_games(run_dir: Path) -> list[dict[str, Any]]:
+    path = run_dir / "games.jsonl"
+    if not path.exists():
+        return []
+    return [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def _schedule_provenance(experiment: dict[str, Any], specs) -> dict[str, Any]:
+    opponent_ids = sorted({spec.opponent_id for spec in specs if getattr(spec, "opponent_id", None)})
+    deck_paths = sorted(
+        {str(spec.p0_deck) for spec in specs if getattr(spec, "p0_deck", None)}
+        | {str(spec.p1_deck) for spec in specs if getattr(spec, "p1_deck", None)}
+    )
+    return collect_provenance(ROOT, opponent_ids, deck_paths)
+
+
+def _ledger_locked_consultation(manifest: dict[str, Any], gate: dict[str, Any]) -> None:
+    """Every locked-tier consultation is recorded in the committed ledger."""
+    opponents = {
+        str(entry.get("id"))
+        for entry in (manifest.get("experiment_config") or {}).get("opponents", [])
+    }
+    schedule_opponents = {
+        str(item.get("opponent_id"))
+        for item in manifest.get("schedule", [])
+        if item.get("opponent_id")
+    }
+    touched = (opponents | schedule_opponents) & LOCKED_TIER_OPPONENTS
+    if not touched:
+        return
+    LOCKED_TEST_LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "at": datetime.now().isoformat(timespec="seconds"),
+        "run_id": manifest["run_id"],
+        "locked_opponents": sorted(touched),
+        "phase": gate.get("phase"),
+        "decision": gate.get("decision"),
+        "git_sha": manifest.get("git_sha"),
+    }
+    with LOCKED_TEST_LEDGER.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry, sort_keys=True) + "\n")
 
 
 def main() -> None:
@@ -63,7 +136,9 @@ def main() -> None:
         "started_at": started_at,
         "max_games": args.max_games,
         "schedule": [spec.to_dict() for spec in specs],
+        "provenance": _schedule_provenance(experiment, specs),
     }
+    manifest["compat_hash_v2"] = evaluation_compat_hash_v2(manifest)
     write_json(run_dir / "manifest.json", manifest)
 
     run_schedule(specs, run_dir=run_dir, debug_policy=args.debug_policy)
@@ -74,20 +149,36 @@ def main() -> None:
         policy_id=candidate_id,
     )
     metrics = analysis["metrics"]
-    baseline = _load_baseline(args.baseline_run, manifest)
-    gate = _basic_gate(metrics, baseline)
+
+    baseline_games, compat = _load_baseline(args.baseline_run, manifest, args.phase)
+    calibration = (
+        json.loads(args.calibration_report.read_text(encoding="utf-8"))
+        if args.calibration_report
+        else None
+    )
+    gate = unified_gate(
+        metrics,
+        _read_games(run_dir),
+        baseline_games,
+        phase=args.phase,
+        calibration=calibration,
+        compat=compat,
+    )
     write_json(run_dir / "gate_result.json", gate)
+    _ledger_locked_consultation(manifest, gate)
     manifest["finished_at"] = datetime.now().isoformat(timespec="seconds")
     manifest["metrics_path"] = str(run_dir / "metrics.json")
     manifest["gate_result"] = gate
     write_json(run_dir / "manifest.json", manifest)
+    metrics_with_gate = dict(metrics)
+    metrics_with_gate["gate"] = gate
     append_record(
         ROOT / "outputs" / "research" / "leaderboard.jsonl",
         make_record(
             run_id=run_dir.name,
             candidate_id=candidate_id,
             gate_result=gate["decision"],
-            metrics=metrics,
+            metrics=metrics_with_gate,
             artifact_dir=run_dir,
             failure_reason=gate.get("reason"),
         ),
@@ -95,7 +186,7 @@ def main() -> None:
 
     print(f"wrote research run: {run_dir}")
     print(f"games: {metrics['scheduled_games']}")
-    print(f"gate: {gate['decision']} ({gate.get('reason')})")
+    print(f"gate [{gate['phase']}/{GATE_LOGIC_VERSION}]: {gate['decision']} ({gate.get('reason')})")
     print(f"metrics: {run_dir / 'metrics.json'}")
 
 
@@ -116,90 +207,45 @@ def _git_sha() -> str | None:
     return completed.stdout.strip() or None if completed.returncode == 0 else None
 
 
-def _load_baseline(baseline_run: Path | None, manifest: dict[str, Any]) -> dict[str, Any] | None:
-    """Load baseline metrics; hard-fail on evaluation-manifest mismatch (addendum §7)."""
-    if baseline_run is None:
-        return None
-    baseline_manifest = json.loads((baseline_run / "manifest.json").read_text(encoding="utf-8"))
-    candidate_hash = evaluation_compat_hash(manifest)
-    baseline_hash = evaluation_compat_hash(baseline_manifest)
-    if candidate_hash != baseline_hash:
-        raise SystemExit(
-            f"baseline {baseline_run} is not comparable: evaluation compat hash "
-            f"{baseline_hash} != {candidate_hash} (opponents/decks/seeds/seats must match)"
-        )
-    metrics = json.loads((baseline_run / "metrics.json").read_text(encoding="utf-8"))
-    metrics["_baseline_run"] = str(baseline_run)
-    metrics["_compat_hash"] = baseline_hash
-    return metrics
+def _load_baseline(
+    baseline_run: Path | None,
+    manifest: dict[str, Any],
+    phase: str,
+) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
+    """Load baseline game records with compat enforcement (addendum §7 + A9).
 
-
-def _basic_gate(metrics: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Safety gates, then a CI-based baseline comparison when one is supplied.
-
-    Verdicts: rejected (safety or CI-worse), promoted_signal (CI lower bound
-    > 0 — the full intersection-union promotion test with per-stratum
-    non-inferiority margins arrives with the first learned candidate),
-    inconclusive (CI spans 0 or no baseline).
+    * confirmation phase: compat_hash_v2 must match exactly — a promotion is
+      only valid against a freshly rerun baseline with identical provenance.
+    * interim phase: v2 match preferred; a legacy baseline (no provenance) is
+      allowed but recorded as such — it can never support a promotion.
     """
-    if metrics.get("runner_error_rate"):
-        return {
-            "schema_version": SCHEMA_VERSION,
-            "decision": "rejected",
-            "reason": "runner_error_rate_nonzero",
-        }
-    if metrics.get("our_error_rate"):
-        return {
-            "schema_version": SCHEMA_VERSION,
-            "decision": "rejected",
-            "reason": "our_error_rate_nonzero",
-        }
-    if metrics.get("unknown_result_rate") and metrics["unknown_result_rate"] > 0.2:
-        return {
-            "schema_version": SCHEMA_VERSION,
-            "decision": "rejected",
-            "reason": "unknown_result_rate_too_high",
-        }
-
-    comparison = compare_metrics(metrics, baseline)
-    if comparison["status"] == "no_baseline":
-        if metrics.get("clean_win_rate") and metrics["clean_win_rate"] > 0:
-            return {
-                "schema_version": SCHEMA_VERSION,
-                "decision": "inconclusive",
-                "reason": "no_baseline_comparison",
-                "comparison": comparison,
-            }
-        return {
-            "schema_version": SCHEMA_VERSION,
-            "decision": "rejected",
-            "reason": "no_clean_wins",
-            "comparison": comparison,
-        }
-
-    ci_block = comparison.get("clean_win_rate_over_clean_games")
-    if ci_block is None:
-        return {
-            "schema_version": SCHEMA_VERSION,
-            "decision": "inconclusive",
-            "reason": "baseline_comparison_lacks_counts",
-            "comparison": comparison,
-        }
-    low, high = ci_block["ci95"]
-    if low > 0:
-        decision, reason = "promoted_signal", "ci_lower_bound_above_zero"
-    elif high < 0:
-        decision, reason = "rejected", "ci_upper_bound_below_zero"
-    else:
-        decision, reason = "inconclusive", "ci_spans_zero"
-    return {
-        "schema_version": SCHEMA_VERSION,
-        "decision": decision,
-        "reason": reason,
-        "baseline_run": baseline.get("_baseline_run") if baseline else None,
-        "compat_hash": baseline.get("_compat_hash") if baseline else None,
-        "comparison": comparison,
+    if baseline_run is None:
+        return None, None
+    baseline_manifest = json.loads((baseline_run / "manifest.json").read_text(encoding="utf-8"))
+    candidate_v2 = manifest.get("compat_hash_v2")
+    baseline_v2 = evaluation_compat_hash_v2(baseline_manifest)
+    compat: dict[str, Any] = {
+        "baseline_run": str(baseline_run),
+        "candidate_compat_hash_v2": candidate_v2,
+        "baseline_compat_hash_v2": baseline_v2,
     }
+    if baseline_v2 is not None and candidate_v2 is not None:
+        if baseline_v2 != candidate_v2:
+            raise SystemExit(
+                f"baseline {baseline_run} is not comparable: compat_hash_v2 "
+                f"{baseline_v2} != {candidate_v2} (card DB, decks, opponents, "
+                f"docker image, seeds, seats, and schedule must all match)"
+            )
+        compat["level"] = "v2"
+    else:
+        if phase == PHASE_CONFIRMATION:
+            raise SystemExit(
+                f"baseline {baseline_run} lacks provenance (pre-R2 run): legacy "
+                f"baselines support interim comparisons only — rerun the baseline "
+                f"under the current loop for a confirmation run"
+            )
+        compat["level"] = "legacy_v1"
+    return _read_games(baseline_run), compat
 
 
 if __name__ == "__main__":

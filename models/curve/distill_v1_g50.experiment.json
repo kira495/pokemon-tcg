@@ -1,0 +1,63 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "distill_v1_g50.policy.json",
+    "sha256": "05f921b2b7124079ddb27197ad167961548f8563f8fec4f046815951d201c6fe"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T08:52:29",
+      "evidence_sha256s": [
+        "f70e036c8bec24d13b571182eb9476122fa5c5dd7523fcb890327860c9fa1dab"
+      ],
+      "git_sha": "71a135db82afaaf161ba27812e7e7e9670b5c0a7",
+      "kind": "backfill",
+      "note": "learning-curve checkpoint (50 games; same sampler caveat)",
+      "status": "archived"
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T08:52:29",
+      "attached_by": "backfill",
+      "kind": "backfill_provenance",
+      "sha256": "f70e036c8bec24d13b571182eb9476122fa5c5dd7523fcb890327860c9fa1dab"
+    }
+  ],
+  "model": "curve/distill_v1_g50",
+  "status": "archived",
+  "training": {
+    "ablated_heuristic_features": [],
+    "behaviors": [
+      "v1",
+      "v1-stable-ties"
+    ],
+    "contexts_trained": [
+      "discard",
+      "energy_discard",
+      "main",
+      "promote",
+      "setup_active",
+      "setup_bench"
+    ],
+    "counts": {
+      "pairs": 4127,
+      "rows_used": 983,
+      "rows_without_pairs": 644
+    },
+    "dataset": "outputs/datasets/decisions_v2_curve1",
+    "dataset_feature_set_id": "31fad3a81399",
+    "epochs": 1200,
+    "l2": 1e-06,
+    "label_scheme": "imitation",
+    "max_games": 50,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "split": "train",
+    "w_loss": 0.3,
+    "w_win": 1.0
+  }
+}

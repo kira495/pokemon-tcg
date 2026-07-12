@@ -1,0 +1,1 @@
+{"evidence_kind":"gate_calibration_legacy","payload":{"calibrated":true,"decisions":{"inconclusive":1819,"rejected":181},"false_promotion_rate":0.0,"noninferiority_margin":0.05,"simulations":2000,"strata_pools":{"mega_abomasnow_ex/seat0":9,"mega_lucario_ex/seat0":183,"mega_lucario_ex/seat1":19},"target":0.05}}
