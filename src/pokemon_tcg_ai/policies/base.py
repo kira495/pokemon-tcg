@@ -51,12 +51,17 @@ class EncodedDecision:
     seat: int
     turn: int
     active_player: int = -1
+    joint: tuple[FeatureVector, ...] | None = None  # φ(s, a, ctx) per option
 
     def __post_init__(self) -> None:
         if not (len(self.actions) == len(self.options) == len(self.identity_digests)):
             raise ValueError(
                 "options, actions, and identity_digests must be parallel: "
                 f"{len(self.options)}/{len(self.actions)}/{len(self.identity_digests)}"
+            )
+        if self.joint is not None and len(self.joint) != len(self.options):
+            raise ValueError(
+                f"joint vectors must parallel options: {len(self.joint)}/{len(self.options)}"
             )
 
 

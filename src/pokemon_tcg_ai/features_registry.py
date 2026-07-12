@@ -529,6 +529,18 @@ def _build_state_specs() -> tuple[FeatureSpec, ...]:
     for tag in EFFECT_TAGS:
         specs.append(_spec(f"stadium_has_{tag}_effect", "stadium", KIND_DERIVED))
 
+    # v2 heuristic composite gates (Iteration 3): v1 predictor internals
+    # exposed as named features so joint interactions can reference them.
+    # Classification HEURISTIC in the learned-schema manifest.
+    specs.extend(
+        (
+            _spec("us_hand_is_bad", "heuristic_gate", KIND_DERIVED),
+            _spec("us_board_wipe_risk", "heuristic_gate", KIND_DERIVED),
+            _spec("us_backup_needed", "heuristic_gate", KIND_DERIVED),
+            _spec("us_setup_needed", "heuristic_gate", KIND_DERIVED),
+        )
+    )
+
     # v2 modeled block (Iteration 2): tri-state payability, weakness/resistance
     # adjusted damage estimates, corrected prize values. "modeled_*" features
     # are hypothetical-readiness estimates and NEVER override CABT legality

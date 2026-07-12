@@ -93,11 +93,22 @@ def context_key_for(select_type: int | None, context: int | None) -> str:
 
 
 class DecisionEncoder:
-    """Encodes a raw CABT observation into an ``EncodedDecision``."""
+    """Encodes a raw CABT observation into an ``EncodedDecision``.
 
-    def __init__(self, vector_spec: VectorSpec, cards: Mapping[int, CardDefinition]) -> None:
+    With a ``joint_encoder`` (``features_joint.JointFeatureEncoder``), each
+    option also gets its φ(s, a, context) vector — the input for learned
+    rankers. Without one, ``joint`` stays None (the frozen v1 path).
+    """
+
+    def __init__(
+        self,
+        vector_spec: VectorSpec,
+        cards: Mapping[int, CardDefinition],
+        joint_encoder=None,
+    ) -> None:
         self.vector_spec = vector_spec
         self.cards = cards
+        self.joint_encoder = joint_encoder
 
     def encode(self, obs: Mapping[str, Any]) -> EncodedDecision | None:
         select = obs.get("select")
@@ -121,10 +132,13 @@ class DecisionEncoder:
         state_vector = self.vector_spec.state_vector(state_values)
 
         action_vectors = []
+        joint_vectors = []
         digests = []
         for option in options:
             action_values = build_action_feature_values(snapshot, option, self.cards)
             action_vectors.append(self.vector_spec.action_vector(action_values))
+            if self.joint_encoder is not None:
+                joint_vectors.append(self.joint_encoder.encode(state_values, action_values))
             card = resolve_action_card(self.cards, snapshot, option)
             identity = canonical_action_identity(option, card.card_id if card else None)
             digests.append(identity_digest(identity))
@@ -140,6 +154,7 @@ class DecisionEncoder:
             seat=snapshot.us.index,
             turn=snapshot.turn,
             active_player=snapshot.active_player,
+            joint=tuple(joint_vectors) if self.joint_encoder is not None else None,
         )
 
 

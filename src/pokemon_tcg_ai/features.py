@@ -95,7 +95,37 @@ def build_state_feature_values(
     values.update(_hand_features(us.hand_cards, cards))
     values.update(_status_and_combat_v2_features("us", us, opp, cards))
     values.update(_status_and_combat_v2_features("opp", opp, us, cards))
+    values.update(_heuristic_gate_features(values))
     return values
+
+
+def _heuristic_gate_features(values: Mapping[str, float]) -> dict[str, float]:
+    """HEURISTIC composite gates transcribed from the v1 predictor's internals
+    (policy.py _main_priority), exposed as named state features so joint
+    interactions can reference them. Classification: HEURISTIC — these are
+    inherited v1 policy judgments, not facts; teacher-trained models ablate
+    them (roadmap D.2 step 5b).
+    """
+    hand_is_bad = 1.0 if values["us_hand_count"] <= 3 else 0.0
+    opponent_lethal = values["opp_active_best_attack_is_lethal"]
+    board_wipe_risk = 1.0 if opponent_lethal and values["us_bench_count"] <= 0 else 0.0
+    ready_backup = values["us_bench_attack_ready_count"] > 0
+    near_backup = (
+        values["us_bench_can_attack_next_turn_count"] > values["us_bench_attack_ready_count"]
+        and values["us_hand_energy_count"] > 0
+    )
+    backup_needed = 1.0 if opponent_lethal and not (ready_backup or near_backup) else 0.0
+    setup_needed = max(
+        hand_is_bad,
+        0.0 if values["us_can_attack"] else 1.0,
+        backup_needed,
+    )
+    return {
+        "us_hand_is_bad": hand_is_bad,
+        "us_board_wipe_risk": board_wipe_risk,
+        "us_backup_needed": backup_needed,
+        "us_setup_needed": setup_needed,
+    }
 
 
 def build_action_feature_values(
