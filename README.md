@@ -1,5 +1,18 @@
 # Pokemon TCG AI
 
+> **2026-07 update — learned-policy layer.** The repo now includes the full
+> learned-policy stack on top of the frozen v1 baseline: a policies runtime
+> (`src/pokemon_tcg_ai/policies/` — hybrid learned/v1 dispatch, dual-view
+> encoding, JSON model artifacts), versioned feature manifests with joint
+> interaction features, a replay->dataset exporter with an online==offline
+> verification gate, a pairwise linear trainer, a unified promotion gate with
+> provenance-checked baselines, model experiment records, and two Kaggle
+> bundle profiles. Start with
+> [docs/learned-policy-architecture.md](docs/learned-policy-architecture.md)
+> for the current architecture, what is experimentally validated, and what
+> remains future work. Dev setup: `make setup && make test` (Python >= 3.13;
+> CABT battles run in the `pokemon-cabt-dev` Docker image).
+
 Pokemon TCG AI is a local research codebase for building, evaluating, and
 debugging Pokemon TCG policies against CABT/Kaggle-style battle environments.
 The repo is split into a clean reusable core package and a separate research

@@ -1,5 +1,14 @@
 # Pokemon TCG AI Architecture
 
+> **2026-07 update.** This document describes the v1 foundation; it remains
+> accurate for the core parsing/feature/lexicographic layers, but the system
+> has since grown a learned-policy stack (frozen-v1 adapter, hybrid context
+> dispatch, feature-set manifests, dataset export, training, unified
+> promotion gate, experiment records). The 'What Is Not Here Yet' roadmap at
+> the bottom is now largely implemented. Current architecture:
+> [learned-policy-architecture.md](learned-policy-architecture.md); decisions:
+> [adr/](adr/) 0002-0012.
+
 This branch is a from-zero foundation. It keeps card data, runtime game state,
 deck validation, effect taxonomy, feature schemas, baseline policy logic, and
 local evaluation tooling separate. The core package owns the reusable agent

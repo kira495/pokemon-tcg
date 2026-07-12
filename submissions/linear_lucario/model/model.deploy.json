@@ -1,0 +1,179 @@
+{
+  "eligibility": {
+    "config": "/Users/lydia/projects/pokemon/research/configs/routing_eligibility/v1.json",
+    "config_sha256": "100cf2b8839a014292c3a909ae54192bae9c90ef8d4e077fedf0d3d3bfccb3a4",
+    "dataset": "outputs/datasets/decisions_v2_curve1",
+    "note": "routing eligibility is a data-sufficiency statement, not evidence of strength",
+    "per_context": {
+      "choose_prize": {
+        "checks": {
+          "enough_train_decisions": true,
+          "enough_train_games": true,
+          "has_usable_head": false,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": true
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 3403,
+        "unique_train_games": 341,
+        "val_decisions": 711,
+        "val_topset_agreement": 1.0,
+        "val_topset_ci_low": 0.9946261387426638
+      },
+      "discard": {
+        "checks": {
+          "enough_train_decisions": true,
+          "enough_train_games": true,
+          "has_usable_head": false,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": true
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 1138,
+        "unique_train_games": 275,
+        "val_decisions": 131,
+        "val_topset_agreement": 1.0,
+        "val_topset_ci_low": 0.9715112929340055
+      },
+      "energy_discard": {
+        "checks": {
+          "enough_train_decisions": false,
+          "enough_train_games": true,
+          "has_usable_head": false,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": true
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 182,
+        "unique_train_games": 96,
+        "val_decisions": 16,
+        "val_topset_agreement": 1.0,
+        "val_topset_ci_low": 0.8063923194655637
+      },
+      "main": {
+        "checks": {
+          "enough_train_decisions": true,
+          "enough_train_games": true,
+          "has_usable_head": true,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": false
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 12487,
+        "unique_train_games": 345,
+        "val_decisions": 3059,
+        "val_topset_agreement": 0.6073880353056554,
+        "val_topset_ci_low": 0.5899586138209318
+      },
+      "other": {
+        "checks": {
+          "enough_train_decisions": true,
+          "enough_train_games": true,
+          "has_usable_head": true,
+          "not_blacklisted": false,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": true
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 1894,
+        "unique_train_games": 297,
+        "val_decisions": 433,
+        "val_topset_agreement": 0.8983833718244804,
+        "val_topset_ci_low": 0.8663308975204445
+      },
+      "promote": {
+        "checks": {
+          "enough_train_decisions": true,
+          "enough_train_games": true,
+          "has_usable_head": true,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": false
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 807,
+        "unique_train_games": 257,
+        "val_decisions": 159,
+        "val_topset_agreement": 0.6981132075471698,
+        "val_topset_ci_low": 0.622774988362171
+      },
+      "setup_active": {
+        "checks": {
+          "enough_train_decisions": true,
+          "enough_train_games": true,
+          "has_usable_head": true,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": false
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 389,
+        "unique_train_games": 347,
+        "val_decisions": 43,
+        "val_topset_agreement": 0.7209302325581395,
+        "val_topset_ci_low": 0.5730897131812114
+      },
+      "setup_bench": {
+        "checks": {
+          "enough_train_decisions": false,
+          "enough_train_games": true,
+          "has_usable_head": false,
+          "not_blacklisted": true,
+          "tactical_fixtures_ok": true,
+          "val_ci_low_ok": true
+        },
+        "eligible": false,
+        "tactical_fixtures_configured": false,
+        "unique_train_decisions": 178,
+        "unique_train_games": 164,
+        "val_decisions": 14,
+        "val_topset_agreement": 1.0,
+        "val_topset_ci_low": 0.7846891972623643
+      }
+    }
+  },
+  "eligible_contexts": [],
+  "fallback_policy": {
+    "name": "lexicographic_v1",
+    "tie_mode": "cabt_index",
+    "v1_behavior_fingerprint": {
+      "files": {
+        "configs/features/v1_action.txt": "9c990e610949b6b30d032d0c60e7794d09ce78bf3b37cbbf10cf23209d8303a1",
+        "configs/features/v1_state.txt": "ec3f3904619f59e7d6d63da68f3fafeca407693bad140d6d1b0c37b8189ce83d",
+        "pokemon_tcg_ai/actions.py": "7756a93704f153264620ac515d270086c5fc9656bf1436ec82a421334e566a5f",
+        "pokemon_tcg_ai/card_db.py": "b36c60e192d6007a5e5cadfca187b19430037fbd4179a1a3df71ce30592b3aad",
+        "pokemon_tcg_ai/effects.py": "97e5423a9804ff1c2df6f8f540481b0fbcf25365ea546c2ecc445b14ae578683",
+        "pokemon_tcg_ai/features.py": "928e1c2272c0563d502b0ff6b2f9bf09dedfead268fee728cf1f6244bf8f631a",
+        "pokemon_tcg_ai/features_registry.py": "79524937cab4c502f183351596fcbf77ffb7f9ef4291872000d4671259d5d9b3",
+        "pokemon_tcg_ai/models.py": "d55abe637d0ade9e3c42b2da51f4842cfdae228358e37b6910e8e79bb5ef20c5",
+        "pokemon_tcg_ai/policies/base.py": "fe63fb5ce2473ecea8ca430f2ba0c3ab79c2e78ec7d84f1b8ccf7609b6afd04d",
+        "pokemon_tcg_ai/policies/encoding.py": "36cf5c6d6b93a1114807e645769feef62740989d2e5dc8033634fdaa41d17cfd",
+        "pokemon_tcg_ai/policies/lexicographic.py": "1e98e379857c6c6ab725fdfba92d9867220893686ca22bba71d75ec8a3b67c1f",
+        "pokemon_tcg_ai/policies/selection.py": "32e699eb62c65fe5a97af3c122c4dc0ae9ffd45b160d91f31fbd8c94fe2fa821",
+        "pokemon_tcg_ai/policy.py": "857985132570f3943983c9d3f1c139f5442592207be395cc3bfce9c04c07aa47",
+        "pokemon_tcg_ai/state.py": "99cebc40110410034667493d62e0ca54ac8182cf0ea117b71347e68b6db07340"
+      },
+      "fingerprint": "3598b3381a3f23a3493d7d41ce78ebc65aadbc4f1defa673c09cf9f52e6c7fc6",
+      "tie_mode": "cabt_index"
+    },
+    "version": "1.0.0"
+  },
+  "intentional_fallback": {
+    "choose_prize": "hidden-information decision; the representation carries no supported signal",
+    "other": "aggregate catch-all of unmapped select types; route to v1 until decomposed into named contexts"
+  },
+  "model_artifact": "model.policy.json",
+  "model_artifact_sha256": "7816a68300d87612effa734725937f93f6feb0f6c6eb6498b35245e5922b96c9",
+  "schema_version": 1
+}

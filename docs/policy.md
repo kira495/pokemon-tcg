@@ -1,5 +1,14 @@
 # V1 Policy
 
+> **2026-07 update.** The lexicographic policy documented here is now the
+> FROZEN v1 baseline (ADR-0003): `policy.py` is never edited, and a parity
+> suite pins the new runtime to it bit-for-bit (including its legacy
+> CABT-index tie behavior, which measurement showed decides ~44% of its
+> decisions). New policies implement the two-level interface in
+> `src/pokemon_tcg_ai/policies/` (ADR-0002) and deploy behind hybrid context
+> dispatch with v1 fallback (ADR-0012). See
+> [learned-policy-architecture.md](learned-policy-architecture.md).
+
 This document explains the current baseline policy without requiring a code
 read. The v1 policy is intentionally simple: CABT decides which actions are
 legal, we convert each legal option into a feature vector, then a lexicographic

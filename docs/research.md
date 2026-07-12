@@ -1,5 +1,16 @@
 # Research Layer
 
+> **2026-07 update.** The 'later phases' this document anticipated are now
+> implemented: trace schema v2 persists full feature vectors (immutable
+> decision records + a separate game/outcome table), the replay exporter
+> reconstructs both seats with an online==offline verification gate, the
+> promotion gate is the versioned intersection-union test with interim/
+> confirmation phases and provenance-checked baselines (compat_hash_v2),
+> teacher qualification is a paired-manifest comparison, and locked-tier
+> (iono) consultations are ledgered in `research/records/`. See
+> [learned-policy-architecture.md](learned-policy-architecture.md) and ADRs
+> 0006/0008/0009/0010/0011.
+
 `research/` is the automated lab around `src/pokemon_tcg_ai`. It exists to
 answer one question repeatedly:
 
