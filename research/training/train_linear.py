@@ -164,6 +164,144 @@ def train_weights(
     return weights
 
 
+# The pairwise logistic loss is only loosely coupled to the deployed metric
+# (tie-aware top-set agreement): the R5 epoch study showed agreement is
+# NON-MONOTONE and data-dependent in epochs, so a fixed epoch budget is an
+# uncontrolled hyperparameter. This scheme replaces it with a preregistered
+# rule: hold out a seeded fraction of TRAIN games (never the dev/val split,
+# never any sealed holdout), evaluate agreement per context on that fold at a
+# fixed interval, and keep each context's weights at its best-agreement
+# checkpoint (earliest on ties).
+EARLY_STOP_SCHEME = "per_context_train_fold_agreement.v1"
+
+
+def early_stop_fold_games(
+    dataset_dir: Path,
+    split: str,
+    behaviors: set[str],
+    fraction: float,
+    seed: int,
+    allowed_game_ids: set[str] | None = None,
+) -> set[str]:
+    import random
+
+    game_ids = sorted(
+        {
+            row["game_id"]
+            for row in read_rows(dataset_dir, split)
+            if row["behavior"]["policy"] in behaviors
+            and (allowed_game_ids is None or row["game_id"] in allowed_game_ids)
+        }
+    )
+    count = max(1, round(len(game_ids) * fraction))
+    return set(random.Random(seed).sample(game_ids, min(count, len(game_ids))))
+
+
+def collect_fold_eval(
+    rows: Iterable[Mapping],
+    behaviors: set[str],
+    fold_game_ids: set[str],
+    feature_mask: np.ndarray,
+) -> dict[str, tuple[list[np.ndarray], list[set[int]]]]:
+    """Per-context (joint matrices, behavior top-set positions) for the fold."""
+    fold: dict[str, tuple[list[np.ndarray], list[set[int]]]] = defaultdict(
+        lambda: ([], [])
+    )
+    for row in rows:
+        if row["behavior"]["policy"] not in behaviors:
+            continue
+        if row["game_id"] not in fold_game_ids:
+            continue
+        options = row["options"]
+        if len(options) <= 1:
+            continue
+        behavior_scores = row["behavior"].get("scores")
+        index_to_position = {option["index"]: pos for pos, option in enumerate(options)}
+        chosen = {
+            index_to_position[i]
+            for i in row["behavior"]["chosen_indices"]
+            if i in index_to_position
+        }
+        if behavior_scores:
+            top = max(behavior_scores)
+            top_set = {pos for pos, s in enumerate(behavior_scores) if s == top}
+        else:
+            top_set = chosen
+        if not top_set:
+            continue
+        joints, top_sets = fold[row["context_key"]]
+        joints.append(np.asarray(row["features"]["joint"], dtype=np.float32) * feature_mask)
+        top_sets.append(top_set)
+    return dict(fold)
+
+
+def _fold_agreement(
+    w: np.ndarray, joints: list[np.ndarray], top_sets: list[set[int]]
+) -> float:
+    agree = sum(
+        1 for joint, top in zip(joints, top_sets) if int(np.argmax(joint @ w)) in top
+    )
+    return agree / len(joints)
+
+
+def train_weights_early_stop(
+    x_by_context: dict[str, np.ndarray],
+    pair_weights: dict[str, np.ndarray],
+    fold_eval: dict[str, tuple[list[np.ndarray], list[set[int]]]],
+    l2: float = 1e-4,
+    max_epochs: int = 12000,
+    interval: int = 200,
+    lr: float = 0.5,
+) -> tuple[dict[str, np.ndarray], dict[str, dict]]:
+    """Adam with per-context early stopping on the train-fold agreement.
+
+    A context with no fold decisions falls back to its ``max_epochs`` weights
+    (recorded as such). Ties in agreement keep the EARLIEST checkpoint.
+    """
+    weights: dict[str, np.ndarray] = {}
+    stopping: dict[str, dict] = {}
+    for context, x in x_by_context.items():
+        pw = pair_weights[context]
+        pw = pw / max(pw.sum(), 1e-9)
+        dim = x.shape[1]
+        w = np.zeros(dim, dtype=np.float32)
+        m = np.zeros(dim, dtype=np.float32)
+        v = np.zeros(dim, dtype=np.float32)
+        beta1, beta2, eps = 0.9, 0.999, 1e-8
+        joints, top_sets = fold_eval.get(context, ([], []))
+        best_agreement = -1.0
+        best_epoch = 0
+        best_w = w.copy()
+        for step in range(1, max_epochs + 1):
+            margin = x @ w
+            sig = 1.0 / (1.0 + np.exp(np.clip(margin, -30, 30)))
+            grad = -(x * (pw * sig)[:, None]).sum(axis=0) + 2 * l2 * w
+            m = beta1 * m + (1 - beta1) * grad
+            v = beta2 * v + (1 - beta2) * grad * grad
+            m_hat = m / (1 - beta1**step)
+            v_hat = v / (1 - beta2**step)
+            w = w - lr * m_hat / (np.sqrt(v_hat) + eps)
+            if joints and step % interval == 0:
+                agreement = _fold_agreement(w, joints, top_sets)
+                if agreement > best_agreement:
+                    best_agreement, best_epoch, best_w = agreement, step, w.copy()
+        if joints:
+            weights[context] = best_w
+            stopping[context] = {
+                "chosen_epoch": best_epoch,
+                "fold_agreement": round(best_agreement, 6),
+                "fold_decisions": len(joints),
+            }
+        else:
+            weights[context] = w
+            stopping[context] = {
+                "chosen_epoch": max_epochs,
+                "fold_agreement": None,
+                "fold_decisions": 0,
+            }
+    return weights, stopping
+
+
 def build_artifact(
     name: str,
     weights: dict[str, np.ndarray],
@@ -201,6 +339,13 @@ def main() -> None:
     parser.add_argument("--ablate-heuristic", action="store_true")
     parser.add_argument("--l2", type=float, default=1e-4)
     parser.add_argument("--epochs", type=int, default=300)
+    parser.add_argument("--early-stop", action="store_true",
+                        help="Per-context early stopping on a held-out train fold "
+                        "(replaces --epochs with --early-stop-max-epochs).")
+    parser.add_argument("--early-stop-fraction", type=float, default=0.15)
+    parser.add_argument("--early-stop-seed", type=int, default=29)
+    parser.add_argument("--early-stop-max-epochs", type=int, default=12000)
+    parser.add_argument("--early-stop-interval", type=int, default=200)
     parser.add_argument("--max-games", type=int, default=None)
     parser.add_argument("--curve-seed", type=int, default=17,
                         help="Seed for the RANDOM game sample under --max-games.")
@@ -229,6 +374,24 @@ def main() -> None:
         allowed_game_ids = sample_game_ids(
             args.dataset, args.split, set(args.behavior), args.max_games, args.curve_seed
         )
+    fold_game_ids: set[str] = set()
+    if args.early_stop:
+        fold_game_ids = early_stop_fold_games(
+            args.dataset,
+            args.split,
+            set(args.behavior),
+            args.early_stop_fraction,
+            args.early_stop_seed,
+            allowed_game_ids=allowed_game_ids,
+        )
+        train_game_ids = {
+            row["game_id"]
+            for row in read_rows(args.dataset, args.split)
+            if row["behavior"]["policy"] in set(args.behavior)
+            and (allowed_game_ids is None or row["game_id"] in allowed_game_ids)
+        } - fold_game_ids
+        allowed_game_ids = train_game_ids
+
     rows = read_rows(args.dataset, args.split)
     x_by_context, pair_weights, counts = collect_training_arrays(
         rows,
@@ -243,7 +406,30 @@ def main() -> None:
     if not x_by_context:
         raise SystemExit("no training pairs — check --behavior filter and dataset")
 
-    weights = train_weights(x_by_context, pair_weights, l2=args.l2, epochs=args.epochs)
+    early_stop_meta = None
+    if args.early_stop:
+        fold_eval = collect_fold_eval(
+            read_rows(args.dataset, args.split), set(args.behavior), fold_game_ids, mask
+        )
+        weights, stopping = train_weights_early_stop(
+            x_by_context,
+            pair_weights,
+            fold_eval,
+            l2=args.l2,
+            max_epochs=args.early_stop_max_epochs,
+            interval=args.early_stop_interval,
+        )
+        early_stop_meta = {
+            "scheme": EARLY_STOP_SCHEME,
+            "fraction": args.early_stop_fraction,
+            "seed": args.early_stop_seed,
+            "max_epochs": args.early_stop_max_epochs,
+            "interval": args.early_stop_interval,
+            "fold_games": len(fold_game_ids),
+            "per_context": stopping,
+        }
+    else:
+        weights = train_weights(x_by_context, pair_weights, l2=args.l2, epochs=args.epochs)
 
     training_meta = {
         "dataset": str(args.dataset),
@@ -256,7 +442,8 @@ def main() -> None:
         "pairing_scheme": PAIRING_SCHEME,
         "ablated_heuristic_features": ablated,
         "l2": args.l2,
-        "epochs": args.epochs,
+        "epochs": None if args.early_stop else args.epochs,
+        "early_stop": early_stop_meta,
         "max_games": args.max_games,
         "curve_seed": args.curve_seed if args.max_games is not None else None,
         "curve_sampling": "random_game_sample" if args.max_games is not None else None,

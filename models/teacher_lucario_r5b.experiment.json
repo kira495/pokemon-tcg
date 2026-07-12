@@ -1,0 +1,130 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "teacher_lucario_r5b.policy.json",
+    "sha256": "d2c23e61311418346406b5cd8c4f7d7a70b8dfe2ed1e0f18e53433e4fb2f59de"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T20:31:17",
+      "evidence_sha256s": [
+        "b30474616f8a1c2ca1276ad97dc97b756d6c2ff54d52746db16de78a75a7ab60"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    },
+    {
+      "at": "2026-07-12T20:32:01",
+      "evidence_sha256s": [
+        "5ad3620f53198ed43fa20c6db80de7498c046da02c3311a95cab5da75290f0ce"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:32:12",
+      "evidence_sha256s": [
+        "428055e679b62ef40a3943958355932187fc31962c04385b525a0c852b5e6979"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "g2_g3_dev_report",
+      "note": "",
+      "status": null
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T20:31:17",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "b30474616f8a1c2ca1276ad97dc97b756d6c2ff54d52746db16de78a75a7ab60"
+    },
+    {
+      "at": "2026-07-12T20:32:01",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "5ad3620f53198ed43fa20c6db80de7498c046da02c3311a95cab5da75290f0ce"
+    },
+    {
+      "at": "2026-07-12T20:32:12",
+      "attached_by": "g2_g3_dev_report",
+      "kind": "g2_g3_dev_report",
+      "sha256": "428055e679b62ef40a3943958355932187fc31962c04385b525a0c852b5e6979"
+    }
+  ],
+  "model": "teacher_lucario_r5b",
+  "status": "experimental",
+  "training": {
+    "ablated_heuristic_features": [],
+    "behaviors": [
+      "mega_lucario_ex"
+    ],
+    "contexts_trained": [
+      "choose_prize",
+      "main",
+      "other",
+      "promote",
+      "setup_active"
+    ],
+    "counts": {
+      "pairs": 96705,
+      "rows_used": 19313,
+      "rows_without_pairs": 3003
+    },
+    "curve_sampling": null,
+    "curve_seed": null,
+    "dataset": "outputs/datasets/decisions_v2_curve2",
+    "dataset_feature_set_id": "31fad3a81399",
+    "early_stop": {
+      "fold_games": 68,
+      "fraction": 0.15,
+      "interval": 200,
+      "max_epochs": 12000,
+      "per_context": {
+        "choose_prize": {
+          "chosen_epoch": 200,
+          "fold_agreement": 1.0,
+          "fold_decisions": 543
+        },
+        "main": {
+          "chosen_epoch": 9400,
+          "fold_agreement": 0.556667,
+          "fold_decisions": 2400
+        },
+        "other": {
+          "chosen_epoch": 4600,
+          "fold_agreement": 0.90303,
+          "fold_decisions": 330
+        },
+        "promote": {
+          "chosen_epoch": 2400,
+          "fold_agreement": 0.763359,
+          "fold_decisions": 131
+        },
+        "setup_active": {
+          "chosen_epoch": 200,
+          "fold_agreement": 0.777778,
+          "fold_decisions": 27
+        }
+      },
+      "scheme": "per_context_train_fold_agreement.v1",
+      "seed": 29
+    },
+    "epochs": null,
+    "l2": 1e-06,
+    "label_scheme": "imitation",
+    "max_games": null,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "split": "train",
+    "w_loss": 0.3,
+    "w_win": 1.0
+  }
+}

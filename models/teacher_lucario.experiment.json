@@ -32,6 +32,46 @@
       "kind": "interim_online_eval",
       "note": "R3 controlled interim re-eval: hybrid with experiment-labeled smoke routing (learned head on main/promote/setup_active, frozen-v1 fallback elsewhere) vs frozen v1: aggregate +20.9pts CI [+0.8,+40.9] -> continue_positive_signal (interim; NOT a promotion). Gains concentrate vs mega_abomasnow_ex; vs mega_lucario_ex the deltas are small (+3.6/+5.3pts). All-fallback null check: delta CI [-11.3,+35.4] spans zero, consistent with v1-equivalence. Model remains an experimental Lucario specialist.",
       "status": null
+    },
+    {
+      "at": "2026-07-12T20:22:31",
+      "evidence_sha256s": [
+        "30ef9af0e21de8c738d4e09ea5900dd8dd0caa27277c4b2fa665a866e3565758"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:22:33",
+      "evidence_sha256s": [
+        "34b9a8f412553992bc5b0fb3f9f60b51cc9a8b4bd3897af19ca0bf878a96cbff"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:22:57",
+      "evidence_sha256s": [
+        "30ef9af0e21de8c738d4e09ea5900dd8dd0caa27277c4b2fa665a866e3565758"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:23:00",
+      "evidence_sha256s": [
+        "34b9a8f412553992bc5b0fb3f9f60b51cc9a8b4bd3897af19ca0bf878a96cbff"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
     }
   ],
   "evidence": [
@@ -70,6 +110,30 @@
       "attached_by": "interim_online_eval",
       "kind": "gate_report",
       "sha256": "2439785452efd28c40203ef25a2c5c28f9e1a424e79a6aab96454cdc22a8cf8c"
+    },
+    {
+      "at": "2026-07-12T20:22:31",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "30ef9af0e21de8c738d4e09ea5900dd8dd0caa27277c4b2fa665a866e3565758"
+    },
+    {
+      "at": "2026-07-12T20:22:33",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "34b9a8f412553992bc5b0fb3f9f60b51cc9a8b4bd3897af19ca0bf878a96cbff"
+    },
+    {
+      "at": "2026-07-12T20:22:57",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "30ef9af0e21de8c738d4e09ea5900dd8dd0caa27277c4b2fa665a866e3565758"
+    },
+    {
+      "at": "2026-07-12T20:23:00",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "34b9a8f412553992bc5b0fb3f9f60b51cc9a8b4bd3897af19ca0bf878a96cbff"
     }
   ],
   "model": "teacher_lucario",

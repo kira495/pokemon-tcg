@@ -1,0 +1,159 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "teacher_lucario_r5.policy.json",
+    "sha256": "a100c0f5d9391c90c32f6dbabf8cb8145cc9e2ebbf2d45176a28fbc4f13b0003"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T20:19:30",
+      "evidence_sha256s": [
+        "290be57398e97b7f2d5b74d38f54376a25943b537bcc5ad81c4423923599fd88"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    },
+    {
+      "at": "2026-07-12T20:22:06",
+      "evidence_sha256s": [
+        "d39c0e938ec110a0569b94732c9ebd51e1e65cf99eee35d9f1b1131ddd8e0095"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "g2_g3_dev_report",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:22:34",
+      "evidence_sha256s": [
+        "3da259743b82210a293e016859528c1bfd7fc494c42f016bddda5772774fbecf"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:22:37",
+      "evidence_sha256s": [
+        "a20c7dae5bdb06c93f941d309d953060e2e9765104a438ee6af706ce09e55b74"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:23:01",
+      "evidence_sha256s": [
+        "3da259743b82210a293e016859528c1bfd7fc494c42f016bddda5772774fbecf"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:23:03",
+      "evidence_sha256s": [
+        "a20c7dae5bdb06c93f941d309d953060e2e9765104a438ee6af706ce09e55b74"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "offline_eval",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T20:30:58",
+      "evidence_sha256s": [
+        "3e57dafdb92b0fe84597d8181e68118008a467c877627bc44c3dd922d6dbf269"
+      ],
+      "git_sha": "bb77de4d8932b8ab2e6bb7ab5dc45603969e2f25",
+      "kind": "dev_experiment",
+      "note": "epoch-instability study: frozen-recipe curve2 retrain is not comparable across data sizes; superseded by early-stopped r5b",
+      "status": null
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T20:19:30",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "290be57398e97b7f2d5b74d38f54376a25943b537bcc5ad81c4423923599fd88"
+    },
+    {
+      "at": "2026-07-12T20:22:06",
+      "attached_by": "g2_g3_dev_report",
+      "kind": "g2_g3_dev_report",
+      "sha256": "d39c0e938ec110a0569b94732c9ebd51e1e65cf99eee35d9f1b1131ddd8e0095"
+    },
+    {
+      "at": "2026-07-12T20:22:34",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "3da259743b82210a293e016859528c1bfd7fc494c42f016bddda5772774fbecf"
+    },
+    {
+      "at": "2026-07-12T20:22:37",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "a20c7dae5bdb06c93f941d309d953060e2e9765104a438ee6af706ce09e55b74"
+    },
+    {
+      "at": "2026-07-12T20:23:01",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "3da259743b82210a293e016859528c1bfd7fc494c42f016bddda5772774fbecf"
+    },
+    {
+      "at": "2026-07-12T20:23:03",
+      "attached_by": "offline_eval",
+      "kind": "offline_eval",
+      "sha256": "a20c7dae5bdb06c93f941d309d953060e2e9765104a438ee6af706ce09e55b74"
+    },
+    {
+      "at": "2026-07-12T20:30:58",
+      "attached_by": "dev_experiment",
+      "kind": "dev_experiment",
+      "sha256": "3e57dafdb92b0fe84597d8181e68118008a467c877627bc44c3dd922d6dbf269"
+    }
+  ],
+  "model": "teacher_lucario_r5",
+  "status": "experimental",
+  "training": {
+    "ablated_heuristic_features": [],
+    "behaviors": [
+      "mega_lucario_ex"
+    ],
+    "contexts_trained": [
+      "choose_prize",
+      "main",
+      "other",
+      "promote",
+      "setup_active"
+    ],
+    "counts": {
+      "pairs": 114008,
+      "rows_used": 22697,
+      "rows_without_pairs": 3538
+    },
+    "curve_sampling": null,
+    "curve_seed": null,
+    "dataset": "outputs/datasets/decisions_v2_curve2",
+    "dataset_feature_set_id": "31fad3a81399",
+    "epochs": 1200,
+    "l2": 1e-06,
+    "label_scheme": "imitation",
+    "max_games": null,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "split": "train",
+    "w_loss": 0.3,
+    "w_win": 1.0
+  }
+}

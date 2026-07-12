@@ -129,6 +129,59 @@ class TrainerTest(unittest.TestCase):
         agreement = ((diffs @ learned) > 0).mean()
         self.assertGreater(agreement, 0.98)
 
+    def test_early_stopping_keeps_best_fold_checkpoint(self) -> None:
+        from research.training.train_linear import train_weights_early_stop
+
+        rng = np.random.default_rng(0)
+        true_w = np.array([2.0, -1.0, 0.5], dtype=np.float32)
+        diffs = rng.normal(size=(400, 3)).astype(np.float32)
+        flip = (diffs @ true_w) < 0
+        diffs[flip] *= -1
+        # Fold decisions the true model gets right: option 0 preferred.
+        joints = [
+            np.stack([vector, np.zeros(3, dtype=np.float32)])
+            for vector in rng.normal(size=(40, 3)).astype(np.float32) @ np.diag([1, 1, 1])
+        ]
+        top_sets = [({0} if (joint[0] @ true_w) > 0 else {1}) for joint in joints]
+
+        weights, stopping = train_weights_early_stop(
+            {"main": diffs},
+            {"main": np.ones(400, dtype=np.float32)},
+            {"main": (joints, top_sets)},
+            l2=1e-5,
+            max_epochs=600,
+            interval=100,
+        )
+        meta = stopping["main"]
+        self.assertGreater(meta["fold_agreement"], 0.9)
+        self.assertEqual(meta["fold_decisions"], 40)
+        self.assertLessEqual(meta["chosen_epoch"], 600)
+        self.assertEqual(meta["chosen_epoch"] % 100, 0)
+        # Returned weights are the checkpoint, not the final iterate: they
+        # must reproduce the recorded fold agreement exactly.
+        from research.training.train_linear import _fold_agreement
+
+        self.assertAlmostEqual(
+            _fold_agreement(weights["main"], joints, top_sets),
+            meta["fold_agreement"],
+            places=6,
+        )
+
+    def test_early_stopping_without_fold_falls_back_to_max_epochs(self) -> None:
+        from research.training.train_linear import train_weights_early_stop
+
+        diffs = np.ones((10, 3), dtype=np.float32)
+        weights, stopping = train_weights_early_stop(
+            {"main": diffs},
+            {"main": np.ones(10, dtype=np.float32)},
+            {},
+            max_epochs=100,
+            interval=50,
+        )
+        self.assertEqual(stopping["main"]["chosen_epoch"], 100)
+        self.assertIsNone(stopping["main"]["fold_agreement"])
+        self.assertEqual(weights["main"].shape, (3,))
+
     def test_linear_policy_matches_training_scorer(self) -> None:
         names = ("f1", "f2", "f3")
         w = np.array([0.5, -2.0, 1.25], dtype=np.float32)
