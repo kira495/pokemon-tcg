@@ -64,14 +64,17 @@ class ProvisionMode:
 class SpecialEnergyRule:
     card_id: int
     name: str
-    base_mode: ProvisionMode
+    # None = the base provision is UNDECIDABLE under our model (audit finding
+    # or unprobed engine semantics): payability stays UNCERTAIN whenever the
+    # base mode would apply.
+    base_mode: ProvisionMode | None
     conditional_modes: tuple[tuple[str, ProvisionMode], ...] = ()
     attach_restriction: str | None = None
     unrelated_effects: tuple[str, ...] = ()
     coverage: str = COVERAGE_MODELED
 
     def mode_for_holder(self, holder: CardDefinition | None) -> ProvisionMode | None:
-        """The applicable provision mode, or None when undecidable (no holder)."""
+        """The applicable provision mode, or None when undecidable."""
         if not self.conditional_modes:
             return self.base_mode
         if holder is None:
@@ -112,10 +115,19 @@ SPECIAL_ENERGY_RULES: Mapping[int, SpecialEnergyRule] = {
         SpecialEnergyRule(
             card_id=10,
             name="Neo Upper Energy",
-            base_mode=ProvisionMode(1, _single("C")),
+            # AUDIT FINDING (2026-07, feature_set 31fad3a81399): the engine
+            # exposed an ATTACK with a typed {R} cost while Neo Upper on a
+            # BASIC was this Pokemon's only energy — contradicting a
+            # 1x{C}-only base provision. Engine legality is authoritative, so
+            # the base mode is UNDECIDABLE until a targeted probe settles
+            # whether CABT treats "provides {C}" as generic energy. Payability
+            # around this card stays UNCERTAIN off-Stage-2 (never
+            # definitely-payable, never definitely-not).
+            base_mode=None,
             conditional_modes=(
                 (CONDITION_HOLDER_IS_STAGE2, ProvisionMode(2, ANY_TYPE)),
             ),
+            coverage=COVERAGE_PARTIAL,
         ),
         SpecialEnergyRule(
             card_id=11,
@@ -205,6 +217,7 @@ def unknown_max_provision() -> int:
             mode.units
             for rule in SPECIAL_ENERGY_RULES.values()
             for mode in (rule.base_mode, *(m for _, m in rule.conditional_modes))
+            if mode is not None
         ),
         default=0,
     )

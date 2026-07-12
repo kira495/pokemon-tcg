@@ -88,10 +88,19 @@ def strata_for(snapshot, state_values, cards) -> list[str]:
         )
     if state_values.get("us_modeled_active_payability_uncertain"):
         strata.append("payability_uncertain")
+    # CABT legal-now authority vs modeled future readiness (addendum §1):
+    # an ATTACK option the engine exposes is legal NOW even when the model
+    # calls the active not-definitely-ready — these rows audit that the
+    # modeled namespace never contradicts observed legality semantics.
+    if state_values.get("us_can_attack") and not state_values.get(
+        "us_modeled_active_attack_ready_exact"
+    ):
+        strata.append("legal_now_vs_modeled_readiness")
     return strata
 
 
 AUDIT_FEATURES = (
+    "us_can_attack",
     "us_modeled_active_attack_ready_exact",
     "us_modeled_active_attack_ready_optimistic",
     "us_modeled_active_payability_uncertain",
@@ -109,9 +118,43 @@ AUDIT_FEATURES = (
 )
 
 
+def _evidence(snapshot, cards) -> dict:
+    """Per-row audit evidence: the raw facts the auditor checks values against."""
+    def describe(pokemon):
+        if pokemon is None:
+            return ""
+        card = cards.get(pokemon.card_id)
+        attacks = (
+            "; ".join(
+                f"{attack.clean_name} {attack.cost}={attack.damage or '-'}"
+                for attack in card.attacks
+                if not attack.is_ability
+            )
+            if card
+            else "?"
+        )
+        energies = ",".join(
+            (cards[e].name if e in cards else str(e)) for e in pokemon.energies
+        )
+        rule = card.rule if card else "?"
+        weak = card.weakness if card else "?"
+        resist = card.resistance if card else "?"
+        retreat = card.retreat if card else "?"
+        return (
+            f"hp {pokemon.hp}/{pokemon.max_hp}; rule {rule or '-'}; "
+            f"weak {weak or '-'}; resist {resist or '-'}; retreat {retreat}; "
+            f"energy [{energies or '-'}]; attacks [{attacks}]"
+        )
+
+    return {
+        "us_active_evidence": describe(snapshot.us.active),
+        "opp_active_evidence": describe(snapshot.opponent.active),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run_dir", type=Path)
+    parser.add_argument("run_dirs", type=Path, nargs="+")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--per-stratum", type=int, default=3)
     args = parser.parse_args()
@@ -119,7 +162,10 @@ def main() -> None:
     cards = load_card_db(ROOT / "data" / "EN_Card_Data.csv")
     sampled: dict[str, list[dict]] = defaultdict(list)
 
-    for replay_path in sorted(args.run_dir.glob("battle_*/replay.json")):
+    replay_paths = [
+        path for run_dir in args.run_dirs for path in sorted(run_dir.glob("battle_*/replay.json"))
+    ]
+    for replay_path in replay_paths:
         replay = json.loads(replay_path.read_text(encoding="utf-8"))
         for step_index, step in enumerate(replay.get("steps") or []):
             for agent_index, agent_state in enumerate(step):
@@ -148,6 +194,7 @@ def main() -> None:
                     }
                     for name in AUDIT_FEATURES:
                         row[name] = state_values.get(name, "")
+                    row.update(_evidence(snapshot, cards))
                     sampled[stratum].append(row)
 
     rows = [row for stratum_rows in sampled.values() for row in stratum_rows]

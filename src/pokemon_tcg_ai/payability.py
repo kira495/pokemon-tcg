@@ -92,6 +92,19 @@ def energy_supply(
                 has_unknown = True
                 optimistic.extend(SupplyUnit(None) for _ in range(unknown_bound))
                 continue
+            if mode.types == frozenset({"C"}):
+                # AUDIT FINDING (2026-07, two independent cards — Neo Upper on
+                # a Basic, Mist on Golbat): the engine exposed typed-cost
+                # attacks payable with only {C}-providing Special Energy
+                # attached. CABT apparently treats "provides {C}" as generic
+                # energy. Until a targeted probe settles it: pessimistically
+                # these units pay only {C} costs, optimistically any type —
+                # payability around them is UNCERTAIN toward typed costs,
+                # never definitely-not.
+                has_unknown = True
+                pessimistic.extend(SupplyUnit(frozenset({"C"})) for _ in range(mode.units))
+                optimistic.extend(SupplyUnit(None) for _ in range(mode.units))
+                continue
             units = _mode_units(mode)
             pessimistic.extend(units)
             optimistic.extend(units)

@@ -93,10 +93,13 @@ class CanPayTest(unittest.TestCase):
 
 
 class SpecialEnergyRegistryTest(unittest.TestCase):
-    def test_every_db_special_energy_is_modeled(self) -> None:
+    def test_every_db_special_energy_is_modeled_or_partial(self) -> None:
         report = coverage_report(_cards())
         self.assertEqual(report["counts"][COVERAGE_UNKNOWN], 0, report["cards"])
-        self.assertGreaterEqual(report["counts"]["modeled"], 12)
+        self.assertGreaterEqual(report["counts"]["modeled"], 11)
+        # Neo Upper is PARTIAL after the 2026-07 audit finding (engine exposed
+        # a typed attack its 1x{C} base provision could not have paid).
+        self.assertGreaterEqual(report["counts"]["partial"], 1)
 
     def test_unknown_bound_is_conservative(self) -> None:
         # Registry maxima include 3-unit providers (Ignition); the unknown
@@ -122,11 +125,15 @@ class ConditionalProvisionTest(unittest.TestCase):
         self.assertTrue(all(unit.types is None for unit in supply.pessimistic))
         self.assertFalse(supply.has_unknown)
 
-    def test_neo_upper_on_basic_provides_one_colorless(self) -> None:
+    def test_neo_upper_on_basic_is_uncertain_after_audit_finding(self) -> None:
+        """The engine exposed a typed attack that a 1x{C}-only provision could
+        not pay (audit 2026-07): off-Stage-2, Neo Upper's provision is
+        undecidable — payability must stay UNCERTAIN, never definite."""
         basic = _find_card(lambda card: card.is_basic_pokemon)
         supply = energy_supply(_pokemon(basic, (NEO_UPPER,)), _cards())
-        self.assertEqual(len(supply.pessimistic), 1)
-        self.assertEqual(supply.pessimistic[0].types, frozenset({"C"}))
+        self.assertTrue(supply.has_unknown)
+        self.assertEqual(len(supply.pessimistic), 0)
+        self.assertEqual(len(supply.optimistic), unknown_max_provision())
 
     def test_prism_on_basic_is_rainbow(self) -> None:
         basic = _find_card(lambda card: card.is_basic_pokemon)

@@ -66,6 +66,32 @@ def outcome_weight(row: Mapping, scheme: str, w_win: float, w_loss: float) -> fl
     raise ValueError(f"unknown label scheme {scheme!r}")
 
 
+def sample_game_ids(
+    dataset_dir: Path,
+    split: str,
+    behaviors: set[str],
+    max_games: int,
+    seed: int,
+) -> set[str]:
+    """Seeded RANDOM sample of game ids for learning-curve budgets.
+
+    First-seen order admits whole runs and biases curve composition (the
+    pre-R3 checkpoints carry that caveat); random game sampling fixes it.
+    """
+    import random
+
+    game_ids = sorted(
+        {
+            row["game_id"]
+            for row in read_rows(dataset_dir, split)
+            if row["behavior"]["policy"] in behaviors
+        }
+    )
+    if len(game_ids) <= max_games:
+        return set(game_ids)
+    return set(random.Random(seed).sample(game_ids, max_games))
+
+
 def collect_training_arrays(
     rows: Iterable[Mapping],
     behaviors: set[str],
@@ -74,22 +100,17 @@ def collect_training_arrays(
     w_loss: float,
     feature_mask: np.ndarray,
     pairing: PairingConfig,
-    max_games: int | None = None,
+    allowed_game_ids: set[str] | None = None,
 ) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict]:
     diffs: dict[str, list[np.ndarray]] = defaultdict(list)
     weights: dict[str, list[float]] = defaultdict(list)
-    seen_games: set[str] = set()
     counts = Counter()
 
     for row in rows:
         if row["behavior"]["policy"] not in behaviors:
             continue
-        if max_games is not None:
-            game_id = row["game_id"]
-            if game_id not in seen_games:
-                if len(seen_games) >= max_games:
-                    continue  # learning-curve budget reached; skip new games
-                seen_games.add(game_id)
+        if allowed_game_ids is not None and row["game_id"] not in allowed_game_ids:
+            continue
         weight_scale = outcome_weight(row, scheme, w_win, w_loss)
         if weight_scale is None:
             counts["rows_skipped_outcome"] += 1
@@ -181,6 +202,8 @@ def main() -> None:
     parser.add_argument("--l2", type=float, default=1e-4)
     parser.add_argument("--epochs", type=int, default=300)
     parser.add_argument("--max-games", type=int, default=None)
+    parser.add_argument("--curve-seed", type=int, default=17,
+                        help="Seed for the RANDOM game sample under --max-games.")
     parser.add_argument("--name", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--manifests-dir", type=Path,
@@ -201,6 +224,11 @@ def main() -> None:
                 mask[column] = 0.0
                 ablated.append(feature_name)
 
+    allowed_game_ids = None
+    if args.max_games is not None:
+        allowed_game_ids = sample_game_ids(
+            args.dataset, args.split, set(args.behavior), args.max_games, args.curve_seed
+        )
     rows = read_rows(args.dataset, args.split)
     x_by_context, pair_weights, counts = collect_training_arrays(
         rows,
@@ -210,7 +238,7 @@ def main() -> None:
         w_loss=args.w_loss,
         feature_mask=mask,
         pairing=PairingConfig(),
-        max_games=args.max_games,
+        allowed_game_ids=allowed_game_ids,
     )
     if not x_by_context:
         raise SystemExit("no training pairs — check --behavior filter and dataset")
@@ -230,6 +258,8 @@ def main() -> None:
         "l2": args.l2,
         "epochs": args.epochs,
         "max_games": args.max_games,
+        "curve_seed": args.curve_seed if args.max_games is not None else None,
+        "curve_sampling": "random_game_sample" if args.max_games is not None else None,
         "counts": counts,
         "contexts_trained": sorted(x_by_context),
     }
