@@ -26,11 +26,22 @@ from pokemon_tcg_ai.feature_schema import (
     heuristic_features,
     save_manifest,
 )
-from pokemon_tcg_ai.features_joint import INTERACTION_SPECS_V1, pretty
+from pokemon_tcg_ai.features_joint import (
+    INTERACTION_SPECS_V1,
+    INTERACTION_SPECS_V2,
+    INTERACTION_SPECS_V3,
+    pretty,
+)
 from pokemon_tcg_ai.features_registry import load_feature_names
 
 
 MANIFESTS_DIR = ROOT / "configs" / "features" / "manifests"
+
+SPECS_BY_VERSION = {
+    "v1": INTERACTION_SPECS_V1,
+    "v2": INTERACTION_SPECS_V2,
+    "v3": INTERACTION_SPECS_V3,
+}
 
 
 def main() -> None:
@@ -38,13 +49,20 @@ def main() -> None:
     parser.add_argument("--name", default="v2_learned")
     parser.add_argument("--state", type=Path, default=ROOT / "configs/features/v2_learned_state.txt")
     parser.add_argument("--action", type=Path, default=ROOT / "configs/features/v2_learned_action.txt")
+    parser.add_argument(
+        "--interactions",
+        choices=sorted(SPECS_BY_VERSION),
+        default="v2",
+        help="Interaction-spec generation (v1 reproduces the pre-R5 manifest).",
+    )
     args = parser.parse_args()
 
+    specs = SPECS_BY_VERSION[args.interactions]
     manifest = build_manifest(
         name=args.name,
         state_names=load_feature_names(args.state),
         action_names=load_feature_names(args.action),
-        interaction_specs=INTERACTION_SPECS_V1,
+        interaction_specs=specs,
     )
     set_id = feature_set_id(manifest)
     path = save_manifest(MANIFESTS_DIR, manifest)
@@ -63,7 +81,7 @@ def main() -> None:
     for name in heuristic_features(manifest):
         print(f"  {name}")
     print("\nInteraction formula table (generated from specs):")
-    for spec in INTERACTION_SPECS_V1:
+    for spec in specs:
         print(f"  {spec.name} [{spec.classification}]")
         print(f"    = {pretty(spec.expr)}")
         if spec.limitations:

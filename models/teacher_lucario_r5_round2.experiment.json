@@ -1,0 +1,130 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "teacher_lucario_r5_round2.policy.json",
+    "sha256": "0477bf102048f207af2ae3efa943bc03e7647ee7300fc7f19328876a0205fae0"
+  },
+  "deploy_manifest": {
+    "path": null,
+    "sha256": null
+  },
+  "events": [
+    {
+      "at": "2026-07-12T21:31:09",
+      "evidence_sha256s": [
+        "a12685229aee983776b2a4cf7f3ec239803e74db53dc0c08100d713afc98cce2"
+      ],
+      "git_sha": "c29da33022cb78ea3398f42e8b68a121388029b3",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    },
+    {
+      "at": "2026-07-12T21:31:21",
+      "evidence_sha256s": [
+        "352a2d676f02ddcfaeae2ce6fcc8ac8d0027f26c1b5ee64477dad3569850e143"
+      ],
+      "git_sha": "c29da33022cb78ea3398f42e8b68a121388029b3",
+      "kind": "g2_g3_dev_report",
+      "note": "",
+      "status": null
+    },
+    {
+      "at": "2026-07-12T21:32:29",
+      "evidence_sha256s": [
+        "38b80685e7140b0e4759df9cd7fe86eab60d8a7f2c64185c8c62d8004b6f28bd"
+      ],
+      "git_sha": "c29da33022cb78ea3398f42e8b68a121388029b3",
+      "kind": "linear_representation_exhausted",
+      "note": "linear falsifier FIRED (-0.24pt < 2.0pt); MLP stage open; no holdout spent",
+      "status": null
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-12T21:31:09",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "a12685229aee983776b2a4cf7f3ec239803e74db53dc0c08100d713afc98cce2"
+    },
+    {
+      "at": "2026-07-12T21:31:21",
+      "attached_by": "g2_g3_dev_report",
+      "kind": "g2_g3_dev_report",
+      "sha256": "352a2d676f02ddcfaeae2ce6fcc8ac8d0027f26c1b5ee64477dad3569850e143"
+    },
+    {
+      "at": "2026-07-12T21:32:29",
+      "attached_by": "linear_representation_exhausted",
+      "kind": "falsifier_verdict",
+      "sha256": "38b80685e7140b0e4759df9cd7fe86eab60d8a7f2c64185c8c62d8004b6f28bd"
+    }
+  ],
+  "model": "teacher_lucario_r5_round2",
+  "status": "experimental",
+  "training": {
+    "ablated_heuristic_features": [],
+    "behaviors": [
+      "mega_lucario_ex"
+    ],
+    "contexts_trained": [
+      "choose_prize",
+      "main",
+      "other",
+      "promote",
+      "setup_active"
+    ],
+    "counts": {
+      "pairs": 96705,
+      "rows_used": 19313,
+      "rows_without_pairs": 3003
+    },
+    "curve_sampling": null,
+    "curve_seed": null,
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "dataset_feature_set_id": "df37cac0dcad",
+    "early_stop": {
+      "fold_games": 68,
+      "fraction": 0.15,
+      "interval": 200,
+      "max_epochs": 12000,
+      "per_context": {
+        "choose_prize": {
+          "chosen_epoch": 200,
+          "fold_agreement": 1.0,
+          "fold_decisions": 543
+        },
+        "main": {
+          "chosen_epoch": 200,
+          "fold_agreement": 0.564583,
+          "fold_decisions": 2400
+        },
+        "other": {
+          "chosen_epoch": 11000,
+          "fold_agreement": 0.90303,
+          "fold_decisions": 330
+        },
+        "promote": {
+          "chosen_epoch": 7800,
+          "fold_agreement": 0.778626,
+          "fold_decisions": 131
+        },
+        "setup_active": {
+          "chosen_epoch": 200,
+          "fold_agreement": 0.777778,
+          "fold_decisions": 27
+        }
+      },
+      "scheme": "per_context_train_fold_agreement.v1",
+      "seed": 29
+    },
+    "epochs": null,
+    "l2": 1e-06,
+    "label_scheme": "imitation",
+    "max_games": null,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "split": "train",
+    "w_loss": 0.3,
+    "w_win": 1.0
+  }
+}

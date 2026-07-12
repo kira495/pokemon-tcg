@@ -444,6 +444,155 @@ INTERACTION_SPECS_V1: tuple[InteractionSpec, ...] = (
 validate_interaction_specs(INTERACTION_SPECS_V1)
 
 
+# R5 Step 6, mining round 1. Authored from OOF-fold disagreements of the
+# early-stopped curve2 teacher model (44.3% disagreement in `main`) against
+# the mega_lucario_ex reference source. Two recurring failure shapes:
+#
+# 1. MAGNITUDE LEAKAGE — raw per-target magnitudes (max HP, energy count)
+#    are predictive WITHIN attach/promote choices but, as global columns,
+#    leak into cross-kind ranking and swamp the binary kind tiers. The
+#    kind-scoped copies below let the global columns fall to zero while
+#    keeping the in-kind signal.
+# 2. MISSING TIER BASIS — the teacher orders `main` options in strict score
+#    tiers (play basic Pokémon > generic item > evolve > attach energy >
+#    supporters > retreat > attack); the scoped products give the ranker an
+#    explicit basis for those tiers.
+#
+# Teacher regularities that need card-identity/duplication counts (e.g.
+# "second Lunatone is worthless") are NOT expressible as interactions over
+# the current base features and are recorded as a known residual.
+INTERACTION_SPECS_ROUND1: tuple[InteractionSpec, ...] = (
+    InteractionSpec(
+        "joint_attach_target_max_hp",
+        product(feature("action_kind_attach_energy"), feature("action_target_max_hp")),
+        CLASS_DERIVED_EXACT,
+        "scopes the raw HP magnitude to attach decisions (teacher's attach "
+        "heuristic favors its evolved attackers); stops cross-kind leakage",
+    ),
+    InteractionSpec(
+        "joint_attach_target_shortfall_open",
+        product(feature("action_kind_attach_energy"),
+                gt(feature("action_target_energy_shortfall_best_attack"), const(0))),
+        CLASS_DERIVED_ESTIMATED,
+        "attach where energy is still needed (teacher: +100 while the "
+        "attacker line is under its requirement); shortfall uses the modeled "
+        "best attack",
+    ),
+    InteractionSpec(
+        "joint_attach_target_energy_count",
+        product(feature("action_kind_attach_energy"), feature("action_target_energy_count")),
+        CLASS_DERIVED_EXACT,
+        "teacher penalizes over-stacking charged attackers (-50/-100 once "
+        "ready); signed weight learnable per context",
+    ),
+    InteractionSpec(
+        "joint_evolve_target_energy_count",
+        product(feature("action_kind_card_to_pokemon"), feature("action_target_energy_count")),
+        CLASS_DERIVED_EXACT,
+        "teacher evolve score is 9000 + len(energies): prefer evolving the "
+        "loaded target",
+    ),
+    InteractionSpec(
+        "joint_play_basic_pokemon",
+        product(feature("action_kind_play_card"), feature("action_card_is_basic_pokemon")),
+        CLASS_DERIVED_EXACT,
+        "teacher tier 20000: bench basics before anything else in main",
+    ),
+    InteractionSpec(
+        "joint_play_item",
+        product(feature("action_kind_play_card"), feature("action_card_is_item")),
+        CLASS_DERIVED_EXACT,
+        "teacher tier 10000: generic items (search/draw engines) before "
+        "attach/evolve/supporters",
+    ),
+    InteractionSpec(
+        "joint_play_supporter",
+        product(feature("action_kind_play_card"), feature("action_card_is_supporter")),
+        CLASS_DERIVED_EXACT,
+        "teacher tier ~3000-3100: supporters BELOW items/attach/evolve — the "
+        "sign matters, not just presence",
+    ),
+    InteractionSpec(
+        "joint_attack_damage_scaled",
+        product(feature("action_kind_attack"), feature("action_modeled_damage_vs_opp_est")),
+        CLASS_DERIVED_ESTIMATED,
+        "continuous attack preference (teacher plans around 130 vs 270 "
+        "damage lines); modeled damage, effects not applied",
+    ),
+    InteractionSpec(
+        "joint_promote_target_energy_count",
+        product(feature("action_kind_choose_new_active"), feature("action_target_energy_count")),
+        CLASS_DERIVED_EXACT,
+        "teacher promote score includes energy_count * 2; scoped to promote",
+    ),
+    InteractionSpec(
+        "joint_promote_target_max_hp",
+        product(feature("action_kind_choose_new_active"), feature("action_target_max_hp")),
+        CLASS_DERIVED_EXACT,
+        "scoped magnitude for promote choices (evolved-attacker preference); "
+        "stops cross-kind leakage",
+    ),
+)
+
+INTERACTION_SPECS_V2: tuple[InteractionSpec, ...] = (
+    INTERACTION_SPECS_V1 + INTERACTION_SPECS_ROUND1
+)
+
+validate_interaction_specs(INTERACTION_SPECS_V2)
+
+
+# R5 Step 6, mining round 2 (the LAST round — linear_falsifier_v1 caps
+# mining at two). Residual OOF disagreement in `main` after round 1: 37.0%,
+# dominated by attack TIMING (the teacher attaches first and attacks as the
+# closing action of the turn) and by the evolve-vs-tool tier split inside
+# the card_to_pokemon kind. The wrong-card-among-plays residual (340/888)
+# needs hand/field duplication counts that φ does not carry — recorded as
+# the known linear ceiling.
+INTERACTION_SPECS_ROUND2: tuple[InteractionSpec, ...] = (
+    InteractionSpec(
+        "joint_attack_after_attach",
+        product(feature("action_kind_attack"), feature("us_energy_attached_this_turn")),
+        CLASS_DERIVED_EXACT,
+        "teacher attaches its planned energy before attacking; attacking "
+        "pre-attach forfeits the turn's attachment",
+    ),
+    InteractionSpec(
+        "joint_attack_turn_actions",
+        product(feature("action_kind_attack"), feature("turn_action_count")),
+        CLASS_DERIVED_EXACT,
+        "teacher attacks as the CLOSING action (score tier 1000, below every "
+        "play); actions-taken-this-turn is the observable proxy",
+    ),
+    InteractionSpec(
+        "joint_evolve_card",
+        product(feature("action_kind_card_to_pokemon"), feature("action_card_is_evolution")),
+        CLASS_DERIVED_EXACT,
+        "teacher tier 9000: evolutions rank above tools (7000) within the "
+        "card_to_pokemon kind",
+    ),
+    InteractionSpec(
+        "joint_attach_tool_card",
+        product(feature("action_kind_card_to_pokemon"), feature("action_card_is_tool")),
+        CLASS_DERIVED_EXACT,
+        "teacher tier 7000: tool attachments below evolutions and energy",
+    ),
+    InteractionSpec(
+        "joint_attach_when_ready_attacker_exists",
+        product(feature("action_kind_attach_energy"),
+                ge(feature("us_bench_attack_ready_count"), const(1))),
+        CLASS_DERIVED_ESTIMATED,
+        "teacher discounts further charging (-50) once an attacker line is "
+        "ready; readiness uses modeled payability",
+    ),
+)
+
+INTERACTION_SPECS_V3: tuple[InteractionSpec, ...] = (
+    INTERACTION_SPECS_V2 + INTERACTION_SPECS_ROUND2
+)
+
+validate_interaction_specs(INTERACTION_SPECS_V3)
+
+
 class JointFeatureEncoder:
     """Builds φ(s, a, context) = selected action features ⊕ interaction values.
 
@@ -480,7 +629,11 @@ __all__ = [
     "CLASS_DERIVED_EXACT",
     "CLASS_HEURISTIC",
     "CLASS_RAW",
+    "INTERACTION_SPECS_ROUND1",
+    "INTERACTION_SPECS_ROUND2",
     "INTERACTION_SPECS_V1",
+    "INTERACTION_SPECS_V2",
+    "INTERACTION_SPECS_V3",
     "InteractionSpec",
     "JointFeatureEncoder",
     "evaluate",
