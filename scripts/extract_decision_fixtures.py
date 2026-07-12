@@ -27,9 +27,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def extract_decisions(replay: Mapping[str, Any], max_decisions: int | None = None) -> list[dict]:
+    """One record per decision: an ACTIVE agent on a select-bearing obs.
+
+    The recorded ``action`` is the agent's answer to THIS observation, which
+    kaggle replays store at the NEXT step (steps[t+1][seat].action —
+    verified against live trace-v2 ordinals).
+    """
     records: list[dict[str, Any]] = []
-    for step_index, step in enumerate(replay.get("steps") or []):
+    steps = replay.get("steps") or []
+    for step_index, step in enumerate(steps):
         for agent_index, agent_state in enumerate(step):
+            if agent_state.get("status") != "ACTIVE":
+                continue
             obs = agent_state.get("observation") or {}
             select = obs.get("select")
             if not isinstance(select, Mapping):
@@ -38,11 +47,16 @@ def extract_decisions(replay: Mapping[str, Any], max_decisions: int | None = Non
                 continue
             if int(select.get("maxCount") or 0) <= 0:
                 continue
+            action = (
+                steps[step_index + 1][agent_index].get("action")
+                if step_index + 1 < len(steps)
+                else None
+            )
             records.append(
                 {
                     "step": step_index,
                     "agent_index": agent_index,
-                    "action": agent_state.get("action"),
+                    "action": action,
                     "status": agent_state.get("status"),
                     "obs": {
                         "current": obs.get("current"),

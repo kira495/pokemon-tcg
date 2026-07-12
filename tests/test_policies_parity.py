@@ -75,7 +75,7 @@ class PolicyParityTest(unittest.TestCase):
                 new = agent(dict(obs))
                 self.assertEqual(new, legacy)
                 checked += 1
-        self.assertGreater(checked, 500)
+        self.assertGreater(checked, 300)
 
     def test_full_ranking_matches_legacy_order(self) -> None:
         """Beyond top-k: the complete ranking must match, via maxCount=len."""

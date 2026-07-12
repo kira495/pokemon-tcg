@@ -1,0 +1,10 @@
+{
+  "val_fraction": 0.15,
+  "locked_opponents": ["iono"],
+  "validation_opponents": ["dragapult_ex"],
+  "reserved_deck_families": [
+    "water_vaporeon_ex_stage1_attacker",
+    "darkness_mega_gengar_ex_stage2_candy"
+  ],
+  "salt": "splits.v1"
+}

@@ -1,0 +1,10 @@
+# Locked test tier (E.8): consulted ONLY at major promotion points. Every
+# consultation is logged in the leaderboard; budget ~5-6 for the roadmap,
+# after which iono downgrades to validation tier and "final test" claims
+# become "validation" claims. Swapping reserved decks does NOT create a new
+# opponent (holdout erosion is real and disclosed).
+schema_version: research.v1
+opponents:
+  - id: iono
+    agent: iono
+    deck: kaggle_agents/iono/deck.csv

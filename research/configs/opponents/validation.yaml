@@ -1,0 +1,6 @@
+# Validation tier (E.8): model selection and ablation choices only.
+schema_version: research.v1
+opponents:
+  - id: dragapult_ex
+    agent: dragapult_ex
+    deck: kaggle_agents/dragapult_ex/deck.csv
