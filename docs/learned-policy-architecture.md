@@ -142,16 +142,22 @@ flowchart LR
   (the locked iono tier is unconsumed; ledger at research/records/ is empty).
 - **INCOMPLETE**: `promote` context agreement plateaus ~89-90% —
   representation-limited; INTERACTION_SPECS v2 is the named follow-up.
-- **FUTURE** (falsifier-gated, in order): richer interactions from
-  disagreement mining; small MLP over (state ⊕ action ⊕ phi) once explicit
-  interactions stop helping; calibrated value model; self-play data
-  flywheel; engine-cloning spikes (ADR-0005 — the process-fork candidate is
-  DEAD per the 2026-07-12 NO-GO, `parent_corruption`; state-serialization
-  and forward-model spikes remain). None of these start until the linear
-  stage's evidence says so. Evaluation semantics and R5 operational rules
-  are locked in ADR-0013 (gate_logic_version iut.v2: verified opponent-agent
-  errors count as candidate wins; infrastructure-invalid games are excluded
-  symmetrically with a 10%-per-stratum ceiling).
+- **FUTURE** (falsifier-gated, in order): ~~richer interactions from
+  disagreement mining~~ (DONE 2026-07-12: two rounds, INTERACTION_SPECS
+  ROUND1/ROUND2 — round 1 moved `main` dev agreement +5.9pt, round 2 did
+  not; the linear falsifier FIRED at −0.24pt < 2.0pt on `promote`, recorded
+  as a `linear_representation_exhausted` event on
+  `teacher_lucario_r5_round2`); **small MLP over (state ⊕ action ⊕ phi) is
+  now OPEN** — the recorded ceiling is card-duplication/plan-state signal
+  that φ cannot carry; calibrated value model; self-play data flywheel;
+  engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
+  the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
+  forward-model spikes remain). Evaluation semantics and R5 operational
+  rules are locked in ADR-0013 (gate_logic_version iut.v2: verified
+  opponent-agent errors count as candidate wins; infrastructure-invalid
+  games are excluded symmetrically with a 10%-per-stratum ceiling). No
+  sealed holdout has been generated or spent (exposure preflight blocks:
+  promote-only routing is 4.4% decision share vs the 20% floor).
 
 ## Glossary (plain language)
 
