@@ -213,9 +213,19 @@ class DecisionExporter:
                 ordinals[seat] += 1
 
                 trace = traces.get((seat, ordinal))
+                behavior_scores = None
+                behavior_probabilities = None
+                behavior_sampler = None
                 if trace is not None:
                     self._verify_against_trace(game_id, seat, ordinal, enc, action, trace)
                     stats.verified_decisions += 1
+                    # Behavior-policy evidence (position-aligned; alignment is
+                    # guaranteed by the identity-digest verification above).
+                    # Equal scores encode the behavior policy's tie set —
+                    # the input to tie-aware pair construction (D.1).
+                    behavior_scores = [option["score"] for option in trace["options"]]
+                    behavior_probabilities = trace["selection"].get("probabilities")
+                    behavior_sampler = trace["selection"].get("sampler")
 
                 seat_info = seats.get(str(seat)) or {}
                 opp_info = seats.get(str(1 - seat)) or {}
@@ -272,9 +282,9 @@ class DecisionExporter:
                     "behavior": {
                         "chosen_indices": list(action),
                         "policy": behavior_policy,
-                        "scores": None,
-                        "probabilities": None,
-                        "sampler": None,
+                        "scores": behavior_scores,
+                        "probabilities": behavior_probabilities,
+                        "sampler": behavior_sampler,
                     },
                     "outcome": _seat_outcome(
                         str(game.get("winner")), str(game.get("winner_reason")), seat

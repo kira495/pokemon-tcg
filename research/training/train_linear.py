@@ -1,0 +1,246 @@
+"""Pairwise logistic trainer for the context-conditioned linear ranker.
+
+Trains per-context weight vectors w[ctx] over φ(s, a, ctx) with the pairwise
+objective  sum_i weight_i * log(1 + exp(-(w·φ_pos - w·φ_neg))) + l2*|w|².
+Per-context bias terms cancel in the pairwise difference and are omitted.
+
+numpy is a research-layer dependency only (ADR: the deployed LinearPolicy is
+pure Python); a fixtures test pins trainer-scorer == LinearPolicy.score.
+
+Usage:
+    python -m research.training.train_linear --dataset outputs/datasets/decisions_v2_curve1 \
+        --behavior v1 v1-stable-ties --label-scheme imitation \
+        --name distill_v1 --out models/distill_v1.policy.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import sys
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Iterator, Mapping
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+for path in (str(ROOT), str(ROOT / "src")):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from pokemon_tcg_ai.feature_schema import heuristic_features, load_manifest
+from pokemon_tcg_ai.policies import PolicyArtifact, save_policy_artifact
+
+from research.training.pairs import PAIRING_SCHEME, PairingConfig, pairs_for_decision
+
+
+def read_rows(dataset_dir: Path, split: str) -> Iterator[dict]:
+    path = dataset_dir / f"{split}.jsonl.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                yield json.loads(line)
+
+
+def phi_names(manifest: Mapping) -> tuple[str, ...]:
+    return tuple(entry["name"] for entry in manifest["action"]) + tuple(
+        entry["name"] for entry in manifest["interactions"]
+    )
+
+
+def outcome_weight(row: Mapping, scheme: str, w_win: float, w_loss: float) -> float | None:
+    if scheme == "imitation":
+        return 1.0
+    if scheme == "outcome_weighted":
+        outcome = row["outcome"]
+        if not outcome.get("usable_for_outcome_labels"):
+            return None  # adjudicated/unknown outcomes never feed outcome labels (H8)
+        if outcome["result"] == "clean_win":
+            return w_win
+        if outcome["result"] == "clean_loss":
+            return w_loss if w_loss > 0 else None
+        return None  # draws carry no preference signal under this scheme
+    raise ValueError(f"unknown label scheme {scheme!r}")
+
+
+def collect_training_arrays(
+    rows: Iterable[Mapping],
+    behaviors: set[str],
+    scheme: str,
+    w_win: float,
+    w_loss: float,
+    feature_mask: np.ndarray,
+    pairing: PairingConfig,
+    max_games: int | None = None,
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict]:
+    diffs: dict[str, list[np.ndarray]] = defaultdict(list)
+    weights: dict[str, list[float]] = defaultdict(list)
+    seen_games: set[str] = set()
+    counts = Counter()
+
+    for row in rows:
+        if row["behavior"]["policy"] not in behaviors:
+            continue
+        if max_games is not None:
+            game_id = row["game_id"]
+            if game_id not in seen_games:
+                if len(seen_games) >= max_games:
+                    continue  # learning-curve budget reached; skip new games
+                seen_games.add(game_id)
+        weight_scale = outcome_weight(row, scheme, w_win, w_loss)
+        if weight_scale is None:
+            counts["rows_skipped_outcome"] += 1
+            continue
+        pairs = pairs_for_decision(row, pairing)
+        if not pairs:
+            counts["rows_without_pairs"] += 1
+            continue
+        joint = row["features"]["joint"]
+        counts["rows_used"] += 1
+        for pair in pairs:
+            positive = np.asarray(joint[pair.positive_position], dtype=np.float32)
+            negative = np.asarray(joint[pair.negative_position], dtype=np.float32)
+            diffs[pair.context_key].append((positive - negative) * feature_mask)
+            weights[pair.context_key].append(pair.weight * weight_scale)
+            counts["pairs"] += 1
+
+    x_by_context = {ctx: np.stack(vectors) for ctx, vectors in diffs.items()}
+    w_by_context = {ctx: np.asarray(values, dtype=np.float32) for ctx, values in weights.items()}
+    return x_by_context, w_by_context, dict(counts)
+
+
+def train_weights(
+    x_by_context: dict[str, np.ndarray],
+    pair_weights: dict[str, np.ndarray],
+    l2: float = 1e-4,
+    epochs: int = 300,
+    lr: float = 0.5,
+) -> dict[str, np.ndarray]:
+    """Full-batch Adam per context on the weighted pairwise logistic loss."""
+    weights: dict[str, np.ndarray] = {}
+    for context, x in x_by_context.items():
+        pw = pair_weights[context]
+        pw = pw / max(pw.sum(), 1e-9)
+        dim = x.shape[1]
+        w = np.zeros(dim, dtype=np.float32)
+        m = np.zeros(dim, dtype=np.float32)
+        v = np.zeros(dim, dtype=np.float32)
+        beta1, beta2, eps = 0.9, 0.999, 1e-8
+        for step in range(1, epochs + 1):
+            margin = x @ w
+            # sigmoid(-margin) = d/dmargin log(1+exp(-margin)) * -1
+            sig = 1.0 / (1.0 + np.exp(np.clip(margin, -30, 30)))
+            grad = -(x * (pw * sig)[:, None]).sum(axis=0) + 2 * l2 * w
+            m = beta1 * m + (1 - beta1) * grad
+            v = beta2 * v + (1 - beta2) * grad * grad
+            m_hat = m / (1 - beta1**step)
+            v_hat = v / (1 - beta2**step)
+            w = w - lr * m_hat / (np.sqrt(v_hat) + eps)
+        weights[context] = w
+    return weights
+
+
+def build_artifact(
+    name: str,
+    weights: dict[str, np.ndarray],
+    names: tuple[str, ...],
+    feature_set_id: str,
+    training_meta: dict,
+) -> PolicyArtifact:
+    contexts = {
+        context: {
+            feature_name: round(float(value), 8)
+            for feature_name, value in zip(names, vector)
+            if float(value) != 0.0
+        }
+        for context, vector in weights.items()
+    }
+    return PolicyArtifact(
+        policy_type="linear",
+        name=name,
+        version="1.0.0",
+        feature_set_id=feature_set_id,
+        params={"contexts": contexts, "feature_order": list(names)},
+        training=training_meta,
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--split", default="train")
+    parser.add_argument("--behavior", nargs="+", required=True)
+    parser.add_argument("--label-scheme", default="imitation",
+                        choices=("imitation", "outcome_weighted"))
+    parser.add_argument("--w-win", type=float, default=1.0)
+    parser.add_argument("--w-loss", type=float, default=0.3)
+    parser.add_argument("--ablate-heuristic", action="store_true")
+    parser.add_argument("--l2", type=float, default=1e-4)
+    parser.add_argument("--epochs", type=int, default=300)
+    parser.add_argument("--max-games", type=int, default=None)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--manifests-dir", type=Path,
+                        default=ROOT / "configs/features/manifests")
+    args = parser.parse_args()
+
+    dataset_manifest = json.loads(
+        (args.dataset / "dataset_manifest.json").read_text(encoding="utf-8")
+    )
+    manifest, set_id = load_manifest(args.manifests_dir, dataset_manifest["feature_set_id"])
+    names = phi_names(manifest)
+    mask = np.ones(len(names), dtype=np.float32)
+    ablated: list[str] = []
+    if args.ablate_heuristic:
+        heuristic = set(heuristic_features(manifest))
+        for column, feature_name in enumerate(names):
+            if feature_name in heuristic:
+                mask[column] = 0.0
+                ablated.append(feature_name)
+
+    rows = read_rows(args.dataset, args.split)
+    x_by_context, pair_weights, counts = collect_training_arrays(
+        rows,
+        behaviors=set(args.behavior),
+        scheme=args.label_scheme,
+        w_win=args.w_win,
+        w_loss=args.w_loss,
+        feature_mask=mask,
+        pairing=PairingConfig(),
+        max_games=args.max_games,
+    )
+    if not x_by_context:
+        raise SystemExit("no training pairs — check --behavior filter and dataset")
+
+    weights = train_weights(x_by_context, pair_weights, l2=args.l2, epochs=args.epochs)
+
+    training_meta = {
+        "dataset": str(args.dataset),
+        "dataset_feature_set_id": set_id,
+        "split": args.split,
+        "behaviors": sorted(args.behavior),
+        "label_scheme": args.label_scheme,
+        "w_win": args.w_win,
+        "w_loss": args.w_loss,
+        "pairing_scheme": PAIRING_SCHEME,
+        "ablated_heuristic_features": ablated,
+        "l2": args.l2,
+        "epochs": args.epochs,
+        "max_games": args.max_games,
+        "counts": counts,
+        "contexts_trained": sorted(x_by_context),
+    }
+    artifact = build_artifact(args.name, weights, names, set_id, training_meta)
+    save_policy_artifact(args.out, artifact)
+    print(f"model: {args.out}")
+    print(f"contexts: { {ctx: int(x.shape[0]) for ctx, x in x_by_context.items()} } pairs")
+    print(f"counts: {counts}")
+    if ablated:
+        print(f"ablated {len(ablated)} HEURISTIC features")
+
+
+if __name__ == "__main__":
+    main()

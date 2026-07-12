@@ -26,6 +26,7 @@ from .artifacts import (
 )
 from .encoding import CONTEXT_KEYS, DecisionEncoder, context_key_for
 from .lexicographic import LexicographicScoringPolicy
+from .linear import LinearPolicy, load_linear_policy
 from .selection import (
     ActionSelector,
     TIE_BREAK_CABT_INDEX,
@@ -45,7 +46,9 @@ __all__ = [
     "EncodedDecision",
     "GameMetadata",
     "LexicographicScoringPolicy",
+    "LinearPolicy",
     "PolicyArtifact",
+    "load_linear_policy",
     "SamplerInfo",
     "ScoredAgentPolicy",
     "ScoringPolicy",

@@ -115,7 +115,14 @@ def _load_lexicographic(artifact: PolicyArtifact) -> ScoringPolicy:
     return LexicographicScoringPolicy()
 
 
+def _load_linear(artifact: PolicyArtifact) -> ScoringPolicy:
+    from .linear import load_linear_policy
+
+    return load_linear_policy(artifact)
+
+
 register_policy_loader("lexicographic_v1", _load_lexicographic)
+register_policy_loader("linear", _load_linear)
 
 
 __all__ = [

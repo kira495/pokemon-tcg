@@ -245,6 +245,58 @@ POLICY_AGENT_TIE_BREAKS = {
 }
 
 
+def _artifact_agent_factory(
+    artifact_path: Path,
+    cards: dict[int, Any],
+    trace_v2_path: Path | None = None,
+    game_id: str = "",
+):
+    """Builder for learned-policy agents loaded from a .policy.json artifact.
+
+    The encoder is built from the artifact's feature-set manifest (state and
+    action names + interaction expression trees), so inference always matches
+    the schema the model was trained under. Stable identity-digest ties.
+    """
+    from pokemon_tcg_ai.feature_schema import load_manifest
+    from pokemon_tcg_ai.features_registry import VectorSpec
+    from pokemon_tcg_ai.policies import load_policy, load_policy_artifact
+    from research.datasets.export_decisions import joint_encoder_from_manifest
+
+    artifact = load_policy_artifact(artifact_path)
+    if not artifact.feature_set_id:
+        raise ValueError(f"{artifact_path}: artifact has no feature_set_id")
+    manifest, set_id = load_manifest(
+        ROOT / "configs" / "features" / "manifests", artifact.feature_set_id
+    )
+    scoring = load_policy(artifact_path)
+    vector_spec = VectorSpec(
+        tuple(entry["name"] for entry in manifest["state"]),
+        tuple(entry["name"] for entry in manifest["action"]),
+    )
+    encoder = DecisionEncoder(
+        vector_spec, cards, joint_encoder=joint_encoder_from_manifest(manifest)
+    )
+
+    def build(deck: list[int]) -> tuple[AgentFn, list[TraceV2Writer]]:
+        selector = ActionSelector(tie_break=TIE_BREAK_STABLE, seed_key=game_id)
+        agent_policy = ScoredAgentPolicy(scoring, selector)
+        writers: list[TraceV2Writer] = []
+        hook = None
+        if trace_v2_path is not None:
+            writer = TraceV2Writer(
+                trace_v2_path,
+                game_id,
+                {"name": scoring.name, "version": scoring.version,
+                 "artifact": str(artifact_path), "tie_break": TIE_BREAK_STABLE},
+                feature_set_id=set_id,
+            )
+            writers.append(writer)
+            hook = writer
+        return make_agent(agent_policy, encoder, deck, hook, game_id), writers
+
+    return build
+
+
 def _with_deck(agent: AgentFn, deck: list[int]) -> AgentFn:
     def wrapped(obs: dict[str, Any]) -> list[int]:
         if obs.get("select") is None:
@@ -275,6 +327,14 @@ def resolve_agent(
             game_id=game_id,
         )
         return AgentChoice(name=name, fn=None, factory=factory, handles_deck=True)
+    if name.endswith(".policy.json"):
+        artifact_path = Path(name) if Path(name).is_absolute() else ROOT / name
+        if not artifact_path.exists():
+            raise ValueError(f"policy artifact not found: {artifact_path}")
+        factory = _artifact_agent_factory(
+            artifact_path, cards, trace_v2_path=trace_v2_path, game_id=game_id
+        )
+        return AgentChoice(name=Path(name).stem, fn=None, factory=factory, handles_deck=True)
     if name in AGENTS:
         spec, fn = load_agent(name)
         return AgentChoice(name=name, fn=fn, deck_path=spec.deck_path, kaggle_spec=spec)
@@ -370,9 +430,14 @@ def build_battle_inputs(
     trace_v2 = bool(getattr(args, "trace_v2", False))
 
     def _paths(seat: int, agent_name: str) -> tuple[Path | None, Path | None]:
-        is_policy_agent = agent_name in POLICY_AGENT_TIE_BREAKS
-        debug = battle_dir / f"p{seat}_policy.jsonl" if args.debug_policy and is_policy_agent else None
-        trace = battle_dir / f"p{seat}_trace_v2.jsonl.gz" if trace_v2 and is_policy_agent else None
+        is_builtin_policy = agent_name in POLICY_AGENT_TIE_BREAKS
+        is_artifact = agent_name.endswith(".policy.json")
+        debug = battle_dir / f"p{seat}_policy.jsonl" if args.debug_policy and is_builtin_policy else None
+        trace = (
+            battle_dir / f"p{seat}_trace_v2.jsonl.gz"
+            if trace_v2 and (is_builtin_policy or is_artifact)
+            else None
+        )
         return debug, trace
 
     p0_debug, p0_trace = _paths(0, args.p0_agent)
