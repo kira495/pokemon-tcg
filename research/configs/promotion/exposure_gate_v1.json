@@ -1,0 +1,27 @@
+{
+  "_comment": "Non-vacuity admission gate (ADR-0013 \u00a77): a promotion candidate must actually route meaningful decisions, or the promotion is practically indistinguishable from pure v1. INDEPENDENT of power analysis \u2014 exposure is never an input to schedule sizing. The live dev-tier evaluation is authoritative; the dev-trace preflight uses these same floors and BLOCKS sealed-holdout generation on a clear miss. Frozen R5 Step 3.",
+  "content_hash": "29091a66860f8f8520fd3b63987455d95dbf5878150e13bf34b9de794b4a47ff",
+  "exclude_forced_decisions": true,
+  "forced_decision_definition": "a decision with at most one legal option",
+  "frozen_at": "2026-07-12",
+  "id": "exposure_gate_v1",
+  "measurement": "TraceV2 'policy_handled_by' annotations over dev-tier evaluation games, reported by opponent, seat, deck, and context",
+  "min_decision_exposure_per_primary_stratum": 0.1,
+  "min_learned_share_of_games": 0.8,
+  "min_learned_share_of_nonforced_decisions": 0.2,
+  "min_strategic_contexts_passing_g2_and_g3": 1,
+  "min_strategic_share_of_learned_decisions": 0.5,
+  "never_routed": [
+    "choose_prize",
+    "other"
+  ],
+  "primary_opponent_set_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432",
+  "schema": 1,
+  "strategic_contexts": [
+    "main",
+    "promote",
+    "search_pick",
+    "discard",
+    "energy_discard"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "The exact recorded trigger that opens the MLP stage (R5 Step 3; ADR-0006 ladder). Nothing else opens it.",
+  "baseline": "pre-round-1 agreement of the linear artifact retrained on the deduplicated curve2 development data (R5 Step 5)",
+  "comparison": "post-round-2 agreement after two development-only interaction-mining rounds",
+  "content_hash": "68e3e84b37b2bc6b8bea97a7bb8f570d5b99df83849f902b9bfcef705da827bc",
+  "context": "promote",
+  "frozen_at": "2026-07-12",
+  "id": "linear_falsifier_v1",
+  "max_interaction_rounds": 2,
+  "metric": "development-split tie-aware top-set agreement, game-cluster bootstrap point estimate",
+  "min_improvement_points": 2.0,
+  "mining_data_rule": "disagreements are mined from out-of-fold training predictions or a dedicated development partition ONLY; the sealed holdout is never read; the final validation evaluation happens exactly once, after freezing",
+  "on_fire": "record a 'linear representation exhausted' model event (models/<name>.events.jsonl) citing this config's content_hash; that recorded event is the only trigger that opens the MLP stage",
+  "schema": 1
+}

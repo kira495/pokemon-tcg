@@ -1,0 +1,54 @@
+{
+  "_comment": "Three separated gates replace v1's conflated 'eligibility' (ADR-0013): G1 runtime safety, G2 model support (data only), G3 offline imitation admission (quality). Strength claims come only from the G4 promotion gate. Frozen BEFORE any curve2 retraining or inspection (R5 Step 3).",
+  "content_hash": "6d0262440a9c29f7573b1131ae99de8b03918407fcb516459cf123c42d0eb32e",
+  "frozen_at": "2026-07-12",
+  "g1_runtime_safety": {
+    "rule": "deploy-manifest construction/validation checks; ANY failure at battle time enters SAFE V1-ONLY MODE \u2014 never a partial hybrid (unchanged from the committed submission behavior)"
+  },
+  "g2_model_support": {
+    "_note": "data sufficiency ONLY \u2014 no agreement/quality terms here. Single deck family (Lucario specialist): other decks are OOD until a deck-conditioned deployment architecture is validated. Seeds are NOT evidence of run diversity (CABT seeds do not control engine randomness); independent runs are.",
+    "deck_families": [
+      "mega_lucario_ex"
+    ],
+    "min_distinct_games_per_primary_stratum": 5,
+    "min_independent_runs": 2,
+    "min_unique_train_decisions": 300,
+    "min_unique_train_games": 20,
+    "require_both_seats": true,
+    "unsupported_rule": "a context that cannot meet these floors is UNSUPPORTED and routes to v1 \u2014 never silently exempted"
+  },
+  "g3_imitation_admission": {
+    "_note": "decision-level Wilson intervals are PROHIBITED for agreement claims: decisions within a game are correlated. Evaluated exactly once per candidate, on a sealed single-use holdout (research/records/ledger.py enforces the lifecycle).",
+    "agreement_metric": "tie_aware_topset_agreement",
+    "interval_percentiles": [
+      0.025,
+      0.975
+    ],
+    "method": "stratified_game_cluster_bootstrap",
+    "min_agreement_ci_low": 0.7,
+    "min_valid_replicate_fraction": 0.95,
+    "min_valid_replicates": 2000,
+    "resampling": "resample whole games independently within each primary opponent-by-seat stratum, preserving each stratum's original game count",
+    "seed_derivation": "sha256(holdout_id + ':' + candidate_artifact_hash)",
+    "stratum_weights": {
+      "mega_abomasnow_ex/seat0": 0.25,
+      "mega_abomasnow_ex/seat1": 0.25,
+      "mega_lucario_ex/seat0": 0.25,
+      "mega_lucario_ex/seat1": 0.25
+    },
+    "support_failure_reason": "insufficient_bootstrap_support",
+    "zero_decision_replicate_rule": "a replicate containing zero decisions for an intended context is invalid for that context"
+  },
+  "gate_logic_version": "iut.v2",
+  "id": "routing_eligibility_v2",
+  "intentional_fallback": {
+    "choose_prize": "hidden-information decision; the representation carries no supported signal",
+    "other": "aggregate catch-all of unmapped select types; route to v1 until decomposed into named contexts (see research/analysis/context_coverage.py audit)"
+  },
+  "never_routed": [
+    "choose_prize",
+    "other"
+  ],
+  "primary_opponent_set_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432",
+  "schema": 2
+}

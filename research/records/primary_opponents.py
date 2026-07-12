@@ -9,10 +9,10 @@ every downstream schedule/calibration artifact — never editing in place.
 
 from __future__ import annotations
 
-import hashlib
-import json
 from pathlib import Path
 from typing import Any
+
+from research.records.frozen_config import compute_content_hash, load_frozen_config
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,27 +20,10 @@ PRIMARY_OPPONENT_SET_V1 = (
     ROOT / "research" / "configs" / "promotion" / "primary_opponent_set_v1.json"
 )
 
-HASH_FIELD = "content_hash"
-
-
-def compute_content_hash(payload: dict[str, Any]) -> str:
-    stripped = {k: v for k, v in payload.items() if k != HASH_FIELD}
-    data = json.dumps(stripped, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(data).hexdigest()
-
 
 def load_primary_opponent_set(path: str | Path = PRIMARY_OPPONENT_SET_V1) -> dict[str, Any]:
     """Load and hash-verify the frozen set; tampering is a hard failure."""
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    recorded = payload.get(HASH_FIELD)
-    actual = compute_content_hash(payload)
-    if recorded != actual:
-        raise ValueError(
-            f"{path}: content_hash mismatch (recorded {str(recorded)[:12]}…, "
-            f"actual {actual[:12]}…) — the frozen primary-opponent set is "
-            f"immutable; a changed set requires a new versioned artifact"
-        )
-    return payload
+    return load_frozen_config(path)
 
 
 def primary_stratum_keys(payload: dict[str, Any]) -> list[str]:
