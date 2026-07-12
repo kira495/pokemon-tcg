@@ -34,10 +34,12 @@ from .features_joint import (
     CLASS_HEURISTIC,
     CLASS_RAW,
     InteractionSpec,
+    JointFeatureEncoder,
 )
 from .features_registry import (
     ACTION_FEATURE_SPECS,
     STATE_FEATURE_SPECS,
+    VectorSpec,
     specs_by_name,
 )
 
@@ -222,12 +224,40 @@ def load_manifest(directory: str | Path, name_or_id: str) -> tuple[dict, str]:
     return manifest, set_id
 
 
+def vector_spec_from_manifest(manifest: Mapping) -> VectorSpec:
+    """The manifest's state/action name lists as a registry-validated spec."""
+    return VectorSpec(
+        tuple(entry["name"] for entry in manifest["state"]),
+        tuple(entry["name"] for entry in manifest["action"]),
+    )
+
+
+def joint_encoder_from_manifest(manifest: Mapping) -> JointFeatureEncoder:
+    """Rebuild the joint encoder from the manifest's serialized expression
+    trees — the manifest is authoritative, not the current code's
+    INTERACTION_SPECS. This is the single construction path shared by live
+    inference, dataset export, and Kaggle packaging."""
+    specs = tuple(
+        InteractionSpec(
+            name=entry["name"],
+            expr=entry["expr"],
+            classification=entry["classification"],
+            limitations=entry.get("limitations", ""),
+        )
+        for entry in manifest["interactions"]
+    )
+    action_names = tuple(entry["name"] for entry in manifest["action"])
+    return JointFeatureEncoder(action_names, specs)
+
+
 __all__ = [
     "MANIFEST_SCHEMA_VERSION",
     "build_manifest",
     "classification_for",
     "feature_set_id",
     "heuristic_features",
+    "joint_encoder_from_manifest",
     "load_manifest",
     "save_manifest",
+    "vector_spec_from_manifest",
 ]

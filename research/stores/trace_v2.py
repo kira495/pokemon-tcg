@@ -108,8 +108,15 @@ class TraceV2Writer(DecisionTraceHook):
                         "temperature": selection.sampler.temperature,
                         "seed_digest": selection.sampler.seed_digest,
                         "tie_group_size": selection.sampler.tie_group_size,
+                        "propensity_semantics": selection.sampler.propensity_semantics,
                     },
+                    # Copied passively from the acting policy (never computed
+                    # here): which scorer/selector route produced this choice.
+                    "annotations": dict(selection.annotations or {}),
                 },
+                "policy_handled_by": (selection.annotations or {}).get(
+                    "policy_handled_by"
+                ),
                 "policy": self.policy_meta,
                 "feature_set_id": self.feature_set_id,
                 "timing_ms": round(timing_ms, 3),

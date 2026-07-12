@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from typing import Any, Callable, Protocol
 
 from .base import ActionSelection, AgentPolicy, EncodedDecision, GameMetadata, ScoringPolicy
@@ -58,7 +59,15 @@ class ScoredAgentPolicy:
         scores = self.scoring.score(enc)
         selection = self.selector.select(enc, scores, self.decision_ordinal)
         self.decision_ordinal += 1
-        return selection
+        return replace(
+            selection,
+            annotations={
+                "policy_handled_by": "single",
+                "scorer": self.scoring.name,
+                "scorer_version": self.scoring.version,
+                "tie_break": self.selector.tie_break,
+            },
+        )
 
 
 def _fallback_choice(select: Mapping[str, Any]) -> list[int]:

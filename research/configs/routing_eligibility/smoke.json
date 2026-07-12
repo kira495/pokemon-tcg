@@ -1,0 +1,12 @@
+{
+  "_comment": "INTEGRATION-TEST WIRING CONFIG ONLY. Relaxed thresholds so the hybrid primary route can be exercised in smoke tests. Never use for deployment decisions.",
+  "min_unique_train_decisions": 100,
+  "min_unique_train_games": 10,
+  "min_val_topset_agreement_ci_low": 0.55,
+  "required_tactical_fixtures": {},
+  "never_eligible": ["other"],
+  "intentional_fallback": {
+    "choose_prize": "hidden-information decision; the representation carries no supported signal",
+    "other": "aggregate catch-all of unmapped select types; route to v1 until decomposed into named contexts"
+  }
+}

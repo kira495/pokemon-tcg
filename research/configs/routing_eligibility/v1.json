@@ -1,0 +1,12 @@
+{
+  "_comment": "Routing eligibility is a DATA-SUFFICIENCY statement: 'safe to route this context to the learned head'. It is explicitly NOT evidence of strength — strength claims come only from promotion-gate results.",
+  "min_unique_train_decisions": 300,
+  "min_unique_train_games": 20,
+  "min_val_topset_agreement_ci_low": 0.70,
+  "required_tactical_fixtures": {},
+  "never_eligible": ["other"],
+  "intentional_fallback": {
+    "choose_prize": "hidden-information decision; the representation carries no supported signal",
+    "other": "aggregate catch-all of unmapped select types; route to v1 until decomposed into named contexts"
+  }
+}

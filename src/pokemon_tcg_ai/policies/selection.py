@@ -24,7 +24,14 @@ import hashlib
 import math
 import random
 
-from .base import ActionSelection, EncodedDecision, SamplerInfo
+from .base import (
+    ActionSelection,
+    EncodedDecision,
+    PROPENSITY_DETERMINISTIC,
+    PROPENSITY_INITIAL_DISTRIBUTION,
+    PROPENSITY_SINGLE_DRAW,
+    SamplerInfo,
+)
 
 
 TIE_BREAK_CABT_INDEX = "cabt_index"
@@ -80,6 +87,7 @@ class ActionSelector:
                 temperature=0.0,
                 seed_digest=seed_digest,
                 tie_group_size=tie_group_size,
+                propensity_semantics=PROPENSITY_DETERMINISTIC,
             ),
         )
 
@@ -131,6 +139,12 @@ class ActionSelector:
                 temperature=self.temperature,
                 seed_digest=self._seed_digest(enc, decision_ordinal),
                 tie_group_size=1,
+                # For a single draw the stored vector IS the selection
+                # probability; for maxCount > 1 it is only the first draw's
+                # distribution — never the set propensity (addendum §11).
+                propensity_semantics=(
+                    PROPENSITY_SINGLE_DRAW if count == 1 else PROPENSITY_INITIAL_DISTRIBUTION
+                ),
             ),
         )
 

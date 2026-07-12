@@ -98,6 +98,12 @@ class DecisionEncoder:
     With a ``joint_encoder`` (``features_joint.JointFeatureEncoder``), each
     option also gets its φ(s, a, context) vector — the input for learned
     rankers. Without one, ``joint`` stays None (the frozen v1 path).
+
+    With a ``fallback_spec`` (dual-view encoding, Amendment 1/2), the same
+    computed feature values are vectorized a second time under the frozen-v1
+    feature subset and attached as ``EncodedDecision.fallback`` — the view a
+    hybrid policy hands to the v1 scorer, which reads raw fields the learned
+    schema deliberately excludes. No feature is computed twice.
     """
 
     def __init__(
@@ -105,10 +111,12 @@ class DecisionEncoder:
         vector_spec: VectorSpec,
         cards: Mapping[int, CardDefinition],
         joint_encoder=None,
+        fallback_spec: VectorSpec | None = None,
     ) -> None:
         self.vector_spec = vector_spec
         self.cards = cards
         self.joint_encoder = joint_encoder
+        self.fallback_spec = fallback_spec
 
     def encode(self, obs: Mapping[str, Any]) -> EncodedDecision | None:
         select = obs.get("select")
@@ -133,19 +141,20 @@ class DecisionEncoder:
 
         action_vectors = []
         joint_vectors = []
+        fallback_action_vectors = []
         digests = []
         for option in options:
             action_values = build_action_feature_values(snapshot, option, self.cards)
             action_vectors.append(self.vector_spec.action_vector(action_values))
             if self.joint_encoder is not None:
                 joint_vectors.append(self.joint_encoder.encode(state_values, action_values))
+            if self.fallback_spec is not None:
+                fallback_action_vectors.append(self.fallback_spec.action_vector(action_values))
             card = resolve_action_card(self.cards, snapshot, option)
             identity = canonical_action_identity(option, card.card_id if card else None)
             digests.append(identity_digest(identity))
 
-        return EncodedDecision(
-            state=state_vector,
-            actions=tuple(action_vectors),
+        shared = dict(
             options=options,
             identity_digests=tuple(digests),
             context_key=context_key_for(select_type, context),
@@ -154,7 +163,21 @@ class DecisionEncoder:
             seat=snapshot.us.index,
             turn=snapshot.turn,
             active_player=snapshot.active_player,
+        )
+        fallback_view = None
+        if self.fallback_spec is not None:
+            fallback_view = EncodedDecision(
+                state=self.fallback_spec.state_vector(state_values),
+                actions=tuple(fallback_action_vectors),
+                joint=None,
+                **shared,
+            )
+        return EncodedDecision(
+            state=state_vector,
+            actions=tuple(action_vectors),
             joint=tuple(joint_vectors) if self.joint_encoder is not None else None,
+            fallback=fallback_view,
+            **shared,
         )
 
 
@@ -162,8 +185,31 @@ def _optional_int(value: Any) -> int | None:
     return int(value) if value is not None else None
 
 
+def decision_encoder_from_manifest(
+    manifest: Mapping[str, Any],
+    cards: Mapping[int, CardDefinition],
+    fallback_spec: VectorSpec | None = None,
+) -> DecisionEncoder:
+    """The single manifest-driven encoder construction path (Amendment B2).
+
+    Used identically by live inference (run_battles / Kaggle main.py) and the
+    offline dataset exporter, so online/offline parity holds by construction.
+    Pass ``fallback_spec`` (the frozen-v1 feature lists) to get dual-view
+    decisions for hybrid routing.
+    """
+    from ..feature_schema import joint_encoder_from_manifest, vector_spec_from_manifest
+
+    return DecisionEncoder(
+        vector_spec_from_manifest(manifest),
+        cards,
+        joint_encoder=joint_encoder_from_manifest(manifest),
+        fallback_spec=fallback_spec,
+    )
+
+
 __all__ = [
     "CONTEXT_KEYS",
     "DecisionEncoder",
     "context_key_for",
+    "decision_encoder_from_manifest",
 ]

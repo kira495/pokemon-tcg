@@ -246,48 +246,68 @@ POLICY_AGENT_TIE_BREAKS = {
 
 
 def _artifact_agent_factory(
-    artifact_path: Path,
+    deploy_path: Path,
     cards: dict[int, Any],
     trace_v2_path: Path | None = None,
     game_id: str = "",
 ):
-    """Builder for learned-policy agents loaded from a .policy.json artifact.
+    """Builder for learned-policy agents from a .deploy.json manifest.
 
-    The encoder is built from the artifact's feature-set manifest (state and
-    action names + interaction expression trees), so inference always matches
-    the schema the model was trained under. Stable identity-digest ties.
+    Constructs a HybridAgentPolicy: routing-eligible contexts run the learned
+    scorer with stable identity-digest ties; every other context runs the
+    complete frozen-v1 behavior surface (v1 feature view + cabt_index ties).
+    The encoder comes from the single manifest-driven construction path
+    (decision_encoder_from_manifest) with the v1 fallback view attached.
     """
     from pokemon_tcg_ai.feature_schema import load_manifest
-    from pokemon_tcg_ai.features_registry import VectorSpec
-    from pokemon_tcg_ai.policies import load_policy, load_policy_artifact
-    from research.datasets.export_decisions import joint_encoder_from_manifest
+    from pokemon_tcg_ai.features_registry import load_vector_spec
+    from pokemon_tcg_ai.policies import (
+        HybridAgentPolicy,
+        LexicographicScoringPolicy,
+        decision_encoder_from_manifest,
+        load_deploy_manifest,
+        load_policy,
+        load_policy_artifact,
+    )
 
+    deploy, artifact_path = load_deploy_manifest(deploy_path)
     artifact = load_policy_artifact(artifact_path)
     if not artifact.feature_set_id:
         raise ValueError(f"{artifact_path}: artifact has no feature_set_id")
-    manifest, set_id = load_manifest(
+    feature_manifest, set_id = load_manifest(
         ROOT / "configs" / "features" / "manifests", artifact.feature_set_id
     )
     scoring = load_policy(artifact_path)
-    vector_spec = VectorSpec(
-        tuple(entry["name"] for entry in manifest["state"]),
-        tuple(entry["name"] for entry in manifest["action"]),
+    v1_spec = load_vector_spec(
+        ROOT / "configs" / "features" / "v1_state.txt",
+        ROOT / "configs" / "features" / "v1_action.txt",
     )
-    encoder = DecisionEncoder(
-        vector_spec, cards, joint_encoder=joint_encoder_from_manifest(manifest)
-    )
+    encoder = decision_encoder_from_manifest(feature_manifest, cards, fallback_spec=v1_spec)
 
     def build(deck: list[int]) -> tuple[AgentFn, list[TraceV2Writer]]:
-        selector = ActionSelector(tie_break=TIE_BREAK_STABLE, seed_key=game_id)
-        agent_policy = ScoredAgentPolicy(scoring, selector)
+        agent_policy = HybridAgentPolicy(
+            primary=(scoring, ActionSelector(tie_break=TIE_BREAK_STABLE, seed_key=game_id)),
+            fallback=(
+                LexicographicScoringPolicy(),
+                ActionSelector(tie_break=TIE_BREAK_CABT_INDEX),
+            ),
+            eligible_contexts=deploy.eligible_contexts,
+            intentional_fallback=frozenset(deploy.intentional_fallback),
+        )
         writers: list[TraceV2Writer] = []
         hook = None
         if trace_v2_path is not None:
             writer = TraceV2Writer(
                 trace_v2_path,
                 game_id,
-                {"name": scoring.name, "version": scoring.version,
-                 "artifact": str(artifact_path), "tie_break": TIE_BREAK_STABLE},
+                {
+                    "name": scoring.name,
+                    "version": scoring.version,
+                    "deploy_manifest": str(deploy_path),
+                    "model_artifact_sha256": deploy.model_artifact_sha256,
+                    "eligible_contexts": sorted(deploy.eligible_contexts),
+                    "fallback": deploy.fallback_policy.get("name"),
+                },
                 feature_set_id=set_id,
             )
             writers.append(writer)
@@ -327,14 +347,25 @@ def resolve_agent(
             game_id=game_id,
         )
         return AgentChoice(name=name, fn=None, factory=factory, handles_deck=True)
-    if name.endswith(".policy.json"):
-        artifact_path = Path(name) if Path(name).is_absolute() else ROOT / name
-        if not artifact_path.exists():
-            raise ValueError(f"policy artifact not found: {artifact_path}")
+    if name.endswith(".deploy.json") or name.endswith(".policy.json"):
+        given = Path(name) if Path(name).is_absolute() else ROOT / name
+        if name.endswith(".policy.json"):
+            # Learned agents run through deployment manifests (routing +
+            # fallback provenance); a bare artifact requires its sibling.
+            deploy_path = given.with_name(given.name.replace(".policy.json", ".deploy.json"))
+            if not deploy_path.exists():
+                raise ValueError(
+                    f"{given}: learned agents need a deployment manifest; generate one "
+                    f"with scripts/generate_deploy_manifest.py (expected {deploy_path})"
+                )
+        else:
+            deploy_path = given
+        if not deploy_path.exists():
+            raise ValueError(f"deploy manifest not found: {deploy_path}")
         factory = _artifact_agent_factory(
-            artifact_path, cards, trace_v2_path=trace_v2_path, game_id=game_id
+            deploy_path, cards, trace_v2_path=trace_v2_path, game_id=game_id
         )
-        return AgentChoice(name=Path(name).stem, fn=None, factory=factory, handles_deck=True)
+        return AgentChoice(name=deploy_path.stem, fn=None, factory=factory, handles_deck=True)
     if name in AGENTS:
         spec, fn = load_agent(name)
         return AgentChoice(name=name, fn=fn, deck_path=spec.deck_path, kaggle_spec=spec)
@@ -431,7 +462,7 @@ def build_battle_inputs(
 
     def _paths(seat: int, agent_name: str) -> tuple[Path | None, Path | None]:
         is_builtin_policy = agent_name in POLICY_AGENT_TIE_BREAKS
-        is_artifact = agent_name.endswith(".policy.json")
+        is_artifact = agent_name.endswith(".policy.json") or agent_name.endswith(".deploy.json")
         debug = battle_dir / f"p{seat}_policy.jsonl" if args.debug_policy and is_builtin_policy else None
         trace = (
             battle_dir / f"p{seat}_trace_v2.jsonl.gz"

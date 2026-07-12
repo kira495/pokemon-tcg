@@ -45,11 +45,27 @@ class LinearPolicy:
                 resolved.append((position[feature_name], float(weight)))
             self.context_weights[context] = tuple(sorted(resolved))
 
+    def has_head(self, context_key: str) -> bool:
+        """True when this context has a usable (non-empty) learned head."""
+        head = self.context_weights.get(context_key)
+        if head:
+            return True
+        return bool(self.context_weights.get(DEFAULT_CONTEXT))
+
     def _weights_for(self, context_key: str) -> tuple[tuple[int, float], ...]:
-        weights = self.context_weights.get(context_key)
-        if weights is None:
-            weights = self.context_weights.get(DEFAULT_CONTEXT, ())
-        return weights
+        head = self.context_weights.get(context_key)
+        if head:
+            return head
+        default = self.context_weights.get(DEFAULT_CONTEXT)
+        if default:
+            return default
+        # Never silently score zeros: a missing OR empty head is a routing
+        # error — a hybrid policy must send this context to its fallback.
+        kind = "empty" if context_key in self.context_weights else "missing"
+        raise ValueError(
+            f"LinearPolicy has no usable head for context {context_key!r} ({kind}); "
+            f"route this context to a fallback policy instead of scoring it"
+        )
 
     def score(self, enc: EncodedDecision) -> tuple[float, ...]:
         if enc.joint is None:

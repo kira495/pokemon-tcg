@@ -52,6 +52,11 @@ class EncodedDecision:
     turn: int
     active_player: int = -1
     joint: tuple[FeatureVector, ...] | None = None  # φ(s, a, ctx) per option
+    # Dual-view encoding (Amendment 1/2): a sibling decision carrying the
+    # frozen-v1 feature vectors over the SAME options, so a hybrid policy can
+    # hand fallback contexts to the v1 scorer, which reads raw fields the
+    # learned schema deliberately excludes.
+    fallback: "EncodedDecision | None" = None
 
     def __post_init__(self) -> None:
         if not (len(self.actions) == len(self.options) == len(self.identity_digests)):
@@ -63,6 +68,24 @@ class EncodedDecision:
             raise ValueError(
                 f"joint vectors must parallel options: {len(self.joint)}/{len(self.options)}"
             )
+        if self.fallback is not None:
+            if self.fallback.options != self.options:
+                raise ValueError("fallback view must carry identical options")
+            if self.fallback.identity_digests != self.identity_digests:
+                raise ValueError("fallback view must carry identical identity digests")
+
+
+# Honest propensity semantics (addendum §11 / Amendment A6):
+# * "deterministic"        — no sampling; probabilities is None.
+# * "single_draw"          — softmax with maxCount == 1; the stored vector IS
+#                            the selection probability (usable for OPE).
+# * "initial_distribution" — softmax with maxCount > 1; the stored vector is
+#                            only the FIRST draw's distribution, NOT the
+#                            probability of the selected set. OPE code must
+#                            reject this semantics.
+PROPENSITY_DETERMINISTIC = "deterministic"
+PROPENSITY_SINGLE_DRAW = "single_draw"
+PROPENSITY_INITIAL_DISTRIBUTION = "initial_distribution"
 
 
 @dataclass(frozen=True)
@@ -73,6 +96,7 @@ class SamplerInfo:
     temperature: float = 0.0
     seed_digest: str | None = None
     tie_group_size: int = 1
+    propensity_semantics: str = PROPENSITY_DETERMINISTIC
 
 
 @dataclass(frozen=True)
@@ -83,6 +107,10 @@ class ActionSelection:
     scores: tuple[float, ...]
     probabilities: tuple[float, ...] | None
     sampler: SamplerInfo
+    # Set by the acting policy as part of the routing/selection decision
+    # itself (e.g. {"policy_handled_by": "fallback", ...}); trace writers copy
+    # this passively and never call back into the policy.
+    annotations: Mapping[str, str] | None = None
 
 
 class ScoringPolicy(Protocol):
@@ -157,6 +185,9 @@ __all__ = [
     "EncodedDecision",
     "GameMetadata",
     "IDENTITY_DIGEST_LENGTH",
+    "PROPENSITY_DETERMINISTIC",
+    "PROPENSITY_INITIAL_DISTRIBUTION",
+    "PROPENSITY_SINGLE_DRAW",
     "SamplerInfo",
     "ScoringPolicy",
     "canonical_action_identity",

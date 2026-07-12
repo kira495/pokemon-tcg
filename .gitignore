@@ -32,3 +32,6 @@ submissions/**/result_*.txt
 submissions/**/result_*.json
 submissions/*.tar.gz
 submissions/**/*.tar.gz
+
+# Editable-install build metadata
+*.egg-info/

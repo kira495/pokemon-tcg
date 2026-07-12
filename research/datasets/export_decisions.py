@@ -30,9 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from pokemon_tcg_ai.feature_schema import feature_set_id as manifest_id
-from pokemon_tcg_ai.features_joint import InteractionSpec, JointFeatureEncoder
-from pokemon_tcg_ai.features_registry import VectorSpec
-from pokemon_tcg_ai.policies import DecisionEncoder
+from pokemon_tcg_ai.policies.encoding import decision_encoder_from_manifest
 
 from research.stores.game_store import file_sha256, games_by_id
 from research.stores.trace_v2 import read_decisions
@@ -50,22 +48,6 @@ def deck_family_from_source(source: str | None) -> str:
         return Path(str(source)).parent.name
     stem = re.sub(r"^(quality|coverage)_\d+_", "", stem)
     return stem or "unknown"
-
-
-def joint_encoder_from_manifest(manifest: Mapping[str, Any]) -> JointFeatureEncoder:
-    """Rebuild the joint encoder from the manifest — the manifest is
-    authoritative, not the current code's INTERACTION_SPECS."""
-    specs = tuple(
-        InteractionSpec(
-            name=entry["name"],
-            expr=entry["expr"],
-            classification=entry["classification"],
-            limitations=entry.get("limitations", ""),
-        )
-        for entry in manifest["interactions"]
-    )
-    action_names = tuple(entry["name"] for entry in manifest["action"])
-    return JointFeatureEncoder(action_names, specs)
 
 
 def _read_replay(battle_dir: Path) -> dict | None:
@@ -125,13 +107,8 @@ class DecisionExporter:
     ) -> None:
         self.manifest = manifest
         self.feature_set_id = manifest_id(manifest)
-        state_names = tuple(entry["name"] for entry in manifest["state"])
-        action_names = tuple(entry["name"] for entry in manifest["action"])
-        self.encoder = DecisionEncoder(
-            VectorSpec(state_names, action_names),
-            cards,
-            joint_encoder=joint_encoder_from_manifest(manifest),
-        )
+        # Same construction path as live inference (online/offline parity).
+        self.encoder = decision_encoder_from_manifest(manifest, cards)
 
     def export_run(
         self,
@@ -417,6 +394,5 @@ __all__ = [
     "ExportVerificationError",
     "composition_report",
     "deck_family_from_source",
-    "joint_encoder_from_manifest",
     "write_dataset",
 ]

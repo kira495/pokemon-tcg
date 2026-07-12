@@ -24,7 +24,19 @@ from .artifacts import (
     register_policy_loader,
     save_policy_artifact,
 )
-from .encoding import CONTEXT_KEYS, DecisionEncoder, context_key_for
+from .deploy import (
+    DeployManifest,
+    load_deploy_manifest,
+    save_deploy_manifest,
+    v1_behavior_fingerprint,
+)
+from .encoding import (
+    CONTEXT_KEYS,
+    DecisionEncoder,
+    context_key_for,
+    decision_encoder_from_manifest,
+)
+from .hybrid import HybridAgentPolicy
 from .lexicographic import LexicographicScoringPolicy
 from .linear import LinearPolicy, load_linear_policy
 from .selection import (
@@ -44,11 +56,17 @@ __all__ = [
     "DecisionEncoder",
     "DecisionTraceHook",
     "EncodedDecision",
+    "DeployManifest",
     "GameMetadata",
+    "HybridAgentPolicy",
     "LexicographicScoringPolicy",
     "LinearPolicy",
     "PolicyArtifact",
+    "decision_encoder_from_manifest",
+    "load_deploy_manifest",
     "load_linear_policy",
+    "save_deploy_manifest",
+    "v1_behavior_fingerprint",
     "SamplerInfo",
     "ScoredAgentPolicy",
     "ScoringPolicy",
