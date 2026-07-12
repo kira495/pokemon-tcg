@@ -23,6 +23,12 @@ from research.analysis.promotion import (
     PHASE_INTERIM,
     unified_gate,
 )
+from research.records.ledger import (
+    VALIDATION_CONSULTATIONS_LEDGER,
+    append_unique,
+    canonical_content_hash,
+    record_confirmation_attempt,
+)
 from research.records.provenance import (
     collect_provenance,
     evaluation_compat_hash_v2,
@@ -35,6 +41,7 @@ from scripts.analyze_losses import analyze_run
 
 
 LOCKED_TIER_OPPONENTS = frozenset({"iono"})
+VALIDATION_TIER_AGENTS = frozenset({"dragapult_ex"})
 LOCKED_TEST_LEDGER = ROOT / "research" / "records" / "locked_test_ledger.jsonl"
 
 
@@ -87,21 +94,31 @@ def _schedule_provenance(experiment: dict[str, Any], specs) -> dict[str, Any]:
     return collect_provenance(ROOT, opponent_ids, deck_paths)
 
 
+def _touched_opponents(manifest: dict[str, Any]) -> tuple[set[str], set[str]]:
+    """(opponent ids, agent names) touched by this run's config + schedule."""
+    config_opponents = (manifest.get("experiment_config") or {}).get("opponents", [])
+    ids = {str(entry.get("id")) for entry in config_opponents if entry.get("id")}
+    agents = {str(entry.get("agent")) for entry in config_opponents if entry.get("agent")}
+    id_to_agent = {
+        str(entry.get("id")): str(entry.get("agent"))
+        for entry in config_opponents
+        if entry.get("id") and entry.get("agent")
+    }
+    for item in manifest.get("schedule", []):
+        opponent_id = item.get("opponent_id")
+        if opponent_id:
+            ids.add(str(opponent_id))
+            if str(opponent_id) in id_to_agent:
+                agents.add(id_to_agent[str(opponent_id)])
+    return ids, agents
+
+
 def _ledger_locked_consultation(manifest: dict[str, Any], gate: dict[str, Any]) -> None:
     """Every locked-tier consultation is recorded in the committed ledger."""
-    opponents = {
-        str(entry.get("id"))
-        for entry in (manifest.get("experiment_config") or {}).get("opponents", [])
-    }
-    schedule_opponents = {
-        str(item.get("opponent_id"))
-        for item in manifest.get("schedule", [])
-        if item.get("opponent_id")
-    }
-    touched = (opponents | schedule_opponents) & LOCKED_TIER_OPPONENTS
+    ids, agents = _touched_opponents(manifest)
+    touched = (ids | agents) & LOCKED_TIER_OPPONENTS
     if not touched:
         return
-    LOCKED_TEST_LEDGER.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "at": datetime.now().isoformat(timespec="seconds"),
         "run_id": manifest["run_id"],
@@ -110,8 +127,62 @@ def _ledger_locked_consultation(manifest: dict[str, Any], gate: dict[str, Any]) 
         "decision": gate.get("decision"),
         "git_sha": manifest.get("git_sha"),
     }
-    with LOCKED_TEST_LEDGER.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(entry, sort_keys=True) + "\n")
+    append_unique(LOCKED_TEST_LEDGER, entry, key_fields=("run_id",))
+
+
+def _ledger_validation_consultation(manifest: dict[str, Any], gate: dict[str, Any]) -> None:
+    """Every validation-tier (dragapult) consultation is visible on the record,
+    so repeated use cannot become hidden model selection (ADR-0013 §8)."""
+    _, agents = _touched_opponents(manifest)
+    touched = agents & VALIDATION_TIER_AGENTS
+    if not touched:
+        return
+    entry = {
+        "at": datetime.now().isoformat(timespec="seconds"),
+        "run_id": manifest["run_id"],
+        "validation_agents": sorted(touched),
+        "candidate_id": manifest.get("candidate_id"),
+        "phase": gate.get("phase"),
+        "decision": gate.get("decision"),
+        "git_sha": manifest.get("git_sha"),
+    }
+    append_unique(VALIDATION_CONSULTATIONS_LEDGER, entry, key_fields=("run_id",))
+
+
+def _ledger_confirmation_attempt(
+    manifest: dict[str, Any],
+    gate: dict[str, Any],
+    calibration: dict[str, Any] | None,
+    baseline_run: Path | None,
+) -> None:
+    """Every confirmation verdict is a record (promoted / rejected /
+    inconclusive) — confirmation_attempts.jsonl is authoritative;
+    promotions.jsonl is the materialized promoted subset (ADR-0013 §8)."""
+    bundle = (manifest.get("experiment_config") or {}).get("candidate_bundle") or {}
+    compat = gate.get("compat") or {}
+    entry = {
+        "at": datetime.now().isoformat(timespec="seconds"),
+        "run_id": manifest["run_id"],
+        "phase": gate.get("phase"),
+        "decision": gate.get("decision"),
+        "reason": gate.get("reason"),
+        "gate_logic_version": gate.get("gate_logic_version"),
+        "candidate_id": manifest.get("candidate_id"),
+        "candidate_agent": manifest.get("candidate_agent"),
+        "baseline_run": str(baseline_run) if baseline_run else None,
+        "candidate_compat_hash_v2": manifest.get("compat_hash_v2"),
+        "baseline_compat_hash_v2": compat.get("baseline_compat_hash_v2"),
+        "calibration_sha256": canonical_content_hash(calibration) if calibration else None,
+        "gate_result_sha256": canonical_content_hash(gate),
+        "git_sha": manifest.get("git_sha"),
+        # Candidate-bundle provenance (populated from Step 6 onward; null
+        # until a frozen candidate bundle exists).
+        "holdout_ledger_ref": bundle.get("holdout_ledger_ref"),
+        "intended_context_prereg_sha256": bundle.get("intended_context_prereg_sha256"),
+        "fingerprint_schema_version": bundle.get("fingerprint_schema_version"),
+        "primary_opponent_set_hash": bundle.get("primary_opponent_set_hash"),
+    }
+    record_confirmation_attempt(entry)
 
 
 def main() -> None:
@@ -166,6 +237,9 @@ def main() -> None:
     )
     write_json(run_dir / "gate_result.json", gate)
     _ledger_locked_consultation(manifest, gate)
+    _ledger_validation_consultation(manifest, gate)
+    if args.phase == PHASE_CONFIRMATION:
+        _ledger_confirmation_attempt(manifest, gate, calibration, args.baseline_run)
     manifest["finished_at"] = datetime.now().isoformat(timespec="seconds")
     manifest["metrics_path"] = str(run_dir / "metrics.json")
     manifest["gate_result"] = gate

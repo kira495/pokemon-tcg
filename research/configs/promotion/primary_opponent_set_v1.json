@@ -1,0 +1,68 @@
+{
+  "claim_scope": "Lucario-deck candidate versus frozen v1 over the mega_abomasnow_ex and mega_lucario_ex opponent-by-seat strata; not broad agent strength",
+  "content_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432",
+  "criterion": {
+    "max_infrastructure_invalid_rate": 0.1,
+    "rule": "an opponent stays primary iff, after project-owned shim fixes, infrastructure-invalid rate <= 10% in both seats AND opponent-agent errors are confidently attributable and match Kaggle scoring; otherwise diagnostic-only"
+  },
+  "diagnostic_opponents": [],
+  "evidence": {
+    "crash_attribution": {
+      "frames": {
+        "mega_abomasnow_ex/agent.py:245 AttributeError": 36,
+        "mega_abomasnow_ex/agent.py:49 IndexError": 5,
+        "mega_lucario_ex/agent.py:70 IndexError": 5
+      },
+      "method": "deterministic replay of the opponent's final recorded observation through its agent function (research/analysis/failure_taxonomy.py)",
+      "of": 46,
+      "reproduced": 46,
+      "shim_frames": 0
+    },
+    "infrastructure_invalid_rate_by_stratum": {
+      "mega_abomasnow_ex/seat0": 0.0,
+      "mega_abomasnow_ex/seat1": 0.0,
+      "mega_lucario_ex/seat0": 0.0,
+      "mega_lucario_ex/seat1": 0.0
+    },
+    "kaggle_scoring_verification": "kaggle_environments 1.30.1 envs/cabt/cabt.py (survivor reward +1) + core.py __loop_through_interpreter (errored agent reward None); 46/46 recorded wire patterns match (candidate DONE/+1, opponent ERROR/None)",
+    "opponent_error_wins_by_stratum": {
+      "mega_abomasnow_ex/seat0": 20,
+      "mega_abomasnow_ex/seat1": 21,
+      "mega_lucario_ex/seat0": 2,
+      "mega_lucario_ex/seat1": 3
+    },
+    "scheduled_games": 100,
+    "source_runs": [
+      "outputs/research/r3_hybrid_interim"
+    ]
+  },
+  "frozen_at": "2026-07-12",
+  "frozen_by": "R5 Step 2 (ADR-0013 \u00a76, mechanical criterion)",
+  "gate_logic_version": "iut.v2",
+  "id": "primary_opponent_set_v1",
+  "locked_tier_agents": [
+    "iono"
+  ],
+  "primary_strata": [
+    {
+      "agent": "mega_abomasnow_ex",
+      "opponent_id": "mega_abomasnow_ex",
+      "seats": [
+        0,
+        1
+      ]
+    },
+    {
+      "agent": "mega_lucario_ex",
+      "opponent_id": "mega_lucario_ex",
+      "seats": [
+        0,
+        1
+      ]
+    }
+  ],
+  "schema": 1,
+  "validation_tier_agents": [
+    "dragapult_ex"
+  ]
+}

@@ -145,8 +145,13 @@ flowchart LR
 - **FUTURE** (falsifier-gated, in order): richer interactions from
   disagreement mining; small MLP over (state ⊕ action ⊕ phi) once explicit
   interactions stop helping; calibrated value model; self-play data
-  flywheel; engine-cloning spike (ADR-0005). None of these start until the
-  linear stage's evidence says so.
+  flywheel; engine-cloning spikes (ADR-0005 — the process-fork candidate is
+  DEAD per the 2026-07-12 NO-GO, `parent_corruption`; state-serialization
+  and forward-model spikes remain). None of these start until the linear
+  stage's evidence says so. Evaluation semantics and R5 operational rules
+  are locked in ADR-0013 (gate_logic_version iut.v2: verified opponent-agent
+  errors count as candidate wins; infrastructure-invalid games are excluded
+  symmetrically with a 10%-per-stratum ceiling).
 
 ## Glossary (plain language)
 

@@ -557,6 +557,18 @@ def run_one_battle(
         replay = env.toJSON()
         visualize = env.steps[0][0].get("visualize")
 
+        # Persist per-step agent stdout/stderr (kaggle core captures agent
+        # tracebacks here); without this, historical error attribution needs
+        # replay-based reproduction. Never allowed to break the battle loop.
+        try:
+            agent_logs = getattr(env, "logs", None)
+            if agent_logs:
+                (battle_dir / "agent_logs.json").write_text(
+                    json.dumps(agent_logs, default=str) + "\n", encoding="utf-8"
+                )
+        except Exception:
+            logging.exception("failed to persist agent logs for battle %s", battle_index)
+
         _write_json(battle_dir / "replay.json", replay)
         if visualize is not None:
             _write_json(battle_dir / "visualize.json", visualize)

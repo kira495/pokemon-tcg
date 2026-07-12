@@ -1,0 +1,1605 @@
+{
+ "_source": "outputs/research/r3_hybrid_interim (candidate teacher_lucario.deploy hybrid, 2026-07-12)",
+ "games": [
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p1_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_prizes"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_abomasnow_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "unknown",
+   "winner_reason": "unknown_unclear"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    null
+   ],
+   "statuses": [
+    "DONE",
+    "ERROR"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 0,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "opponent_error",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    null,
+    1
+   ],
+   "statuses": [
+    "ERROR",
+    "DONE"
+   ],
+   "winner": "p0_error_win",
+   "winner_reason": "pre_error_board_margin"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_win",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    -1,
+    1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p1",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  },
+  {
+   "candidate_player_index": 1,
+   "candidate_result": "clean_loss",
+   "error": null,
+   "opponent_id": "mega_lucario_ex",
+   "rewards": [
+    1,
+    -1
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "winner": "p0",
+   "winner_reason": "reward"
+  }
+ ]
+}

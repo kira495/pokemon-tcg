@@ -1,4 +1,4 @@
-"""Intersection-union promotion test (addendum §6, ADR-0009).
+"""Intersection-union promotion test (addendum §6, ADR-0009, ADR-0013).
 
 Promotion requires BOTH:
   (a) the fixed-weight stratified aggregate delta's CI lower bound > 0, AND
@@ -9,23 +9,49 @@ As an intersection-union test the overall level is at most the maximum
 component alpha; no further multiplicity correction is applied and none is
 claimed. Verdicts: promoted / rejected / inconclusive (inconclusive when the
 aggregate CI spans zero — typically an n problem, not a quality signal).
+
+Result semantics (gate_logic_version iut.v2, ADR-0013 §2–3):
+
+* clean_win / clean_loss / draw — reward-decided, counted as before;
+* verified opponent-agent errors count as CANDIDATE WINS (Kaggle scores the
+  survivor +1; verified means the exact wire pattern, never a guess);
+* candidate-agent errors count as candidate LOSSES and additionally reject
+  the run on safety grounds;
+* infrastructure-invalid games (runner/container/unattributed residue) are
+  excluded symmetrically; >10% of scheduled games in any stratum in either
+  arm voids the verdict (inconclusive, ``evaluation_invalid_rate_exceeded``)
+  — infrastructure failure is never a candidate rejection.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
+from research.analysis.failure_taxonomy import (
+    CATEGORY_CANDIDATE_AGENT_ERROR,
+    CATEGORY_CLEAN,
+    CATEGORY_OPPONENT_ERROR_WIN,
+    MAX_INFRASTRUCTURE_INVALID_RATE,
+    classify_game,
+    infrastructure_invalid_rates,
+    stratum_key,
+)
 from research.analysis.stats import Stratum, noninferiority_ok, stratified_delta
 
 
 # Bump whenever gate logic, strata definitions, or margins change; a
 # promotion verdict requires a calibration report stamped with the SAME
 # version (recalibration discipline, Amendment A10).
-GATE_LOGIC_VERSION = "iut.v1"
+# iut.v2 (2026-07-12, ADR-0013): opponent_error_win counted as candidate win,
+# candidate_agent_error as loss + safety rejection, infrastructure-invalid
+# excluded symmetrically with a 10%-per-stratum ceiling.
+GATE_LOGIC_VERSION = "iut.v2"
 
 PHASE_INTERIM = "interim"
 PHASE_CONFIRMATION = "confirmation"
 
+# Reward-decided results only — the diagnostic notion of "clean". The gate's
+# decidable set is wider (opponent_error_win, candidate_agent_error).
 CLEAN_RESULTS = ("clean_win", "clean_loss", "draw")
 
 
@@ -77,12 +103,17 @@ def iut_promotion_gate(
     }
 
 
-def _stratum_key(game: Mapping) -> str | None:
-    opponent = game.get("opponent_id") or game.get("opponent") or game.get("opponent_agent")
-    seat = game.get("candidate_player_index")
-    if opponent is None or seat is None:
-        return None
-    return f"{opponent}/seat{seat}"
+def _decidable_outcome(game: Mapping) -> tuple[bool, bool]:
+    """(counts_as_game, counts_as_win) under iut.v2 semantics."""
+    classified = classify_game(game)
+    category = classified["category"]
+    if category == CATEGORY_OPPONENT_ERROR_WIN:
+        return True, True
+    if category == CATEGORY_CANDIDATE_AGENT_ERROR:
+        return True, False
+    if category == CATEGORY_CLEAN:
+        return True, game.get("candidate_result") == "clean_win"
+    return False, False  # infrastructure-invalid: excluded symmetrically
 
 
 def strata_from_game_records(
@@ -91,22 +122,25 @@ def strata_from_game_records(
 ) -> list[Stratum]:
     """Opponent x seat strata from research-run game records.
 
-    Only clean (reward-decided) games count; a stratum exists when both arms
-    have at least one clean game in it.
+    Decidable games (iut.v2) count; infrastructure-invalid games are excluded
+    from both arms. A stratum exists when both arms have at least one
+    decidable game in it.
     """
 
     def counts(games: Sequence[Mapping]) -> dict[str, tuple[int, int]]:
         table: dict[str, list[int]] = {}
         for game in games:
-            key = _stratum_key(game)
-            result = game.get("candidate_result")
-            if key is None or result not in CLEAN_RESULTS:
+            key = stratum_key(game)
+            if key is None:
                 continue
-            wins, clean = table.setdefault(key, [0, 0])
-            table[key][1] = clean + 1
-            if result == "clean_win":
+            decidable, win = _decidable_outcome(game)
+            if not decidable:
+                continue
+            wins, total = table.setdefault(key, [0, 0])
+            table[key][1] = total + 1
+            if win:
                 table[key][0] = wins + 1
-        return {key: (wins, clean) for key, (wins, clean) in table.items()}
+        return {key: (wins, total) for key, (wins, total) in table.items()}
 
     candidate = counts(candidate_games)
     baseline = counts(baseline_games)
@@ -116,6 +150,22 @@ def strata_from_game_records(
         bw, bg = baseline[key]
         strata.append(Stratum(key, 1.0, cw, cg, bw, bg))
     return strata
+
+
+def _invalid_rate_breach(
+    candidate_games: Sequence[Mapping],
+    baseline_games: Sequence[Mapping] | None,
+) -> dict | None:
+    """Per-stratum infrastructure-invalid rates, both arms (ADR-0013 §3)."""
+    rates = {"candidate": infrastructure_invalid_rates(candidate_games)}
+    if baseline_games is not None:
+        rates["baseline"] = infrastructure_invalid_rates(baseline_games)
+    breaches = {
+        arm: {key: rate for key, rate in arm_rates.items() if rate > MAX_INFRASTRUCTURE_INVALID_RATE}
+        for arm, arm_rates in rates.items()
+    }
+    breaches = {arm: found for arm, found in breaches.items() if found}
+    return {"rates": rates, "breaches": breaches} if breaches else None
 
 
 def _calibration_ok(calibration: Mapping | None, target: float = 0.05) -> tuple[bool, str]:
@@ -143,8 +193,8 @@ def unified_gate(
 ) -> dict:
     """The single authoritative promotion path (remediation C1).
 
-    Safety gates first; then the intersection-union test over opponent x seat
-    strata. Verdicts by phase:
+    Evaluation-validity and safety gates first; then the intersection-union
+    test over opponent x seat strata. Verdicts by phase:
 
     * interim      -> continue_positive_signal | inconclusive | futility_stop
                       | rejected (safety only). Interim looks can NEVER promote.
@@ -169,20 +219,36 @@ def unified_gate(
             payload.update(extra)
         return payload
 
-    # Safety gates (never phase-dependent).
-    if metrics.get("runner_error_rate"):
-        return result("rejected", "runner_error_rate_nonzero")
-    if metrics.get("our_error_rate"):
-        return result("rejected", "our_error_rate_nonzero")
-    if metrics.get("unknown_result_rate") and metrics["unknown_result_rate"] > 0.2:
-        return result("rejected", "unknown_result_rate_too_high")
+    # Evaluation validity first: an invalid evaluation can neither promote
+    # nor reject anyone (never a candidate rejection).
+    breach = _invalid_rate_breach(candidate_games, baseline_games)
+    if breach is not None:
+        return result(
+            "inconclusive",
+            "evaluation_invalid_rate_exceeded",
+            {"infrastructure_invalid": breach},
+        )
+
+    # Safety gate: the candidate's own errors reject the run (each such game
+    # also counts as a candidate loss in the strata, per ADR-0013 §3).
+    candidate_error_games = sum(
+        1
+        for game in candidate_games
+        if classify_game(game)["category"] == CATEGORY_CANDIDATE_AGENT_ERROR
+    )
+    if candidate_error_games or metrics.get("our_error_rate"):
+        return result(
+            "rejected",
+            "candidate_agent_error_safety",
+            {"candidate_agent_error_games": candidate_error_games},
+        )
 
     if baseline_games is None:
         return result("inconclusive", "no_baseline_comparison")
 
     strata = strata_from_game_records(candidate_games, baseline_games)
     if not strata:
-        return result("inconclusive", "no_overlapping_clean_strata")
+        return result("inconclusive", "no_overlapping_decidable_strata")
 
     iut = iut_promotion_gate(strata, noninferiority_margin=noninferiority_margin)
     extra = {"iut": iut, "strata_count": len(strata)}
