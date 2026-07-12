@@ -1,0 +1,106 @@
+{
+  "content_hash": "3b4b961d3568b455f5798cb383ed007034fd1e9a84474789765eda02fd82fead",
+  "dataset": "outputs/datasets/holdout_mlp_v1",
+  "designations": {
+    "aboma_seat0": {
+      "designated_seat": 0,
+      "stratum": "mega_abomasnow_ex/seat0"
+    },
+    "aboma_seat1": {
+      "designated_seat": 1,
+      "stratum": "mega_abomasnow_ex/seat1"
+    },
+    "mirror_seat0": {
+      "designated_seat": 0,
+      "stratum": "mega_lucario_ex/seat0"
+    },
+    "mirror_seat1": {
+      "designated_seat": 1,
+      "stratum": "mega_lucario_ex/seat1"
+    }
+  },
+  "fingerprint_disjoint_against": [
+    {
+      "corpus": "outputs/datasets/decisions_v2_curve1",
+      "games": 602
+    },
+    {
+      "corpus": "outputs/datasets/decisions_v2_curve2",
+      "games": 1073
+    },
+    {
+      "corpus": "outputs/datasets/decisions_v2_r5_round1",
+      "games": 1073
+    },
+    {
+      "corpus": "outputs/datasets/decisions_v2_r5_round2",
+      "games": 1073
+    }
+  ],
+  "fingerprint_schema_version": "fingerprint_schema_v1",
+  "games_per_stratum": {
+    "mega_abomasnow_ex/seat0": 60,
+    "mega_abomasnow_ex/seat1": 60,
+    "mega_lucario_ex/seat0": 60,
+    "mega_lucario_ex/seat1": 60
+  },
+  "id": "holdout_mlp_v1",
+  "integrity": {
+    "dataset": "outputs/datasets/holdout_mlp_v1",
+    "decisions": 18507,
+    "distinct_fingerprints": 240,
+    "fingerprint_schema_version": "fingerprint_schema_v1",
+    "games": 240,
+    "verified": true
+  },
+  "kind": "sealed_teacher_imitation_holdout",
+  "single_use_rule": "globally single-use; one sealed evaluation per candidate artifact hash, ever; a started event without completed burns it (research/records/ledger.py enforces)",
+  "sizing_analysis": {
+    "caveat": "the development pool for primary strata is thin (4/1/8/8 game-units), so simulated variance is understated; n=60 chosen over the already-sufficient n=40 as the buffer against that understatement",
+    "chosen_games_per_stratum": 60,
+    "composition_plan": {
+      "mega_abomasnow_ex/seat0": "teacher p0 vs mega_abomasnow_ex p1, 60 games, seeds 7001+",
+      "mega_abomasnow_ex/seat1": "mega_abomasnow_ex p0 vs teacher p1, 60 games, seeds 7101+",
+      "mega_lucario_ex/seat0": "mirror match, designated evaluation seat 0, 60 games, seeds 7201+",
+      "mega_lucario_ex/seat1": "mirror match, designated evaluation seat 1, 60 games, seeds 7301+"
+    },
+    "date": "2026-07-12",
+    "designated_seat_rule": "mirror games contain teacher behavior in both seats; only the DESIGNATED seat's decisions enter G3 for that game's stratum, fixed at generation time before any evaluation",
+    "expected_agreement_dev_points": {
+      "discard": 0.9684,
+      "main": 0.7478,
+      "promote": 0.8288
+    },
+    "intended_contexts": [
+      "main",
+      "promote",
+      "discard"
+    ],
+    "method": "plug-in simulation of the frozen stratified game-cluster bootstrap: (game, stratum) units resampled from the development pool restricted to primary strata; per candidate n, 40 simulated holdouts each evaluated with 500-replicate bootstraps",
+    "results": {
+      "n_40_per_stratum": {
+        "main_ci_low_min_mean": [
+          0.7085,
+          0.7354
+        ],
+        "p_all_pass": 1.0
+      },
+      "n_60_per_stratum": {
+        "main_ci_low_min_mean": [
+          0.7236,
+          0.738
+        ],
+        "p_all_pass": 1.0
+      },
+      "n_80_per_stratum": {
+        "main_ci_low_min_mean": [
+          0.7231,
+          0.7396
+        ],
+        "p_all_pass": 1.0
+      }
+    },
+    "target": "P(all intended contexts pass G3: CI-low >= 0.70 AND valid replicates >= 0.95)",
+    "target_precision": "expected main CI-low buffer >= 2pt over the 0.70 floor at n=60"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": "Step 7 preregistration: claim, minimum worthwhile effect, and sensitivity frozen TOGETHER before schedule execution (ADR-0013 \u00a74/\u00a76). The +20.9pt iut.v1 interim aggregate is barred from sizing; the MWE is the preregistered target, not an observed estimate.",
+  "baseline": "fresh frozen-v1 run under the identical schedule (matching compat_hash_v2), executed in the same session",
+  "calibration": "planned-regime, n=133/stratum/arm, null rates from R3 v1-equivalent history under iut.v2, >=10000 seeded sims, binding point-estimate <= 5%",
+  "candidate_bundle_hash": "f84caf18bd11a3e8839da4c915b1921218345b591ad619cc886c9a2e01891347",
+  "claim": "the frozen MLP hybrid (candidate_bundle_mlp_v1), playing the mega_lucario_ex deck, beats frozen v1 on the frozen primary opponent-by-seat strata: stratified aggregate delta CI-low > 0 AND every primary stratum non-inferior at -5pt (intersection-union, gate_logic_version iut.v2). Scope: these strata only \u2014 not broad agent strength.",
+  "content_hash": "4f82f31b30b43c14f8ad10fb07f51947eb2ef6d5a997b88aad213fbc9a17eec8",
+  "feasibility": {
+    "expected_decidable_per_stratum_per_arm": "~133 (iut.v2 decidable yield ~1.0 from R3 history)",
+    "max_permitted_schedule_games": 1200,
+    "rule": "if the required schedule exceeded the cap, STOP (it does not: 1064 <= 1200)",
+    "runtime_estimate": "~8-12s per game in per-battle docker containers; ~1.5-2h per arm, arms may run in parallel"
+  },
+  "frozen_at": "2026-07-12",
+  "gate_logic_version": "iut.v2",
+  "id": "confirmation_mlp_v1_prereg",
+  "minimum_worthwhile_effect": 0.1,
+  "noninferiority_margin": 0.05,
+  "power_at_mwe": 0.8065,
+  "primary_opponent_set_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432",
+  "schedule": {
+    "both_seats": true,
+    "candidate_deck": "kaggle_agents/mega_lucario_ex/deck.csv",
+    "games_per_matchup": 1,
+    "games_per_stratum_per_arm": 133,
+    "opponent_config": "research/configs/opponents/dev.yaml",
+    "seeds": "1..133",
+    "total_scheduled_both_arms": 1064
+  },
+  "schema": 1,
+  "sensitivity": {
+    "0.05": "affordable, 2528 games (not run)",
+    "0.15": "affordable, 592 games"
+  },
+  "target_power": 0.8
+}

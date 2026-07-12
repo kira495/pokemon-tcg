@@ -38,6 +38,16 @@
       "kind": "mlp_stage_success",
       "note": "pre-stated margins beaten (main 0.7478 vs req 0.6871; promote 0.8288 vs req 0.7781); capacity proof 0.9909; exposure preflight PASSES",
       "status": null
+    },
+    {
+      "at": "2026-07-12T22:05:34",
+      "evidence_sha256s": [
+        "67b37332b648f0cba3dc8c4c829e750f8759202f67db01646ae567737f4d1b83"
+      ],
+      "git_sha": "7133b773a7ac84b9c8684b39d83163c02fc87543",
+      "kind": "g3_sealed_holdout",
+      "note": "sealed holdout holdout_mlp_v1: PASSED",
+      "status": null
     }
   ],
   "evidence": [
@@ -58,6 +68,12 @@
       "attached_by": "mlp_stage_success",
       "kind": "stage_verdict",
       "sha256": "e5bb03ca6e48a3721b3561b1ecb1392957816c9b00a35fbfe1bb9151437675cb"
+    },
+    {
+      "at": "2026-07-12T22:05:34",
+      "attached_by": "g3_sealed_holdout",
+      "kind": "g3_sealed_holdout_verdict",
+      "sha256": "67b37332b648f0cba3dc8c4c829e750f8759202f67db01646ae567737f4d1b83"
     }
   ],
   "model": "mlp_teacher_lucario",

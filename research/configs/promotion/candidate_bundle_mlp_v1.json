@@ -1,0 +1,62 @@
+{
+  "_comment": "Complete frozen confirmation candidate bundle (Step 6.7). The confirmation run evaluates EXACTLY this.",
+  "artifact": "models/mlp_teacher_lucario.policy.json",
+  "artifact_sha256": "1a6731d1e9269bf21af2e6edc18595ab165111e73c0859f4822f5afcf53278a5",
+  "candidate_config_hash": "16da76389d3bfb6a6227a613fb7aacb76af9724f2ff9eee8fe7942baf3c75646",
+  "content_hash": "f84caf18bd11a3e8839da4c915b1921218345b591ad619cc886c9a2e01891347",
+  "deploy_manifest": "models/mlp_teacher_lucario.deploy.json",
+  "deploy_manifest_sha256": "42206cf51ba9d221e4bbfb067d504c978b522c3de890708156d0b152b3ceb7df",
+  "fingerprint_schema_version": "fingerprint_schema_v1",
+  "frozen_at": "2026-07-12",
+  "g1": "deploy manifest loads; usable heads verified for every routed context",
+  "g3_sealed": {
+    "evidence": "67b37332b648 (models/evidence)",
+    "holdout_id": "holdout_mlp_v1",
+    "per_context": {
+      "discard": {
+        "ci": [
+          0.939791312419396,
+          0.9814751286449399
+        ],
+        "point": 0.9612337662337662
+      },
+      "main": {
+        "ci": [
+          0.7209759423151019,
+          0.747960841930175
+        ],
+        "point": 0.733772593183145
+      },
+      "promote": {
+        "ci": [
+          0.8072222222222222,
+          0.8830203964925658
+        ],
+        "point": 0.8438924501424502
+      }
+    },
+    "sealed_manifest_hash": "3b4b961d3568b455f5798cb383ed007034fd1e9a84474789765eda02fd82fead",
+    "verdict": "PASSED"
+  },
+  "holdout_ledger_ref": "research/records/holdout_ledger.jsonl (holdout_mlp_v1 started+completed)",
+  "id": "candidate_bundle_mlp_v1",
+  "intended_routed_contexts": [
+    "discard",
+    "main",
+    "promote"
+  ],
+  "live_exposure": {
+    "decision_share": 0.7518,
+    "game_share": 0.9167,
+    "games": 60,
+    "passed": true,
+    "per_primary_stratum_share": {
+      "mega_abomasnow_ex/seat0": 0.7559,
+      "mega_abomasnow_ex/seat1": 0.7339,
+      "mega_lucario_ex/seat0": 0.7461,
+      "mega_lucario_ex/seat1": 0.7603
+    }
+  },
+  "primary_opponent_set_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432",
+  "schema": 1
+}

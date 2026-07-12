@@ -1,0 +1,53 @@
+{
+  "eligibility": {
+    "candidate_config_hash": "16da76389d3bfb6a6227a613fb7aacb76af9724f2ff9eee8fe7942baf3c75646",
+    "eligibility_config_hash": "6d0262440a9c29f7573b1131ae99de8b03918407fcb516459cf123c42d0eb32e",
+    "g3_evidence_sha256": "67b37332b648f0cba3dc8c4c829e750f8759202f67db01646ae567737f4d1b83",
+    "g3_holdout_id": "holdout_mlp_v1",
+    "g3_per_context": {
+      "discard": {
+        "ci": [
+          0.939791312419396,
+          0.9814751286449399
+        ],
+        "point": 0.9612337662337662
+      },
+      "main": {
+        "ci": [
+          0.7209759423151019,
+          0.747960841930175
+        ],
+        "point": 0.733772593183145
+      },
+      "promote": {
+        "ci": [
+          0.8072222222222222,
+          0.8830203964925658
+        ],
+        "point": 0.8438924501424502
+      }
+    },
+    "primary_opponent_set_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432"
+  },
+  "eligible_contexts": [
+    "discard",
+    "main",
+    "promote"
+  ],
+  "fallback_policy": {
+    "fingerprint": "3598b3381a3f23a3493d7d41ce78ebc65aadbc4f1defa673c09cf9f52e6c7fc6",
+    "name": "v1-lexicographic",
+    "tie_mode": "cabt_index"
+  },
+  "intentional_fallback": {
+    "choose_prize": "never routed (frozen eligibility v2)",
+    "energy_discard": "insufficient data (G2 unsupported)",
+    "other": "never routed (frozen eligibility v2)",
+    "search_pick": "insufficient data (G2 unsupported)",
+    "setup_active": "failed G3-dev floor (0.6202, CI-low 0.4742)",
+    "setup_bench": "insufficient data (G2 unsupported)"
+  },
+  "model_artifact": "mlp_teacher_lucario.policy.json",
+  "model_artifact_sha256": "1a6731d1e9269bf21af2e6edc18595ab165111e73c0859f4822f5afcf53278a5",
+  "schema_version": 1
+}

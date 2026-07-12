@@ -1,0 +1,42 @@
+{
+  "_comment": "Frozen confirmation candidate preregistration (Step 6 order item 2; ADR-0013). Committed BEFORE holdout sizing/generation. Every intended context is evaluated on the sealed holdout and ALL must pass G3 \u2014 inspecting results and dropping failing contexts is prohibited; a failure burns the holdout and requires a revised candidate (new artifact hash) plus a fresh holdout.",
+  "candidate_artifact": "models/mlp_teacher_lucario.policy.json",
+  "candidate_artifact_sha256": "1a6731d1e9269bf21af2e6edc18595ab165111e73c0859f4822f5afcf53278a5",
+  "content_hash": "16da76389d3bfb6a6227a613fb7aacb76af9724f2ff9eee8fe7942baf3c75646",
+  "deck_family": "mega_lucario_ex",
+  "development_evidence": {
+    "exposure_preflight": "PASSES (73% decision share; evidence e5bb03ca...)",
+    "g2_g3_dev_report_evidence": "fb791cc14e9e (models/mlp_teacher_lucario events)",
+    "g3_dev_points": {
+      "discard": 0.9684,
+      "main": 0.7478,
+      "promote": 0.8288
+    },
+    "stage_verdict_evidence": "e5bb03ca6e48a3721b3561b1ecb1392957816c9b00a35fbfe1bb9151437675cb"
+  },
+  "frozen_at": "2026-07-12",
+  "id": "candidate_mlp_v1",
+  "intended_fallback_contexts": {
+    "choose_prize": "never routed (frozen eligibility v2)",
+    "energy_discard": "insufficient data (G2 unsupported)",
+    "other": "never routed (frozen eligibility v2)",
+    "search_pick": "insufficient data (G2 unsupported)",
+    "setup_active": "failed G3-dev floor (0.6202, CI-low 0.4742)",
+    "setup_bench": "insufficient data (G2 unsupported)"
+  },
+  "intended_routed_contexts": [
+    "discard",
+    "main",
+    "promote"
+  ],
+  "policy_type": "mlp",
+  "references": {
+    "dataset_feature_set_id": "df37cac0dcad",
+    "eligibility_config_hash": "6d0262440a9c29f7573b1131ae99de8b03918407fcb516459cf123c42d0eb32e",
+    "exposure_gate_hash": "29091a66860f8f8520fd3b63987455d95dbf5878150e13bf34b9de794b4a47ff",
+    "fingerprint_schema_version": "fingerprint_schema_v1",
+    "mlp_stage_hash": "2d8ab8df9cdaf289c6f8b91bcd0b5088435000089f67949cc5bca6404fee6469",
+    "primary_opponent_set_hash": "614863c598e68d62be37079f2e9ec737617017cfe4b8d25d9e1bd4c342c49432"
+  },
+  "schema": 1
+}
