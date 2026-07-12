@@ -147,9 +147,14 @@ flowchart LR
   ROUND1/ROUND2 — round 1 moved `main` dev agreement +5.9pt, round 2 did
   not; the linear falsifier FIRED at −0.24pt < 2.0pt on `promote`, recorded
   as a `linear_representation_exhausted` event on
-  `teacher_lucario_r5_round2`); **small MLP over (state ⊕ action ⊕ phi) is
-  now OPEN** — the recorded ceiling is card-duplication/plan-state signal
-  that φ cannot carry; calibrated value model; self-play data flywheel;
+  `teacher_lucario_r5_round2`); ~~small MLP over (state ⊕ action ⊕ phi)~~
+  (STAGE SUCCEEDED 2026-07-12, preregistered mlp_stage_v1: capacity proof
+  0.9909 ≥ 0.95; `mlp_teacher_lucario` dev main 0.7478 CI [0.7259, 0.7665]
+  and promote 0.8288 both CLEAR the 0.70 G3 floor; exposure preflight
+  PASSES at 73% decision share routing main+promote+discard — the sealed-
+  holdout → confirmation path is unblocked; remaining engineering:
+  hybrid/deploy-manifest wiring for policy_type `mlp`); calibrated value
+  model; self-play data flywheel;
   engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
   the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
   forward-model spikes remain). Evaluation semantics and R5 operational
