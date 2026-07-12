@@ -195,10 +195,27 @@ def _phi(z: float) -> float:
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
+def clopper_pearson_interval(
+    successes: int, total: int, alpha: float = 0.05
+) -> tuple[float, float]:
+    """Exact (Clopper–Pearson) binomial CI. Research-side only: uses scipy,
+    which is allowed offline but never shipped in the Kaggle bundle."""
+    if total <= 0:
+        return (0.0, 1.0)
+    if not 0 <= successes <= total:
+        raise ValueError(f"successes {successes} outside [0, {total}]")
+    from scipy.stats import beta
+
+    low = 0.0 if successes == 0 else float(beta.ppf(alpha / 2, successes, total - successes + 1))
+    high = 1.0 if successes == total else float(beta.ppf(1 - alpha / 2, successes + 1, total - successes))
+    return (low, high)
+
+
 __all__ = [
     "Stratum",
     "StratifiedResult",
     "Z_95",
+    "clopper_pearson_interval",
     "newcombe_diff_ci",
     "noninferiority_ok",
     "stratified_bootstrap",
