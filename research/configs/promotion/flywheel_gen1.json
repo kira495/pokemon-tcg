@@ -1,0 +1,47 @@
+{
+  "_comment": "Self-play flywheel generation 1, frozen BEFORE data generation. The FIRST lever that GENERATES behavior rather than reweighting an off-policy corpus (the reweighting family is closed of record: 015624b6...). Gen-1 explores AROUND frozen v1 and learns from counterfactual deviation pairs: in each explored state we know both the explored action AND v1's greedy choice, and the calibrated value model (value_v1) scores the resulting positions \u2014 sharper credit than any trajectory reweighting.",
+  "anchor": {
+    "policy": "frozen v1 (lexicographic, cabt_index ties)",
+    "role": "behavior policy to explore around AND the fixed comparison arm in every generation's probe (drift detection)"
+  },
+  "content_hash": "1ab3666c64cf20bf5bbad646ec472981d196c471f092b6763d1d62d26b9b980c",
+  "data": {
+    "games": "600 (150 per primary stratum x seat), seeds 20000+",
+    "outcome_labels": "iut.v2 (verified opponent-error survivals = win, ADR-0013)"
+  },
+  "exploration": {
+    "dev_tier_only": "explores vs mega_abomasnow_ex + mega_lucario_ex (primary strata); never vs iono/dragapult",
+    "epsilon": 0.25,
+    "epsilon_applies": "non-forced decisions in routed contexts; forced/other contexts play v1 greedily",
+    "logged_per_decision": [
+      "chosen (explored) option + its propensity (eps/|nongreedy| or 1-eps+eps/n for greedy)",
+      "v1 greedy option (counterfactual) \u2014 the deviation reference",
+      "was_deviation flag"
+    ],
+    "seed": "per-game, derived from game_id (reproducible)",
+    "wrapper": "epsilon-greedy over v1's ranked options, routed contexts only {main, promote, discard}"
+  },
+  "frozen_at": "2026-07-13",
+  "generation": 1,
+  "generation_gating_discipline": [
+    "the frozen-v1 anchor is in EVERY generation's probe (absolute drift reference)",
+    "no generation trains on a later generation's data",
+    "each generation's exploration data is fingerprinted and disjoint-checked before use",
+    "a generation is admitted ONLY on a positive interim signal vs the anchor"
+  ],
+  "id": "flywheel_gen1",
+  "interim_probe": {
+    "decision_rule": "continue_positive_signal -> gen-1 ADMITTED; freeze it as the gen-2 exploration anchor and iterate. futility_stop or inconclusive with aggregate point < +5pt -> gen-1 negative; the flywheel is recorded as not-yet-productive at this budget",
+    "gate": "unified_gate phase=interim (iut.v2)",
+    "schedule": "40 games x 4 primary strata (seeds 21000+) vs the fixed v1 anchor (outputs/research/confirmation_mlp_v1/baseline_v1)"
+  },
+  "opened_by": "reweighting family closed (015624b6...); imitation + search branches exhausted",
+  "schema": 1,
+  "training": {
+    "advantage_margin": 0.05,
+    "architecture": "MLP hidden 32, seed 41 (unchanged from prior stages)",
+    "note": "this needs a NEW label scheme (deviation_pair) in train_mlp; single new variable vs the tested schemes",
+    "objective": "DEVIATION-PAIR: for each explored non-greedy decision, a pair (explored, v1_greedy); label the explored action PREFERRED iff advantage A = R - V(s) > margin (it beat what v1 would have gotten), DISPREFERRED iff A < -margin; |A| is the pair weight; plus v1-imitation ballast pairs on greedy decisions to prevent drift on un-explored structure",
+    "value_model": "models/value_v1.value.json (calibration gate PASSED)"
+  }
+}

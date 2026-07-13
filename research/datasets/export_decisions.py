@@ -193,6 +193,7 @@ class DecisionExporter:
                 behavior_scores = None
                 behavior_probabilities = None
                 behavior_sampler = None
+                behavior_annotations = None
                 if trace is not None:
                     self._verify_against_trace(game_id, seat, ordinal, enc, action, trace)
                     stats.verified_decisions += 1
@@ -203,6 +204,10 @@ class DecisionExporter:
                     behavior_scores = [option["score"] for option in trace["options"]]
                     behavior_probabilities = trace["selection"].get("probabilities")
                     behavior_sampler = trace["selection"].get("sampler")
+                    # Exploration annotations (propensity, greedy counterfactual)
+                    # survive export so the flywheel deviation-pair scheme can
+                    # read them; absent for non-exploration behavior.
+                    behavior_annotations = trace["selection"].get("annotations")
 
                 seat_info = seats.get(str(seat)) or {}
                 opp_info = seats.get(str(1 - seat)) or {}
@@ -262,6 +267,7 @@ class DecisionExporter:
                         "scores": behavior_scores,
                         "probabilities": behavior_probabilities,
                         "sampler": behavior_sampler,
+                        "annotations": behavior_annotations,
                     },
                     "outcome": _seat_outcome(
                         str(game.get("winner")), str(game.get("winner_reason")), seat

@@ -245,6 +245,45 @@ POLICY_AGENT_TIE_BREAKS = {
     "v1-stable-ties": TIE_BREAK_STABLE,
 }
 
+# Self-play flywheel exploration (flywheel_gen1): epsilon-greedy around v1 on
+# routed contexts, logging propensity + v1 counterfactual into TraceV2.
+EXPLORE_ELIGIBLE_CONTEXTS = frozenset({"main", "promote", "discard"})
+EXPLORE_EPSILON = 0.25
+
+
+def _explore_agent_factory(
+    cards: dict[int, Any],
+    trace_v2_path: Path | None = None,
+    game_id: str = "",
+):
+    from pokemon_tcg_ai.policies.exploration import EpsilonExplorationPolicy
+
+    vector_spec = _v1_vector_spec()
+    encoder = DecisionEncoder(vector_spec, cards)
+    scoring = LexicographicScoringPolicy()
+    feature_set_id = _v1_feature_set_id(vector_spec)
+
+    def build(deck: list[int]) -> tuple[AgentFn, list[TraceV2Writer]]:
+        selector = ActionSelector(tie_break=TIE_BREAK_CABT_INDEX, seed_key=game_id)
+        agent_policy = EpsilonExplorationPolicy(
+            scoring, selector, EXPLORE_ELIGIBLE_CONTEXTS, EXPLORE_EPSILON, game_id
+        )
+        writers: list[TraceV2Writer] = []
+        hook = None
+        if trace_v2_path is not None:
+            writer = TraceV2Writer(
+                trace_v2_path,
+                game_id,
+                {"name": "v1-explore", "version": scoring.version,
+                 "epsilon": EXPLORE_EPSILON, "tie_break": TIE_BREAK_CABT_INDEX},
+                feature_set_id=feature_set_id,
+            )
+            hook = writer
+            writers.append(writer)
+        return make_agent(agent_policy, encoder, deck, hook, game_id), writers
+
+    return build
+
 
 def _artifact_agent_factory(
     deploy_path: Path,
@@ -339,6 +378,9 @@ def resolve_agent(
         return AgentChoice(name=name, fn=_builtin_random_agent(rng))
     if name == "first":
         return AgentChoice(name=name, fn=_builtin_first_agent())
+    if name == "v1-explore":
+        factory = _explore_agent_factory(cards, trace_v2_path=trace_v2_path, game_id=game_id)
+        return AgentChoice(name=name, fn=None, factory=factory, handles_deck=True)
     if name in POLICY_AGENT_TIE_BREAKS:
         factory = _policy_agent_factory(
             cards,
@@ -464,10 +506,11 @@ def build_battle_inputs(
     def _paths(seat: int, agent_name: str) -> tuple[Path | None, Path | None]:
         is_builtin_policy = agent_name in POLICY_AGENT_TIE_BREAKS
         is_artifact = agent_name.endswith(".policy.json") or agent_name.endswith(".deploy.json")
+        is_explore = agent_name == "v1-explore"
         debug = battle_dir / f"p{seat}_policy.jsonl" if args.debug_policy and is_builtin_policy else None
         trace = (
             battle_dir / f"p{seat}_trace_v2.jsonl.gz"
-            if trace_v2 and (is_builtin_policy or is_artifact)
+            if trace_v2 and (is_builtin_policy or is_artifact or is_explore)
             else None
         )
         return debug, trace
