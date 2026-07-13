@@ -151,10 +151,20 @@ flowchart LR
   (STAGE SUCCEEDED 2026-07-12, preregistered mlp_stage_v1: capacity proof
   0.9909 ≥ 0.95; `mlp_teacher_lucario` dev main 0.7478 CI [0.7259, 0.7665]
   and promote 0.8288 both CLEAR the 0.70 G3 floor; exposure preflight
-  PASSES at 73% decision share routing main+promote+discard — the sealed-
-  holdout → confirmation path is unblocked; remaining engineering:
-  hybrid/deploy-manifest wiring for policy_type `mlp`); calibrated value
-  model; self-play data flywheel;
+  PASSES at 73% decision share routing main+promote+discard; sealed
+  holdout `holdout_mlp_v1` consumed 2026-07-12 with G3 PASSED — main
+  0.7338 CI [0.7210, 0.7480]; live exposure PASSED at 75.2%; **first
+  confirmation attempt of record 2026-07-13: INCONCLUSIVE** (+0.94pt,
+  CI [−4.06, +5.94], 1064 games, calibrated gate, matching
+  compat_hash_v2, audit clean — see confirmation_attempts.jsonl). Root
+  cause (evidence 11b821f5…): the teacher's +32.3pt admission was an
+  iut.v1 clean-only artifact — under iut.v2 Kaggle-true scoring the
+  teacher does NOT beat v1 on the primary strata (teacher 0.56/0.68 vs
+  v1 0.84/0.68 against abomasnow), so faithful imitation correctly
+  transferred v1-equivalence. The imitation rung is exhausted for this
+  teacher; next rungs are evidence-guided: re-qualify teachers UNDER
+  iut.v2 before any imitation work, or move to ADR-0006 levels 4–5);
+  calibrated value model; self-play data flywheel;
   engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
   the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
   forward-model spikes remain). Evaluation semantics and R5 operational

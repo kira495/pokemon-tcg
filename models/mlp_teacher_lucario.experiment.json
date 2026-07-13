@@ -5,8 +5,8 @@
     "sha256": "1a6731d1e9269bf21af2e6edc18595ab165111e73c0859f4822f5afcf53278a5"
   },
   "deploy_manifest": {
-    "path": null,
-    "sha256": null
+    "path": "mlp_teacher_lucario.deploy.json",
+    "sha256": "42206cf51ba9d221e4bbfb067d504c978b522c3de890708156d0b152b3ceb7df"
   },
   "events": [
     {
@@ -48,6 +48,17 @@
       "kind": "g3_sealed_holdout",
       "note": "sealed holdout holdout_mlp_v1: PASSED",
       "status": null
+    },
+    {
+      "at": "2026-07-13T10:41:47",
+      "evidence_sha256s": [
+        "e64a78d198bde07705b1f738f35ab0fc85850d604f36bfb5305a4967070869ee",
+        "11b821f57ff84828a2172eaa8f67619f82c7766c736a2c49189b13d1d964f820"
+      ],
+      "git_sha": "e17b799d072eb0e55db2afb5d88083fc6c0dad50",
+      "kind": "confirmation_attempt",
+      "note": "confirmation INCONCLUSIVE (+0.94pt CI [-4.06,+5.94]); root cause: teacher admission was an iut.v1 accounting artifact \u2014 teacher does not beat v1 under iut.v2",
+      "status": null
     }
   ],
   "evidence": [
@@ -74,6 +85,18 @@
       "attached_by": "g3_sealed_holdout",
       "kind": "g3_sealed_holdout_verdict",
       "sha256": "67b37332b648f0cba3dc8c4c829e750f8759202f67db01646ae567737f4d1b83"
+    },
+    {
+      "at": "2026-07-13T10:41:47",
+      "attached_by": "confirmation_attempt",
+      "kind": "confirmation_gate_result",
+      "sha256": "e64a78d198bde07705b1f738f35ab0fc85850d604f36bfb5305a4967070869ee"
+    },
+    {
+      "at": "2026-07-13T10:41:47",
+      "attached_by": "confirmation_attempt",
+      "kind": "confirmation_root_cause",
+      "sha256": "11b821f57ff84828a2172eaa8f67619f82c7766c736a2c49189b13d1d964f820"
     }
   ],
   "model": "mlp_teacher_lucario",
