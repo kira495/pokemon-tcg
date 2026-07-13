@@ -169,9 +169,21 @@ flowchart LR
   recorded NEGATIVE — interim probe futility_stop at −19.4pt CI
   [−26.4, −12.5] vs fresh v1 (evidence 766f6617…): game-level win
   weights cannot do per-decision credit assignment. The recorded
-  trigger now points at ADR-0006 level 5); **calibrated value model
-  with advantage weighting — the next open rung**; self-play data
-  flywheel;
+  trigger now points at ADR-0006 level 5); the level-5 stage
+  (value_model_stage_v1) produced a CALIBRATED value model — val ECE
+  0.028, Brier 0.194, gate PASSED, artifact `models/value_v1.value.json`
+  — but its return-baseline advantage weighting closed with a second
+  recorded NEGATIVE (futility_stop −26.3pt CI [−32.7, −19.8], evidence
+  ee2f3f6e…): in a crash-heavy environment, max(0, R−V(s)) selects for
+  opponent-crash luck, and two reweighting negatives with the same
+  lucario-mirror-collapse signature say the off-policy mixed corpus
+  contains no better-than-v1 behavior to extract — **the constraint is
+  the data, not the objective**. Open evidence-guided options:
+  TD-style per-action advantage V(s′)−V(s) over trajectories (the
+  calibrated value model supports it); on-policy exploration /
+  self-play data flywheel; ADR-0005 spikes (B1 serialization
+  feasibility, C forward model per transition family — one-ply exact
+  features);
   engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
   the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
   forward-model spikes remain). Evaluation semantics and R5 operational

@@ -1,0 +1,1 @@
+{"at": "2026-07-13T11:05:16", "evidence_sha256s": ["8baefa5a674ef6dd13a9bbc94da42375b29eece2736bab8bf4b76d72cb043afb"], "git_sha": "dbd783b5feddbd16b115ff6a35928a5f5ca77b40", "kind": "created", "note": "calibrated state-value model: val ECE 0.028, Brier 0.194 (gate PASSED)", "status": "experimental"}

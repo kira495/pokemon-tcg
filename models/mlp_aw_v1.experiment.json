@@ -1,0 +1,190 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "mlp_aw_v1.policy.json",
+    "sha256": "1efecbfe201fdb583a8210657220bb0502c4a4b087a1fef48bf4a2309b5ee241"
+  },
+  "deploy_manifest": {
+    "path": "mlp_aw_v1.deploy.json",
+    "sha256": "bf79df5fca336b3d283df7212ac6ade25fc706d516bc176f96a087966138f240"
+  },
+  "events": [
+    {
+      "at": "2026-07-13T11:06:13",
+      "evidence_sha256s": [
+        "f06bd46fa3337be48344acf3150dc3353f012feca4b243060f9124d907b2b287"
+      ],
+      "git_sha": "dbd783b5feddbd16b115ff6a35928a5f5ca77b40",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    },
+    {
+      "at": "2026-07-13T11:09:47",
+      "evidence_sha256s": [
+        "ee2f3f6e177690eb9025a2de3aa41c1ea28e9253dadc3d9ee39909be68f81352"
+      ],
+      "git_sha": "dbd783b5feddbd16b115ff6a35928a5f5ca77b40",
+      "kind": "value_model_stage_negative",
+      "note": "interim probe futility_stop: -26.3pt CI [-32.7,-19.8]; return-baseline advantage selects crash-luck; stage closed",
+      "status": null
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-13T11:06:13",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "f06bd46fa3337be48344acf3150dc3353f012feca4b243060f9124d907b2b287"
+    },
+    {
+      "at": "2026-07-13T11:09:47",
+      "attached_by": "value_model_stage_negative",
+      "kind": "stage_verdict",
+      "sha256": "ee2f3f6e177690eb9025a2de3aa41c1ea28e9253dadc3d9ee39909be68f81352"
+    }
+  ],
+  "model": "mlp_aw_v1",
+  "status": "experimental",
+  "training": {
+    "batch": 1024,
+    "behaviors": [
+      "dragapult_ex",
+      "mega_abomasnow_ex",
+      "mega_lucario_ex",
+      "v1",
+      "v1-stable-ties"
+    ],
+    "counts": {
+      "pairs": 78669,
+      "rows_skipped_outcome": 21821,
+      "rows_used": 16230,
+      "rows_without_pairs": 3606
+    },
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "dataset_feature_set_id": "df37cac0dcad",
+    "early_stop": {
+      "chosen_step": 11000,
+      "eval_interval_steps": 500,
+      "fold_agreement": 0.848402,
+      "fold_decisions": 8826,
+      "fold_games": 96,
+      "fold_seed": 29,
+      "fraction": 0.15,
+      "scheme": "global_train_fold_agreement.v1"
+    },
+    "hidden": 32,
+    "label_scheme": "advantage_weighted",
+    "lr": 0.001,
+    "max_steps": 30000,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "scheme": "mlp_pairwise.v1",
+    "seed": 41,
+    "split": "train",
+    "stage_config": "research/configs/promotion/mlp_stage_v1.json",
+    "value_model": {
+      "calibration_val": {
+        "base_rate": 0.571336,
+        "bins": [
+          {
+            "bin": [
+              0.0,
+              0.1
+            ],
+            "count": 964,
+            "empirical_win_rate": 0.1608,
+            "mean_predicted": 0.0623
+          },
+          {
+            "bin": [
+              0.1,
+              0.2
+            ],
+            "count": 1731,
+            "empirical_win_rate": 0.1837,
+            "mean_predicted": 0.1515
+          },
+          {
+            "bin": [
+              0.2,
+              0.30000000000000004
+            ],
+            "count": 1948,
+            "empirical_win_rate": 0.3126,
+            "mean_predicted": 0.2495
+          },
+          {
+            "bin": [
+              0.30000000000000004,
+              0.4
+            ],
+            "count": 2077,
+            "empirical_win_rate": 0.389,
+            "mean_predicted": 0.3515
+          },
+          {
+            "bin": [
+              0.4,
+              0.5
+            ],
+            "count": 2858,
+            "empirical_win_rate": 0.4913,
+            "mean_predicted": 0.4562
+          },
+          {
+            "bin": [
+              0.5,
+              0.6000000000000001
+            ],
+            "count": 2434,
+            "empirical_win_rate": 0.5538,
+            "mean_predicted": 0.5499
+          },
+          {
+            "bin": [
+              0.6000000000000001,
+              0.7000000000000001
+            ],
+            "count": 2516,
+            "empirical_win_rate": 0.6121,
+            "mean_predicted": 0.6507
+          },
+          {
+            "bin": [
+              0.7000000000000001,
+              0.8
+            ],
+            "count": 3286,
+            "empirical_win_rate": 0.7498,
+            "mean_predicted": 0.7521
+          },
+          {
+            "bin": [
+              0.8,
+              0.9
+            ],
+            "count": 3407,
+            "empirical_win_rate": 0.8389,
+            "mean_predicted": 0.8476
+          },
+          {
+            "bin": [
+              0.9,
+              1.0
+            ],
+            "count": 1839,
+            "empirical_win_rate": 0.9086,
+            "mean_predicted": 0.9369
+          }
+        ],
+        "brier": 0.193545,
+        "ece": 0.028068,
+        "n": 23060
+      },
+      "min_weight": 0.05,
+      "path": "models/value_v1.value.json"
+    },
+    "w_loss": 0.0,
+    "w_win": 1.0
+  }
+}

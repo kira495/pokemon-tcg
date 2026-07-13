@@ -46,6 +46,29 @@ EVAL_INTERVAL = 500
 TRAIN_SEED = 41
 
 
+ADVANTAGE_MIN_WEIGHT = 0.05
+
+
+def _advantage_weight(row: dict, value_model: dict) -> float | None:
+    """max(0, R − V(state)) — per-decision credit (value_model_stage_v1).
+
+    Upset wins (R=1 from low-value states) weigh most; decisions in
+    already-won states weigh ~0 even inside winning games — the exact
+    correction the outcome_weighted negative demanded. Rows below
+    ``ADVANTAGE_MIN_WEIGHT`` are skipped.
+    """
+    from research.training.train_value import outcome_label, value_of_state
+
+    label = outcome_label(row)
+    if label is None:
+        return None
+    if label == 0:
+        return None  # losses carry no cloning signal under this scheme
+    value = value_of_state(value_model, np.asarray(row["features"]["state"], dtype=np.float32))
+    weight = max(0.0, 1.0 - value)
+    return weight if weight >= ADVANTAGE_MIN_WEIGHT else None
+
+
 def _outcome_weight(row: dict, scheme: str, w_win: float, w_loss: float) -> float | None:
     """Per-row weight; None skips the row.
 
@@ -96,6 +119,7 @@ def collect_pairs(
     scheme: str = "imitation",
     w_win: float = 1.0,
     w_loss: float = 0.3,
+    value_model: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
     positives, negatives, weights = [], [], []
     counts: dict[str, int] = defaultdict(int)
@@ -104,7 +128,12 @@ def collect_pairs(
             continue
         if allowed_game_ids is not None and row["game_id"] not in allowed_game_ids:
             continue
-        weight_scale = _outcome_weight(row, scheme, w_win, w_loss)
+        if scheme == "advantage_weighted":
+            if value_model is None:
+                raise ValueError("advantage_weighted needs a value model")
+            weight_scale = _advantage_weight(row, value_model)
+        else:
+            weight_scale = _outcome_weight(row, scheme, w_win, w_loss)
         if weight_scale is None:
             counts["rows_skipped_outcome"] += 1
             continue
@@ -259,9 +288,13 @@ def main() -> None:
     parser.add_argument("--split", default="train")
     parser.add_argument("--behavior", nargs="+", required=True)
     parser.add_argument("--label-scheme", default="imitation",
-                        choices=("imitation", "outcome_weighted", "outcome_weighted_v2"))
+                        choices=("imitation", "outcome_weighted", "outcome_weighted_v2",
+                                 "advantage_weighted"))
     parser.add_argument("--w-win", type=float, default=1.0)
     parser.add_argument("--w-loss", type=float, default=0.0)
+    parser.add_argument("--value-model", type=Path, default=None,
+                        help="Calibrated value model (required for advantage_weighted; "
+                        "its calibration gate must have PASSED).")
     parser.add_argument("--hidden", type=int, default=HIDDEN)
     parser.add_argument("--lr", type=float, default=LR)
     parser.add_argument("--batch", type=int, default=BATCH)
@@ -294,6 +327,28 @@ def main() -> None:
         for row in read_rows(args.dataset, args.split)
         if row["game_id"] not in fold_game_ids
     )
+    value_model = None
+    value_model_meta = None
+    if args.label_scheme == "advantage_weighted":
+        from research.training.train_value import load_value_model
+
+        if args.value_model is None:
+            raise SystemExit("--label-scheme advantage_weighted requires --value-model")
+        value_model = load_value_model(args.value_model)
+        calibration = value_model["artifact"]["calibration_val"]
+        # Mandatory gate (ADR-0006): no advantage weighting on an
+        # uncalibrated value model.
+        if calibration["ece"] > 0.05 or calibration["brier"] > 0.23:
+            raise SystemExit(
+                f"value model fails the calibration gate (ECE {calibration['ece']}, "
+                f"Brier {calibration['brier']}) — stage rules forbid advantage weighting"
+            )
+        value_model_meta = {
+            "path": str(args.value_model),
+            "calibration_val": calibration,
+            "min_weight": ADVANTAGE_MIN_WEIGHT,
+        }
+
     positives, negatives, weights, counts = collect_pairs(
         train_rows,
         behaviors,
@@ -303,6 +358,7 @@ def main() -> None:
         scheme=args.label_scheme,
         w_win=args.w_win,
         w_loss=args.w_loss,
+        value_model=value_model,
     )
     fold_units = collect_fold_eval(
         read_rows(args.dataset, args.split), behaviors, fold_game_ids, context_index
@@ -331,6 +387,7 @@ def main() -> None:
         "label_scheme": args.label_scheme,
         "w_win": args.w_win,
         "w_loss": args.w_loss,
+        "value_model": value_model_meta,
         "pairing_scheme": PAIRING_SCHEME,
         "hidden": args.hidden,
         "lr": args.lr,
