@@ -1,0 +1,28 @@
+{
+  "eligibility": {
+    "stage_config": "research/configs/promotion/flywheel_gen1.json",
+    "stage_content_hash": "1ab3666c64cf20bf5bbad646ec472981d196c471f092b6763d1d62d26b9b980c",
+    "status": "DEV-TIER INTERIM PROBE ONLY \u2014 NOT A CANDIDATE"
+  },
+  "eligible_contexts": [
+    "discard",
+    "main",
+    "promote"
+  ],
+  "fallback_policy": {
+    "fingerprint": "3598b3381a3f23a3493d7d41ce78ebc65aadbc4f1defa673c09cf9f52e6c7fc6",
+    "name": "v1-lexicographic",
+    "tie_mode": "cabt_index"
+  },
+  "intentional_fallback": {
+    "choose_prize": "dev probe routes only the stage-preregistered contexts",
+    "energy_discard": "dev probe routes only the stage-preregistered contexts",
+    "other": "dev probe routes only the stage-preregistered contexts",
+    "search_pick": "dev probe routes only the stage-preregistered contexts",
+    "setup_active": "dev probe routes only the stage-preregistered contexts",
+    "setup_bench": "dev probe routes only the stage-preregistered contexts"
+  },
+  "model_artifact": "mlp_flywheel_g1.policy.json",
+  "model_artifact_sha256": "14e50cc198f0d07f745136f63706850f22c54c6846793731e9cdd0a878858eff",
+  "schema_version": 1
+}

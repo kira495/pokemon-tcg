@@ -147,5 +147,69 @@ class TDAdvantageTest(unittest.TestCase):
         self.assertNotIn("h:0:0", adv)  # draws are undecidable
 
 
+class DeviationPairTest(unittest.TestCase):
+    MODEL = {
+        "w": np.array([10.0], dtype=np.float32),
+        "b": 0.0,
+        "mean": np.array([0.0], dtype=np.float32),
+        "std": np.array([1.0], dtype=np.float32),
+    }
+    CTX = {"main": 0}
+
+    def _explored_row(self, state: float, result: str, chosen: int, greedy: int) -> dict:
+        opts = [{"index": 0}, {"index": 1}]
+        return {
+            "game_id": "g", "context_key": "main",
+            "options": opts,
+            "features": {"state": [state],
+                         "actions": [[float(i)] for i in range(2)],
+                         "joint": [[float(i)] for i in range(2)]},
+            "behavior": {
+                "policy": "v1-explore", "chosen_indices": [chosen], "scores": None,
+                "annotations": {"explored": True, "chosen_index": chosen,
+                                "greedy_counterfactual_index": greedy},
+            },
+            "outcome": {"result": result},
+        }
+
+    def test_won_from_losing_state_prefers_explored(self) -> None:
+        from research.training.train_mlp import collect_deviation_pairs
+
+        # Explored option 1 from a LOW-value state (-1), and won -> A = 1 - V(-1)
+        # is large positive -> pair prefers explored (1) over greedy (0).
+        rows = [self._explored_row(-1.0, "clean_win", chosen=1, greedy=0)]
+        p, n, w, counts = collect_deviation_pairs(rows, {"v1-explore"}, self.CTX, self.MODEL, None)
+        self.assertEqual(counts["deviation_pairs"], 1)
+        # positive input is option 1 (explored), negative is option 0 (greedy).
+        self.assertAlmostEqual(float(p[0][1]), 1.0)  # action feature of option 1
+        self.assertAlmostEqual(float(n[0][1]), 0.0)
+        self.assertGreater(w[0], 0.9)
+
+    def test_lost_from_winning_state_prefers_greedy(self) -> None:
+        from research.training.train_mlp import collect_deviation_pairs
+
+        # Explored from a HIGH-value state (+1) and LOST -> A = 0 - V(1) is
+        # strongly negative -> prefer greedy (0) over explored (1).
+        rows = [self._explored_row(1.0, "clean_loss", chosen=1, greedy=0)]
+        p, n, w, counts = collect_deviation_pairs(rows, {"v1-explore"}, self.CTX, self.MODEL, None)
+        self.assertEqual(counts["deviation_pairs"], 1)
+        self.assertAlmostEqual(float(p[0][1]), 0.0)  # greedy preferred
+        self.assertAlmostEqual(float(n[0][1]), 1.0)
+        self.assertGreater(w[0], 0.9)
+
+    def test_small_advantage_skipped(self) -> None:
+        from research.training.train_mlp import collect_deviation_pairs
+
+        # V(4) ~ 1.0, win -> A ~ 0 -> skipped; plus one kept pair so the
+        # collector returns instead of tripping the empty guard.
+        rows = [
+            self._explored_row(4.0, "clean_win", chosen=1, greedy=0),   # A ~ 0, skipped
+            self._explored_row(-1.0, "clean_win", chosen=1, greedy=0),  # A large, kept
+        ]
+        _, _, _, counts = collect_deviation_pairs(rows, {"v1-explore"}, self.CTX, self.MODEL, None)
+        self.assertEqual(counts["deviation_pairs"], 1)
+        self.assertEqual(counts["deviation_skipped_small_advantage"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

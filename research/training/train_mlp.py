@@ -129,6 +129,84 @@ def _outcome_weight(row: dict, scheme: str, w_win: float, w_loss: float) -> floa
     raise ValueError(f"unknown label scheme {scheme!r}")
 
 
+DEVIATION_MARGIN = 0.05
+BALLAST_WEIGHT = 0.3
+
+
+def collect_deviation_pairs(
+    rows,
+    behaviors: set[str],
+    context_index: dict[str, int],
+    value_model: dict,
+    allowed_game_ids: set[str] | None,
+    *,
+    margin: float = DEVIATION_MARGIN,
+    ballast_weight: float = BALLAST_WEIGHT,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    """Counterfactual deviation pairs (flywheel_gen1).
+
+    For each EXPLORED decision we hold both the explored option and v1's
+    greedy counterfactual, plus the game outcome R and the value baseline
+    V(s). Advantage A = R − V(s): if A > margin the exploration beat what v1
+    would have gotten (prefer explored over greedy, weight A); if A < −margin
+    prefer greedy over explored (weight −A). Greedy decisions contribute
+    low-weight v1-imitation ballast so un-explored structure stays anchored.
+    """
+    from research.training.pairs import PairingConfig, pairs_for_decision
+    from research.training.train_value import outcome_label, value_of_state
+
+    positives, negatives, weights = [], [], []
+    counts: dict[str, int] = defaultdict(int)
+    for row in rows:
+        if row["behavior"]["policy"] not in behaviors:
+            continue
+        if allowed_game_ids is not None and row["game_id"] not in allowed_game_ids:
+            continue
+        ann = row["behavior"].get("annotations") or {}
+        index_to_pos = {opt["index"]: pos for pos, opt in enumerate(row["options"])}
+
+        if ann.get("explored"):
+            label = outcome_label(row)
+            if label is None:
+                counts["deviation_skipped_no_outcome"] += 1
+                continue
+            explored_pos = index_to_pos.get(ann.get("chosen_index"))
+            greedy_pos = index_to_pos.get(ann.get("greedy_counterfactual_index"))
+            if explored_pos is None or greedy_pos is None or explored_pos == greedy_pos:
+                counts["deviation_skipped_bad_index"] += 1
+                continue
+            value = value_of_state(
+                value_model, np.asarray(row["features"]["state"], dtype=np.float32)
+            )
+            advantage = float(label) - value
+            if advantage > margin:
+                pos, neg, w = explored_pos, greedy_pos, advantage
+            elif advantage < -margin:
+                pos, neg, w = greedy_pos, explored_pos, -advantage
+            else:
+                counts["deviation_skipped_small_advantage"] += 1
+                continue
+            positives.append(option_input(row, pos, context_index))
+            negatives.append(option_input(row, neg, context_index))
+            weights.append(w)
+            counts["deviation_pairs"] += 1
+        else:
+            # v1-imitation ballast on greedy decisions.
+            for pair in pairs_for_decision(row, PairingConfig()):
+                positives.append(option_input(row, pair.positive_position, context_index))
+                negatives.append(option_input(row, pair.negative_position, context_index))
+                weights.append(pair.weight * ballast_weight)
+                counts["ballast_pairs"] += 1
+    if not positives:
+        raise SystemExit("no deviation or ballast pairs — check the exploration corpus")
+    return (
+        np.stack(positives),
+        np.stack(negatives),
+        np.asarray(weights, dtype=np.float32),
+        dict(counts),
+    )
+
+
 def option_input(row: dict, position: int, context_index: dict[str, int]) -> np.ndarray:
     onehot = np.zeros(len(context_index), dtype=np.float32)
     slot = context_index.get(row["context_key"])
@@ -334,7 +412,7 @@ def main() -> None:
     parser.add_argument("--behavior", nargs="+", required=True)
     parser.add_argument("--label-scheme", default="imitation",
                         choices=("imitation", "outcome_weighted", "outcome_weighted_v2",
-                                 "advantage_weighted", "td_advantage"))
+                                 "advantage_weighted", "td_advantage", "deviation_pair"))
     parser.add_argument("--w-win", type=float, default=1.0)
     parser.add_argument("--w-loss", type=float, default=0.0)
     parser.add_argument("--value-model", type=Path, default=None,
@@ -375,7 +453,7 @@ def main() -> None:
     value_model = None
     value_model_meta = None
     td_advantage_map = None
-    if args.label_scheme in ("advantage_weighted", "td_advantage"):
+    if args.label_scheme in ("advantage_weighted", "td_advantage", "deviation_pair"):
         from research.training.train_value import load_value_model
 
         if args.value_model is None:
@@ -410,21 +488,34 @@ def main() -> None:
             )
             value_model_meta["td_decisions_scored"] = len(td_advantage_map)
 
-    positives, negatives, weights, counts = collect_pairs(
-        train_rows,
-        behaviors,
-        PairingConfig(),
-        context_index,
-        allowed_game_ids=None,
-        scheme=args.label_scheme,
-        w_win=args.w_win,
-        w_loss=args.w_loss,
-        value_model=value_model,
-        td_advantage_map=td_advantage_map,
-    )
-    fold_units = collect_fold_eval(
-        read_rows(args.dataset, args.split), behaviors, fold_game_ids, context_index
-    )
+    if args.label_scheme == "deviation_pair":
+        # Deviation pairs deliberately move AWAY from v1 where exploration
+        # won, so v1-agreement is the wrong stopping signal: use a fixed
+        # step budget over the whole corpus and no fold early stop.
+        positives, negatives, weights, counts = collect_deviation_pairs(
+            (row for row in read_rows(args.dataset, args.split)),
+            behaviors,
+            context_index,
+            value_model,
+            allowed_game_ids=None,
+        )
+        fold_units = []
+    else:
+        positives, negatives, weights, counts = collect_pairs(
+            train_rows,
+            behaviors,
+            PairingConfig(),
+            context_index,
+            allowed_game_ids=None,
+            scheme=args.label_scheme,
+            w_win=args.w_win,
+            w_loss=args.w_loss,
+            value_model=value_model,
+            td_advantage_map=td_advantage_map,
+        )
+        fold_units = collect_fold_eval(
+            read_rows(args.dataset, args.split), behaviors, fold_game_ids, context_index
+        )
 
     params, stopping = train(
         positives,

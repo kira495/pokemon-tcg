@@ -187,10 +187,23 @@ flowchart LR
   off-policy corpus. Remaining open rungs require NEW DATA or NEW
   CAPABILITY: on-policy exploration / self-play data flywheel; ADR-0005
   spikes (B1 serialization feasibility, C forward model per transition
-  family — one-ply exact features);
-  engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
-  the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
-  forward-model spikes remain). Evaluation semantics and R5 operational
+  family — one-ply exact features).
+  Self-play flywheel gen-1 (counterfactual epsilon-exploration around v1,
+  deviation-pair objective on 600 on-policy games) closed with a FOURTH
+  same-signature negative (futility_stop -15.7pt; evidence de77a63f...): it
+  found abomasnow-beating lines (seat1 0.975 > v1's 0.827) but collapsed on
+  the skill-decided lucario mirror (29% crash-excluded win rate vs v1's
+  ~47%). STRUCTURAL CONCLUSION OF RECORD: opponent crashes are real Kaggle
+  wins (iut.v2) and dominate the outcome signal for these opponents, so
+  every outcome-based method — game-level, state-baseline, per-action TD,
+  and counterfactual exploration — learns crash-induction, not general
+  skill. Intrinsic to learning from THESE opponents' outcomes, not a
+  credit-assignment defect. Frozen v1 is the champion of record; imitation,
+  reweighting (x3), and exploration are all closed against the primary
+  opponents. A different opponent pool or deck would be a NEW research
+  program, not a continuation. Prior search branch: engine-cloning spikes
+  (ADR-0005 — process-fork DEAD 2026-07-12 `parent_corruption`; B1
+  serialization DEAD; C forward-model PARTIAL-GO). Evaluation semantics and R5 operational
   rules are locked in ADR-0013 (gate_logic_version iut.v2: verified
   opponent-agent errors count as candidate wins; infrastructure-invalid
   games are excluded symmetrically with a 10%-per-stratum ceiling). No
