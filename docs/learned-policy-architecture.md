@@ -162,9 +162,16 @@ flowchart LR
   teacher does NOT beat v1 on the primary strata (teacher 0.56/0.68 vs
   v1 0.84/0.68 against abomasnow), so faithful imitation correctly
   transferred v1-equivalence. The imitation rung is exhausted for this
-  teacher; next rungs are evidence-guided: re-qualify teachers UNDER
-  iut.v2 before any imitation work, or move to ADR-0006 levels 4–5);
-  calibrated value model; self-play data flywheel;
+  teacher; follow-up findings 2026-07-13: dragapult also has NO iut.v2
+  edge (evidence 83f8e260…) — teacher imitation is exhausted
+  PROJECT-WIDE; the level-4 outcome-weighted-cloning stage
+  (outcome_weighted_stage_v2, one preregistered shot) closed with a
+  recorded NEGATIVE — interim probe futility_stop at −19.4pt CI
+  [−26.4, −12.5] vs fresh v1 (evidence 766f6617…): game-level win
+  weights cannot do per-decision credit assignment. The recorded
+  trigger now points at ADR-0006 level 5); **calibrated value model
+  with advantage weighting — the next open rung**; self-play data
+  flywheel;
   engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
   the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
   forward-model spikes remain). Evaluation semantics and R5 operational

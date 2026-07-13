@@ -1,0 +1,2 @@
+{"at": "2026-07-13T10:54:40", "evidence_sha256s": ["3bd867a86f6a19748f705d2059da8e57070301214b6365c452465080af8fe204"], "git_sha": "6ee218b8e2246dd239bc9d22019f8c56e72bdd66", "kind": "created", "note": "", "status": "experimental"}
+{"at": "2026-07-13T10:58:01", "evidence_sha256s": ["766f6617e632a092de4ed2fe385f2fec3d2634f7a6c205314fa181f3a3f395da"], "git_sha": "6ee218b8e2246dd239bc9d22019f8c56e72bdd66", "kind": "outcome_weighted_stage_negative", "note": "interim probe futility_stop: -19.4pt CI [-26.4,-12.5] vs fresh v1 baseline; stage closed", "status": null}

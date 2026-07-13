@@ -46,6 +46,31 @@ EVAL_INTERVAL = 500
 TRAIN_SEED = 41
 
 
+def _outcome_weight(row: dict, scheme: str, w_win: float, w_loss: float) -> float | None:
+    """Per-row weight; None skips the row.
+
+    ``outcome_weighted_v2`` (outcome_weighted_stage_v2, ADR-0013-aligned):
+    verified opponent-error games are real Kaggle wins for the surviving
+    seat, so they carry w_win — crash-induction behavior is signal, not
+    noise. ``imitation`` weighs everything 1. The legacy clean-only scheme
+    lives in train_linear for reproducibility.
+    """
+    if scheme == "imitation":
+        return 1.0
+    if scheme == "outcome_weighted_v2":
+        result = (row.get("outcome") or {}).get("result")
+        if result in ("clean_win", "opponent_error"):
+            return w_win
+        if result in ("clean_loss", "our_error"):
+            return w_loss if w_loss > 0 else None
+        return None  # draws / unknown / runner errors carry no signal
+    if scheme == "outcome_weighted":
+        from research.training.train_linear import outcome_weight
+
+        return outcome_weight(row, scheme, w_win, w_loss)
+    raise ValueError(f"unknown label scheme {scheme!r}")
+
+
 def option_input(row: dict, position: int, context_index: dict[str, int]) -> np.ndarray:
     onehot = np.zeros(len(context_index), dtype=np.float32)
     slot = context_index.get(row["context_key"])
@@ -67,6 +92,10 @@ def collect_pairs(
     pairing: PairingConfig,
     context_index: dict[str, int],
     allowed_game_ids: set[str] | None,
+    *,
+    scheme: str = "imitation",
+    w_win: float = 1.0,
+    w_loss: float = 0.3,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
     positives, negatives, weights = [], [], []
     counts: dict[str, int] = defaultdict(int)
@@ -74,6 +103,10 @@ def collect_pairs(
         if row["behavior"]["policy"] not in behaviors:
             continue
         if allowed_game_ids is not None and row["game_id"] not in allowed_game_ids:
+            continue
+        weight_scale = _outcome_weight(row, scheme, w_win, w_loss)
+        if weight_scale is None:
+            counts["rows_skipped_outcome"] += 1
             continue
         pairs = pairs_for_decision(row, pairing)
         if not pairs:
@@ -83,7 +116,7 @@ def collect_pairs(
         for pair in pairs:
             positives.append(option_input(row, pair.positive_position, context_index))
             negatives.append(option_input(row, pair.negative_position, context_index))
-            weights.append(pair.weight)
+            weights.append(pair.weight * weight_scale)
             counts["pairs"] += 1
     if not positives:
         raise SystemExit("no training pairs — check --behavior filter and dataset")
@@ -225,6 +258,10 @@ def main() -> None:
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--split", default="train")
     parser.add_argument("--behavior", nargs="+", required=True)
+    parser.add_argument("--label-scheme", default="imitation",
+                        choices=("imitation", "outcome_weighted", "outcome_weighted_v2"))
+    parser.add_argument("--w-win", type=float, default=1.0)
+    parser.add_argument("--w-loss", type=float, default=0.0)
     parser.add_argument("--hidden", type=int, default=HIDDEN)
     parser.add_argument("--lr", type=float, default=LR)
     parser.add_argument("--batch", type=int, default=BATCH)
@@ -258,7 +295,14 @@ def main() -> None:
         if row["game_id"] not in fold_game_ids
     )
     positives, negatives, weights, counts = collect_pairs(
-        train_rows, behaviors, PairingConfig(), context_index, allowed_game_ids=None
+        train_rows,
+        behaviors,
+        PairingConfig(),
+        context_index,
+        allowed_game_ids=None,
+        scheme=args.label_scheme,
+        w_win=args.w_win,
+        w_loss=args.w_loss,
     )
     fold_units = collect_fold_eval(
         read_rows(args.dataset, args.split), behaviors, fold_game_ids, context_index
@@ -284,6 +328,9 @@ def main() -> None:
         "dataset_feature_set_id": set_id,
         "split": args.split,
         "behaviors": sorted(behaviors),
+        "label_scheme": args.label_scheme,
+        "w_win": args.w_win,
+        "w_loss": args.w_loss,
         "pairing_scheme": PAIRING_SCHEME,
         "hidden": args.hidden,
         "lr": args.lr,

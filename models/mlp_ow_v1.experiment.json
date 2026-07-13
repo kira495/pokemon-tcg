@@ -1,0 +1,88 @@
+{
+  "_generated": "derived view \u2014 regenerate with ModelRecords.regenerate_summary; do not hand-edit",
+  "artifact": {
+    "path": "mlp_ow_v1.policy.json",
+    "sha256": "d81b0fd244e93d0fa83c2c8d706061584554fb202d954979b8e07c71ce5c4d96"
+  },
+  "deploy_manifest": {
+    "path": "mlp_ow_v1.deploy.json",
+    "sha256": "7b8a7843b99cd94749079cdd8486f096b102183651e9234ded9c02fa59c956d4"
+  },
+  "events": [
+    {
+      "at": "2026-07-13T10:54:40",
+      "evidence_sha256s": [
+        "3bd867a86f6a19748f705d2059da8e57070301214b6365c452465080af8fe204"
+      ],
+      "git_sha": "6ee218b8e2246dd239bc9d22019f8c56e72bdd66",
+      "kind": "created",
+      "note": "",
+      "status": "experimental"
+    },
+    {
+      "at": "2026-07-13T10:58:01",
+      "evidence_sha256s": [
+        "766f6617e632a092de4ed2fe385f2fec3d2634f7a6c205314fa181f3a3f395da"
+      ],
+      "git_sha": "6ee218b8e2246dd239bc9d22019f8c56e72bdd66",
+      "kind": "outcome_weighted_stage_negative",
+      "note": "interim probe futility_stop: -19.4pt CI [-26.4,-12.5] vs fresh v1 baseline; stage closed",
+      "status": null
+    }
+  ],
+  "evidence": [
+    {
+      "at": "2026-07-13T10:54:40",
+      "attached_by": "created",
+      "kind": "training_record",
+      "sha256": "3bd867a86f6a19748f705d2059da8e57070301214b6365c452465080af8fe204"
+    },
+    {
+      "at": "2026-07-13T10:58:01",
+      "attached_by": "outcome_weighted_stage_negative",
+      "kind": "stage_verdict",
+      "sha256": "766f6617e632a092de4ed2fe385f2fec3d2634f7a6c205314fa181f3a3f395da"
+    }
+  ],
+  "model": "mlp_ow_v1",
+  "status": "experimental",
+  "training": {
+    "batch": 1024,
+    "behaviors": [
+      "dragapult_ex",
+      "mega_abomasnow_ex",
+      "mega_lucario_ex",
+      "v1",
+      "v1-stable-ties"
+    ],
+    "counts": {
+      "pairs": 83297,
+      "rows_skipped_outcome": 20825,
+      "rows_used": 17081,
+      "rows_without_pairs": 3751
+    },
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "dataset_feature_set_id": "df37cac0dcad",
+    "early_stop": {
+      "chosen_step": 28500,
+      "eval_interval_steps": 500,
+      "fold_agreement": 0.860073,
+      "fold_decisions": 8826,
+      "fold_games": 96,
+      "fold_seed": 29,
+      "fraction": 0.15,
+      "scheme": "global_train_fold_agreement.v1"
+    },
+    "hidden": 32,
+    "label_scheme": "outcome_weighted_v2",
+    "lr": 0.001,
+    "max_steps": 30000,
+    "pairing_scheme": "tie_aware_hard_negative_mixture.v1",
+    "scheme": "mlp_pairwise.v1",
+    "seed": 41,
+    "split": "train",
+    "stage_config": "research/configs/promotion/mlp_stage_v1.json",
+    "w_loss": 0.0,
+    "w_win": 1.0
+  }
+}

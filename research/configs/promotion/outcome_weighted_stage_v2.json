@@ -1,0 +1,52 @@
+{
+  "_comment": "Supersedes outcome_weighted_stage_v1 BEFORE any training or results existed (pre-result correction, not tuning): v1's 'usable_for_outcome_labels only' filter predates ADR-0013 and would discard verified opponent-error wins \u2014 under iut.v2 those are real Kaggle wins, and crash-induction vs abomasnow is exactly the v1 edge the confirmation campaign surfaced. v1 was never executed.",
+  "content_hash": "600a14c244b6a7351a00aa69becfe21c4eb3e2777f09eb80fd255e9209264b97",
+  "frozen_at": "2026-07-13",
+  "id": "outcome_weighted_stage_v2",
+  "interim_probe": {
+    "comparison_arm": "the fresh v1 confirmation baseline (outputs/research/confirmation_mlp_v1/baseline_v1, 133/stratum, recorded provenance)",
+    "decision_rule": "proceed toward candidacy machinery ONLY on continue_positive_signal; futility_stop or inconclusive with aggregate point < +5pt closes the stage with a recorded negative",
+    "gate": "unified_gate phase=interim (iut.v2): continue_positive_signal | inconclusive | futility_stop",
+    "schedule": "40 games per primary stratum (160 total), dev tier, direct batches"
+  },
+  "opened_by": {
+    "confirmation_attempt": "candidate_mlp (inconclusive, confirmation_attempts.jsonl)",
+    "teacher_exhaustion_evidence": "83f8e2605d59c68b7dae0acd58b110d44f967a579b9c91b8f81dd3d6e1fa334c"
+  },
+  "routing_for_dev_probe": {
+    "contexts": [
+      "main",
+      "promote",
+      "discard"
+    ],
+    "note": "DEV-TIER PROBE ONLY via a hand-built experimental deploy manifest. The frozen eligibility v2 G3 is imitation-specific; an outcome-trained model has no teacher-agreement admission criterion. Before any CANDIDACY, the eligibility framework needs an amended admission gate for outcome-based models (ADR update) \u2014 a dev probe does not confer candidacy."
+  },
+  "schema": 1,
+  "supersedes": {
+    "config": "outcome_weighted_stage_v1",
+    "content_hash": "7768e44f37ebaaadc252960238577d889a151eb807d6f86e8bc56e42a74993a8",
+    "executed": false
+  },
+  "training": {
+    "architecture": "identical to mlp_stage_v1 (hidden 32, same early stop, seed 41)",
+    "behaviors": [
+      "v1",
+      "v1-stable-ties",
+      "mega_lucario_ex",
+      "mega_abomasnow_ex",
+      "dragapult_ex"
+    ],
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "label_scheme": "outcome_weighted_v2",
+    "outcome_labels": {
+      "clean_loss": "w_loss (0.0 -> row skipped)",
+      "clean_win": "w_win (1.0)",
+      "draw_unknown_runner": "skipped",
+      "opponent_error": "w_win (1.0) \u2014 verified survivor +1 under iut.v2 (ADR-0013 \u00a71-2)",
+      "our_error": "w_loss (0.0 -> row skipped)"
+    },
+    "trainer": "research/training/train_mlp.py with --label-scheme outcome_weighted",
+    "w_loss": 0.0,
+    "w_win": 1.0
+  }
+}

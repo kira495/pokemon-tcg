@@ -1,0 +1,29 @@
+{
+  "eligibility": {
+    "note": "outcome-trained model; imitation-G3 admission does not apply; candidacy requires an amended admission gate (see stage prereg)",
+    "stage_config": "research/configs/promotion/outcome_weighted_stage_v2.json",
+    "stage_content_hash": "600a14c244b6a7351a00aa69becfe21c4eb3e2777f09eb80fd255e9209264b97",
+    "status": "DEV-TIER INTERIM PROBE ONLY \u2014 NOT A CANDIDATE"
+  },
+  "eligible_contexts": [
+    "discard",
+    "main",
+    "promote"
+  ],
+  "fallback_policy": {
+    "fingerprint": "3598b3381a3f23a3493d7d41ce78ebc65aadbc4f1defa673c09cf9f52e6c7fc6",
+    "name": "v1-lexicographic",
+    "tie_mode": "cabt_index"
+  },
+  "intentional_fallback": {
+    "choose_prize": "never routed (frozen eligibility v2)",
+    "energy_discard": "dev probe routes only the stage-preregistered contexts",
+    "other": "never routed (frozen eligibility v2)",
+    "search_pick": "dev probe routes only the stage-preregistered contexts",
+    "setup_active": "dev probe routes only the stage-preregistered contexts",
+    "setup_bench": "dev probe routes only the stage-preregistered contexts"
+  },
+  "model_artifact": "mlp_ow_v1.policy.json",
+  "model_artifact_sha256": "d81b0fd244e93d0fa83c2c8d706061584554fb202d954979b8e07c71ce5c4d96",
+  "schema_version": 1
+}

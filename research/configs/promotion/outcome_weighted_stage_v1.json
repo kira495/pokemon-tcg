@@ -1,0 +1,40 @@
+{
+  "_comment": "ADR-0006 level-4 stage preregistration (outcome-weighted cloning), frozen BEFORE training. Opened by the recorded confirmation inconclusive (11b821f5...) + teacher-exhaustion finding above. Rationale: with no admissible teacher, the training signal must come from OUTCOMES over a MIXED-behavior corpus \u2014 clone the decisions of games that were WON, whoever played them.",
+  "content_hash": "7768e44f37ebaaadc252960238577d889a151eb807d6f86e8bc56e42a74993a8",
+  "frozen_at": "2026-07-13",
+  "id": "outcome_weighted_stage_v1",
+  "interim_probe": {
+    "comparison_arm": "the fresh v1 confirmation baseline (outputs/research/confirmation_mlp_v1/baseline_v1, 133/stratum, recorded provenance)",
+    "decision_rule": "proceed toward candidacy machinery ONLY on continue_positive_signal; futility_stop or inconclusive with aggregate point < +5pt closes the stage with a recorded negative",
+    "gate": "unified_gate phase=interim (iut.v2): continue_positive_signal | inconclusive | futility_stop",
+    "schedule": "40 games per primary stratum (160 total), dev tier, direct batches"
+  },
+  "opened_by": {
+    "confirmation_attempt": "candidate_mlp (inconclusive, confirmation_attempts.jsonl)",
+    "teacher_exhaustion_evidence": "83f8e2605d59c68b7dae0acd58b110d44f967a579b9c91b8f81dd3d6e1fa334c"
+  },
+  "routing_for_dev_probe": {
+    "contexts": [
+      "main",
+      "promote",
+      "discard"
+    ],
+    "note": "DEV-TIER PROBE ONLY via a hand-built experimental deploy manifest. The frozen eligibility v2 G3 is imitation-specific; an outcome-trained model has no teacher-agreement admission criterion. Before any CANDIDACY, the eligibility framework needs an amended admission gate for outcome-based models (ADR update) \u2014 a dev probe does not confer candidacy."
+  },
+  "schema": 1,
+  "training": {
+    "architecture": "identical to mlp_stage_v1 (hidden 32, same early stop, seed 41)",
+    "behaviors": [
+      "v1",
+      "v1-stable-ties",
+      "mega_lucario_ex",
+      "mega_abomasnow_ex",
+      "dragapult_ex"
+    ],
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "outcome_filter": "usable_for_outcome_labels only (H8: adjudicated/unknown outcomes never feed outcome labels)",
+    "trainer": "research/training/train_mlp.py with --label-scheme outcome_weighted",
+    "w_loss": 0.0,
+    "w_win": 1.0
+  }
+}
