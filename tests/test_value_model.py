@@ -93,5 +93,59 @@ class AdvantageWeightTest(unittest.TestCase):
         self.assertGreaterEqual(borderline, ADVANTAGE_MIN_WEIGHT)
 
 
+class TDAdvantageTest(unittest.TestCase):
+    MODEL = {
+        "w": np.array([10.0], dtype=np.float32),
+        "b": 0.0,
+        "mean": np.array([0.0], dtype=np.float32),
+        "std": np.array([1.0], dtype=np.float32),
+    }
+
+    def _row(self, game: str, seat: int, ordinal: int, state: float, result: str) -> dict:
+        return {
+            "game_id": game,
+            "seat": seat,
+            "decision_id": f"{game}:{seat}:{ordinal}",
+            "decision_ordinal": ordinal,
+            "outcome": {"result": result},
+            "features": {"state": [state]},
+        }
+
+    def test_per_action_credit_and_terminal_bootstrap(self) -> None:
+        from research.training.train_mlp import td_advantages
+        from research.training.train_value import value_of_state
+
+        # A LOST game containing one position-improving move: state goes
+        # -1 -> +1 (good move), then the game is lost.
+        rows = [
+            self._row("g", 0, 0, -1.0, "clean_loss"),
+            self._row("g", 0, 1, 1.0, "clean_loss"),
+        ]
+        adv = td_advantages(rows, self.MODEL)
+        v_low = value_of_state(self.MODEL, np.array([-1.0], dtype=np.float32))
+        v_high = value_of_state(self.MODEL, np.array([1.0], dtype=np.float32))
+        # The improving move gets POSITIVE credit despite the loss...
+        self.assertAlmostEqual(adv["g:0:0"], v_high - v_low, places=5)
+        self.assertGreater(adv["g:0:0"], 0.9)
+        # ...and the terminal decision bootstraps to R − V(s_T) < 0.
+        self.assertAlmostEqual(adv["g:0:1"], 0.0 - v_high, places=5)
+        self.assertLess(adv["g:0:1"], 0.0)
+
+    def test_seats_are_independent_and_undecidable_games_skipped(self) -> None:
+        from research.training.train_mlp import td_advantages
+
+        rows = [
+            self._row("g", 0, 0, -1.0, "clean_win"),
+            self._row("g", 1, 0, 1.0, "clean_loss"),
+            self._row("h", 0, 0, 0.0, "draw"),
+        ]
+        adv = td_advantages(rows, self.MODEL)
+        self.assertIn("g:0:0", adv)   # terminal for seat 0: 1 − V(−1) > 0
+        self.assertIn("g:1:0", adv)   # terminal for seat 1: 0 − V(1) < 0
+        self.assertGreater(adv["g:0:0"], 0.9)
+        self.assertLess(adv["g:1:0"], 0.0)
+        self.assertNotIn("h:0:0", adv)  # draws are undecidable
+
+
 if __name__ == "__main__":
     unittest.main()

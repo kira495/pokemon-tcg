@@ -47,6 +47,41 @@ TRAIN_SEED = 41
 
 
 ADVANTAGE_MIN_WEIGHT = 0.05
+TD_ADVANTAGE_MIN_WEIGHT = 0.02
+
+
+def td_advantages(rows, value_model: dict) -> dict[str, float]:
+    """decision_id -> per-ACTION TD advantage (td_advantage_stage_v1).
+
+    A_t = V(s_{t+1}) − V(s_t) over consecutive decisions of the same
+    (game, seat); the seat's final decision bootstraps to the outcome,
+    A_T = R − V(s_T). Positive-TD moves inside LOST games teach — the
+    per-action credit both prior weighting schemes lacked.
+    """
+    from collections import defaultdict as _dd
+
+    from research.training.train_value import outcome_label, value_of_state
+
+    groups: dict = _dd(list)
+    for row in rows:
+        label = outcome_label(row)
+        if label is None:
+            continue
+        state = np.asarray(row["features"]["state"], dtype=np.float32)
+        groups[(row["game_id"], row["seat"])].append(
+            (int(row["decision_ordinal"]), row["decision_id"], state, label)
+        )
+    advantages: dict[str, float] = {}
+    for items in groups.values():
+        items.sort(key=lambda t: t[0])
+        values = [value_of_state(value_model, state) for _, _, state, _ in items]
+        label = items[0][3]
+        for i, (_, decision_id, _, _) in enumerate(items):
+            if i + 1 < len(items):
+                advantages[decision_id] = values[i + 1] - values[i]
+            else:
+                advantages[decision_id] = float(label) - values[i]
+    return advantages
 
 
 def _advantage_weight(row: dict, value_model: dict) -> float | None:
@@ -120,6 +155,7 @@ def collect_pairs(
     w_win: float = 1.0,
     w_loss: float = 0.3,
     value_model: dict | None = None,
+    td_advantage_map: dict[str, float] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
     positives, negatives, weights = [], [], []
     counts: dict[str, int] = defaultdict(int)
@@ -132,6 +168,15 @@ def collect_pairs(
             if value_model is None:
                 raise ValueError("advantage_weighted needs a value model")
             weight_scale = _advantage_weight(row, value_model)
+        elif scheme == "td_advantage":
+            if td_advantage_map is None:
+                raise ValueError("td_advantage needs a precomputed advantage map")
+            advantage = td_advantage_map.get(row["decision_id"])
+            weight_scale = (
+                advantage
+                if advantage is not None and advantage >= TD_ADVANTAGE_MIN_WEIGHT
+                else None
+            )
         else:
             weight_scale = _outcome_weight(row, scheme, w_win, w_loss)
         if weight_scale is None:
@@ -289,7 +334,7 @@ def main() -> None:
     parser.add_argument("--behavior", nargs="+", required=True)
     parser.add_argument("--label-scheme", default="imitation",
                         choices=("imitation", "outcome_weighted", "outcome_weighted_v2",
-                                 "advantage_weighted"))
+                                 "advantage_weighted", "td_advantage"))
     parser.add_argument("--w-win", type=float, default=1.0)
     parser.add_argument("--w-loss", type=float, default=0.0)
     parser.add_argument("--value-model", type=Path, default=None,
@@ -329,11 +374,12 @@ def main() -> None:
     )
     value_model = None
     value_model_meta = None
-    if args.label_scheme == "advantage_weighted":
+    td_advantage_map = None
+    if args.label_scheme in ("advantage_weighted", "td_advantage"):
         from research.training.train_value import load_value_model
 
         if args.value_model is None:
-            raise SystemExit("--label-scheme advantage_weighted requires --value-model")
+            raise SystemExit(f"--label-scheme {args.label_scheme} requires --value-model")
         value_model = load_value_model(args.value_model)
         calibration = value_model["artifact"]["calibration_val"]
         # Mandatory gate (ADR-0006): no advantage weighting on an
@@ -346,8 +392,23 @@ def main() -> None:
         value_model_meta = {
             "path": str(args.value_model),
             "calibration_val": calibration,
-            "min_weight": ADVANTAGE_MIN_WEIGHT,
+            "min_weight": (
+                TD_ADVANTAGE_MIN_WEIGHT
+                if args.label_scheme == "td_advantage"
+                else ADVANTAGE_MIN_WEIGHT
+            ),
         }
+        if args.label_scheme == "td_advantage":
+            td_advantage_map = td_advantages(
+                (
+                    row
+                    for row in read_rows(args.dataset, args.split)
+                    if row["behavior"]["policy"] in behaviors
+                    and row["game_id"] not in fold_game_ids
+                ),
+                value_model,
+            )
+            value_model_meta["td_decisions_scored"] = len(td_advantage_map)
 
     positives, negatives, weights, counts = collect_pairs(
         train_rows,
@@ -359,6 +420,7 @@ def main() -> None:
         w_win=args.w_win,
         w_loss=args.w_loss,
         value_model=value_model,
+        td_advantage_map=td_advantage_map,
     )
     fold_units = collect_fold_eval(
         read_rows(args.dataset, args.split), behaviors, fold_game_ids, context_index

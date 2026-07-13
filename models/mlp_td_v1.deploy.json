@@ -1,0 +1,28 @@
+{
+  "eligibility": {
+    "stage_config": "research/configs/promotion/td_advantage_stage_v1.json",
+    "stage_content_hash": "a08b1bae0011bb65da7b43c0756c3b361f54107d333b6ba9bc6765290360136d",
+    "status": "DEV-TIER INTERIM PROBE ONLY \u2014 NOT A CANDIDATE"
+  },
+  "eligible_contexts": [
+    "discard",
+    "main",
+    "promote"
+  ],
+  "fallback_policy": {
+    "fingerprint": "3598b3381a3f23a3493d7d41ce78ebc65aadbc4f1defa673c09cf9f52e6c7fc6",
+    "name": "v1-lexicographic",
+    "tie_mode": "cabt_index"
+  },
+  "intentional_fallback": {
+    "choose_prize": "never routed (frozen eligibility v2)",
+    "energy_discard": "dev probe routes only the stage-preregistered contexts",
+    "other": "never routed (frozen eligibility v2)",
+    "search_pick": "dev probe routes only the stage-preregistered contexts",
+    "setup_active": "dev probe routes only the stage-preregistered contexts",
+    "setup_bench": "dev probe routes only the stage-preregistered contexts"
+  },
+  "model_artifact": "mlp_td_v1.policy.json",
+  "model_artifact_sha256": "4ad56e97a508b0acf1a02048f1246a47a6d2ec24f6d197799630b99dcfe15d26",
+  "schema_version": 1
+}

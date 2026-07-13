@@ -1,0 +1,29 @@
+{
+  "_comment": "TD-advantage stage preregistration, frozen BEFORE training. Opened by the value_model_stage negative (ee2f3f6e...): the return-baseline advantage selects crash-luck. This stage changes EXACTLY ONE variable vs value_model_stage_v1 \u2014 the weight becomes the per-ACTION temporal-difference advantage \u2014 completing a three-stage ablation chain (game-level R -> state-baseline R-V(s) -> per-action V(s')-V(s)).",
+  "content_hash": "a08b1bae0011bb65da7b43c0756c3b361f54107d333b6ba9bc6765290360136d",
+  "decision_rule": "continue_positive_signal -> proceed toward candidacy machinery (amended admission gate first); futility_stop or inconclusive with aggregate point < +5pt -> stage closes with a recorded negative \u2014 and a third same-signature negative additionally closes the ENTIRE reweighting family of record (the corpus is the constraint)",
+  "frozen_at": "2026-07-13",
+  "id": "td_advantage_stage_v1",
+  "opened_by_evidence": "ee2f3f6e1776 (value_model_stage_negative)",
+  "schema": 1,
+  "unchanged_from_prior_stages": {
+    "architecture": "hidden 32, same early stop, seed 41",
+    "behaviors": [
+      "v1",
+      "v1-stable-ties",
+      "mega_lucario_ex",
+      "mega_abomasnow_ex",
+      "dragapult_ex"
+    ],
+    "dataset": "outputs/datasets/decisions_v2_r5_round2",
+    "probe": "40 games x 4 primary strata (seeds 8801+) vs outputs/research/confirmation_mlp_v1/baseline_v1; unified_gate interim"
+  },
+  "weighting": {
+    "advantage": "A_t = V(s_{t+1}) - V(s_t) for consecutive decisions of the same (game, seat); terminal decision uses R - V(s_T)",
+    "floor_provenance": "chosen from the train-side delta distribution BEFORE any training or probe: median +0.001, p75 +0.029, p90 +0.089; floor 0.02 keeps 13,287 weighted rows (vs 16-17k in prior stages)",
+    "games_contributing": "ALL decidable-outcome games \u2014 good moves inside LOST games teach (positive TD), unlike both prior schemes; terminal actions of losses get R - V <= 0 and are skipped",
+    "min_weight_floor": 0.02,
+    "value_model": "models/value_v1.value.json (calibration gate PASSED: val ECE 0.028, Brier 0.194)",
+    "weight": "max(0, A_t)"
+  }
+}

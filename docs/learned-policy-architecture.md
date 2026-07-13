@@ -178,12 +178,16 @@ flowchart LR
   opponent-crash luck, and two reweighting negatives with the same
   lucario-mirror-collapse signature say the off-policy mixed corpus
   contains no better-than-v1 behavior to extract — **the constraint is
-  the data, not the objective**. Open evidence-guided options:
-  TD-style per-action advantage V(s′)−V(s) over trajectories (the
-  calibrated value model supports it); on-policy exploration /
-  self-play data flywheel; ADR-0005 spikes (B1 serialization
-  feasibility, C forward model per transition family — one-ply exact
-  features);
+  the data, not the objective**. The TD-advantage stage
+  (td_advantage_stage_v1, per-action V(s′)−V(s)) closed the ablation
+  chain with a THIRD same-signature negative (futility_stop −18.2pt CI
+  [−25.2, −11.1], evidence 015624b6…): per the preregistered rule the
+  **entire reweighting family is closed of record** — game-level,
+  state-baselined, and per-action credit all fail identically on this
+  off-policy corpus. Remaining open rungs require NEW DATA or NEW
+  CAPABILITY: on-policy exploration / self-play data flywheel; ADR-0005
+  spikes (B1 serialization feasibility, C forward model per transition
+  family — one-ply exact features);
   engine-cloning spikes (ADR-0005 — the process-fork candidate is DEAD per
   the 2026-07-12 NO-GO, `parent_corruption`; state-serialization and
   forward-model spikes remain). Evaluation semantics and R5 operational

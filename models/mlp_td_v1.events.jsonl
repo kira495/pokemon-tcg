@@ -1,0 +1,2 @@
+{"at": "2026-07-13T11:45:38", "evidence_sha256s": ["cde25d711612482f6b8ed6e64db0216f6ee57f6cebc70f5a9ced395fd2773342"], "git_sha": "44a23488adb3f95d4e17f3896a7759c892edd9a0", "kind": "created", "note": "", "status": "experimental"}
+{"at": "2026-07-13T11:48:11", "evidence_sha256s": ["015624b68154b10e1281636eae1ba927efd9d4f0ff3fd45ab49c4b797e38b175"], "git_sha": "44a23488adb3f95d4e17f3896a7759c892edd9a0", "kind": "td_advantage_stage_negative", "note": "futility_stop -18.2pt; THIRD same-signature negative \u2014 reweighting family closed of record", "status": null}
