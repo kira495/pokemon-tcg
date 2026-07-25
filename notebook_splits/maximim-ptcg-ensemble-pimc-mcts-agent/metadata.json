@@ -1,0 +1,81 @@
+{
+  "slug": "maximim-ptcg-ensemble-pimc-mcts-agent",
+  "title": "PTCG AI Battle — Ensemble-PIMC + MCTS Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/maximim__ptcg-ensemble-pimc-mcts-agent.ipynb",
+  "source_sha256": "bd6034a660d7eb9b1c618860433b5380e146bbf1c97f0b19129413f62bbdcde1",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 11,
+    "code": 5,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 860,
+  "strategy_characters": 1454,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "heuristic",
+    "importlib",
+    "math",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [
+    "heuristic"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 38,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/heuristic.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 17142,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        7
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 12889,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile heuristic.py",
+    "cell 7: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 38: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

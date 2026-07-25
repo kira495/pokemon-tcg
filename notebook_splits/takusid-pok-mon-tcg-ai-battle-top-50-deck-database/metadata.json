@@ -1,0 +1,52 @@
+{
+  "slug": "takusid-pok-mon-tcg-ai-battle-top-50-deck-database",
+  "title": "🏆 Pokémon TCG AI Battle — Top 50 Deck Database",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/takusid__pok-mon-tcg-ai-battle-top-50-deck-database.ipynb",
+  "source_sha256": "cc5a10c7d32a558f1c5728b4a4fcb5364653483c0b2f78cb893b860ae95f67dd",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 686,
+  "strategy_characters": 931,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 146,
+    "message": "invalid syntax"
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 2: IPython command retained as comment: % (cid, esc(cname(c, ja))))",
+    "cell 2: IPython command retained as comment: % (c[\"type\"], esc(ENERGY_JA.get(c[\"type\"], c[\"type\"])))) if c.get(\"type\") else \"\"",
+    "cell 2: IPython command retained as comment: % ((\"弱点\" if ja else \"Weak\"), c[\"weak\"], esc(ENERGY_JA.get(c[\"weak\"], c[\"weak\"]))))",
+    "cell 2: IPython command retained as comment: % ((\"抵抗\" if ja else \"Resist\"), c[\"resist\"], esc(ENERGY_JA.get(c[\"resist\"], c[\"resist\"]))))",
+    "cell 2: IPython command retained as comment: % ((\"にげる\" if ja else \"Retreat\"), (energy_pips(rp) or \"0\")))",
+    "cell 2: IPython command retained as comment: % ((\"ability\" if is_pk else \"effect\"),",
+    "cell 2: IPython command retained as comment: % (energy_pips(at.get(\"cost\")), esc(at.get(\"name\", \"\")), dmg, txt))",
+    "cell 2: IPython command retained as comment: % ((\"進化元: \" if ja else \"Evolves from: \"),",
+    "cell 2: IPython command retained as comment: % (esc(nm), big, esc(nm), kind_chip, type_chip, badge_html(c), evo, stats, sections))",
+    "cell 2: IPython command retained as comment: % (thumbs, esc(d.get(\"team\", \"\")), esc(arch_label(d, ja))))",
+    "cell 2: IPython command retained as comment: % (round(d[\"score\"]), gm, (\" 戦\" if ja else \" g\")))",
+    "cell 2: IPython command retained as comment: % (round(rate), ((\"%d/%d\" % (wn, gm)) if gm else \"\"), low, rate))",
+    "cell 2: IPython command retained as comment: % ((\"レート\" if ja else \"Rating\"), d[\"score\"],",
+    "cell 2: IPython command retained as comment: % ((\"サンプル少 (%d戦)\" % gm) if ja else (\"low sample (%d)\" % gm))) if low else \"\"",
+    "cell 2: IPython command retained as comment: % (rate, 100 - rate, (\"勝 \" if ja else \"W \"), wn, lowspan, (\"敗 \" if ja else \"L \"), gm - wn))",
+    "cell 2: IPython command retained as comment: % (esc(c_title or (\"デッキ解説\" if ja else \"Deck notes\")),",
+    "cell 2: IPython command retained as comment: % (\"各カードをクリックすると、特性・ワザなどの詳細が展開します。\" if ja else \"Click a card to expand abilities and attacks.\"))",
+    "cell 2: IPython command retained as comment: % (key, (ja_lbl if ja else en_lbl), counts[key], (\"枚\" if ja else \"\")))",
+    "cell 2: IPython command retained as comment: % (\"\" if has else \" no-deck\", rep[\"rank\"], thumbs, esc(arch_text(arch, ja)), meta_sub,",
+    "combined code.py has a syntax error at line 146: invalid syntax"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

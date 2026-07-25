@@ -1,0 +1,60 @@
+{
+  "slug": "the-pok-mon-company-competition",
+  "title": "The Pok Mon Company Competition",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/the-pok-mon-company-competition.ipynb",
+  "source_sha256": "f58ea7fe5544099db883ff76db49a18cb8f65f9a6d3d85deb22a7aa42f4e21f5",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 38,
+    "code": 38,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 179,
+  "strategy_characters": 0,
+  "imports": [
+    "faiss",
+    "kagglehub",
+    "matplotlib",
+    "nltk",
+    "numpy",
+    "os",
+    "pandas",
+    "seaborn",
+    "sentence_transformers",
+    "sklearn"
+  ],
+  "third_party_imports": [
+    "faiss",
+    "kagglehub",
+    "matplotlib",
+    "nltk",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "sentence_transformers",
+    "sklearn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 21: IPython command retained as comment: !pip install faiss_cpu"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

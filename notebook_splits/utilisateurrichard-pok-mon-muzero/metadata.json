@@ -1,0 +1,40 @@
+{
+  "slug": "utilisateurrichard-pok-mon-muzero",
+  "title": "Utilisateurrichard  Pok Mon Muzero",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/utilisateurrichard__pok-mon-muzero.ipynb",
+  "source_sha256": "13209cb4129f5f785cb01a8059009188a246a24f477a89f21be054194a575048",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 2,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 2,
+  "strategy_characters": 0,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 1: IPython command retained as comment: !pip install -r /kaggle/input/datasets/utilisateurrichard/pokmon-muzero-code/ptcg_muzero/requirements.txt",
+    "cell 2: IPython command retained as comment: !python /kaggle/input/datasets/utilisateurrichard/pokmon-muzero-code/ptcg_muzero/main.py train --devices 8"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

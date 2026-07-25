@@ -1,0 +1,48 @@
+{
+  "slug": "inokoudai-notebook80df665dc7",
+  "title": "Inokoudai  Notebook80Df665Dc7",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/inokoudai__notebook80df665dc7.ipynb",
+  "source_sha256": "3113683512dddcef1e4dc1dd43eab241d1d440e627c31cc3c755f3dad39d5e26",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 4,
+    "code": 2,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 134,
+  "strategy_characters": 5796,
+  "imports": [
+    "cg",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

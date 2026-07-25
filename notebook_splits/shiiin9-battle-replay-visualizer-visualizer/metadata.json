@@ -1,0 +1,48 @@
+{
+  "slug": "shiiin9-battle-replay-visualizer-visualizer",
+  "title": "🎮 Pokémon TCG Battle Replay Visualizer v2 / バトルリプレイ ビジュアライザー v2",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/shiiin9__battle-replay-visualizer-visualizer.ipynb",
+  "source_sha256": "25ad2574b83c391f4d4c807f2a7f65dfe76e94f1aa2f866dd016d4d9d3d7f7cc",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 10,
+    "code": 8,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 379,
+  "strategy_characters": 7334,
+  "imports": [
+    "IPython",
+    "cg",
+    "contextlib",
+    "csv",
+    "glob",
+    "html",
+    "interactive_battle",
+    "interactive_ui",
+    "io",
+    "json",
+    "os",
+    "run_game",
+    "sys"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "interactive_battle",
+    "interactive_ui",
+    "run_game"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

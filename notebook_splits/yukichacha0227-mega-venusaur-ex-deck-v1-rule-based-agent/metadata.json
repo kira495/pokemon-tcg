@@ -1,0 +1,66 @@
+{
+  "slug": "yukichacha0227-mega-venusaur-ex-deck-v1-rule-based-agent",
+  "title": "Mega Venusaur ex Deck V1: Grass Setup Rule-Based Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yukichacha0227__mega-venusaur-ex-deck-v1-rule-based-agent.ipynb",
+  "source_sha256": "35c808ded2a1b6cf4e72466e56be640d9e3e98267f0fa7111ed75a8729b0e1c5",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 15,
+    "code": 6,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 847,
+  "strategy_characters": 5145,
+  "imports": [
+    "IPython",
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "pathlib",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "IPython"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        10
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 23782,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 10: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

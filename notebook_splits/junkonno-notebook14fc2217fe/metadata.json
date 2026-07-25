@@ -1,0 +1,61 @@
+{
+  "slug": "junkonno-notebook14fc2217fe",
+  "title": "Junkonno  Notebook14Fc2217Fe",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/junkonno__notebook14fc2217fe.ipynb",
+  "source_sha256": "c6125220f95f3b39c39eaea640b15e373124cfb420855e272ad38f228fc74173",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 3,
+    "code": 3,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 69,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "glob",
+    "os",
+    "random",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        1
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 919,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 1: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

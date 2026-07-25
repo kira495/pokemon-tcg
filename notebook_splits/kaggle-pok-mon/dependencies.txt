@@ -1,0 +1,10 @@
+# Statically detected top-level third-party imports.
+# Versions were not available in the notebook.
+kagglehub
+matplotlib
+numpy
+pandas
+plotly
+seaborn
+sklearn
+wordcloud

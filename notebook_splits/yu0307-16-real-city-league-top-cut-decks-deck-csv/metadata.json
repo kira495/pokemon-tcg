@@ -1,0 +1,39 @@
+{
+  "slug": "yu0307-16-real-city-league-top-cut-decks-deck-csv",
+  "title": "16 Real City League Top-Cut Decks → ready-to-use `deck.csv` for Pokémon TCG AI Battle",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yu0307__16-real-city-league-top-cut-decks-deck-csv.ipynb",
+  "source_sha256": "00cf36b8be334e7d9489a089eaeecc230ac783ad17118a0c37092a6563e37d8f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 53,
+    "code": 25,
+    "strategy": 28,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 254,
+  "strategy_characters": 5363,
+  "imports": [
+    "collections",
+    "csv",
+    "glob",
+    "matplotlib",
+    "os",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

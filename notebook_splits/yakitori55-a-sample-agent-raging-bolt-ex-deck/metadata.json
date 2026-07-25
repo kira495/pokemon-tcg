@@ -1,0 +1,59 @@
+{
+  "slug": "yakitori55-a-sample-agent-raging-bolt-ex-deck",
+  "title": "Yakitori55  A Sample Agent Raging Bolt Ex Deck",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yakitori55__a-sample-agent-raging-bolt-ex-deck.ipynb",
+  "source_sha256": "7271e76fc7a80b762058966cbd718617e967f2ae421c03b261670e7e5f12202e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 2,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 752,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "json",
+    "os",
+    "pandas",
+    "random",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        1
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 16403,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 1: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

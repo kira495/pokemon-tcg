@@ -1,0 +1,69 @@
+{
+  "slug": "envyy23120093-notebooke42f86a56d",
+  "title": "PTCG AI Battle - Expert BC + Failure-Directed PPO v3.2 (>1100 research target)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/envyy23120093__notebooke42f86a56d.ipynb",
+  "source_sha256": "bb31ac1297ff2329b91d8b295047f3eea6af48a259e6d0df354cd7865d56e904",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 25,
+    "code": 12,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 4055,
+  "strategy_characters": 5137,
+  "imports": [
+    "__future__",
+    "ast",
+    "cg",
+    "collections",
+    "copy",
+    "csv",
+    "datetime",
+    "hashlib",
+    "importlib",
+    "io",
+    "json",
+    "kaggle_environments",
+    "lightgbm",
+    "math",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pathlib",
+    "py_compile",
+    "random",
+    "re",
+    "shutil",
+    "sklearn",
+    "sys",
+    "tarfile",
+    "time",
+    "torch",
+    "traceback",
+    "tracemalloc"
+  ],
+  "third_party_imports": [
+    "kaggle_environments",
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "sklearn",
+    "torch"
+  ],
+  "agent_entrypoints": [
+    "AgentConditionedOptionPolicy",
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

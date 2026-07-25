@@ -1,0 +1,38 @@
+{
+  "slug": "rurururumi-ptcg-replay-triage-starter",
+  "title": "PTCG Replay Triage Starter",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/rurururumi__ptcg-replay-triage-starter.ipynb",
+  "source_sha256": "d7e41cc6f3fb1f52d072422f7328780bf121bb23a12daa574ee574c630de780f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 6,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 261,
+  "strategy_characters": 1891,
+  "imports": [
+    "__future__",
+    "collections",
+    "json",
+    "pandas",
+    "pathlib",
+    "typing"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "stealthtechnologies-pure-dragapult-ex-deck",
+  "title": "Stealthtechnologies  Pure Dragapult Ex Deck",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/stealthtechnologies__pure-dragapult-ex-deck.ipynb",
+  "source_sha256": "4757a9fbedc67c1a39be8b5ea62ccfef02dceeb424cffc719ef5188f016ebc31",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 5,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 914,
+  "strategy_characters": 757,
+  "imports": [
+    "cg",
+    "collections",
+    "os",
+    "random",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 260,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 30211,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile deck.csv",
+    "cell 3: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

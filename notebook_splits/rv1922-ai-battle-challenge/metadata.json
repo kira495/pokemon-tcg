@@ -1,0 +1,84 @@
+{
+  "slug": "rv1922-ai-battle-challenge",
+  "title": "Rv1922  Ai Battle Challenge",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/rv1922__ai-battle-challenge.ipynb",
+  "source_sha256": "491206d1e00bd1db13f68eeee8f2cda743c6e77c10ff03de6da1ac9d7db8019e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 9,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 993,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "json",
+    "kaggle_environments",
+    "main",
+    "os",
+    "py_compile",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "kaggle_environments",
+    "main"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 29447,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/requirements.txt",
+      "source_cells": [
+        6
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 59,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "cell 6: cell magic retained as comment: %%writefile requirements.txt"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

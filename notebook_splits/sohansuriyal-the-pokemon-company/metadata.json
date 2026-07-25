@@ -1,0 +1,72 @@
+{
+  "slug": "sohansuriyal-the-pokemon-company",
+  "title": "Sohansuriyal  The Pokemon Company",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/sohansuriyal__the-pokemon-company.ipynb",
+  "source_sha256": "39a2026d79dda7ba4f3a1422df66e8a93b4a054e4e99cf56b5be862e548850b0",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 9,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 874,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "json",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "pickle",
+    "re",
+    "sklearn",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas",
+    "sklearn"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        6
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 13122,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 6: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

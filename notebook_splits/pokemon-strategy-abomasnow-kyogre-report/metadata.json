@@ -1,0 +1,34 @@
+{
+  "slug": "pokemon-strategy-abomasnow-kyogre-report",
+  "title": "Abomasnow/Kyogre Setup-First Agent Strategy",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-strategy-abomasnow-kyogre-report.ipynb",
+  "source_sha256": "e610b65da4abea13a6a583a3353ac81508aa3af9ed4ca1125cd4700c778c544a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 9,
+    "code": 6,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 59,
+  "strategy_characters": 909,
+  "imports": [
+    "pandas",
+    "pathlib"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

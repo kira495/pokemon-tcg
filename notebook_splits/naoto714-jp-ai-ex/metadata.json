@@ -1,0 +1,63 @@
+{
+  "slug": "naoto714-jp-ai-ex",
+  "title": "メタング鋼アグロは水exピボットになれたのか - ハッサムex実験の失敗ログ",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__jp-ai-ex.ipynb",
+  "source_sha256": "689818d7f0236c44248093e9e43008c118bde0f9a606940d8ac2ba92b0670b9b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 4,
+    "code": 2,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 925,
+  "strategy_characters": 4690,
+  "imports": [
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 221,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 37054,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile deck.csv",
+    "cell 4: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

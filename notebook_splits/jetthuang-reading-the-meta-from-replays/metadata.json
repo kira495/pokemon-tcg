@@ -1,0 +1,39 @@
+{
+  "slug": "jetthuang-reading-the-meta-from-replays",
+  "title": "Reading the meta from replays",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/jetthuang__reading-the-meta-from-replays.ipynb",
+  "source_sha256": "06944e535a111c1cb35e6390757985e0b1b81f77e023a3e0ae97372ffb39e1eb",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 16,
+    "code": 7,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 124,
+  "strategy_characters": 2103,
+  "imports": [
+    "collections",
+    "glob",
+    "json",
+    "matplotlib",
+    "os",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

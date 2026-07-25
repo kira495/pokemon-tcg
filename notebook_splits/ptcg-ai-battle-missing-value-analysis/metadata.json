@@ -1,0 +1,50 @@
+{
+  "slug": "ptcg-ai-battle-missing-value-analysis",
+  "title": "Columnar Missingness Profile",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ptcg-ai-battle-missing-value-analysis.ipynb",
+  "source_sha256": "94fee4fe877870be640fcc5fb082c3deb49bd522b653076297ffad8257061ab7",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 50,
+    "code": 36,
+    "strategy": 14,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 181,
+  "strategy_characters": 403,
+  "imports": [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "seaborn"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

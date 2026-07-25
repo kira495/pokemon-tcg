@@ -1,0 +1,48 @@
+{
+  "slug": "sakiroki-notebook35bad059c2",
+  "title": "Sakiroki  Notebook35Bad059C2",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/sakiroki__notebook35bad059c2.ipynb",
+  "source_sha256": "fa3e80227a07a3d0208cd31dee3fd071b81760f268a1c05df08cd088f944e3ed",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 2,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 134,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "smallpond-en-replay-archetype-analysis",
+  "title": "【PTCG AI Battle】Replay Archetype Analysis(環境デッキ分析)（日本語版）",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/smallpond__en-replay-archetype-analysis.ipynb",
+  "source_sha256": "86fb85953d92b7886d124d46824611cfa43f8cc56db6b9ab1899cc962224f3da",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 25,
+    "code": 14,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 2009,
+  "strategy_characters": 4092,
+  "imports": [
+    "IPython",
+    "collections",
+    "hashlib",
+    "itertools",
+    "japanize_matplotlib",
+    "json",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pathlib",
+    "re"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "japanize_matplotlib",
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 1: IPython command retained as comment: !pip install -q japanize-matplotlib"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

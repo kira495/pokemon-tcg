@@ -1,0 +1,68 @@
+{
+  "slug": "yukichacha0227-mega-venusaur-ex-deck-v3-rule-based-agent",
+  "title": "Mega Venusaur ex Deck V3: Controlled Healing Loop & Zarude Tech Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yukichacha0227__mega-venusaur-ex-deck-v3-rule-based-agent.ipynb",
+  "source_sha256": "78724e72f0e0ffd4ae4949566107b40ccc532755d3eb67d20b413e23366281e2",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 14,
+    "code": 5,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1154,
+  "strategy_characters": 2127,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "csv",
+    "glob",
+    "os",
+    "pathlib",
+    "tarfile",
+    "typing"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 93,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        9
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 33533,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 9: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 93: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isGpuEnabled": false,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

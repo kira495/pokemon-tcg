@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-jp-ex-empoleon-ex",
+  "title": "エンペルトex＋メタング軸：攻撃の効果を止める鋼加速デッキ",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__jp-ex-empoleon-ex.ipynb",
+  "source_sha256": "d4c59fb8dcd87a76ad8b72d7d16dff9e793c985fc74d531e979dab0e6da3b7a4",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 3,
+    "code": 2,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 527,
+  "strategy_characters": 4139,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 229,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 18380,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile deck.csv",
+    "cell 3: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

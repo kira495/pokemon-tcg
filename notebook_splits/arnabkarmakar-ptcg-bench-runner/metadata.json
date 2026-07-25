@@ -1,0 +1,39 @@
+{
+  "slug": "arnabkarmakar-ptcg-bench-runner",
+  "title": "Arnabkarmakar  Ptcg Bench Runner",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/arnabkarmakar__ptcg-bench-runner.py",
+  "source_sha256": "1336ed24fd5f94e72354c116a567a9e9a4ab2c925f1eff07f34339594bc9bf4b",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 228,
+  "strategy_characters": 478,
+  "imports": [
+    "cg",
+    "glob",
+    "importlib",
+    "json",
+    "os",
+    "random",
+    "sys",
+    "time",
+    "zipfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

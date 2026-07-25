@@ -8,16 +8,25 @@ kaggle.json
 .venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+.claude/settings.local.json
 
 # Kaggle-provided/raw data lives locally and can be re-downloaded.
 data/
 
 # Generated match/debug artifacts
 outputs/
+tmp/
+
+# The supplied CABT engine has a competition-only license and must not be
+# republished. Keep its archive, extracted source, and native build local.
+ptcg_engine.zip
+simulator/ptcg_engine/
+simulator/build/
 
 # Generated submission packaging artifacts. Keep submission source files, but
 # ignore copied package/data/deck files and local run outputs.

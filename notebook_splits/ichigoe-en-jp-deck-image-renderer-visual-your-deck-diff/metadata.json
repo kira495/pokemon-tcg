@@ -1,0 +1,55 @@
+{
+  "slug": "ichigoe-en-jp-deck-image-renderer-visual-your-deck-diff",
+  "title": "Pokémon TCG Deck Image Renderer + Visual Deck Diff",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ichigoe__en-jp-deck-image-renderer-visual-your-deck-diff.ipynb",
+  "source_sha256": "0f9488400d17754c483409dabbbc49de1f2371de470fe70a12cc84e6484229c0",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 18,
+    "code": 7,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1441,
+  "strategy_characters": 4368,
+  "imports": [
+    "IPython",
+    "PIL",
+    "collections",
+    "fitz",
+    "math",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "PIL",
+    "fitz",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 6: IPython command retained as comment: !pip install pymupdf"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isGpuEnabled": false,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

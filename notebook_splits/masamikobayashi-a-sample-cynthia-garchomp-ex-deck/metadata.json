@@ -1,0 +1,71 @@
+{
+  "slug": "masamikobayashi-a-sample-cynthia-garchomp-ex-deck",
+  "title": "A Sample Cynthia's Garchomp ex",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/masamikobayashi__a-sample-cynthia-garchomp-ex-deck.ipynb",
+  "source_sha256": "de8578578e61c8d04cb5702100a80dba57ca56fef9075a4aa6e813aaebf73c6a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 3,
+    "code": 2,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 747,
+  "strategy_characters": 1190,
+  "imports": [
+    "cg",
+    "os",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 27045,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 258,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile main.py",
+    "cell 3: cell magic retained as comment: %%writefile deck.csv"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "isGpuEnabled": false,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

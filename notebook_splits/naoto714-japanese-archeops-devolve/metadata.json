@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-japanese-archeops-devolve",
+  "title": "アーケオス退化軸: 進化exメタは化石の重さを超えられるか",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__japanese-archeops-devolve.ipynb",
+  "source_sha256": "187db9ed3f11bc0f4e0abf30b9f87a00e1bc1a44bd12196997afbb9ca32090f6",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 3,
+    "code": 2,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 763,
+  "strategy_characters": 3684,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 264,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 27252,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile deck.csv",
+    "cell 3: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

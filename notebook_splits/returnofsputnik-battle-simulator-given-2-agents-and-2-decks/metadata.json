@@ -1,0 +1,110 @@
+{
+  "slug": "returnofsputnik-battle-simulator-given-2-agents-and-2-decks",
+  "title": "Important: In your agent.py, you need to add this to the top of the file:",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/returnofsputnik__battle-simulator-given-2-agents-and-2-decks.ipynb",
+  "source_sha256": "0960d8322b0b3c7a35e49990d3699d52edc8f0882becd3d57bcbe5e311d70213",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 10,
+    "code": 5,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 2933,
+  "strategy_characters": 658,
+  "imports": [
+    "__future__",
+    "argparse",
+    "cg",
+    "collections",
+    "contextlib",
+    "csv",
+    "dataclasses",
+    "glob",
+    "importlib",
+    "inspect",
+    "json",
+    "os",
+    "pathlib",
+    "random",
+    "re",
+    "sys",
+    "time",
+    "traceback",
+    "types",
+    "typing"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "LoadedAgent",
+    "agent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 2938,
+    "message": "unindent does not match any outer indentation level"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/battle_simulator.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 59898,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck1.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 31974,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck2.py",
+      "source_cells": [
+        6
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 19844,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile battle_simulator.py",
+    "cell 4: cell magic retained as comment: %%writefile deck1.py",
+    "cell 6: cell magic retained as comment: %%writefile deck2.py",
+    "cell 8: IPython command retained as comment: !python battle_simulator.py \\",
+    "combined code.py has a syntax error at line 2938: unindent does not match any outer indentation level"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

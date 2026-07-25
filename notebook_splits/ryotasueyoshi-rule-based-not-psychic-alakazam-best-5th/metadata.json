@@ -1,0 +1,74 @@
+{
+  "slug": "ryotasueyoshi-rule-based-not-psychic-alakazam-best-5th",
+  "title": "🥄🤖🥄 Alakazam that runs on rule-based logic instead of psychic power. 🥄🤖🥄",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ryotasueyoshi__rule-based-not-psychic-alakazam-best-5th.ipynb",
+  "source_sha256": "736f98ef271fb7c21dedfba0b0635eb9eb149b05bd952a88d7c51ef4993d9431",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 5,
+    "code": 3,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 887,
+  "strategy_characters": 8579,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 261,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 32967,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile deck.csv",
+    "cell 4: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

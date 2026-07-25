@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-jp-ex-420-magcargo-420",
+  "title": "マグカルゴexのグラウンドバーンで420点を狙う",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__jp-ex-420-magcargo-420.ipynb",
+  "source_sha256": "d12b07c4537c7c21d32fd8d619c7b971e20bb261b30368b50400471241c542eb",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 2,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 718,
+  "strategy_characters": 4195,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 218,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        13
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 24455,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile deck.csv",
+    "cell 13: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "naoto714-mirror-setup-speed",
+  "title": "フーディンミラーは「初速レース」だった —— フィニッシャーを1ターン早く引くための2枚",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__mirror-setup-speed.ipynb",
+  "source_sha256": "dbe335155494bd0ef4f296deff4fefc6141e00a762a7618a59393f53d26a7148",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 4,
+    "code": 2,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 983,
+  "strategy_characters": 4201,
+  "imports": [
+    "cg",
+    "collections",
+    "os",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 261,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 36002,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile deck.csv",
+    "cell 4: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

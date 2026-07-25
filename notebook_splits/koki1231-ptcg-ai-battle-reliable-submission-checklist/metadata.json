@@ -1,0 +1,36 @@
+{
+  "slug": "koki1231-ptcg-ai-battle-reliable-submission-checklist",
+  "title": "PTCG AI Battle: Reliable Submission Checklist",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/koki1231__ptcg-ai-battle-reliable-submission-checklist.ipynb",
+  "source_sha256": "842f61c0051eb3b52f98fa21a044d6544f96e8d1a05ee7bc8af190349e43ba01",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 3,
+    "strategy": 10,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 137,
+  "strategy_characters": 8628,
+  "imports": [
+    "json",
+    "os",
+    "sys",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

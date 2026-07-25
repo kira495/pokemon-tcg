@@ -1,0 +1,29 @@
+{
+  "slug": "makimakiai-daily-public-meta-notes-from-visible-game-history",
+  "title": "Daily public meta notes from visible Game History",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makimakiai__daily-public-meta-notes-from-visible-game-history.ipynb",
+  "source_sha256": "eda1d78124a1e25a5ca85c038f7601e5ad9e530f219572bf0124bbd6dc8c726e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 5,
+    "code": 1,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1,
+  "strategy_characters": 2412,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "double-mamba-ptcg-strategy-writeup",
+  "title": "Double Mamba Substrate — PTCG AI Battle Challenge Strategy Writeup",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/double-mamba-ptcg-strategy-writeup.py",
+  "source_sha256": "9a8afbb137876708740835531eb1a5bceb826a5fe9b1bb807f494247c5714493",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 13,
+    "code": 5,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 105,
+  "strategy_characters": 6287,
+  "imports": [
+    "collections",
+    "csv",
+    "json",
+    "pathlib"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

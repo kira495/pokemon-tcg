@@ -1,0 +1,29 @@
+{
+  "slug": "pka-strategy-report-pokemon-tcg-ai-battle",
+  "title": "PKA — Strategy Report (Pokémon TCG AI Battle Challenge)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pka-strategy-report-pokemon-tcg-ai-battle.ipynb",
+  "source_sha256": "6f20a3f6bef9823cf3b69be6b80c0cdacb5b2ad4c671f4a759ddf3209622ae38",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 1,
+    "code": 0,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 0,
+  "strategy_characters": 7962,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

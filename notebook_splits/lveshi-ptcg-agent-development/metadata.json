@@ -1,0 +1,29 @@
+{
+  "slug": "lveshi-ptcg-agent-development",
+  "title": "Lveshi  Ptcg Agent Development",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/lveshi__ptcg-agent-development.ipynb",
+  "source_sha256": "3e10327777c5e3c69d238f29e39c5c0df141db9d781b72a90ddde214eb0a91c7",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 3,
+  "strategy_characters": 0,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

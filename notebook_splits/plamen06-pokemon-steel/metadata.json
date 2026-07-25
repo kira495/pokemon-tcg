@@ -1,0 +1,65 @@
+{
+  "slug": "plamen06-pokemon-steel",
+  "title": "Searching for team members",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/plamen06__pokemon-steel.ipynb",
+  "source_sha256": "0744ddf9e79d9bbdd4daba814d737847ed09f50c95d9c56e0fd0daefbfb5f81f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 5,
+    "code": 4,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1310,
+  "strategy_characters": 28,
+  "imports": [
+    "cg",
+    "glob",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 46818,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

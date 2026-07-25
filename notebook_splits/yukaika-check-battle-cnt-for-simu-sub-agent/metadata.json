@@ -1,0 +1,42 @@
+{
+  "slug": "yukaika-check-battle-cnt-for-simu-sub-agent",
+  "title": "How to Check Battle Count for Kaggle Simulation Submissions",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yukaika__check-battle-cnt-for-simu-sub-agent.ipynb",
+  "source_sha256": "d3ba14b40c5fb1ccf9b1fda9c6b74390e0dae4414568c1782cc420dc930a5c7c",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 8,
+    "strategy": 12,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 417,
+  "strategy_characters": 20122,
+  "imports": [
+    "io",
+    "kaggle_secrets",
+    "os",
+    "pandas",
+    "pathlib",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kaggle_secrets",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

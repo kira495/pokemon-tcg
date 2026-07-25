@@ -1,0 +1,37 @@
+{
+  "slug": "guregu321-basics-build-a-local-battle-environment",
+  "title": "Keep deterministic order.",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/guregu321__basics-build-a-local-battle-environment.ipynb",
+  "source_sha256": "8aca41e7a637e3309785fb523c9eebe5663a8c1622a50837b18474cd1d71983b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 0,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 0,
+  "strategy_characters": 22379,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

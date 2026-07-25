@@ -1,0 +1,53 @@
+{
+  "slug": "notebook94c79d7292",
+  "title": "🏆 Bayesian Heuristics with Collision-Avoidance for Pokémon TCG",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/notebook94c79d7292.ipynb",
+  "source_sha256": "599f6437cbefb59b2106acb8c127dd3a090b8d605e75f7a88e14f86358e8d1be",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 13,
+    "code": 7,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 214,
+  "strategy_characters": 3565,
+  "imports": [
+    "dataclasses",
+    "enum",
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "typing"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

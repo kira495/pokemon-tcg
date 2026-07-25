@@ -1,0 +1,48 @@
+{
+  "slug": "abiolatti-custom-engine-with-vectorized-env-2m-sample-sec",
+  "title": "Abiolatti  Custom Engine With Vectorized Env 2M Sample Sec",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/abiolatti__custom-engine-with-vectorized-env-2m-sample-sec.ipynb",
+  "source_sha256": "efd08cae75b3023d364ffcfe434f374d4dd8b0f160e9e859f077ba561aa377ea",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 6,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 93,
+  "strategy_characters": 1015,
+  "imports": [
+    "numpy",
+    "os",
+    "ptcg",
+    "ptcg_engine"
+  ],
+  "third_party_imports": [
+    "numpy",
+    "ptcg",
+    "ptcg_engine"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 2: IPython command retained as comment: !pip install /kaggle/input/datasets/abiolatti/ptcg-engine/wheels/kaggle_ptcg_engine-0.1.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

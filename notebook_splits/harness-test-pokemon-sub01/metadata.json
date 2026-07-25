@@ -1,0 +1,34 @@
+{
+  "slug": "harness-test-pokemon-sub01",
+  "title": "Harness Test Pokemon Sub01",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/harness-test-pokemon-sub01.py",
+  "source_sha256": "0b0237b9b1ac172ec22db1efca40769e0b92455e902be1784cacb3af89cde4df",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 30,
+  "strategy_characters": 118,
+  "imports": [
+    "__future__"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "RuleAwareAgent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

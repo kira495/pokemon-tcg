@@ -1,0 +1,49 @@
+{
+  "slug": "biohack44-pok-mon-tcg-ai-battle-meta-snapshot-07-july",
+  "title": "⚡ Pokémon TCG AI Battle: Meta Snapshot 06-29",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/biohack44__pok-mon-tcg-ai-battle-meta-snapshot-07-july.ipynb",
+  "source_sha256": "ba13076fd51992937bfb48a5dd173ed3f18dfe4536b278f3f82621a8fb4e39fe",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 10,
+    "strategy": 10,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 205,
+  "strategy_characters": 6282,
+  "imports": [
+    "IPython",
+    "importlib",
+    "io",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "platform",
+    "py_compile",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

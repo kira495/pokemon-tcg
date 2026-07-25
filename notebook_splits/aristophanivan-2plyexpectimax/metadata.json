@@ -1,0 +1,63 @@
+{
+  "slug": "aristophanivan-2plyexpectimax",
+  "title": "Algorithm: 04 Probabilistic Expectimax Agent\\n\\nThis notebook implements a strictly heuristic agent utilizing the 04 Probabilistic Expectimax Agent strategy to significantly outperform the simple-baseline.",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/aristophanivan__2plyexpectimax.ipynb",
+  "source_sha256": "c8fd5c88a8a20a60a032d22403dfb3dd8cbffa8976b54671f040c567608d1e70",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 3,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 547,
+  "strategy_characters": 237,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "heapq",
+    "math",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 30,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 23976,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 4: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 30: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

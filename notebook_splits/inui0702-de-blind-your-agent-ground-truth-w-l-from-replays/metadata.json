@@ -1,0 +1,37 @@
+{
+  "slug": "inui0702-de-blind-your-agent-ground-truth-w-l-from-replays",
+  "title": "🔍 De-blind your agent: ground-truth W/L from Episode replays",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/inui0702__de-blind-your-agent-ground-truth-w-l-from-replays.ipynb",
+  "source_sha256": "d55622d8d506a4297aabf37321d85cc7e3220798494fec5762b93e6c5e8a5553",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 13,
+    "code": 5,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 77,
+  "strategy_characters": 4054,
+  "imports": [
+    "base64",
+    "json",
+    "kaggle_secrets",
+    "statistics",
+    "urllib"
+  ],
+  "third_party_imports": [
+    "kaggle_secrets"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "godhand-en-submission-sanity-checker-0",
+  "title": "[日本語/EN] Submission Sanity Checker(提出前0点事故チェック)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/godhand__en-submission-sanity-checker-0.ipynb",
+  "source_sha256": "2cad6a344b12a55011296621e46d51742341d4d54b5f671797b070ca1e52b9ac",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 20,
+    "code": 10,
+    "strategy": 10,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 131,
+  "strategy_characters": 2070,
+  "imports": [
+    "cg",
+    "glob",
+    "os",
+    "random",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

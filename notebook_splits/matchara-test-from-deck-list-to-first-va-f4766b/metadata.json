@@ -1,0 +1,63 @@
+{
+  "slug": "matchara-test-from-deck-list-to-first-va-f4766b",
+  "title": "[初心者向けガイド] デッキ作成から最初の有効な提出まで",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/matchara__test-from-deck-list-to-first-va-f4766b.ipynb",
+  "source_sha256": "2d5675903bc215e8b1a6499e25ff9c4d5f0eeff5febe9421ce2b1281dfc0fecd",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 5,
+    "strategy": 15,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 603,
+  "strategy_characters": 5325,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "pathlib",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 19758,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

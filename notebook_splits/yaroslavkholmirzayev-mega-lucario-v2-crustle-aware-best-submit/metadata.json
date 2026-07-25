@@ -1,0 +1,71 @@
+{
+  "slug": "yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit",
+  "title": "Mega Lucario V2 Crustle-Aware Best Submit",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yaroslavkholmirzayev__mega-lucario-v2-crustle-aware-best-submit.ipynb",
+  "source_sha256": "ec34151a6e4070925d001241a7bd5e870ae47b505160a949107b6ef5fb67c1fe",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 4,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 725,
+  "strategy_characters": 275,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "pathlib",
+    "shutil",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 245,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 22119,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile deck.csv",
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

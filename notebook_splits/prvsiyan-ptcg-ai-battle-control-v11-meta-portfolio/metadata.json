@@ -1,0 +1,58 @@
+{
+  "slug": "prvsiyan-ptcg-ai-battle-control-v11-meta-portfolio",
+  "title": "Prvsiyan  Ptcg Ai Battle Control V11 Meta Portfolio",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/prvsiyan__ptcg-ai-battle-control-v11-meta-portfolio.ipynb",
+  "source_sha256": "93e3aae3b53a6d9ea981aded7010d05dfa1de9e82caa1afcc50faa1783dbb214",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 14,
+    "code": 5,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1368,
+  "strategy_characters": 4895,
+  "imports": [
+    "cg",
+    "collections",
+    "hashlib",
+    "importlib",
+    "os",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tarfile",
+    "traceback"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        9
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 55890,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 9: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

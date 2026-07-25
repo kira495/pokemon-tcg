@@ -1,0 +1,29 @@
+{
+  "slug": "naoto714-mega-lucario",
+  "title": "メガルカリオex軸: ボスの指令/ポケモンいれかえでフーディン耐性を足す",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__mega-lucario.ipynb",
+  "source_sha256": "d21e5384c3654ed667fa566effa273676396316084dbaff083aadd21df3eab4b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1,
+  "strategy_characters": 6157,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "ravi123a321at-battlecore-compact-agent",
+  "title": "PTCG AI Battle — Max-Efficiency Challenger Build",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ravi123a321at__battlecore-compact-agent.ipynb",
+  "source_sha256": "6a556ba7a939fb0c22e5148e38fa2ad122fe56cdd8dee28224098b0ba0086b4f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 13,
+    "code": 6,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 624,
+  "strategy_characters": 7129,
+  "imports": [
+    "IPython",
+    "base64",
+    "collections",
+    "hashlib",
+    "importlib",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "platform",
+    "py_compile",
+    "shutil",
+    "sys",
+    "tarfile",
+    "zlib"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

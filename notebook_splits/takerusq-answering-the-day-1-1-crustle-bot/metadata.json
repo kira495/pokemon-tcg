@@ -1,0 +1,35 @@
+{
+  "slug": "takerusq-answering-the-day-1-1-crustle-bot",
+  "title": "Answering the Day-1 #1 Crustle bot: the counter needs the one thing it skipped 🦀➡️🧠",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/takerusq__answering-the-day-1-1-crustle-bot.ipynb",
+  "source_sha256": "20e0cb083c9d8007dd93105282b01d01aa183b18ae46c6c872b929e63dc2abd2",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 14,
+    "code": 4,
+    "strategy": 10,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 94,
+  "strategy_characters": 5782,
+  "imports": [
+    "copy",
+    "matplotlib",
+    "random"
+  ],
+  "third_party_imports": [
+    "matplotlib"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

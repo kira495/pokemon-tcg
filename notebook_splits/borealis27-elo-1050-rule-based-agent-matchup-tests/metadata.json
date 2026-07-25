@@ -1,0 +1,65 @@
+{
+  "slug": "borealis27-elo-1050-rule-based-agent-matchup-tests",
+  "title": "Validated Rule-Based Agent + Matchup Tests",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/borealis27__elo-1050-rule-based-agent-matchup-tests.ipynb",
+  "source_sha256": "7cb2b494453ff556b0e3ca22467e5bb35c92299a1a37a932a02e1bf82f65778f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 6,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 738,
+  "strategy_characters": 9292,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "os",
+    "pandas",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 25,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 19854,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 25: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

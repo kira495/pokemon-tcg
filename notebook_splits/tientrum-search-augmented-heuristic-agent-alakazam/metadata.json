@@ -1,0 +1,54 @@
+{
+  "slug": "tientrum-search-augmented-heuristic-agent-alakazam",
+  "title": "A search-augmented heuristic agent for PTCG AI Battle",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/tientrum__search-augmented-heuristic-agent-alakazam.ipynb",
+  "source_sha256": "fbe449d8433093ff2e2771ef55b36357da3a560a1906d51bb3948673ef11d7de",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 3,
+    "code": 2,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1105,
+  "strategy_characters": 4756,
+  "imports": [
+    "cg",
+    "collections",
+    "json",
+    "os",
+    "random",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 49235,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

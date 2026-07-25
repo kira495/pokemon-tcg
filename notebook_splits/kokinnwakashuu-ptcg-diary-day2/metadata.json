@@ -1,0 +1,89 @@
+{
+  "slug": "kokinnwakashuu-ptcg-diary-day2",
+  "title": "Pokémon TCG AI Battle — Beginner Diary (Day 2)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kokinnwakashuu__ptcg-diary-day2.ipynb",
+  "source_sha256": "7dd28e3872befd1cf79fe4f32c6e41abcef69ce0c819929601636440af77d60f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 12,
+    "code": 6,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1440,
+  "strategy_characters": 1298,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 831,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 243,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        6
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 30300,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/day1_main.py",
+      "source_cells": [
+        8
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 21435,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile deck.csv",
+    "cell 6: cell magic retained as comment: %%writefile main.py",
+    "cell 8: cell magic retained as comment: %%writefile day1_main.py",
+    "combined code.py has a syntax error at line 831: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

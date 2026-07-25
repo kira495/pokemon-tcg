@@ -1,0 +1,35 @@
+{
+  "slug": "beicicc-ptcg-public-experiment-snapshot-jul20",
+  "title": "PTCG Public Experiment Snapshot",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/beicicc__ptcg-public-experiment-snapshot-jul20.ipynb",
+  "source_sha256": "907cb74c777eaf261772828d8ce17c7c21e3ae0c8309363b3cdf1cbaa4483993",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 10,
+    "code": 4,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1201,
+  "strategy_characters": 933,
+  "imports": [
+    "matplotlib",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

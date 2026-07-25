@@ -1,0 +1,49 @@
+{
+  "slug": "an-lisis-estrat-gico-y-simulaci-n-de-montecarlo",
+  "title": "An Lisis Estrat Gico Y Simulaci N De Montecarlo",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/an-lisis-estrat-gico-y-simulaci-n-de-montecarlo.ipynb",
+  "source_sha256": "034dbfbb1d8c01119c9b5d8e888f5e11b6abdc1010dbe89495eb968faf2745cc",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 6,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 192,
+  "strategy_characters": 0,
+  "imports": [
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "seaborn"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-mega-lucario-hop-alakazam-target-en",
+  "title": "Mega Lucario ex Targeting Hop and Alakazam: A Public Result Submission Note",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__mega-lucario-hop-alakazam-target-en.ipynb",
+  "source_sha256": "c119a7b2127f71b89fd6bd571fd7f3018725562cd81fc43daa896843fa6d9e12",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 15,
+    "code": 2,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 776,
+  "strategy_characters": 8671,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        14
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 245,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        15
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 25362,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 14: cell magic retained as comment: %%writefile deck.csv",
+    "cell 15: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

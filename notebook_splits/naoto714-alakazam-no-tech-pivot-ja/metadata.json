@@ -1,0 +1,64 @@
+{
+  "slug": "naoto714-alakazam-no-tech-pivot-ja",
+  "title": "フーディン no-tech ピボット: ホップ混成とイワパレス寄りメタを読む",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__alakazam-no-tech-pivot-ja.ipynb",
+  "source_sha256": "b67a6247f2caf1329fc09c0a414ddefa41b90acf5adcad7fee8539ae0c651372",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 15,
+    "code": 2,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 983,
+  "strategy_characters": 5871,
+  "imports": [
+    "cg",
+    "collections",
+    "os",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        14
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 261,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        15
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 36002,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 14: cell magic retained as comment: %%writefile deck.csv",
+    "cell 15: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

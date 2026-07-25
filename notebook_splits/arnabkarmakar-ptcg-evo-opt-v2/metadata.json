@@ -1,0 +1,40 @@
+{
+  "slug": "arnabkarmakar-ptcg-evo-opt-v2",
+  "title": "Arnabkarmakar  Ptcg Evo Opt V2",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/arnabkarmakar__ptcg-evo-opt-v2.py",
+  "source_sha256": "811da08871c0d406f4c26092f89f2483b552ef80b209a7722c5927171c89506c",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 359,
+  "strategy_characters": 532,
+  "imports": [
+    "cg",
+    "glob",
+    "json",
+    "os",
+    "random",
+    "sys",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

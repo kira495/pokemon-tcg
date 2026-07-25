@@ -1,0 +1,8 @@
+# Statically detected top-level third-party imports.
+# Versions were not available in the notebook.
+matplotlib
+numpy
+pandas
+seaborn
+sklearn
+tensorflow

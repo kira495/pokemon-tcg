@@ -1,0 +1,38 @@
+{
+  "slug": "map1e114514-iwapalace-resource-balance-1000-fixed-agent",
+  "title": "Iwapalace Resource Balance 1000 Fixed Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/map1e114514__iwapalace-resource-balance-1000-fixed-agent.ipynb",
+  "source_sha256": "487661620dc659f5fba2de11206807ba477fb95e30e6821daca1a015de125a02",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 7,
+    "code": 3,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 39,
+  "strategy_characters": 3031,
+  "imports": [
+    "base64",
+    "main",
+    "pathlib",
+    "shutil",
+    "sys",
+    "zipfile"
+  ],
+  "third_party_imports": [
+    "main"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

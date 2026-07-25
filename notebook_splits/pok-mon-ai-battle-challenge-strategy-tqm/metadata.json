@@ -1,0 +1,50 @@
+{
+  "slug": "pok-mon-ai-battle-challenge-strategy-tqm",
+  "title": "Pokémon TCG AI Battle Challenge (Strategy Category)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pok-mon-ai-battle-challenge-strategy-tqm.ipynb",
+  "source_sha256": "f90524d3d29cb7a070b880d992a2e85e1ea5d343274e4bf076c65d8bb10c0647",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 2,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 197,
+  "strategy_characters": 6090,
+  "imports": [
+    "joblib",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "sklearn"
+  ],
+  "third_party_imports": [
+    "joblib",
+    "kagglehub",
+    "numpy",
+    "pandas",
+    "sklearn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

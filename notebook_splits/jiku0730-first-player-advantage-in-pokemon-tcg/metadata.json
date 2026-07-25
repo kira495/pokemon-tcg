@@ -1,0 +1,40 @@
+{
+  "slug": "jiku0730-first-player-advantage-in-pokemon-tcg",
+  "title": "How big is the first-player advantage?",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/jiku0730__first-player-advantage-in-pokemon-tcg.ipynb",
+  "source_sha256": "e78d0520353518f852e9a261cd20512771d83d7849970a51d8896823fc429d98",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 15,
+    "code": 7,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 147,
+  "strategy_characters": 2711,
+  "imports": [
+    "cg",
+    "collections",
+    "csv",
+    "glob",
+    "matplotlib",
+    "os",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [
+    "matplotlib"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

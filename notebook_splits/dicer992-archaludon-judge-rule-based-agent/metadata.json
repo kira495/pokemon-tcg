@@ -1,0 +1,64 @@
+{
+  "slug": "dicer992-archaludon-judge-rule-based-agent",
+  "title": "Archaludon Judge — Rule-based Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/dicer992__archaludon-judge-rule-based-agent.ipynb",
+  "source_sha256": "916aaaaa64b749bbc87d703f2c6696620d978a10f89964c2155bc0916e17a7eb",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 3,
+    "code": 2,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1212,
+  "strategy_characters": 326,
+  "imports": [
+    "cg",
+    "os",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 43418,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 253,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile main.py",
+    "cell 3: cell magic retained as comment: %%writefile deck.csv"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "prvsiyan-ptcg-tusk-crustle-library-out-public",
+  "title": "PTCG AI Battle — Crustle / Great Tusk Library-Out",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/prvsiyan__ptcg-tusk-crustle-library-out-public.ipynb",
+  "source_sha256": "059521f146adf359ea95a2d9ca9ec6dca073138e8ba1f805aafaf7146d9dde0f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 7,
+    "code": 3,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 101,
+  "strategy_characters": 1701,
+  "imports": [
+    "base64",
+    "cg",
+    "hashlib",
+    "os",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

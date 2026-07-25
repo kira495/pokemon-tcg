@@ -1,0 +1,59 @@
+{
+  "slug": "emanuellcs-ptcg-deck-aware-rule-based-agent",
+  "title": "Pokemon TCG AI Battle Challenge - A Deck-Aware Rule-Based Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/emanuellcs__ptcg-deck-aware-rule-based-agent.ipynb",
+  "source_sha256": "61b0ecc0e38bdadecb2b4492a169971e68b057496f3f882952cde9d851491f8d",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 23,
+    "code": 10,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1972,
+  "strategy_characters": 11968,
+  "imports": [
+    "cg",
+    "collections",
+    "csv",
+    "importlib",
+    "json",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        15
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 45239,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 15: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

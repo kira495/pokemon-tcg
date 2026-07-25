@@ -1,0 +1,54 @@
+{
+  "slug": "pokemon-writeup",
+  "title": "Technical Report: Deep Learning-Driven Strategic Embeddings & Genetic Deck Optimization for the Pokémon TCG AI Battle Challenge",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-writeup.ipynb",
+  "source_sha256": "6a92069c3d488641f3de10948566dbb1e8efb3e7b8e43dcbb57b86011d5652dc",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 21,
+    "code": 15,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 565,
+  "strategy_characters": 9822,
+  "imports": [
+    "collections",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "seaborn",
+    "sklearn",
+    "tensorflow",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "sklearn",
+    "tensorflow"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

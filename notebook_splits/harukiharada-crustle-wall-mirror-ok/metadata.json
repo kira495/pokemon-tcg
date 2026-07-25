@@ -1,0 +1,63 @@
+{
+  "slug": "harukiharada-crustle-wall-mirror-ok",
+  "title": "Harukiharada  Crustle Wall Mirror Ok",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/harukiharada__crustle-wall-mirror-ok.ipynb",
+  "source_sha256": "483b2c791448cfddb2dae33103ce8392f4a91bdc73a07c8d96cd6935117ad5a1",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 14,
+    "code": 6,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1075,
+  "strategy_characters": 1570,
+  "imports": [
+    "IPython",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "matplotlib",
+    "os",
+    "pandas",
+    "pathlib",
+    "shutil",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "matplotlib",
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        6
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 32407,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 6: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

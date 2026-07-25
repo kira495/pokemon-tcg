@@ -1,0 +1,53 @@
+{
+  "slug": "code-pokemon-ai",
+  "title": "Code Pokemon Ai",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/code-pokemon-ai.ipynb",
+  "source_sha256": "fc2c7fa4e11dc7d9a0aa70b4a9f5827a7513f4fb47f38e677ead74a2c0d639a2",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 38,
+    "code": 18,
+    "strategy": 20,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 968,
+  "strategy_characters": 16061,
+  "imports": [
+    "__future__",
+    "dataclasses",
+    "lightgbm",
+    "matplotlib",
+    "networkx",
+    "numpy",
+    "pandas",
+    "re",
+    "seaborn",
+    "sklearn",
+    "torch",
+    "typing",
+    "unittest",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "lightgbm",
+    "matplotlib",
+    "networkx",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "sklearn",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

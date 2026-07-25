@@ -1,0 +1,51 @@
+{
+  "slug": "jek1wantaufik-pok-mon-tcg-ai-strategy-analysis",
+  "title": "Configuration & Data Loading",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/jek1wantaufik__pok-mon-tcg-ai-strategy-analysis.ipynb",
+  "source_sha256": "de9c2178a57566c437c9a5f6a71bed713b5ceaadecea39714d8eba66cdd81717",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 26,
+    "code": 13,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 787,
+  "strategy_characters": 337,
+  "imports": [
+    "ast",
+    "collections",
+    "dataclasses",
+    "pandas",
+    "pathlib",
+    "pickle",
+    "re",
+    "textwrap"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "AgentAnalyzer",
+    "AgentArchitecture"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

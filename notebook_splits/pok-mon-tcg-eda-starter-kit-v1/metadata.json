@@ -1,0 +1,73 @@
+{
+  "slug": "pok-mon-tcg-eda-starter-kit-v1",
+  "title": "Pok Mon Tcg Eda Starter Kit V1",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pok-mon-tcg-eda-starter-kit-v1.ipynb",
+  "source_sha256": "4334ad8b7508112e0aa3ae250e3f68b9267573092e843d6ffd2fad56a3acbe33",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 21,
+    "code": 10,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 206,
+  "strategy_characters": 2274,
+  "imports": [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "seaborn",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        8
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 561,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 8: cell magic retained as comment: %%writefile main.py",
+    "cell 10: IPython command retained as comment: !ln -s /kaggle/input/cg-lib/cg ./cg",
+    "cell 10: IPython command retained as comment: !tar -czvf submission.tar.gz main.py deck.csv cg",
+    "cell 10: IPython command retained as comment: !tar -tzf submission.tar.gz   "
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

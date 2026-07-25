@@ -1,0 +1,83 @@
+{
+  "slug": "suneetsaini-ptcgai-optimize-baseline",
+  "title": "Pokémon TCG AI Battle - Phase 3 Optimized Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/suneetsaini__ptcgai-optimize-baseline.ipynb",
+  "source_sha256": "79f5cc78af534aed67af8a5634c6357dcee7deaf240505efe386e53dc5e98af6",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 10,
+    "code": 5,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1293,
+  "strategy_characters": 4459,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "importlib",
+    "kaggle_environments",
+    "os",
+    "random",
+    "sys",
+    "tarfile",
+    "time",
+    "traceback"
+  ],
+  "third_party_imports": [
+    "kaggle_environments"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 111,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 191,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 41715,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 111: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "kokinnwakashuu-ptcg-diary-day1",
+  "title": "Pokémon TCG AI Battle — Beginner Diary (Day 1)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kokinnwakashuu__ptcg-diary-day1.ipynb",
+  "source_sha256": "9c1e3c7fe5e28683ffaf9ab2aa6922d5f7263756098f6535efeb0322f766e95a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 11,
+    "code": 5,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 687,
+  "strategy_characters": 1483,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "os",
+    "pathlib",
+    "random",
+    "sys",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 136,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        7
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 246,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        8
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 21473,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 7: cell magic retained as comment: %%writefile deck.csv",
+    "cell 8: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 136: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

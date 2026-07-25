@@ -1,0 +1,29 @@
+{
+  "slug": "pokemon-tcg-ai-strategy-writeup",
+  "title": "Pokemon Tcg Ai Strategy Writeup",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-tcg-ai-strategy-writeup.py",
+  "source_sha256": "f1076dd4918404f48a8b7dfe0ca0770cd56c7d4eba7bc61e5d0255268601e6c8",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 1,
+    "code": 0,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 0,
+  "strategy_characters": 9733,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

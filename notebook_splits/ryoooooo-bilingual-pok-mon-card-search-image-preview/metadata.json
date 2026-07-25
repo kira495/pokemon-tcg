@@ -1,0 +1,35 @@
+{
+  "slug": "ryoooooo-bilingual-pok-mon-card-search-image-preview",
+  "title": "🔎 Bilingual Pokémon Card Search & Image Preview",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ryoooooo__bilingual-pok-mon-card-search-image-preview.ipynb",
+  "source_sha256": "9548a8329b7a75f5ffa9afad0ba27169ddfdfc23b96c06ffe8efdba725f1f050",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 61,
+  "strategy_characters": 2403,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 52,
+    "message": "unindent does not match any outer indentation level"
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 2: IPython command retained as comment: !{sys.executable} -m pip install -q PyMuPDF",
+    "cell 2: IPython command retained as comment: !python /kaggle/working/build_public_search_assets.py \\",
+    "combined code.py has a syntax error at line 52: unindent does not match any outer indentation level"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

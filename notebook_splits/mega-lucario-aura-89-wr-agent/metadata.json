@@ -1,0 +1,35 @@
+{
+  "slug": "mega-lucario-aura-89-wr-agent",
+  "title": "Pokémon TCG AI Battle Challenge: \"Mega Lucario's Aura\" - A Context-Aware Rule-Based Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/mega-lucario-aura-89-wr-agent.ipynb",
+  "source_sha256": "126acf450b1673b94278d8a1eb55b083d87550faabff07535cdf1e391ad72470",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 3,
+    "code": 1,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 310,
+  "strategy_characters": 7504,
+  "imports": [
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

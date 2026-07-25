@@ -1,0 +1,66 @@
+{
+  "slug": "aman5153684-a-crustle-aware-fighting-agent",
+  "title": "Aman5153684  A Crustle Aware Fighting Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/aman5153684__a-crustle-aware-fighting-agent.ipynb",
+  "source_sha256": "d7a313b015f4f4605d77b785d8ddaae8519d3e9fb14dd747822f4cb7a1ede69b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 8,
+    "code": 6,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 930,
+  "strategy_characters": 2193,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "matplotlib",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [
+    "matplotlib"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 38,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 22755,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 38: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

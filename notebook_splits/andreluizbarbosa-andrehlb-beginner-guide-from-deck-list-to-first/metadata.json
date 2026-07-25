@@ -1,0 +1,50 @@
+{
+  "slug": "andreluizbarbosa-andrehlb-beginner-guide-from-deck-list-to-first",
+  "title": "Beginner Guide: From Deck List to First Valid Submission",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/andreluizbarbosa__andrehlb-beginner-guide-from-deck-list-to-first.ipynb",
+  "source_sha256": "8b5c9a26ec95810c479c5639b26683a0fd1c5ae3fb4150a28a0403c0de9ebdee",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 7,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 134,
+  "strategy_characters": 1285,
+  "imports": [
+    "csv",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "shutil",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

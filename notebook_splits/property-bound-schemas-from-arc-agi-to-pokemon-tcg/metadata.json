@@ -1,0 +1,29 @@
+{
+  "slug": "property-bound-schemas-from-arc-agi-to-pokemon-tcg",
+  "title": "Property-Bound Schemas: A Decision Architecture That Transfers from",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/property-bound-schemas-from-arc-agi-to-pokemon-tcg.py",
+  "source_sha256": "500c220e7d3577f5fe3d33da9f97daaa8ec215f4236442c81531a0a90fe0bf60",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 13,
+    "code": 2,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 26,
+  "strategy_characters": 5846,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "ryotasueyoshi-alakazam-deck-best-5th-place",
+  "title": "Pokémon TCG Deck Image Renderer",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ryotasueyoshi__alakazam-deck-best-5th-place.ipynb",
+  "source_sha256": "7631f27b39133197bec73c647e47e062a0124766ac50eeda77043da94ab61571",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 12,
+    "code": 5,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 845,
+  "strategy_characters": 2452,
+  "imports": [
+    "IPython",
+    "PIL",
+    "collections",
+    "fitz",
+    "math",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "PIL",
+    "fitz",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 3: IPython command retained as comment: !pip install pymupdf"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

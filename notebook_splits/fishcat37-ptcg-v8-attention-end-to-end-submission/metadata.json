@@ -1,0 +1,63 @@
+{
+  "slug": "fishcat37-ptcg-v8-attention-end-to-end-submission",
+  "title": "PTCG v8 Attention：官方对局 → Top20 过滤 → 训练 → submission.tar.gz",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/fishcat37__ptcg-v8-attention-end-to-end-submission.ipynb",
+  "source_sha256": "cc71b3ba866ad137305d18c680e4a35ef70198cac372114a0425bef8ca095552",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 15,
+    "code": 8,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 479,
+  "strategy_characters": 876,
+  "imports": [
+    "IPython",
+    "__future__",
+    "bc_agent",
+    "collections",
+    "csv",
+    "dataclasses",
+    "datetime",
+    "hashlib",
+    "importlib",
+    "json",
+    "numpy",
+    "orjson",
+    "os",
+    "parquet_data",
+    "pathlib",
+    "pyarrow",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tarfile",
+    "time",
+    "tqdm",
+    "typing",
+    "zipfile"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "bc_agent",
+    "numpy",
+    "orjson",
+    "parquet_data",
+    "pyarrow",
+    "tqdm"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

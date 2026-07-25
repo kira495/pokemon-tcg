@@ -1,0 +1,80 @@
+{
+  "slug": "siguremon-deck-builder-tool",
+  "title": "Siguremon  Deck Builder Tool",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/siguremon__deck-builder-tool.ipynb",
+  "source_sha256": "25f5c4d623d2750d88115b689541f81d22563d7ada5167c9fb91a559a826253e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 5,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1279,
+  "strategy_characters": 229,
+  "imports": [
+    "shutil"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 19,
+    "message": "invalid character '、' (U+3001)"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/index.html",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 2897,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/app.js",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 23610,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/style.css",
+      "source_cells": [
+        7
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 6445,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile index.html",
+    "cell 5: cell magic retained as comment: %%writefile app.js",
+    "cell 7: cell magic retained as comment: %%writefile style.css",
+    "combined code.py has a syntax error at line 19: invalid character '、' (U+3001)"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "makimakiai-ptcg-public-30-plus-sample-4-roster-update",
+  "title": "Public 30 + Sample 4 Matchup Matrix",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makimakiai__ptcg-public-30-plus-sample-4-roster-update.ipynb",
+  "source_sha256": "f4f1979dae99b88cd4d3d013c44c84282350950a6573a6168006f9d318994a82",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 7,
+    "code": 3,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 216,
+  "strategy_characters": 7160,
+  "imports": [
+    "IPython",
+    "pandas",
+    "pathlib"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

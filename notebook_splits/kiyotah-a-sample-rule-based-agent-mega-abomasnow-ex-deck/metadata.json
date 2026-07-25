@@ -1,0 +1,80 @@
+{
+  "slug": "kiyotah-a-sample-rule-based-agent-mega-abomasnow-ex-deck",
+  "title": "Kiyotah  A Sample Rule Based Agent Mega Abomasnow Ex Deck",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kiyotah__a-sample-rule-based-agent-mega-abomasnow-ex-deck.ipynb",
+  "source_sha256": "a1e82b219bec8905ad2593278c7b523c7d3c0ccdf8acf9f60d145b1de42a4468",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 4,
+    "code": 2,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 278,
+  "strategy_characters": 661,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 11292,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [
+      {
+        "sourceType": "competition",
+        "sourceId": 116727,
+        "databundleVersionId": 14173671
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15160594,
+        "datasetId": 8608793,
+        "databundleVersionId": 16051738
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15161271,
+        "datasetId": 9708464,
+        "databundleVersionId": 16052487
+      }
+    ],
+    "dockerImageVersionId": 31286,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

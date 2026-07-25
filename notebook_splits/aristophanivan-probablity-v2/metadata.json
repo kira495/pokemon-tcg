@@ -1,0 +1,63 @@
+{
+  "slug": "aristophanivan-probablity-v2",
+  "title": "Algorithm: 03 MultiPly Beam Search Agent\\n\\nThis notebook implements a strictly heuristic agent utilizing the 03 MultiPly Beam Search Agent strategy to significantly outperform the simple-baseline.",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/aristophanivan__probablity-v2.ipynb",
+  "source_sha256": "1d3a4b13cea839580eb21bc059e2da26d7d35853537c51f4ce821c8504560527",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 3,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 559,
+  "strategy_characters": 229,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "heapq",
+    "math",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 30,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 25344,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 4: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 30: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

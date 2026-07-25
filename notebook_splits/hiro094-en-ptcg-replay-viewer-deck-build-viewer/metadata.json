@@ -1,0 +1,61 @@
+{
+  "slug": "hiro094-en-ptcg-replay-viewer-deck-build-viewer",
+  "title": "[日本語/EN Trans] Replay Viewer & Deck Builder Viewer",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/hiro094__en-ptcg-replay-viewer-deck-build-viewer.ipynb",
+  "source_sha256": "e833c1d3d5286758ca23fab45ed8b3c5f2fddbb2aced53247be8685111f90bec",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 11,
+    "code": 5,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1515,
+  "strategy_characters": 690,
+  "imports": [
+    "IPython",
+    "cg",
+    "csv",
+    "glob",
+    "json",
+    "os",
+    "pathlib",
+    "pymupdf",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "pymupdf"
+  ],
+  "agent_entrypoints": [
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/_extract_card_images.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 4569,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

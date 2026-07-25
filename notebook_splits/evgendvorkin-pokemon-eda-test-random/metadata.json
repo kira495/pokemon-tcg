@@ -1,0 +1,64 @@
+{
+  "slug": "evgendvorkin-pokemon-eda-test-random",
+  "title": "Pokémon TCG AI Battle — Стратегический Разбор Игры",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/evgendvorkin__pokemon-eda-test-random.ipynb",
+  "source_sha256": "c6a9a16f88446b8623086ecc44194b136181f5e5f751855efaff1f2e228413ea",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 15,
+    "code": 14,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 502,
+  "strategy_characters": 1668,
+  "imports": [
+    "cg",
+    "main",
+    "os",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [
+    "main"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 18475,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-english-tr-moltres-ex-can-removal-win",
+  "title": "Team Rocket's Moltres ex: Can Removal Win Without Taking Prizes?",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__english-tr-moltres-ex-can-removal-win.ipynb",
+  "source_sha256": "29ab43946c3066e538f92f05a730d6570104d6cf39d6d526b5dac972584fec10",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 2,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1014,
+  "strategy_characters": 8965,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 246,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        13
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 37796,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile deck.csv",
+    "cell 13: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

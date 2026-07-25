@@ -1,0 +1,49 @@
+{
+  "slug": "pok-mon-tcg-ai-battle-challenge-ppo-agent",
+  "title": "Pok Mon Tcg Ai Battle Challenge Ppo Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pok-mon-tcg-ai-battle-challenge-ppo-agent.ipynb",
+  "source_sha256": "f7b7bac7656fbeb8f04c992cc6540689598b71f0c2d16ad47e810950f3e9925e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 6,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 440,
+  "strategy_characters": 0,
+  "imports": [
+    "dataclasses",
+    "enum",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "random"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

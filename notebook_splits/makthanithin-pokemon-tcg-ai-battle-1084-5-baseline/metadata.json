@@ -1,0 +1,65 @@
+{
+  "slug": "makthanithin-pokemon-tcg-ai-battle-1084-5-baseline",
+  "title": "Simple Baseline + Matchup Tests",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makthanithin__pokemon-tcg-ai-battle-1084-5-baseline.ipynb",
+  "source_sha256": "025ed886351fe684debe47a55484ef296c9827f203eacedaa10770e354859eda",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 13,
+    "code": 6,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1090,
+  "strategy_characters": 2012,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "os",
+    "pandas",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 25,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 21934,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 25: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

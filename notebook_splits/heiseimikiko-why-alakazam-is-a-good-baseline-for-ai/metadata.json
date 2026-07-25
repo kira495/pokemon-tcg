@@ -1,0 +1,37 @@
+{
+  "slug": "heiseimikiko-why-alakazam-is-a-good-baseline-for-ai",
+  "title": "Why Alakazam is a Good Rule-Based Baseline for PTCG AI Battle",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/heiseimikiko__why-alakazam-is-a-good-baseline-for-ai.ipynb",
+  "source_sha256": "e8d13e45107bceb362baa08ae73bfb607d2893def0f7f3059eb3243c60b223d9",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 0,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 0,
+  "strategy_characters": 3685,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

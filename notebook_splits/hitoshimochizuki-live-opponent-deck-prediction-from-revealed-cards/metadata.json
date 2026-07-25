@@ -1,0 +1,60 @@
+{
+  "slug": "hitoshimochizuki-live-opponent-deck-prediction-from-revealed-cards",
+  "title": "Predicting Opponent Decks from Revealed Cards",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/hitoshimochizuki__live-opponent-deck-prediction-from-revealed-cards.ipynb",
+  "source_sha256": "407c36029748ab3a0ee308fdd307576efcfc806e95dd5671b8d18b73dd11db0e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 11,
+    "code": 6,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 588,
+  "strategy_characters": 3229,
+  "imports": [
+    "IPython",
+    "collections",
+    "glob",
+    "hashlib",
+    "itertools",
+    "json",
+    "kaggle",
+    "kagglesdk",
+    "math",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pathlib",
+    "random",
+    "subprocess",
+    "sys",
+    "time",
+    "torch"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "kaggle",
+    "kagglesdk",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "isInternetEnabled": true
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

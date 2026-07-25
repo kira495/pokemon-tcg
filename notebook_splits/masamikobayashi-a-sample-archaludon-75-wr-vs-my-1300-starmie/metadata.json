@@ -1,0 +1,64 @@
+{
+  "slug": "masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie",
+  "title": "A Sample Archaludon: 75% WR vs my 1300+ Starmie",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/masamikobayashi__a-sample-archaludon-75-wr-vs-my-1300-starmie.ipynb",
+  "source_sha256": "cc9db318aa4d60d832a5ea60bf432ef1b919d043aaa3359fa96dd0868493aad0",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 3,
+    "code": 2,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1158,
+  "strategy_characters": 3588,
+  "imports": [
+    "cg",
+    "os",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 40927,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 253,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile main.py",
+    "cell 3: cell magic retained as comment: %%writefile deck.csv"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

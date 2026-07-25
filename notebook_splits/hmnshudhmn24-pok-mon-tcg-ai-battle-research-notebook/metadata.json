@@ -1,0 +1,49 @@
+{
+  "slug": "hmnshudhmn24-pok-mon-tcg-ai-battle-research-notebook",
+  "title": "Hmnshudhmn24  Pok Mon Tcg Ai Battle Research Notebook",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/hmnshudhmn24__pok-mon-tcg-ai-battle-research-notebook.ipynb",
+  "source_sha256": "df20251f98e80a01399265bae84d128e515176099b48080c5a9d4031bdf13c81",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 2,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 260,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "self-contained-simulation-rule-baseline",
+  "title": "🃏 Cell Reference: Markup Cell 1",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/self-contained-simulation-rule-baseline.ipynb",
+  "source_sha256": "8337bc506129fe533ffdc454064a57c3a21ef22b29c351926f8069fe83bbeaac",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 10,
+    "code": 3,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 2
+  },
+  "code_lines": 197,
+  "strategy_characters": 9308,
+  "imports": [
+    "logging",
+    "numpy",
+    "os",
+    "pandas",
+    "sys",
+    "torch"
+  ],
+  "third_party_imports": [
+    "numpy",
+    "pandas",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

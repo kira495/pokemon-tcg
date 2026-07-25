@@ -1,0 +1,9 @@
+# Statically detected top-level third-party imports.
+# Versions were not available in the notebook.
+IPython
+fitz
+japanize_matplotlib
+matplotlib
+numpy
+pandas
+seaborn

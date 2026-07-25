@@ -1,0 +1,48 @@
+{
+  "slug": "kiyotah-how-to-output-local-battle-as-json-and-view",
+  "title": "**An example of using kaggle_environments.**",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kiyotah__how-to-output-local-battle-as-json-and-view.ipynb",
+  "source_sha256": "288c9e463304b0481c7fa0c940574fd52aa8fd99c5a9baca35605cd493530157",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 8,
+    "code": 3,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 79,
+  "strategy_characters": 383,
+  "imports": [
+    "cg",
+    "json",
+    "kaggle_environments",
+    "random"
+  ],
+  "third_party_imports": [
+    "kaggle_environments"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 47,
+    "message": "invalid syntax"
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "combined code.py has a syntax error at line 47: invalid syntax"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

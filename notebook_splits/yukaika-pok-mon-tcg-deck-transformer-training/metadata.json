@@ -1,0 +1,50 @@
+{
+  "slug": "yukaika-pok-mon-tcg-deck-transformer-training",
+  "title": "Pokémon TCG Deck Transformer Training",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yukaika__pok-mon-tcg-deck-transformer-training.ipynb",
+  "source_sha256": "f6d1af24133ebfd87110686d92f982596b5fb5a7a35dd447c618a4897330550f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 26,
+    "code": 15,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1702,
+  "strategy_characters": 21138,
+  "imports": [
+    "collections",
+    "gzip",
+    "json",
+    "kagglehub",
+    "math",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "random",
+    "re",
+    "shutil",
+    "time",
+    "torch",
+    "zipfile"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

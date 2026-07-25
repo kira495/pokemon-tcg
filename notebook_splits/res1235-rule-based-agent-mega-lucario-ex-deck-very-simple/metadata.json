@@ -1,0 +1,96 @@
+{
+  "slug": "res1235-rule-based-agent-mega-lucario-ex-deck-very-simple",
+  "title": "Res1235  Rule Based Agent Mega Lucario Ex Deck Very Simple",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/res1235__rule-based-agent-mega-lucario-ex-deck-very-simple.ipynb",
+  "source_sha256": "8aa10e8642fe93112175b837aa7db0b76e9cbb474fc35885cad6969e6a3b38f2",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 5,
+    "code": 3,
+    "strategy": 2,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 520,
+  "strategy_characters": 863,
+  "imports": [
+    "agent",
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "agent"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/agent.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 11569,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 190,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile agent.py",
+    "cell 4: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [
+      {
+        "sourceType": "competition",
+        "sourceId": 116727,
+        "databundleVersionId": 14173671
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15160594,
+        "datasetId": 8608793,
+        "databundleVersionId": 16051738
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15595312,
+        "datasetId": 9978832,
+        "databundleVersionId": 16528032
+      }
+    ],
+    "dockerImageVersionId": 31328,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

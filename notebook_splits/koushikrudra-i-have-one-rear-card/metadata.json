@@ -1,0 +1,83 @@
+{
+  "slug": "koushikrudra-i-have-one-rear-card",
+  "title": "Live Submission Audit and Plan",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/koushikrudra__i-have-one-rear-card.ipynb",
+  "source_sha256": "f795128ec2edc2063e0f06ee5ef6132fc43c137634d8cfd1665102e081d39c1f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 12,
+    "code": 5,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1419,
+  "strategy_characters": 4080,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "pandas",
+    "pathlib",
+    "shutil",
+    "tarfile",
+    "traceback"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        7
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 55363,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        8
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 267,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/requirements.txt",
+      "source_cells": [
+        9
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 60,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 7: cell magic retained as comment: %%writefile main.py",
+    "cell 8: cell magic retained as comment: %%writefile deck.csv",
+    "cell 9: cell magic retained as comment: %%writefile requirements.txt"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

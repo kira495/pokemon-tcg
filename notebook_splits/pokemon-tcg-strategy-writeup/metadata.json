@@ -1,0 +1,48 @@
+{
+  "slug": "pokemon-tcg-strategy-writeup",
+  "title": "Pokémon TCG AI Battle Challenge Strategy — Competition Overview & Writeup",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-tcg-strategy-writeup.ipynb",
+  "source_sha256": "0d6962964be14428a94ed5b6b20fe685159e3f9637edd12a55e73020b505a011",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 0
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 235,
+  "strategy_characters": 75,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/writeup.md",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 8659,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "isGpuEnabled": false,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

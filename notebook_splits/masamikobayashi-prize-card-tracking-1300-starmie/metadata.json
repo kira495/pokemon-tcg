@@ -1,0 +1,29 @@
+{
+  "slug": "masamikobayashi-prize-card-tracking-1300-starmie",
+  "title": "Gold Medal Starmie: Prize Card Tracking",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/masamikobayashi__prize-card-tracking-1300-starmie.ipynb",
+  "source_sha256": "2497be0fdb124b932008dc8ce2bec7722458facc5ee3e6377454528dc5040752",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 1,
+    "code": 0,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 0,
+  "strategy_characters": 9398,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "pilkwang-pok-mon-tcg-ai-battle-meta-snapshot-18-july",
+  "title": "⚡ Pokémon TCG AI Battle — Meta Snapshot: 18 July",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pilkwang__pok-mon-tcg-ai-battle-meta-snapshot-18-july.ipynb",
+  "source_sha256": "456c81af843a45332a39c5de230d86939718be6e1b70611e8873b3ee2fe09f90",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 22,
+    "code": 10,
+    "strategy": 12,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 608,
+  "strategy_characters": 9822,
+  "imports": [
+    "IPython",
+    "base64",
+    "cg",
+    "glob",
+    "importlib",
+    "io",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "py_compile",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

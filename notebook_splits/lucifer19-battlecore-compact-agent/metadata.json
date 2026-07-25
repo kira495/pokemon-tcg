@@ -1,0 +1,51 @@
+{
+  "slug": "lucifer19-battlecore-compact-agent",
+  "title": "PTCG AI Battle — Max-Efficiency Challenger Build (V4)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/lucifer19__battlecore-compact-agent.ipynb",
+  "source_sha256": "f8f218dcf8238933eaf4e0a54333cdc6cf53ac7bcea0f9a01c8ec73f1f5dc061",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 14,
+    "code": 9,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 830,
+  "strategy_characters": 10897,
+  "imports": [
+    "base64",
+    "collections",
+    "hashlib",
+    "importlib",
+    "json",
+    "math",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pathlib",
+    "platform",
+    "py_compile",
+    "scipy",
+    "shutil",
+    "sys",
+    "tarfile",
+    "zlib"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "scipy"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

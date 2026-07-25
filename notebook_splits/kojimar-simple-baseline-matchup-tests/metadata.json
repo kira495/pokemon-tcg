@@ -1,0 +1,65 @@
+{
+  "slug": "kojimar-simple-baseline-matchup-tests",
+  "title": "Simple Baseline + Matchup Tests",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kojimar__simple-baseline-matchup-tests.ipynb",
+  "source_sha256": "011d1257dae1c8c9fc1ab1ec39bcec4a82872215822d5c5d45a4b3a410c48312",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 6,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1090,
+  "strategy_characters": 2012,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "os",
+    "pandas",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 25,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 21934,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 25: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

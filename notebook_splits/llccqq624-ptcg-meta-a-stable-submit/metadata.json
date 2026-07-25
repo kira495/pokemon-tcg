@@ -1,0 +1,62 @@
+{
+  "slug": "llccqq624-ptcg-meta-a-stable-submit",
+  "title": "PTCG Meta A Stable Submit",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/llccqq624__ptcg-meta-a-stable-submit.ipynb",
+  "source_sha256": "89dd708cdad24af03624bf50d283f6de07e69777cc51836b446d787d7f4e22d1",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 5,
+    "code": 4,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1162,
+  "strategy_characters": 478,
+  "imports": [
+    "cg",
+    "glob",
+    "os",
+    "pathlib",
+    "py_compile",
+    "random",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        3
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 40927,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

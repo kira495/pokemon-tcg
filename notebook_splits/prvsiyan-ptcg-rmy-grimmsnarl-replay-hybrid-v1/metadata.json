@@ -1,0 +1,38 @@
+{
+  "slug": "prvsiyan-ptcg-rmy-grimmsnarl-replay-hybrid-v1",
+  "title": "Prvsiyan  Ptcg Rmy Grimmsnarl Replay Hybrid V1",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/prvsiyan__ptcg-rmy-grimmsnarl-replay-hybrid-v1.ipynb",
+  "source_sha256": "69c1353213bbaf1aa6d15031a46271755cc7c6641dde640db9f3cf3ddfe193f8",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 10,
+    "code": 4,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 116,
+  "strategy_characters": 3809,
+  "imports": [
+    "base64",
+    "cg",
+    "hashlib",
+    "os",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

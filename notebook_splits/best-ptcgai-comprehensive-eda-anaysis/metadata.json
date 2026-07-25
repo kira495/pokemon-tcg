@@ -1,0 +1,57 @@
+{
+  "slug": "best-ptcgai-comprehensive-eda-anaysis",
+  "title": "Best Ptcgai Comprehensive Eda Anaysis",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/best-ptcgai-comprehensive-eda-anaysis.ipynb",
+  "source_sha256": "aa9ed2a648a7c17911bef89d469245d3255a0e0960b13b89851fba3372f70944",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 24,
+    "code": 12,
+    "strategy": 12,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1090,
+  "strategy_characters": 3823,
+  "imports": [
+    "collections",
+    "copy",
+    "dataclasses",
+    "enum",
+    "math",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "random",
+    "seaborn",
+    "typing",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [
+    "PTCGAgent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

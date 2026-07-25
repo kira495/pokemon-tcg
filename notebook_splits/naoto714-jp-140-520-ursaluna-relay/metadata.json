@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-jp-140-520-ursaluna-relay",
+  "title": "140点を「失敗」にしない：ホルードからガチグマ アカツキへつなぐダメージリレー",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__jp-140-520-ursaluna-relay.ipynb",
+  "source_sha256": "a1d588ea2dd65784806795b55a804922f82a9fe82e405cc9345a600fa1860138",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 2,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 804,
+  "strategy_characters": 5203,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 236,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        13
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 29899,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile deck.csv",
+    "cell 13: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

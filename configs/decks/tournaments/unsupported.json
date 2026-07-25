@@ -1,0 +1,189 @@
+{
+  "source_index": "https://play.limitlesstcg.com/decks?game=PTCG&rotation=2026&set=POR",
+  "reason": "These archetypes contain cards absent from the local CABT card database; no substitutions were made.",
+  "archetype_count": 4,
+  "unresolved": [
+    {
+      "rank": 104,
+      "archetype": "Miraidon",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69db296678b359b789d5ffbd/player/kingclos/decklist",
+      "source": {
+        "count": 4,
+        "name": "Iron Hands",
+        "expansion": "TEF",
+        "collection_no": "61",
+        "url": "https://limitlesstcg.com/cards/TEF/61"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 104,
+      "archetype": "Miraidon",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69db296678b359b789d5ffbd/player/kingclos/decklist",
+      "source": {
+        "count": 1,
+        "name": "Iron Thorns",
+        "expansion": "TEF",
+        "collection_no": "62",
+        "url": "https://limitlesstcg.com/cards/TEF/62"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 122,
+      "archetype": "Torterra",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/6a05e7e913f957d6d4b47be5/player/josetongth/decklist",
+      "source": {
+        "count": 2,
+        "name": "Turtwig",
+        "expansion": "TEF",
+        "collection_no": "10",
+        "url": "https://limitlesstcg.com/cards/TEF/10"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 122,
+      "archetype": "Torterra",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/6a05e7e913f957d6d4b47be5/player/josetongth/decklist",
+      "source": {
+        "count": 2,
+        "name": "Grotle",
+        "expansion": "TEF",
+        "collection_no": "11",
+        "url": "https://limitlesstcg.com/cards/TEF/11"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 122,
+      "archetype": "Torterra",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/6a05e7e913f957d6d4b47be5/player/josetongth/decklist",
+      "source": {
+        "count": 2,
+        "name": "Torterra ex",
+        "expansion": "TEF",
+        "collection_no": "12",
+        "url": "https://limitlesstcg.com/cards/TEF/12"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 4,
+        "name": "Gholdengo ex",
+        "expansion": "PAR",
+        "collection_no": "139",
+        "url": "https://limitlesstcg.com/cards/PAR/139"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 2,
+        "name": "Professor Turo's Scenario",
+        "expansion": "PAR",
+        "collection_no": "171",
+        "url": "https://limitlesstcg.com/cards/PAR/171"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 4,
+        "name": "Nest Ball",
+        "expansion": "SVI",
+        "collection_no": "181",
+        "url": "https://limitlesstcg.com/cards/SVI/181"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 4,
+        "name": "Superior Energy Retrieval",
+        "expansion": "PAL",
+        "collection_no": "189",
+        "url": "https://limitlesstcg.com/cards/PAL/189"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 3,
+        "name": "Earthen Vessel",
+        "expansion": "PAR",
+        "collection_no": "163",
+        "url": "https://limitlesstcg.com/cards/PAR/163"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 2,
+        "name": "Picnic Basket",
+        "expansion": "SVI",
+        "collection_no": "184",
+        "url": "https://limitlesstcg.com/cards/SVI/184"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 128,
+      "archetype": "Gholdengo Lunatone",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69bac75b36f5b5c303db9234/player/a_mere_cat/decklist",
+      "source": {
+        "count": 2,
+        "name": "Artazon",
+        "expansion": "PAL",
+        "collection_no": "171",
+        "url": "https://limitlesstcg.com/cards/PAL/171"
+      },
+      "reason": "missing",
+      "candidates": []
+    },
+    {
+      "rank": 130,
+      "archetype": "Gengar",
+      "decklist_url": "https://play.limitlesstcg.com/tournament/69dd1a9248d465883f712782/player/v70shwagon/decklist",
+      "source": {
+        "count": 3,
+        "name": "Gengar ex",
+        "expansion": "TEF",
+        "collection_no": "104",
+        "url": "https://limitlesstcg.com/cards/TEF/104"
+      },
+      "reason": "missing",
+      "candidates": []
+    }
+  ]
+}

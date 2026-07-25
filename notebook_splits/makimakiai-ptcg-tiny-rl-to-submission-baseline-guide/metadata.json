@@ -1,0 +1,48 @@
+{
+  "slug": "makimakiai-ptcg-tiny-rl-to-submission-baseline-guide",
+  "title": "Pokemon TCG AI Battle: beginner RL-to-submission baseline",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makimakiai__ptcg-tiny-rl-to-submission-baseline-guide.ipynb",
+  "source_sha256": "f93e11c5929236b88b86e833ef3ec60209f510176ca5db8015ea6d80a2831e3b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 23,
+    "code": 10,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 564,
+  "strategy_characters": 7350,
+  "imports": [
+    "IPython",
+    "cg",
+    "glob",
+    "json",
+    "math",
+    "matplotlib",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "textwrap"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "matplotlib"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

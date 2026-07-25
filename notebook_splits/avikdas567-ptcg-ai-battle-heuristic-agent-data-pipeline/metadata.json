@@ -1,0 +1,61 @@
+{
+  "slug": "avikdas567-ptcg-ai-battle-heuristic-agent-data-pipeline",
+  "title": "Pokémon TCG AI Battle Challenge Simulation Pipeline",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/avikdas567__ptcg-ai-battle-heuristic-agent-data-pipeline.ipynb",
+  "source_sha256": "c4e4d22f5bc8391c4ccf4ea3bec5be4dcc243e0a55b9b4186c492f81d92b5ac4",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 12,
+    "code": 7,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 201,
+  "strategy_characters": 2136,
+  "imports": [
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "seaborn",
+    "tarfile",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        10
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 2557,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 10: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

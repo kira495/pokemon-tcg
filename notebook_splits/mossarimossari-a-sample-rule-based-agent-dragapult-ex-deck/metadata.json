@@ -1,0 +1,81 @@
+{
+  "slug": "mossarimossari-a-sample-rule-based-agent-dragapult-ex-deck",
+  "title": "Mossarimossari  A Sample Rule Based Agent Dragapult Ex Deck",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/mossarimossari__a-sample-rule-based-agent-dragapult-ex-deck.ipynb",
+  "source_sha256": "4af9b560f5166ac7ef3c3c5ad508003e344d8fe7ac6ad499329aa5666550be02",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 3,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 865,
+  "strategy_characters": 1810,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 31889,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 1: IPython command retained as comment: ![Deck](https://ptcgvis.heroz.jp/img/pnlksjwueblpgmez/ovdlahohocipayi.png)",
+    "cell 5: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [
+      {
+        "sourceType": "competition",
+        "sourceId": 116727,
+        "databundleVersionId": 14173671
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15160594,
+        "datasetId": 8608793,
+        "databundleVersionId": 16051738
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15160303,
+        "datasetId": 8609480,
+        "databundleVersionId": 16051418
+      }
+    ],
+    "dockerImageVersionId": 31153,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

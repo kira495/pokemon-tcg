@@ -1,0 +1,46 @@
+{
+  "slug": "stealthtechnologies-pokemon-tcg-ai-battle-episodes-2026-07-07-eda",
+  "title": "Pokémon TCG — Episode Replay EDA",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/stealthtechnologies__pokemon-tcg-ai-battle-episodes-2026-07-07-eda.ipynb",
+  "source_sha256": "f73df45344415559711e6f17d82e57d6b6579869a04cf615529cffadac0ce466",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 44,
+    "code": 22,
+    "strategy": 22,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 495,
+  "strategy_characters": 5270,
+  "imports": [
+    "collections",
+    "glob",
+    "json",
+    "math",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "seaborn",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

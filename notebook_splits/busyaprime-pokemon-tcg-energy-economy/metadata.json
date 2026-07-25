@@ -1,0 +1,40 @@
+{
+  "slug": "busyaprime-pokemon-tcg-energy-economy",
+  "title": "The Energy Economy of Pokemon TCG: What 1,267 Cards Reveal About Winning",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/busyaprime__pokemon-tcg-energy-economy.ipynb",
+  "source_sha256": "1270e4e3da6174ee69300515fa5f5d3555c6cf8240132fa478f196b66828099f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 22,
+    "code": 9,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 220,
+  "strategy_characters": 7110,
+  "imports": [
+    "glob",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pathlib",
+    "re"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "pok-mon-tcg-power-creep-damage",
+  "title": "Pok Mon Tcg Power Creep Damage",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pok-mon-tcg-power-creep-damage.ipynb",
+  "source_sha256": "e3bfdf974c666b6c383bf81e741956c45c9f81f1e4bb811fc7198707b48e04fc",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 91,
+    "code": 51,
+    "strategy": 40,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 949,
+  "strategy_characters": 24992,
+  "imports": [
+    "lightgbm",
+    "matplotlib",
+    "missingno",
+    "networkx",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "plotly",
+    "polars",
+    "random",
+    "re",
+    "seaborn",
+    "sklearn",
+    "tqdm",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "lightgbm",
+    "matplotlib",
+    "missingno",
+    "networkx",
+    "numpy",
+    "pandas",
+    "plotly",
+    "polars",
+    "seaborn",
+    "sklearn",
+    "tqdm"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [
+      {
+        "competitionId": "pokemon-tcg-ai-battle-challenge-strategy",
+        "sourceType": "competition"
+      }
+    ],
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

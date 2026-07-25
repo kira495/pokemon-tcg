@@ -1,0 +1,62 @@
+{
+  "slug": "naoto714-crustle-wall",
+  "title": "イワパレス壁戦略: ex対策の構造的アプローチを実ラダーで検証する",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__crustle-wall.ipynb",
+  "source_sha256": "9ec8f4a8bf54fa2f3741b37e5e225934c5dba9e7ea2f1d1aa0555907e677723f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 13,
+    "code": 2,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 572,
+  "strategy_characters": 3961,
+  "imports": [
+    "cg",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 210,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        13
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 19629,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile deck.csv",
+    "cell 13: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

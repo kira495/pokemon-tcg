@@ -1,0 +1,78 @@
+{
+  "slug": "pokemon-tcg-ai-starter",
+  "title": "Pokémon TCG AI Battle Challenge — Starter Kit Notebook",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-tcg-ai-starter.ipynb",
+  "source_sha256": "69193a7c1830f794c0417a69822e6289846dce9748c4a603e7ad8cebb384caf9",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 12,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 984,
+  "strategy_characters": 4644,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "re",
+    "seaborn",
+    "statistics",
+    "tarfile",
+    "torch",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "torch"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        20
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 2103,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        20
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 8,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

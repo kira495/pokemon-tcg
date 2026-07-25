@@ -1,0 +1,97 @@
+{
+  "slug": "suneetsaini-ptcgai-simulation-category",
+  "title": "Pokemon TCG AI Battle Challenge - Simulation v2",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/suneetsaini__ptcgai-simulation-category.ipynb",
+  "source_sha256": "cb0364f60650974832e95b22089ea5e26bb4a59d06c7f1a5c6f1f642da02a704",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 16,
+    "code": 8,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1363,
+  "strategy_characters": 3820,
+  "imports": [
+    "__future__",
+    "base64",
+    "importlib",
+    "json",
+    "kaggle_environments",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "textwrap",
+    "time",
+    "typing"
+  ],
+  "third_party_imports": [
+    "kaggle_environments"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 80,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        7
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 8,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        9
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 29674,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/README.md",
+      "source_cells": [
+        15
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 599,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 9: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 80: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

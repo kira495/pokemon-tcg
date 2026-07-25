@@ -1,0 +1,63 @@
+{
+  "slug": "ryosuke804-test-ar-260618",
+  "title": "[Beginner Guide] From Deck to First Valid Submission",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ryosuke804__test-ar-260618.ipynb",
+  "source_sha256": "c5ddf912c54a40253762a84736382303b59eeb161dfadef09f1e9f43693b838a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 5,
+    "strategy": 15,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 603,
+  "strategy_characters": 7784,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "pathlib",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 19758,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

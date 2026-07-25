@@ -1,0 +1,39 @@
+{
+  "slug": "prvsiyan-ptcg-rocket-replay-clone-public-0722",
+  "title": "⚡ PTCG AI Battle — Public Replay Clone (Rocket Spidops)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/prvsiyan__ptcg-rocket-replay-clone-public-0722.ipynb",
+  "source_sha256": "13f4bae88ed5df9f403076107562bb567425a18724188293a06e50b3c754c215",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 10,
+    "code": 4,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 117,
+  "strategy_characters": 3631,
+  "imports": [
+    "base64",
+    "cg",
+    "hashlib",
+    "importlib",
+    "os",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

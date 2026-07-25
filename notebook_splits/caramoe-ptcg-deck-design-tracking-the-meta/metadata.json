@@ -1,0 +1,46 @@
+{
+  "slug": "caramoe-ptcg-deck-design-tracking-the-meta",
+  "title": "Caramoe  Ptcg Deck Design Tracking The Meta",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/caramoe__ptcg-deck-design-tracking-the-meta.ipynb",
+  "source_sha256": "c90d38c2fc1d47f0a53dc49b7bb834cfa85387ddda5979ebe29598e6e6119695",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 100,
+  "strategy_characters": 1694,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "gzip",
+    "json",
+    "os",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "naoto714-mega-lucario-boss-switch-with-alakazam-resistance",
+  "title": "Meta Lucario Boss/Switch Round: Submission Note",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__mega-lucario-boss-switch-with-alakazam-resistance.ipynb",
+  "source_sha256": "225e5ba49c6ef21056b10981f24021e14fd72af55b6127af5a72dd91baf2c496",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1,
+  "strategy_characters": 10873,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

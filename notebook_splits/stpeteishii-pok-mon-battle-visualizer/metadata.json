@@ -1,0 +1,68 @@
+{
+  "slug": "stpeteishii-pok-mon-battle-visualizer",
+  "title": "**Pokémon Battle Visualizer**",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/stpeteishii__pok-mon-battle-visualizer.ipynb",
+  "source_sha256": "3a9fc3db68e7b00d8700112ff7d727218be8a018a70de21ef394624b170e7b61",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 10,
+    "code": 6,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 969,
+  "strategy_characters": 5567,
+  "imports": [
+    "IPython",
+    "PIL",
+    "base64",
+    "collections",
+    "io",
+    "json",
+    "matplotlib",
+    "os",
+    "re",
+    "zipfile"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "PIL",
+    "matplotlib"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 5: IPython command retained as comment: !pip install pillow"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [
+      {
+        "sourceId": 2646446,
+        "sourceType": "datasetVersion",
+        "datasetId": 1609269
+      },
+      {
+        "sourceId": 252056080,
+        "sourceType": "kernelVersion"
+      },
+      {
+        "sourceId": 252263422,
+        "sourceType": "kernelVersion"
+      }
+    ],
+    "dockerImageVersionId": 31089,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "jaafarbk-pokemon-tcg-explainable-heuristic-agent",
+  "title": "Pokemon TCG AI Battle: Explainable Heuristic Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/jaafarbk__pokemon-tcg-explainable-heuristic-agent.ipynb",
+  "source_sha256": "c65e61f55dffb3f04fd8e4b2e4a538010fcc4d67433d75db47503c97572db008",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 24,
+    "code": 3,
+    "strategy": 21,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 106,
+  "strategy_characters": 18388,
+  "imports": [
+    "os",
+    "random"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

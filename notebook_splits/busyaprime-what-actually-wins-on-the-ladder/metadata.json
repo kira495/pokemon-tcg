@@ -1,0 +1,43 @@
+{
+  "slug": "busyaprime-what-actually-wins-on-the-ladder",
+  "title": "What actually wins on the ladder, read from the battle logs",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/busyaprime__what-actually-wins-on-the-ladder.ipynb",
+  "source_sha256": "8e5d8dedd6f52f6861033082f4cfbbad9df9ce4c95278bca862a87ddf1f8d4f8",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 19,
+    "code": 10,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 236,
+  "strategy_characters": 4535,
+  "imports": [
+    "glob",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "re",
+    "time"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

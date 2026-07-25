@@ -1,0 +1,63 @@
+{
+  "slug": "fishcat37-ptcg-v9-attention-all3d-end-to-end",
+  "title": "PTCG v9 Attention All3D：官方对局 → Top20 过滤 → 训练 → submission.tar.gz",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/fishcat37__ptcg-v9-attention-all3d-end-to-end.ipynb",
+  "source_sha256": "0f15c81fde0dc7329df532b33dcd647eac18df7c4a10ef7504de69d140443165",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 17,
+    "code": 9,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 569,
+  "strategy_characters": 966,
+  "imports": [
+    "IPython",
+    "__future__",
+    "bc_agent",
+    "collections",
+    "concurrent",
+    "csv",
+    "dataclasses",
+    "datetime",
+    "json",
+    "orjson",
+    "os",
+    "parquet_data",
+    "pathlib",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "tarfile",
+    "time",
+    "torch",
+    "typing"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "bc_agent",
+    "orjson",
+    "parquet_data",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "nvidiaTeslaT4",
+    "isGpuEnabled": true,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

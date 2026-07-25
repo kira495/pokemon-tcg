@@ -1,0 +1,53 @@
+{
+  "slug": "yukaika-battle-resource-overview",
+  "title": "Pokemon Battle Log Batch Analysis: Oracle vs Legal LightGBM",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yukaika__battle-resource-overview.ipynb",
+  "source_sha256": "6d1c0f008ab6c99bfa952262eefa404e4025e6f12f56eecc4d7b1bfaff46d9f0",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 9,
+    "code": 4,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1511,
+  "strategy_characters": 8581,
+  "imports": [
+    "IPython",
+    "collections",
+    "dataclasses",
+    "glob",
+    "html",
+    "json",
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "re",
+    "shutil",
+    "sklearn",
+    "typing",
+    "zipfile"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "sklearn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

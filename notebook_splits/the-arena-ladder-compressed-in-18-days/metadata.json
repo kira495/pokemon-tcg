@@ -1,0 +1,41 @@
+{
+  "slug": "the-arena-ladder-compressed-in-18-days",
+  "title": "The Arena Ladder Compressed In 18 Days",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/the-arena-ladder-compressed-in-18-days.ipynb",
+  "source_sha256": "1c8bf3ce1e60cadd4c98571cbb67c80ec3779938e07dd92d9aa82845799418d1",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 14,
+    "code": 3,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 58,
+  "strategy_characters": 7241,
+  "imports": [
+    "collections",
+    "glob",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

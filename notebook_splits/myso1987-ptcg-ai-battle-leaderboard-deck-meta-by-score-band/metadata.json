@@ -1,0 +1,59 @@
+{
+  "slug": "myso1987-ptcg-ai-battle-leaderboard-deck-meta-by-score-band",
+  "title": "PTCG AI Battle — Leaderboard Deck Meta by Score Band",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/myso1987__ptcg-ai-battle-leaderboard-deck-meta-by-score-band.ipynb",
+  "source_sha256": "d5a2be69025d70d3534e34190f1b3cc6d894f16736b6ec4617539ab169ffc355",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 28,
+    "code": 14,
+    "strategy": 14,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1617,
+  "strategy_characters": 8774,
+  "imports": [
+    "IPython",
+    "base64",
+    "collections",
+    "datetime",
+    "email",
+    "html",
+    "importlib",
+    "json",
+    "kaggle",
+    "math",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "pypdf",
+    "random",
+    "re",
+    "shutil",
+    "time",
+    "typing",
+    "unicodedata"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "kaggle",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pypdf"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

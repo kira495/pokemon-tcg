@@ -1,0 +1,50 @@
+{
+  "slug": "yoikoarmor-pokemon-tcg-gen0-lstm-pipeline-ja",
+  "title": "Pokémon TCG AI Battle: 再現性重視の Gen0 LSTM 提出Pipeline",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/yoikoarmor__pokemon-tcg-gen0-lstm-pipeline-ja.ipynb",
+  "source_sha256": "15d7b7e271ce8e5c6e4c198fe4b45905fb322528a07af9e0be1402a40ce75180",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 31,
+    "code": 10,
+    "strategy": 21,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 393,
+  "strategy_characters": 13798,
+  "imports": [
+    "IPython",
+    "ast",
+    "hashlib",
+    "importlib",
+    "json",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "platform",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "torch"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "numpy",
+    "pandas",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "platform": "Discord",
+    "server": "Kaggle",
+    "channel": "pokemon-tcg-ai-battle",
+    "url": "https://discord.com/channels/1101210829807956100/1516413036737593464"
+  },
+  "exported_at": "2026-07-24T07:15:47.575Z",
+  "focus": "Complete message text, authors, timestamps, and reply relationships; reactions and non-text UI details omitted as requested.",
+  "format_version": 1,
+  "counts": {
+    "messages": 819,
+    "nonempty_text": 819,
+    "authors": 87,
+    "replies": 245,
+    "replies_linked_to_message_index": 237,
+    "replies_with_only_author_or_preview": 8
+  },
+  "range": {
+    "first": "Wednesday, 17 June 2026 at 12:17 AM",
+    "last": "Thursday, 23 July 2026 at 7:55 PM"
+  },
+  "integrity": {
+    "chronological": true,
+    "exact_duplicate_messages": 0,
+    "jsonl_sha256": "31ddefd02e688c1f74f7237dee83cb3f2c8fe3e00f4ba6b603cc9cd9d9e33d1b"
+  },
+  "schema": {
+    "message_index": "1-based chronological index",
+    "author": "Discord display name",
+    "server_tag": "Discord server tag when exposed",
+    "timestamp_display": "Timestamp as displayed in Discord",
+    "timestamp_full": "Expanded Discord timestamp",
+    "content": "Complete copied message text with line breaks preserved",
+    "edited": "Whether Discord marked the message edited",
+    "reply_to": "Referenced author, preview text, and linked message_index when resolvable"
+  }
+}

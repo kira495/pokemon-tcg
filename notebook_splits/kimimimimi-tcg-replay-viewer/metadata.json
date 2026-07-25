@@ -1,0 +1,55 @@
+{
+  "slug": "kimimimimi-tcg-replay-viewer",
+  "title": "Pokémon TCG AI Battle Challenge Replay Viewer",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kimimimimi__tcg-replay-viewer.ipynb",
+  "source_sha256": "d50245d56cedd621ac0c0953b6c69910b8f372f51a26eaf8baba2ce554768c8a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 8,
+    "code": 5,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 618,
+  "strategy_characters": 1707,
+  "imports": [
+    "IPython",
+    "PIL",
+    "__future__",
+    "fitz",
+    "ipywidgets",
+    "json",
+    "os",
+    "pathlib",
+    "typing"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "PIL",
+    "fitz",
+    "ipywidgets"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 4: IPython command retained as comment: !pip -q install pymupdf",
+    "cell 5: IPython command retained as comment: !pip -q install pymupdf"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

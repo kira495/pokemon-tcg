@@ -1,0 +1,64 @@
+{
+  "slug": "naoto714-alakazam-no-tech-pivot-en",
+  "title": "Alakazam no-tech pivot: testing a Hop and Crustle-heavy meta read",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__alakazam-no-tech-pivot-en.ipynb",
+  "source_sha256": "3c73589f726ea0db777f53c5aa4f6d86696f0b1aaaf8be01b0d042e09d74ae2d",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 15,
+    "code": 2,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 983,
+  "strategy_characters": 9702,
+  "imports": [
+    "cg",
+    "collections",
+    "os",
+    "sys"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        14
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 261,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        15
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 36002,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 14: cell magic retained as comment: %%writefile deck.csv",
+    "cell 15: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

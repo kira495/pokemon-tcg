@@ -1,0 +1,49 @@
+{
+  "slug": "pokemon-tcg-analysis",
+  "title": "Pokémon TCG AI Battle: From Card Stats to Simulated Game Reality",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-tcg-analysis.ipynb",
+  "source_sha256": "9ddaac8259c3814d54826bf928dc20d8999eec52fee5ee7a696d895f5034a38b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 16,
+    "code": 8,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 631,
+  "strategy_characters": 5693,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "re",
+    "seaborn",
+    "statistics",
+    "sys",
+    "time",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

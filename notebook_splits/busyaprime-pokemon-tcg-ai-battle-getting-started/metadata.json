@@ -1,0 +1,44 @@
+{
+  "slug": "busyaprime-pokemon-tcg-ai-battle-getting-started",
+  "title": "Pokemon TCG AI Battle: reading the cards before you build the bot",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/busyaprime__pokemon-tcg-ai-battle-getting-started.ipynb",
+  "source_sha256": "a7409c92a496652744a8e4032bf58f24dccbf6a9127e227be339bd1959cdfa8e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 23,
+    "code": 8,
+    "strategy": 15,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 221,
+  "strategy_characters": 12180,
+  "imports": [
+    "collections",
+    "glob",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "re"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

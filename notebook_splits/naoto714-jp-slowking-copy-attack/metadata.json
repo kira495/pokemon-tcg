@@ -1,0 +1,67 @@
+{
+  "slug": "naoto714-jp-slowking-copy-attack",
+  "title": "ヤドキングがメガルカリオexへ500ダメージ――コピー攻撃と「2発目」の壁",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/naoto714__jp-slowking-copy-attack.ipynb",
+  "source_sha256": "e83c8f1e4e08673da6a5dd28dcf3ae8f9e9e3540a29fea923f31d12d254ff8c4",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 15,
+    "code": 2,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1170,
+  "strategy_characters": 5413,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "os"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 70,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        14
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 252,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        15
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 39585,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 14: cell magic retained as comment: %%writefile deck.csv",
+    "cell 15: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 70: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "makimakiai-ptcg-game-history-replay-visualizer",
+  "title": "PTCG Game History Replay Visualizer",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makimakiai__ptcg-game-history-replay-visualizer.ipynb",
+  "source_sha256": "c0d26f40cbbc90544a5bc3a8785a43eddb3bb251193029a8402a73f36387ecae",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 26,
+  "strategy_characters": 81198,
+  "imports": [
+    "IPython",
+    "base64",
+    "os",
+    "pathlib"
+  ],
+  "third_party_imports": [
+    "IPython"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "map1e114514-starmie-cinderace-budew-skill-agent",
+  "title": "Starmie / Cinderace / Budew Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/map1e114514__starmie-cinderace-budew-skill-agent.ipynb",
+  "source_sha256": "8bd77a6e6ffbb8ecdcfb3398ac9f11d8736c7c771b92a1f1d892339ae403d194",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 4,
+    "code": 1,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 2,
+  "strategy_characters": 13426,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

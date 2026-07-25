@@ -1,0 +1,63 @@
+{
+  "slug": "ryona0123-beginner-guide-from-deck-list-to-first-valid-sub",
+  "title": "[Beginner Guide] From Deck to First Valid Submission",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ryona0123__beginner-guide-from-deck-list-to-first-valid-sub.ipynb",
+  "source_sha256": "5534814d57a9bb5601c2d1cc819a04be5077e9ff80a2b5b271ad0a0352c7ad1a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 21,
+    "code": 5,
+    "strategy": 16,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 603,
+  "strategy_characters": 8041,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "pathlib",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 19758,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

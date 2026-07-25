@@ -1,0 +1,62 @@
+{
+  "slug": "nursrijan-pokemon-ai-battle-agent-mega-lucario",
+  "title": "Pokémon TCG AI: Public Advanced Heuristic Planning Agent 🤖",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/nursrijan__pokemon-ai-battle-agent-mega-lucario.ipynb",
+  "source_sha256": "aa53381877998f49e54a4bc5bcb91a52dc5492f45fa779c231eeab0944095688",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 6,
+    "code": 3,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 813,
+  "strategy_characters": 1099,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "main",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [
+    "main"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 25420,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

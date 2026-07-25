@@ -1,0 +1,66 @@
+{
+  "slug": "maulikgajera-the-pok-mon-ptcg-ai-battle-agent",
+  "title": "Lucario vs the Crustle Wall: a Meta-Aware Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/maulikgajera__the-pok-mon-ptcg-ai-battle-agent.ipynb",
+  "source_sha256": "727b93dbd1f99381af6eb2033fa95ef02abe38dc345804da9a78019a65754aec",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 24,
+    "code": 12,
+    "strategy": 12,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1695,
+  "strategy_characters": 18108,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "importlib",
+    "json",
+    "numpy",
+    "os",
+    "pathlib",
+    "random",
+    "scipy",
+    "skopt",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [
+    "numpy",
+    "scipy",
+    "skopt"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        9
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 41886,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 9: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

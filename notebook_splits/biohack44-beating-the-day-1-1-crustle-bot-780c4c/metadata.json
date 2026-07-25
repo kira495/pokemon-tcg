@@ -1,0 +1,72 @@
+{
+  "slug": "biohack44-beating-the-day-1-1-crustle-bot-780c4c",
+  "title": "Beating the Day-1 #1 Crustle Bot 🦀",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/biohack44__beating-the-day-1-1-crustle-bot-780c4c.ipynb",
+  "source_sha256": "da2d9cf48582eeb818f89a73ad588f77c9e3dd26b5ab9c9ce59b04b54ccfc128",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 8,
+    "code": 3,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 224,
+  "strategy_characters": 9394,
+  "imports": [
+    "cg",
+    "glob",
+    "os",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 5957,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        7
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 210,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "cell 7: cell magic retained as comment: %%writefile deck.csv"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isGpuEnabled": false,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

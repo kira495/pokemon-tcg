@@ -1,0 +1,44 @@
+{
+  "slug": "torusuke-ptcg-ai-battle-replay-viewer-watch-game",
+  "title": "Torusuke  Ptcg Ai Battle Replay Viewer Watch Game",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/torusuke__ptcg-ai-battle-replay-viewer-watch-game.py",
+  "source_sha256": "7e360eda4b911cef6e9ed72628e2a15f8c9cd50f6612efb35fcd35d2f9694162",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 548,
+  "strategy_characters": 917,
+  "imports": [
+    "IPython",
+    "__future__",
+    "cg",
+    "csv",
+    "glob",
+    "json",
+    "pathlib",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [
+    "IPython"
+  ],
+  "agent_entrypoints": [
+    "agent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

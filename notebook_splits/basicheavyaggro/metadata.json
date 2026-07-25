@@ -1,0 +1,58 @@
+{
+  "slug": "basicheavyaggro",
+  "title": "Basicheavyaggro",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/basicheavyaggro.ipynb",
+  "source_sha256": "e1ffa2683ebeacf9e3c6cbf7b1b067419ae4e42275de3a55c9188b494eeab3cb",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 28,
+    "code": 27,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 2925,
+  "strategy_characters": 886,
+  "imports": [
+    "IPython",
+    "cg",
+    "collections",
+    "datetime",
+    "google",
+    "importlib",
+    "json",
+    "math",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "random",
+    "re",
+    "shutil",
+    "sys",
+    "tarfile",
+    "tempfile",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "google",
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

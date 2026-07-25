@@ -1,0 +1,38 @@
+{
+  "slug": "pixiux-ptcg-crustle-v1-submit",
+  "title": "Pixiux  Ptcg Crustle V1 Submit",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pixiux__ptcg-crustle-v1-submit.py",
+  "source_sha256": "ca8dc33c2d0888679dd4fd6300cd8c7f09b3088c3ace83288e9483f413c5b349",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 116,
+  "strategy_characters": 0,
+  "imports": [
+    "base64",
+    "glob",
+    "gzip",
+    "importlib",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

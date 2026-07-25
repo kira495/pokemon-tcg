@@ -1,0 +1,60 @@
+{
+  "slug": "prvsiyan-ptcg-ai-battle-search-audited-alakazam-v12",
+  "title": "Prvsiyan  Ptcg Ai Battle Search Audited Alakazam V12",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/prvsiyan__ptcg-ai-battle-search-audited-alakazam-v12.ipynb",
+  "source_sha256": "aa0cba4bda3624b129c1467ce1f5b2aa181b204b83b5e7065773d1c01b6f977c",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 14,
+    "code": 5,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1248,
+  "strategy_characters": 6556,
+  "imports": [
+    "cg",
+    "collections",
+    "hashlib",
+    "importlib",
+    "json",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        9
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 51133,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 9: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

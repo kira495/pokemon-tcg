@@ -1,0 +1,66 @@
+{
+  "slug": "kazutamizuta-beginner-guide-from-deck-to-first-valid-submiss",
+  "title": "[Beginner Guide] From Deck to First Valid Submission",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kazutamizuta__beginner-guide-from-deck-to-first-valid-submiss.ipynb",
+  "source_sha256": "1648993f6d0a880388e8eda4dc9d4be503edac268a92ae1f33ac69858d2257e0",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 7,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 301,
+  "strategy_characters": 4763,
+  "imports": [
+    "cg",
+    "glob",
+    "kaggle_environments",
+    "os",
+    "pathlib",
+    "random",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "kaggle_environments"
+  ],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        12
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 3238,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 12: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

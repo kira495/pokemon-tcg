@@ -1,0 +1,50 @@
+{
+  "slug": "taikimori-ptcg-card-list-viewer-deck-build",
+  "title": "PTCG Card List Viewer & Deck Building Tool",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/taikimori__ptcg-card-list-viewer-deck-build.ipynb",
+  "source_sha256": "b382388c04b8474c865440ee3e26634ad2a132843088dbd34e8cb172e16359ef",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 12,
+    "code": 5,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 90,
+  "strategy_characters": 1049,
+  "imports": [
+    "IPython",
+    "__future__",
+    "fitz",
+    "glob",
+    "html",
+    "os",
+    "pathlib",
+    "shutil",
+    "subprocess",
+    "sys"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "fitz"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": null,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "busyaprime-test-your-agent-a-local-matchup-harness",
+  "title": "Test your agent before you submit: a local matchup harness",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/busyaprime__test-your-agent-a-local-matchup-harness.ipynb",
+  "source_sha256": "5830695421d58f09c5a1d23a233fd3783a685ebb10ebcf778c056847ab189771",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 9,
+    "code": 4,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 113,
+  "strategy_characters": 3670,
+  "imports": [
+    "cg",
+    "glob",
+    "importlib",
+    "os",
+    "sys",
+    "types"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

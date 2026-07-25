@@ -1,0 +1,36 @@
+{
+  "slug": "pcxxxxxx-explainable-ptcg-agent-with-legal-ogerpon-deck",
+  "title": "Explainable PTCG Agent with Legal Ogerpon Deck",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pcxxxxxx__explainable-ptcg-agent-with-legal-ogerpon-deck.ipynb",
+  "source_sha256": "7ee8c6a41b74a84f0d4574e7c20430edff94d4a85b9fd8faf32d7937ae6859bd",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 22,
+    "code": 11,
+    "strategy": 11,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 411,
+  "strategy_characters": 6658,
+  "imports": [
+    "dataclasses",
+    "os",
+    "pandas",
+    "pathlib"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

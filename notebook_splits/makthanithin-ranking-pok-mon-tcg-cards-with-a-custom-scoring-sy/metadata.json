@@ -1,0 +1,46 @@
+{
+  "slug": "makthanithin-ranking-pok-mon-tcg-cards-with-a-custom-scoring-sy",
+  "title": "Pokémon TCG AI Battle: Card Strength Ranking Engine",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makthanithin__ranking-pok-mon-tcg-cards-with-a-custom-scoring-sy.ipynb",
+  "source_sha256": "95d6e5a4d4a83318f18b2f0a5815e814c70ce647cc66f7d1c9bcce6cbf6ba33e",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 21,
+    "code": 15,
+    "strategy": 6,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 71,
+  "strategy_characters": 942,
+  "imports": [
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

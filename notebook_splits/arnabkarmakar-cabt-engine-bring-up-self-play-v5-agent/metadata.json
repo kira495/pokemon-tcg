@@ -1,0 +1,46 @@
+{
+  "slug": "arnabkarmakar-cabt-engine-bring-up-self-play-v5-agent",
+  "title": "Arnabkarmakar  Cabt Engine Bring Up Self Play V5 Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/arnabkarmakar__cabt-engine-bring-up-self-play-v5-agent.py",
+  "source_sha256": "6c076e47cc93cb544fefedda4ee9424709ef1b8f6cf8e9acc3ec396e267b5d7b",
+  "notebook_format": {
+    "source_type": "python_notebook_export",
+    "nbformat": null,
+    "nbformat_minor": null
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1221,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "collections",
+    "csv",
+    "dataclasses",
+    "glob",
+    "importlib",
+    "json",
+    "math",
+    "os",
+    "random",
+    "re",
+    "shutil",
+    "sys",
+    "time",
+    "traceback",
+    "urllib"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

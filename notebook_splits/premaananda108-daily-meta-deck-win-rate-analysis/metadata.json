@@ -1,0 +1,73 @@
+{
+  "slug": "premaananda108-daily-meta-deck-win-rate-analysis",
+  "title": "Pokémon TCG AI: Daily Meta & Deck Win-Rate Analyzer 🏆",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/premaananda108__daily-meta-deck-win-rate-analysis.ipynb",
+  "source_sha256": "e423b1890e9717618d994cb2054d9dd928027e57b6171af6e887234f05e26d6a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 7,
+    "code": 4,
+    "strategy": 3,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 336,
+  "strategy_characters": 2032,
+  "imports": [
+    "__future__",
+    "argparse",
+    "collections",
+    "csv",
+    "hashlib",
+    "json",
+    "os",
+    "pandas",
+    "pathlib",
+    "shutil",
+    "subprocess",
+    "sys",
+    "typing",
+    "zipfile"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/match_report.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 13541,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile /kaggle/working/match_report.py",
+    "cell 4: IPython command retained as comment: !python /kaggle/working/match_report.py --date 2026-07-16"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "notebook613e6ba388",
+  "title": "Notebook613E6Ba388",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/notebook613e6ba388.ipynb",
+  "source_sha256": "dbbf5c18c8464243289bb614e603eddf8abe8c7b6d7d677433436a82e8aa9c7b",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 4,
+    "code": 4,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 159,
+  "strategy_characters": 0,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        1
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 283,
+      "python_syntax": null
+    },
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "static_open_write"
+      ],
+      "characters": 2691,
+      "python_syntax": {
+        "valid": false,
+        "line": 10,
+        "message": "unmatched ')'"
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: IPython command retained as comment: !tar -czvf submission.tar.gz main.py deck.csv"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

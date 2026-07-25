@@ -1,0 +1,49 @@
+{
+  "slug": "niiino-card2vec-learning-dense-card-embeddings",
+  "title": "card2vec: Learning Dense Card Embeddings for Pokémon TCG",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/niiino__card2vec-learning-dense-card-embeddings.ipynb",
+  "source_sha256": "04272c4b505fdf3618da41a4fd5d346d5104bec9a83ab80bdb680ca4e61aa7b8",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 45,
+    "code": 31,
+    "strategy": 14,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 832,
+  "strategy_characters": 18703,
+  "imports": [
+    "collections",
+    "csv",
+    "gensim",
+    "glob",
+    "json",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pathlib",
+    "re",
+    "sklearn",
+    "time",
+    "torch"
+  ],
+  "third_party_imports": [
+    "gensim",
+    "matplotlib",
+    "numpy",
+    "sklearn",
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

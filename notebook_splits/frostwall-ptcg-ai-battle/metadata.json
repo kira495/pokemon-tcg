@@ -1,0 +1,48 @@
+{
+  "slug": "frostwall-ptcg-ai-battle",
+  "title": "FrostWall — PTCG AI Battle (Strategy Category)",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/frostwall-ptcg-ai-battle.ipynb",
+  "source_sha256": "4a3be5593f6cc16b0b034d363166c8c27be0e501e277e0ac82058b9183f1d01d",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 18,
+    "code": 9,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 1790,
+  "strategy_characters": 2924,
+  "imports": [
+    "cg",
+    "collections",
+    "csv",
+    "glob",
+    "json",
+    "math",
+    "matplotlib",
+    "os",
+    "random",
+    "shutil",
+    "sys",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [
+    "matplotlib"
+  ],
+  "agent_entrypoints": [
+    "agent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

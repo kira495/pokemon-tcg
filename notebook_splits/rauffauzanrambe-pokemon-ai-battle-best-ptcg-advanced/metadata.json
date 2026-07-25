@@ -1,0 +1,80 @@
+{
+  "slug": "rauffauzanrambe-pokemon-ai-battle-best-ptcg-advanced",
+  "title": "Rauffauzanrambe  Pokemon Ai Battle Best Ptcg Advanced",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/rauffauzanrambe__pokemon-ai-battle-best-ptcg-advanced.ipynb",
+  "source_sha256": "2a665695b17a99686d588821848866b64c37e8a7f13094c32a9c78b2a4f9ef8f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 6,
+    "code": 2,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 804,
+  "strategy_characters": 5583,
+  "imports": [
+    "cg",
+    "collections",
+    "glob",
+    "os",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        4
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 30134,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 4: cell magic retained as comment: %%writefile main.py"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [
+      {
+        "sourceType": "competition",
+        "sourceId": 116727,
+        "databundleVersionId": 14173671
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15160594,
+        "datasetId": 8608793,
+        "databundleVersionId": 16051738
+      },
+      {
+        "sourceType": "datasetVersion",
+        "sourceId": 15160303,
+        "datasetId": 8609480,
+        "databundleVersionId": 16051418
+      }
+    ],
+    "dockerImageVersionId": 31153,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

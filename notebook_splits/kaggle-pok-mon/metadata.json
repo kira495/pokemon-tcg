@@ -1,0 +1,63 @@
+{
+  "slug": "kaggle-pok-mon",
+  "title": "Kaggle Pok Mon",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kaggle-pok-mon.ipynb",
+  "source_sha256": "ba059b7bd2e82d54e061c2d1e5d0d9007e1cc38864b55105ee1bbbcc410a8a14",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 28,
+    "code": 16,
+    "strategy": 12,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 179,
+  "strategy_characters": 1972,
+  "imports": [
+    "collections",
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "pathlib",
+    "plotly",
+    "seaborn",
+    "sklearn",
+    "time",
+    "warnings",
+    "wordcloud"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "plotly",
+    "seaborn",
+    "sklearn",
+    "wordcloud"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "cell 2: IPython command retained as comment: %matplotlib inline",
+    "cell 10: IPython command retained as comment: !wget -q https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf -O /tmp/NotoSansCJK.otf"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

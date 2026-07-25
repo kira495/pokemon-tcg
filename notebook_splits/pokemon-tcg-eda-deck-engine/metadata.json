@@ -1,0 +1,43 @@
+{
+  "slug": "pokemon-tcg-eda-deck-engine",
+  "title": "Pokémon TCG AI Battle Challenge: Systematic Exploratory Data Analysis & Deck Strategy Engine",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-tcg-eda-deck-engine.ipynb",
+  "source_sha256": "7dd41b2d20ba17d34ab07305c97b1462e806172ce77d2955d5f8b6e895e355a1",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 30,
+    "code": 14,
+    "strategy": 16,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 354,
+  "strategy_characters": 5266,
+  "imports": [
+    "IPython",
+    "matplotlib",
+    "numpy",
+    "os",
+    "pandas",
+    "re",
+    "seaborn"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "prvsiyan-ptcg-tusk-crustle-terrakion-v1-public",
+  "title": "PTCG AI Battle — Tusk / Crustle / Terrakion v1",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/prvsiyan__ptcg-tusk-crustle-terrakion-v1-public.ipynb",
+  "source_sha256": "c3076d70f8c96d991ac25f0045dd9641a2262a4f07ecc67bde6f76802f467b76",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 7,
+    "code": 3,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 101,
+  "strategy_characters": 2210,
+  "imports": [
+    "base64",
+    "cg",
+    "hashlib",
+    "os",
+    "pathlib",
+    "shutil",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

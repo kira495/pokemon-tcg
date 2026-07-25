@@ -1,0 +1,39 @@
+{
+  "slug": "jek1wantaufik-pokemon-tcg-ai-battle-submission",
+  "title": "Jek1Wantaufik  Pokemon Tcg Ai Battle Submission",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/jek1wantaufik__pokemon-tcg-ai-battle-submission.ipynb",
+  "source_sha256": "1b5f84ac3776fdd76153662b69c0bd454cc2a9c55e5f72d0ae16edbd0c54251a",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 8,
+  "strategy_characters": 0,
+  "imports": [
+    "tarfile"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

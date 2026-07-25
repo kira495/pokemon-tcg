@@ -1,0 +1,39 @@
+{
+  "slug": "makimakiai-mega-abomasnow-ex-water-38-gamble-agent",
+  "title": "Mega Abomasnow ex Water-38 Gamble Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makimakiai__mega-abomasnow-ex-water-38-gamble-agent.ipynb",
+  "source_sha256": "69053c5c98390254e0a80e9771ae7a6f4b731bc5dec6203ce6c49d84bf5d87e3",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 14,
+    "code": 5,
+    "strategy": 9,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 82,
+  "strategy_characters": 3757,
+  "imports": [
+    "collections",
+    "json",
+    "pandas",
+    "pathlib",
+    "py_compile",
+    "shutil",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

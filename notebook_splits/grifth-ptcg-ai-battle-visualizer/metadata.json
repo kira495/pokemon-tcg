@@ -1,0 +1,41 @@
+{
+  "slug": "grifth-ptcg-ai-battle-visualizer",
+  "title": "Grifth  Ptcg Ai Battle Visualizer",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/grifth__ptcg-ai-battle-visualizer.ipynb",
+  "source_sha256": "33e6359d6fa7947064a6ea35d4b980005221210c11fd77bcf98e73b83a6b0783",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 470,
+  "strategy_characters": 0,
+  "imports": [],
+  "third_party_imports": [],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 24,
+    "message": "invalid decimal literal"
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [
+    "combined code.py has a syntax error at line 24: invalid decimal literal"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

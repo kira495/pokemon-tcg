@@ -1,0 +1,48 @@
+{
+  "slug": "frostwall-build-all",
+  "title": "FrostWall — Master Build Notebook",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/frostwall-build-all.ipynb",
+  "source_sha256": "7114e61dae01ba29467d719b57d6dc4e7a48839a4140d0e4c4b2293aa862699f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 15,
+    "code": 7,
+    "strategy": 8,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 2430,
+  "strategy_characters": 951,
+  "imports": [
+    "anthropic",
+    "deck_def",
+    "glob",
+    "google",
+    "json",
+    "kaggle_secrets",
+    "os",
+    "runpy",
+    "sys",
+    "tarfile"
+  ],
+  "third_party_imports": [
+    "anthropic",
+    "deck_def",
+    "google",
+    "kaggle_secrets"
+  ],
+  "agent_entrypoints": [
+    "agent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

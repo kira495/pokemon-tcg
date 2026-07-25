@@ -1,0 +1,70 @@
+{
+  "slug": "raunakdey07-pok-mon-tcg-advanced-heuristic-agent",
+  "title": "Pokémon TCG AI Battle: Probabilistic Expectimax + UCB1 Search",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/raunakdey07__pok-mon-tcg-advanced-heuristic-agent.ipynb",
+  "source_sha256": "ddfef4c86dc974c4e8400c432e2d1660368ba562a70b1b6631012687233949c4",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 7,
+    "code": 3,
+    "strategy": 4,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 593,
+  "strategy_characters": 1861,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "math",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 26,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        5
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 26380,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 5: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 26: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

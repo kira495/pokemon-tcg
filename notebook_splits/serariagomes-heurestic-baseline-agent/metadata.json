@@ -1,0 +1,79 @@
+{
+  "slug": "serariagomes-heurestic-baseline-agent",
+  "title": "Pokémon TCG AI Battle Challenge — Heuristic Baseline Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/serariagomes__heurestic-baseline-agent.ipynb",
+  "source_sha256": "b3320cfcb44795b67c1c5191781bbd78c5005d8030d34c03da7d714b8e07766f",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 16,
+    "code": 9,
+    "strategy": 7,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 560,
+  "strategy_characters": 4710,
+  "imports": [
+    "ctypes",
+    "importlib",
+    "json",
+    "kaggle_environments",
+    "main",
+    "os",
+    "random",
+    "run_local",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kaggle_environments",
+    "main",
+    "run_local"
+  ],
+  "agent_entrypoints": [
+    "agent",
+    "main"
+  ],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        8
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 14203,
+      "python_syntax": {
+        "valid": true
+      }
+    },
+    {
+      "path": "generated/run_local.py",
+      "source_cells": [
+        10
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 2173,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 3: IPython command retained as comment: %pip install -qU kaggle-environments",
+    "cell 8: cell magic retained as comment: %%writefile main.py",
+    "cell 10: cell magic retained as comment: %%writefile run_local.py",
+    "cell 15: IPython command retained as comment: !tar -czf submission.tar.gz main.py deck.csv cards.json attacks.json",
+    "cell 15: IPython command retained as comment: !ls -la submission.tar.gz"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

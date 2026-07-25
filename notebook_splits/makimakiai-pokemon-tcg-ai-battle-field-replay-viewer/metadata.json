@@ -1,0 +1,47 @@
+{
+  "slug": "makimakiai-pokemon-tcg-ai-battle-field-replay-viewer",
+  "title": "PTCG Field Replay Viewer",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/makimakiai__pokemon-tcg-ai-battle-field-replay-viewer.ipynb",
+  "source_sha256": "c9bdb76cde240758f7fb6fedf74c0fc4726a34314f501423329c7ca0a9938869",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 7,
+    "code": 2,
+    "strategy": 5,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 47,
+  "strategy_characters": 1033,
+  "imports": [
+    "IPython",
+    "fitz",
+    "importlib",
+    "json",
+    "pathlib",
+    "subprocess",
+    "sys"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "fitz"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 31089,
+    "isInternetEnabled": true,
+    "language": "python",
+    "sourceType": "notebook"
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

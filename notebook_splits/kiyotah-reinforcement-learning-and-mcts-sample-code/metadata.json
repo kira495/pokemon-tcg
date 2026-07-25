@@ -1,0 +1,47 @@
+{
+  "slug": "kiyotah-reinforcement-learning-and-mcts-sample-code",
+  "title": "Kiyotah  Reinforcement Learning And Mcts Sample Code",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/kiyotah__reinforcement-learning-and-mcts-sample-code.ipynb",
+  "source_sha256": "ad525f692ffe564c1c4d65f4d059268ba9ab33b1e25169c901d33de6ea8bfa33",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 1,
+    "strategy": 1,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 689,
+  "strategy_characters": 579,
+  "imports": [
+    "cg",
+    "glob",
+    "math",
+    "os",
+    "random",
+    "sys",
+    "torch"
+  ],
+  "third_party_imports": [
+    "torch"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "ygkojima-ptcg-strategy-report-v2",
+  "title": "Starmie V + Cinderace EX: Behavior Cloning with Systematic Phantom Elimination",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ygkojima__ptcg-strategy-report-v2.ipynb",
+  "source_sha256": "b2e9cfb6bce2d4b0dfc92d741f5d19afb8febf1b1d3898047c0fbae653afa3b5",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 5
+  },
+  "cells": {
+    "total": 19,
+    "code": 9,
+    "strategy": 10,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 277,
+  "strategy_characters": 2832,
+  "imports": [
+    "matplotlib",
+    "numpy"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "pokemon-tcg-ai-my-efforts-and-tries-on-rl",
+  "title": "Pokémon TCG AI Battle: Strategy Deep Dive",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/pokemon-tcg-ai-my-efforts-and-tries-on-rl.ipynb",
+  "source_sha256": "111144e845d8e62605ca41ad49ff458b95cadf4bff38562b24e8a9b574c6fa50",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 20,
+    "code": 7,
+    "strategy": 13,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 321,
+  "strategy_characters": 19912,
+  "imports": [
+    "matplotlib",
+    "numpy",
+    "random"
+  ],
+  "third_party_imports": [
+    "matplotlib",
+    "numpy"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

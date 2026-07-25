@@ -1,0 +1,60 @@
+{
+  "slug": "hbchao-fork-of-ceruledge-time",
+  "title": "Hbchao  Fork Of Ceruledge Time",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/hbchao__fork-of-ceruledge-time.ipynb",
+  "source_sha256": "4201a3c4e9e0ec181b93eaa00998eb2bf3bbd92a4d7a1fa2fe3aa607ff978dc3",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 4,
+    "code": 4,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 135,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "collections",
+    "kaggle_environments",
+    "os",
+    "random",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kaggle_environments"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/deck.csv",
+      "source_cells": [
+        1
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 216,
+      "python_syntax": null
+    }
+  ],
+  "conversion_warnings": [
+    "cell 1: cell magic retained as comment: %%writefile deck.csv"
+  ],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "ptcg-metagraph-archived-tactical-research",
+  "title": "🧬 Ontology-Guided PTCG Battle Simulator",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/ptcg-metagraph-archived-tactical-research.ipynb",
+  "source_sha256": "1869c517578a659dae9ab02b435fee98a7e5a5530ae2cb8299971d7f85f2d4d3",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 26,
+    "code": 14,
+    "strategy": 12,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 3004,
+  "strategy_characters": 8822,
+  "imports": [
+    "IPython",
+    "PIL",
+    "base64",
+    "collections",
+    "glob",
+    "html",
+    "io",
+    "itertools",
+    "json",
+    "math",
+    "matplotlib",
+    "networkx",
+    "numpy",
+    "os",
+    "pandas",
+    "random",
+    "re",
+    "string",
+    "uuid",
+    "warnings"
+  ],
+  "third_party_imports": [
+    "IPython",
+    "PIL",
+    "matplotlib",
+    "networkx",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

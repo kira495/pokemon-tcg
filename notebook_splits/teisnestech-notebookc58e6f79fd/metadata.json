@@ -1,0 +1,46 @@
+{
+  "slug": "teisnestech-notebookc58e6f79fd",
+  "title": "Teisnestech  Notebookc58E6F79Fd",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/teisnestech__notebookc58e6f79fd.ipynb",
+  "source_sha256": "21462c8cbbed43ca29063d8ef541373d23b9d80a6b3301909c06d7e7155f57c1",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 23,
+  "strategy_characters": 0,
+  "imports": [
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

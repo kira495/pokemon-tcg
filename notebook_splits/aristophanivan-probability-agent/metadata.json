@@ -1,0 +1,63 @@
+{
+  "slug": "aristophanivan-probability-agent",
+  "title": "Aristophanivan  Probability Agent",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/aristophanivan__probability-agent.ipynb",
+  "source_sha256": "560705189eac8c6e5bc24cf59a5434d71e017f366a817f1090a280bea8a17f99",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 3,
+    "code": 3,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 519,
+  "strategy_characters": 0,
+  "imports": [
+    "__future__",
+    "cg",
+    "collections",
+    "glob",
+    "heapq",
+    "math",
+    "os",
+    "pathlib",
+    "random",
+    "shutil",
+    "tarfile",
+    "time"
+  ],
+  "third_party_imports": [],
+  "agent_entrypoints": [
+    "agent"
+  ],
+  "combined_code_syntax": {
+    "valid": false,
+    "line": 30,
+    "message": "from __future__ imports must occur at the beginning of the file"
+  },
+  "generated_artifacts": [
+    {
+      "path": "generated/main.py",
+      "source_cells": [
+        2
+      ],
+      "methods": [
+        "ipython_writefile"
+      ],
+      "characters": 23061,
+      "python_syntax": {
+        "valid": true
+      }
+    }
+  ],
+  "conversion_warnings": [
+    "cell 2: cell magic retained as comment: %%writefile main.py",
+    "combined code.py has a syntax error at line 30: from __future__ imports must occur at the beginning of the file"
+  ],
+  "kaggle_metadata": {},
+  "safety": "Untrusted code was parsed but never executed."
+}

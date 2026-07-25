@@ -1,0 +1,48 @@
+{
+  "slug": "daizen11-notebook9e883c9b0a",
+  "title": "Daizen11  Notebook9E883C9B0A",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/daizen11__notebook9e883c9b0a.ipynb",
+  "source_sha256": "c78904e2be5e6b42dad72908342daf0f63496d2882763707386ed95b99dfb430",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 2,
+    "code": 2,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 144,
+  "strategy_characters": 0,
+  "imports": [
+    "cg",
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas",
+    "sys"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

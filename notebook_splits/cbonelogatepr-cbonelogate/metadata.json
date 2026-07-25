@@ -1,0 +1,46 @@
+{
+  "slug": "cbonelogatepr-cbonelogate",
+  "title": "Cbonelogatepr  Cbonelogate",
+  "source_notebook": "/Users/lydia/projects/pokemon_dump/legacy/kaggle_downloads/cbonelogatepr__cbonelogate.ipynb",
+  "source_sha256": "54e9917bb030822dcc602255061a7798d9e52eb9c51165c7f4e10343d9bec525",
+  "notebook_format": {
+    "source_type": "jupyter_notebook",
+    "nbformat": 4,
+    "nbformat_minor": 4
+  },
+  "cells": {
+    "total": 1,
+    "code": 1,
+    "strategy": 0,
+    "recovered_mislabeled_narrative": 0
+  },
+  "code_lines": 23,
+  "strategy_characters": 0,
+  "imports": [
+    "kagglehub",
+    "numpy",
+    "os",
+    "pandas"
+  ],
+  "third_party_imports": [
+    "kagglehub",
+    "numpy",
+    "pandas"
+  ],
+  "agent_entrypoints": [],
+  "combined_code_syntax": {
+    "valid": true
+  },
+  "generated_artifacts": [],
+  "conversion_warnings": [],
+  "kaggle_metadata": {
+    "accelerator": "none",
+    "dataSources": [],
+    "dockerImageVersionId": 28755,
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "safety": "Untrusted code was parsed but never executed."
+}

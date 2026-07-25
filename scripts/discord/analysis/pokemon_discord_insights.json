@@ -1,0 +1,2149 @@
+{
+  "metadata": {
+    "messages_analyzed": 819,
+    "authors": 87,
+    "source_files": [
+      "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+      "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle_metadata.json",
+      "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.jsonl"
+    ],
+    "warning": "Discord statements are self-reported/community evidence and do not establish causality. Results are limited by dump completeness."
+  },
+  "theme_stats": {
+    "heuristics_rules": {
+      "messages": 24,
+      "authors": 18,
+      "positive": 2,
+      "negative": 6,
+      "mixed": 1,
+      "measured_self_reports": 3
+    },
+    "reinforcement_learning": {
+      "messages": 51,
+      "authors": 28,
+      "positive": 3,
+      "negative": 7,
+      "mixed": 3,
+      "measured_self_reports": 5
+    },
+    "behavior_cloning": {
+      "messages": 5,
+      "authors": 2,
+      "positive": 0,
+      "negative": 1,
+      "mixed": 0,
+      "measured_self_reports": 0
+    },
+    "self_play": {
+      "messages": 8,
+      "authors": 6,
+      "positive": 2,
+      "negative": 1,
+      "mixed": 1,
+      "measured_self_reports": 0
+    },
+    "mcts_search": {
+      "messages": 13,
+      "authors": 10,
+      "positive": 1,
+      "negative": 2,
+      "mixed": 2,
+      "measured_self_reports": 0
+    },
+    "turn_planning": {
+      "messages": 2,
+      "authors": 2,
+      "positive": 1,
+      "negative": 0,
+      "mixed": 1,
+      "measured_self_reports": 1
+    },
+    "reward_value": {
+      "messages": 9,
+      "authors": 7,
+      "positive": 1,
+      "negative": 2,
+      "mixed": 0,
+      "measured_self_reports": 1
+    },
+    "representation_architecture": {
+      "messages": 9,
+      "authors": 5,
+      "positive": 2,
+      "negative": 2,
+      "mixed": 1,
+      "measured_self_reports": 2
+    },
+    "card_identity_effects": {
+      "messages": 5,
+      "authors": 4,
+      "positive": 1,
+      "negative": 1,
+      "mixed": 0,
+      "measured_self_reports": 0
+    },
+    "replay_data": {
+      "messages": 45,
+      "authors": 29,
+      "positive": 6,
+      "negative": 3,
+      "mixed": 0,
+      "measured_self_reports": 0
+    },
+    "deck_meta_matchups": {
+      "messages": 123,
+      "authors": 48,
+      "positive": 5,
+      "negative": 7,
+      "mixed": 6,
+      "measured_self_reports": 9
+    },
+    "opponent_belief": {
+      "messages": 5,
+      "authors": 4,
+      "positive": 1,
+      "negative": 0,
+      "mixed": 0,
+      "measured_self_reports": 0
+    },
+    "evaluation_variance": {
+      "messages": 21,
+      "authors": 13,
+      "positive": 4,
+      "negative": 1,
+      "mixed": 0,
+      "measured_self_reports": 2
+    },
+    "iteration_engineering": {
+      "messages": 7,
+      "authors": 7,
+      "positive": 0,
+      "negative": 1,
+      "mixed": 0,
+      "measured_self_reports": 1
+    }
+  },
+  "insights": [
+    {
+      "key": "specialized_heuristics",
+      "section": "working",
+      "title": "Specialized heuristics plus deck selection were the strongest early baseline",
+      "finding": "Multiple participants attributed the early top leaderboard to deck-tuned, rule-based agents. This is partly consensus/speculation, but it is supported by several self-reported 900–1000+ heuristic results.",
+      "implication": "Keep a strong deterministic baseline and treat deck/policy pairing as one optimization problem, not two independent choices.",
+      "patterns": [
+        "heuristic",
+        "rule[- ]?based",
+        "manual priorit",
+        "top of the leaderboard",
+        "top decks",
+        "heuristic.{0,100}(?:900|1000|top)",
+        "(?:900|1000).{0,100}(?:heuristic|rule[- ]?based)"
+      ],
+      "preferred_topics": [
+        "heuristics_rules",
+        "deck_meta_matchups"
+      ],
+      "preferred_outcomes": [
+        "positive",
+        "mixed"
+      ],
+      "max_evidence": 5,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:584",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 584,
+          "author": "Taichi Akiyama",
+          "timestamp": "Wednesday, 8 July 2026 at 7:44 AM",
+          "content": "I am curious to know how many people participating are actually using a RL-based model vs heuristic AI as well. I've gotten a RL based model up to ~900 +/- 100 points per submission, but I have no idea how that stacks up against heuristic vs RL-based models.",
+          "reply_to_author": "YS Lam",
+          "reply_to_index": 579,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning"
+          ],
+          "outcome": "positive",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "900 +/- 100 points"
+            ]
+          },
+          "score": 5.95
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:548",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 548,
+          "author": "Chris K",
+          "timestamp": "Friday, 3 July 2026 at 7:23 AM",
+          "content": "Running a similar way just opposite direction 😂 . First week I spent on a 1 turn look ahead heuristic model to lock in the deck and base tactics for the agent. Reducing the variance in scoring to ensure the structure was solid. Then going to implement a decision matrix based off the replay logs curated over the week. Hoping to see some major gains",
+          "reply_to_author": "Richard McCrae",
+          "reply_to_index": 547,
+          "topics": [
+            "heuristics_rules",
+            "mcts_search",
+            "turn_planning",
+            "replay_data",
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.75
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:585",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 585,
+          "author": "YS Lam",
+          "timestamp": "Wednesday, 8 July 2026 at 7:45 AM",
+          "content": "It's the opposite for me LOL. I've managed to get a heuristic-based agent to around 900+ on my latest submission, but it drops off pretty quickly after the first 10–20 matches. It's currently hovering around 700, so I'm also trying to figure out where the ceiling is for heuristics before RL starts to have a clear advantage.",
+          "reply_to_author": "Taichi Akiyama",
+          "reply_to_index": 584,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 3.55
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:590",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 590,
+          "author": "Master-Zero1",
+          "timestamp": "Wednesday, 8 July 2026 at 4:08 PM",
+          "content": "same for me, my best was 937, and i think the heuristics based agent can get to atleast a 1000+ score. If i can manage to get to a 1000, then i will start looking for RL (although i have no idea about it 😭 )",
+          "reply_to_author": "YS Lam",
+          "reply_to_index": 585,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 1.25
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:412",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 412,
+          "author": "Vedant A.",
+          "timestamp": "Sunday, 21 June 2026 at 10:13 PM",
+          "content": "my MCTS solution can’t crack 1000 but yea wonder if heuristic based would do much better",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "heuristics_rules",
+            "mcts_search"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 1.1
+        }
+      ]
+    },
+    {
+      "key": "hybrid_pipeline",
+      "section": "working",
+      "title": "The most credible direction is staged: rules or BC bootstrap, then self-play/PPO",
+      "finding": "Participants repeatedly propose rules-first or BC-first systems that transition into self-play or reinforcement learning, rather than expecting an uninitialized learner to discover competent play immediately. This is a recurring design pattern, not yet a demonstrated winning recipe in the dump.",
+      "implication": "Use rules/BC to create competent initial trajectories, then optimize context-dependent decisions with self-play against a matchup curriculum.",
+      "patterns": [
+        "start with rules",
+        "BC.*self[- ]?play",
+        "self[- ]?play",
+        "later add RL",
+        "mix.*RL.*heuristic",
+        "PPO"
+      ],
+      "preferred_topics": [
+        "behavior_cloning",
+        "self_play",
+        "reinforcement_learning",
+        "heuristics_rules"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:811",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 811,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:14 PM",
+          "content": "I haven't reached a ceiling on PPO training (my elo is incredibly low). The plan currently is train on BC to have a starting agent -> selfplay against other popular decks in the top10% of the leaderboard. If I do not have data for a deck, I create a simple rules-based policy myself (I play PTCG so I know the general strategy) , or do PPO with an agent that makes random decisions.",
+          "reply_to_author": "Nguyễn Minh Chiến",
+          "reply_to_index": 809,
+          "topics": [
+            "reinforcement_learning",
+            "self_play",
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 4.1
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:766",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 766,
+          "author": "Ryan Rumble",
+          "timestamp": "Monday, 20 July 2026 at 8:28 PM",
+          "content": "IDK much, assuming your BC training was with a popular deck like Alakazam or Crustle. I've tried BC training to train a 'generalist' but it's not working very well with my deck that isn't sharing many cards with the decks in the replays. Have you tried changing your reward structure or switching to self-play? In a handful of Orbit Wars and other 'game' Kaggle reports, I've seen that if they did use BC, they did so but then pivoted to self-play afterwards with their BC-trained agents.",
+          "reply_to_author": "venks",
+          "reply_to_index": 764,
+          "topics": [
+            "behavior_cloning",
+            "self_play",
+            "reward_value",
+            "replay_data",
+            "deck_meta_matchups"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.2
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:548",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 548,
+          "author": "Chris K",
+          "timestamp": "Friday, 3 July 2026 at 7:23 AM",
+          "content": "Running a similar way just opposite direction 😂 . First week I spent on a 1 turn look ahead heuristic model to lock in the deck and base tactics for the agent. Reducing the variance in scoring to ensure the structure was solid. Then going to implement a decision matrix based off the replay logs curated over the week. Hoping to see some major gains",
+          "reply_to_author": "Richard McCrae",
+          "reply_to_index": 547,
+          "topics": [
+            "heuristics_rules",
+            "mcts_search",
+            "turn_planning",
+            "replay_data",
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.75
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:585",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 585,
+          "author": "YS Lam",
+          "timestamp": "Wednesday, 8 July 2026 at 7:45 AM",
+          "content": "It's the opposite for me LOL. I've managed to get a heuristic-based agent to around 900+ on my latest submission, but it drops off pretty quickly after the first 10–20 matches. It's currently hovering around 700, so I'm also trying to figure out where the ceiling is for heuristics before RL starts to have a clear advantage.",
+          "reply_to_author": "Taichi Akiyama",
+          "reply_to_index": 584,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 3.55
+        }
+      ]
+    },
+    {
+      "key": "local_iteration",
+      "section": "working",
+      "title": "Fast local evaluation is a competitive capability, not just infrastructure",
+      "finding": "Successful iteration stories emphasize local battles, replay review, simulation speedups, and repeated controlled comparisons.",
+      "implication": "Prioritize throughput and reproducibility before adding a more complex policy; every model change needs enough games to beat variance.",
+      "patterns": [
+        "local (?:simulation|battle|testing|evaluation)",
+        "100x",
+        "iterate faster",
+        "steps a second",
+        "sets of like 100",
+        "benchmark",
+        "watching replays"
+      ],
+      "preferred_topics": [
+        "iteration_engineering",
+        "replay_data"
+      ],
+      "preferred_outcomes": [
+        "positive",
+        "mixed"
+      ],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:543",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 543,
+          "author": "Evan Kim",
+          "timestamp": "Thursday, 2 July 2026 at 11:08 PM",
+          "content": "Day 2 for me... played like 100 games on the leaderboard and floating around 300-500 😆 , optimized my local simulation times down 100x from hours to minutes so i can iterate faster. My poor laptop only has 8 cores unfortunately but that should be fine for now. , developing good theories on what actually matters as the optimization metric , developing a deck selector optimizer",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reward_value",
+            "deck_meta_matchups",
+            "iteration_engineering"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_range": [
+              "300-500"
+            ],
+            "speed": [
+              "100x"
+            ],
+            "compute": [
+              "8 cores"
+            ]
+          },
+          "score": 7.75
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:510",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 510,
+          "author": "Chris K",
+          "timestamp": "Tuesday, 30 June 2026 at 4:38 PM",
+          "content": "i started doing something similar myself i also download the replays and curate the logs for benchmarking and reviews. been useful. watching replays is super helpful. Thank you for the tips",
+          "reply_to_author": "Richard McCrae",
+          "reply_to_index": null,
+          "topics": [
+            "replay_data"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 2.0
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:371",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 371,
+          "author": "Anthony Ellis",
+          "timestamp": "Sunday, 21 June 2026 at 7:45 AM",
+          "content": "Instead best measure of your progress is being able to consistently improve win rates in sets of like 100 against different decks locally",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [],
+          "outcome": "positive",
+          "evidence_type": "community_observation",
+          "metrics": {},
+          "score": 1.5
+        }
+      ]
+    },
+    {
+      "key": "turn_level_planning",
+      "section": "working",
+      "title": "Contextual turn-level planning is a promising upgrade over isolated action priorities",
+      "finding": "Participants report ceilings from scoring only the immediate choice and move toward a full-turn matrix, one-turn lookahead, or decision matrix.",
+      "implication": "Replace a rigid lexicographic action key with a scorer over candidate turn plans, while retaining hard legality/safety constraints.",
+      "patterns": [
+        "immediate decision",
+        "full turn matrix",
+        "1 turn look",
+        "decision matrix",
+        "single turn cohesively"
+      ],
+      "preferred_topics": [
+        "turn_planning",
+        "heuristics_rules"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:547",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 547,
+          "author": "Richard McCrae",
+          "timestamp": "Friday, 3 July 2026 at 7:22 AM",
+          "content": "Yes, exactly what i am doing.\n\nIve focused this week mostly on my system's architecture, less on improving my agent. i want as many skills/parameters to be deck agnostic. in that way i can step from my simple starmie/cinderace deck into more complicated decks, building upon previous training and blunder corrections.\n\nUsing a scoring for just the immediate decision available has me plateaued around 800-900. i have just now implemented a full turn matrix, to plan out a single turn cohesively. i look forward to seeing if this helps.\n\nGenerally i care less about deck choice/score, 95% system design at this stage. Your use of testing to verify weight adjustments is spot on, im doing that as well.",
+          "reply_to_author": "Patrick Graham",
+          "reply_to_index": 542,
+          "topics": [
+            "turn_planning",
+            "representation_architecture",
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_range": [
+              "800-900"
+            ]
+          },
+          "score": 6.5
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:548",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 548,
+          "author": "Chris K",
+          "timestamp": "Friday, 3 July 2026 at 7:23 AM",
+          "content": "Running a similar way just opposite direction 😂 . First week I spent on a 1 turn look ahead heuristic model to lock in the deck and base tactics for the agent. Reducing the variance in scoring to ensure the structure was solid. Then going to implement a decision matrix based off the replay logs curated over the week. Hoping to see some major gains",
+          "reply_to_author": "Richard McCrae",
+          "reply_to_index": 547,
+          "topics": [
+            "heuristics_rules",
+            "mcts_search",
+            "turn_planning",
+            "replay_data",
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.75
+        }
+      ]
+    },
+    {
+      "key": "meta_curriculum",
+      "section": "working",
+      "title": "Training and evaluation against the actual ladder archetypes matters",
+      "finding": "Agents that learn one deck or one replay distribution can regress when the meta changes; stronger proposals use popular decks and hard matchups as a curriculum.",
+      "implication": "Maintain a rolling opponent suite weighted by current top archetypes, plus adversarial counters and older metas to prevent forgetting.",
+      "patterns": [
+        "popular decks",
+        "top10%",
+        "top 10",
+        "meta",
+        "matchup",
+        "hard[- ]counter",
+        "archetype"
+      ],
+      "preferred_topics": [
+        "deck_meta_matchups",
+        "self_play",
+        "behavior_cloning"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:774",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 774,
+          "author": "Orion",
+          "timestamp": "Tuesday, 21 July 2026 at 11:27 AM",
+          "content": "i tried bc before during alakazam meta (7/10 player in top 10 play that spoon-creature) and can reach to top 10 but regressive to top 50 after 3-4 days after new meta arrives",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "rank": [
+              "top 10",
+              "top 50"
+            ]
+          },
+          "score": 6.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:776",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 776,
+          "author": "Orion",
+          "timestamp": "Tuesday, 21 July 2026 at 11:31 AM",
+          "content": "also the meta above 1000 elo is difference than the below one, i submitted my agent twice, one can get over 1080 elo easily, the others just stuck around 800",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "1000 elo",
+              "1080 elo"
+            ]
+          },
+          "score": 6.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:811",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 811,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:14 PM",
+          "content": "I haven't reached a ceiling on PPO training (my elo is incredibly low). The plan currently is train on BC to have a starting agent -> selfplay against other popular decks in the top10% of the leaderboard. If I do not have data for a deck, I create a simple rules-based policy myself (I play PTCG so I know the general strategy) , or do PPO with an agent that makes random decisions.",
+          "reply_to_author": "Nguyễn Minh Chiến",
+          "reply_to_index": 809,
+          "topics": [
+            "reinforcement_learning",
+            "self_play",
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 4.1
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:708",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 708,
+          "author": "peeta pit",
+          "timestamp": "Wednesday, 15 July 2026 at 7:34 PM",
+          "content": "depends on how you want to approach the project. before just diving in pick an archetype you want to run, I would advise that you look at the top 10 users replays and see what types of archetypes they run.",
+          "reply_to_author": "d4nihvkaggle",
+          "reply_to_index": 707,
+          "topics": [
+            "replay_data"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {
+            "rank": [
+              "top 10"
+            ]
+          },
+          "score": 4.2
+        }
+      ]
+    },
+    {
+      "key": "naive_rl",
+      "section": "underperforming",
+      "title": "Naive RL commonly underperformed competent heuristics",
+      "finding": "Several participants report RL being substantially worse than simple heuristics, especially before representation, reward, and data issues were solved.",
+      "implication": "Do not use leaderboard score as the first RL debugging signal; first prove learning on small decks, fixed opponent suites, and targeted tactical tests.",
+      "patterns": [
+        "RL.*worse",
+        "naive.*beat",
+        "RL.*poor",
+        "reinforcement.*tough",
+        "no idea.*RL",
+        "RL based model"
+      ],
+      "preferred_topics": [
+        "reinforcement_learning"
+      ],
+      "preferred_outcomes": [
+        "negative",
+        "mixed"
+      ],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:584",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 584,
+          "author": "Taichi Akiyama",
+          "timestamp": "Wednesday, 8 July 2026 at 7:44 AM",
+          "content": "I am curious to know how many people participating are actually using a RL-based model vs heuristic AI as well. I've gotten a RL based model up to ~900 +/- 100 points per submission, but I have no idea how that stacks up against heuristic vs RL-based models.",
+          "reply_to_author": "YS Lam",
+          "reply_to_index": 579,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning"
+          ],
+          "outcome": "positive",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "900 +/- 100 points"
+            ]
+          },
+          "score": 5.95
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:432",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 432,
+          "author": "Bryan Wade",
+          "timestamp": "Monday, 22 June 2026 at 10:40 PM",
+          "content": "Anyone have any luck on an actual RL model? I can get a heuristics model up to 800 ELO, but RL is way worse.",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning"
+          ],
+          "outcome": "negative",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "800 ELO"
+            ]
+          },
+          "score": 5.8
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:586",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 586,
+          "author": "Taichi Akiyama",
+          "timestamp": "Wednesday, 8 July 2026 at 7:54 AM",
+          "content": "To go back to your original question, it'll be very obvious after the first few iterations that an RL-based approach is not straight-forward, at least it sure as heck wasn't for me as someone who hadn't touched anything ML related in a decade+, so if you want to build one, I would start asap so you hit the pitfalls early. The good thing is that you can continue to iterate on your rules-based AI in parallel since a lot of reinforced learning is basically just going to be you sitting there and watching numbers go up (or, if something is implemented incorrectly/poor strategy, plateau or worse, go down xD)",
+          "reply_to_author": "YS Lam",
+          "reply_to_index": 585,
+          "topics": [
+            "reinforcement_learning"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 3.0
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:542",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 542,
+          "author": "Patrick Graham",
+          "timestamp": "Thursday, 2 July 2026 at 10:22 PM",
+          "content": "I tried some RL with very few naive parameters but was still really poor performing. I feel like the way to go is to iterate on rules, building up a longer and longer list of parameters and ways the parameters can interact with eachother with reasonable defaults chosen that get things to behave well enough so you're eliminating misplays. The idea would be that when you're playing close to limit of your own ability then try tweaking the params through rl in order to push it past your own ability, but my problem is I'm no where close. I think this is what Richard McCrae was saying and is documented here, just use google translate to read in your language. https://note.com/glad_puma5862/n/nd72fdc4821cd \nMy setup involves saving game states and making unit tests for my agent that pass if the \"correct\" choice is made and fail if the incorrect choice is made, so then later tweaks to params can run through those game states where I made wrong choice before and I can verify the correct choice is made. I imagine that problem with that approach is that as the sophistication of the choices grows in complexity then the correctness/incorrectness becomes more subjective but I haven't gotten there yet haha, I'm still seeing a lot and fixing a lot of really bad decisions.",
+          "reply_to_author": "eldomrojo",
+          "reply_to_index": 540,
+          "topics": [
+            "reinforcement_learning",
+            "representation_architecture"
+          ],
+          "outcome": "negative",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 2.25
+        }
+      ]
+    },
+    {
+      "key": "immediate_priority_ceiling",
+      "section": "underperforming",
+      "title": "Immediate scoring and manual priority systems show a ceiling",
+      "finding": "Manual priorities can produce a useful baseline, but reports describe difficulty improving them and a plateau around 800–900 when scoring only the current choice.",
+      "implication": "Keep priority tuples as features or fallback rules, not the final policy. Add state-conditioned interactions and plan-level evaluation.",
+      "patterns": [
+        "manual priorities",
+        "immediate decision",
+        "plateaued around 800-900",
+        "priority",
+        "heuristic.*hard stuck"
+      ],
+      "preferred_topics": [
+        "heuristics_rules",
+        "turn_planning"
+      ],
+      "preferred_outcomes": [
+        "negative",
+        "mixed"
+      ],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:547",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 547,
+          "author": "Richard McCrae",
+          "timestamp": "Friday, 3 July 2026 at 7:22 AM",
+          "content": "Yes, exactly what i am doing.\n\nIve focused this week mostly on my system's architecture, less on improving my agent. i want as many skills/parameters to be deck agnostic. in that way i can step from my simple starmie/cinderace deck into more complicated decks, building upon previous training and blunder corrections.\n\nUsing a scoring for just the immediate decision available has me plateaued around 800-900. i have just now implemented a full turn matrix, to plan out a single turn cohesively. i look forward to seeing if this helps.\n\nGenerally i care less about deck choice/score, 95% system design at this stage. Your use of testing to verify weight adjustments is spot on, im doing that as well.",
+          "reply_to_author": "Patrick Graham",
+          "reply_to_index": 542,
+          "topics": [
+            "turn_planning",
+            "representation_architecture",
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_range": [
+              "800-900"
+            ]
+          },
+          "score": 6.5
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:347",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 347,
+          "author": "Philip Wallis",
+          "timestamp": "Saturday, 20 June 2026 at 10:59 AM",
+          "content": "Are y'all implementing any kind of RL/mcts on this? I can't seem to improve my performance compared to a regular agent with manual priorities",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning",
+            "mcts_search"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "question",
+          "metrics": {},
+          "score": 1.65
+        }
+      ]
+    },
+    {
+      "key": "mcts_compute",
+      "section": "underperforming",
+      "title": "Deep MCTS is constrained by branching, stochasticity, and CPU budget",
+      "finding": "Reports cite massive trees, changing random worlds, CPU-only execution, and significant time consumption even at modest depth.",
+      "implication": "Prefer bounded tactical search with learned/heuristic pruning and caching over generic deep MCTS at every decision.",
+      "patterns": [
+        "MCTS",
+        "massive trees",
+        "search.*random",
+        "100 deep",
+        "CPU",
+        "seconds allotted"
+      ],
+      "preferred_topics": [
+        "mcts_search",
+        "iteration_engineering"
+      ],
+      "preferred_outcomes": [
+        "negative",
+        "mixed"
+      ],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:490",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 490,
+          "author": "Gregory Poist",
+          "timestamp": "Friday, 26 June 2026 at 2:08 AM",
+          "content": "I've done exactly one ladder submission so far - learned that the pytorch device is \"cpu\", and that my 100 deep MCTS consumed ~20% of the 600 \"seconds\" allotted in a 216 turn (long) game.",
+          "reply_to_author": "Patrick Graham",
+          "reply_to_index": 489,
+          "topics": [
+            "mcts_search",
+            "iteration_engineering"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 3.55
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:498",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 498,
+          "author": "Tommy Mancino",
+          "timestamp": "Sunday, 28 June 2026 at 10:48 PM",
+          "content": "The  RLVR is a tough angle here, as is using AlphaGo-style MCTS-type plays, given the massive trees available. I have a network implementation that can do OK, but not great. I am more interested in the strategy contest than in doing well in the arena game, but both are interesting.  Starting at the beginning, I am crafting a value function around the win conditions of the game (which I have never played). Building up the primitives.... first up is a card classification model that can embed the card content, text, etc., and predict the type of deck it uses as a strategy foundation.",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reinforcement_learning",
+            "mcts_search",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "deck_meta_matchups"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.6
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:347",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 347,
+          "author": "Philip Wallis",
+          "timestamp": "Saturday, 20 June 2026 at 10:59 AM",
+          "content": "Are y'all implementing any kind of RL/mcts on this? I can't seem to improve my performance compared to a regular agent with manual priorities",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "heuristics_rules",
+            "reinforcement_learning",
+            "mcts_search"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "question",
+          "metrics": {},
+          "score": 1.65
+        }
+      ]
+    },
+    {
+      "key": "bc_mismatch",
+      "section": "underperforming",
+      "title": "Behavior cloning fails when deck/card distributions do not match",
+      "finding": "A generalist cloned from popular replay decks may not transfer to a deck sharing few cards, and BC-only agents can regress as the ladder meta changes.",
+      "implication": "BC data must be conditioned on deck/archetype and followed by on-policy self-play; track out-of-distribution cards and matchups explicitly.",
+      "patterns": [
+        "BC.*not working",
+        "BC training.*not",
+        "doesn'?t.*share",
+        "regressive",
+        "copy a good bot",
+        "never surpass"
+      ],
+      "preferred_topics": [
+        "behavior_cloning",
+        "deck_meta_matchups"
+      ],
+      "preferred_outcomes": [
+        "negative",
+        "mixed"
+      ],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:766",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 766,
+          "author": "Ryan Rumble",
+          "timestamp": "Monday, 20 July 2026 at 8:28 PM",
+          "content": "IDK much, assuming your BC training was with a popular deck like Alakazam or Crustle. I've tried BC training to train a 'generalist' but it's not working very well with my deck that isn't sharing many cards with the decks in the replays. Have you tried changing your reward structure or switching to self-play? In a handful of Orbit Wars and other 'game' Kaggle reports, I've seen that if they did use BC, they did so but then pivoted to self-play afterwards with their BC-trained agents.",
+          "reply_to_author": "venks",
+          "reply_to_index": 764,
+          "topics": [
+            "behavior_cloning",
+            "self_play",
+            "reward_value",
+            "replay_data",
+            "deck_meta_matchups"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.2
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:774",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 774,
+          "author": "Orion",
+          "timestamp": "Tuesday, 21 July 2026 at 11:27 AM",
+          "content": "i tried bc before during alakazam meta (7/10 player in top 10 play that spoon-creature) and can reach to top 10 but regressive to top 50 after 3-4 days after new meta arrives",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "rank": [
+              "top 10",
+              "top 50"
+            ]
+          },
+          "score": 6.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:801",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 801,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 11:59 AM",
+          "content": "(my best agent is ~200 rank, so careful trusting me lol) My understanding is BC just teaches your agent to copy a good bot - in theory, it will never surpass the agents it is trying to mimic/copy. Other training like PPO is required. If you don't have 'forward-based' thinking, your bot will have a harder time in these imperfect-information games.",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reinforcement_learning",
+            "mcts_search",
+            "opponent_belief"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 2.95
+        }
+      ]
+    },
+    {
+      "key": "representation_failure",
+      "section": "underperforming",
+      "title": "A policy cannot learn distinctions that its observation encoding erases",
+      "finding": "One concrete failure rewarded the correct supporter choice while the network only saw a generic 'Supporter card', not which supporter it selected.",
+      "implication": "Audit observability before reward tuning: encode card identity, effect semantics, ownership, zones, and relevant history.",
+      "patterns": [
+        "Supporter card",
+        "correct supporter",
+        "actually know",
+        "card identity",
+        "what the card is or does"
+      ],
+      "preferred_topics": [
+        "card_identity_effects",
+        "representation_architecture"
+      ],
+      "preferred_outcomes": [
+        "negative",
+        "mixed"
+      ],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:783",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 783,
+          "author": "Ryan Rumble",
+          "timestamp": "Tuesday, 21 July 2026 at 7:45 PM",
+          "content": "Had my reward set correctly on whether my agent used one supporter or the other, but I didn't set up my agent to actually know if it was choosing the correct supporter or not. 🤦",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reward_value"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 1.85
+        }
+      ]
+    },
+    {
+      "key": "leaderboard_noise",
+      "section": "facts",
+      "title": "Leaderboard score is extremely noisy for model selection",
+      "finding": "Identical submissions were reported hundreds of Elo apart, sometimes spanning roughly 670–1100 or much more. Early matchmaking can lock copies into different rating regions.",
+      "implication": "Use paired duplicate submissions only as a noise diagnostic. Select agents from local confidence intervals across a fixed opponent panel.",
+      "patterns": [
+        "identical",
+        "exact same agent",
+        "same agent twice",
+        "different results",
+        "670 to 1100",
+        "variance",
+        "early games"
+      ],
+      "preferred_topics": [
+        "evaluation_variance"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:367",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 367,
+          "author": "djschmit",
+          "timestamp": "Sunday, 21 June 2026 at 7:28 AM",
+          "content": "Has anyone ran into the issue where leaderboard scoring is inconsistent? I submitted the exact same agent twice a few hours apart (41 vs 52 episodes so far), and one is at a score of 763 while the other is at a score of 941.",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "evaluation_variance"
+          ],
+          "outcome": "positive",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "score of 763",
+              "score of 941"
+            ]
+          },
+          "score": 6.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:548",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 548,
+          "author": "Chris K",
+          "timestamp": "Friday, 3 July 2026 at 7:23 AM",
+          "content": "Running a similar way just opposite direction 😂 . First week I spent on a 1 turn look ahead heuristic model to lock in the deck and base tactics for the agent. Reducing the variance in scoring to ensure the structure was solid. Then going to implement a decision matrix based off the replay logs curated over the week. Hoping to see some major gains",
+          "reply_to_author": "Richard McCrae",
+          "reply_to_index": 547,
+          "topics": [
+            "heuristics_rules",
+            "mcts_search",
+            "turn_planning",
+            "replay_data",
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.75
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:441",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 441,
+          "author": "djschmit",
+          "timestamp": "Tuesday, 23 June 2026 at 3:50 AM",
+          "content": "to add to this, I just submitted two identical agents (submission ids 53957772 and 53957319). After two hours of play one has a score of 1082.8 and the other 637.3 🙃",
+          "reply_to_author": "djschmit",
+          "reply_to_index": null,
+          "topics": [
+            "evaluation_variance"
+          ],
+          "outcome": "positive",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "score of 1082.8"
+            ]
+          },
+          "score": 5.4
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:738",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 738,
+          "author": "Julian",
+          "timestamp": "Thursday, 16 July 2026 at 2:49 AM",
+          "content": "i submitted the exact same agent twice, and one hit 1100 and the other is stuck at around 900. i think it depends on your luck in the early matchups below 800",
+          "reply_to_author": "Revalxyz",
+          "reply_to_index": 726,
+          "topics": [
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "negative",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 2.25
+        }
+      ]
+    },
+    {
+      "key": "rating_strata",
+      "section": "facts",
+      "title": "The ladder behaves like multiple matchup strata",
+      "finding": "Participants observe different metas above and below roughly 1000 Elo and describe difficulty escaping lower-rating matchup pools after a bad start.",
+      "implication": "Evaluate separately against lower-ladder exploit decks and upper-ladder meta decks; one aggregate win rate can hide the transition failure.",
+      "patterns": [
+        "above 1000",
+        "below",
+        "upper leaderboard",
+        "lower leaderboard",
+        "different meta",
+        "innovation locked"
+      ],
+      "preferred_topics": [
+        "evaluation_variance",
+        "deck_meta_matchups"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:776",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 776,
+          "author": "Orion",
+          "timestamp": "Tuesday, 21 July 2026 at 11:31 AM",
+          "content": "also the meta above 1000 elo is difference than the below one, i submitted my agent twice, one can get over 1080 elo easily, the others just stuck around 800",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_or_elo": [
+              "1000 elo",
+              "1080 elo"
+            ]
+          },
+          "score": 6.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:352",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 352,
+          "author": "Joey Kerper",
+          "timestamp": "Saturday, 20 June 2026 at 11:19 AM",
+          "content": "yeah definitely. I found there also becomes weird moments where you get “innovation locked”. Particularly during the second/third day, the lower leaderboard and upper leaderboard were using 2 different meta decks. I could beat one but not the other so (since you could only matchmake people close to you on the leaderboard) it was RNG of who i was facing to get enough points to get to the upper leaderboard",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 2.4
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:738",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 738,
+          "author": "Julian",
+          "timestamp": "Thursday, 16 July 2026 at 2:49 AM",
+          "content": "i submitted the exact same agent twice, and one hit 1100 and the other is stuck at around 900. i think it depends on your luck in the early matchups below 800",
+          "reply_to_author": "Revalxyz",
+          "reply_to_index": 726,
+          "topics": [
+            "deck_meta_matchups",
+            "evaluation_variance"
+          ],
+          "outcome": "negative",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 2.25
+        }
+      ]
+    },
+    {
+      "key": "competition_meta",
+      "section": "facts",
+      "title": "The competition meta differs from the historical human meta",
+      "finding": "Reported ladder leaders favored archetypes such as Grimmsnarl, Alakazam, Archaludon, and at times Crustle, rather than simply reproducing the expected human Dragapult meta.",
+      "implication": "Derive the opponent distribution from current replays, not human tournament intuition alone.",
+      "patterns": [
+        "Grimmsnarl",
+        "Alakazam",
+        "Archaludon",
+        "Crustle",
+        "Dragapult",
+        "human",
+        "real life"
+      ],
+      "preferred_topics": [
+        "deck_meta_matchups"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:615",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 615,
+          "author": "Taichi Akiyama",
+          "timestamp": "Monday, 13 July 2026 at 4:08 AM",
+          "content": "I talked with someone who has done really well at the PTCG world championships about this particular competition + the leaderboard, and he hasn't gotten around to inspecting the actual gameplay of the top agents to see if they're all playing optimally or not, but has indicated that he was surprised by the leaderboard archetypes that dominate the ladder (Marnie's Grimmsnarl + Alakazam + Archaludon). So it doesn't directly answer your question on Pro-level decision inspections, but if anyone was curious, the direct meta that was played in the Perfect Order meta for this competition has shaped up differently than how it was played out in real life. I do plan on having him review some gameplay of my own AI at some point (I float ~1050 +/- 50 per submission now with my current AI so I'm trying to figure out ways to improve that score).",
+          "reply_to_author": "Brian Ho",
+          "reply_to_index": 611,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 3.0
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:766",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 766,
+          "author": "Ryan Rumble",
+          "timestamp": "Monday, 20 July 2026 at 8:28 PM",
+          "content": "IDK much, assuming your BC training was with a popular deck like Alakazam or Crustle. I've tried BC training to train a 'generalist' but it's not working very well with my deck that isn't sharing many cards with the decks in the replays. Have you tried changing your reward structure or switching to self-play? In a handful of Orbit Wars and other 'game' Kaggle reports, I've seen that if they did use BC, they did so but then pivoted to self-play afterwards with their BC-trained agents.",
+          "reply_to_author": "venks",
+          "reply_to_index": 764,
+          "topics": [
+            "behavior_cloning",
+            "self_play",
+            "reward_value",
+            "replay_data",
+            "deck_meta_matchups"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.2
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:774",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 774,
+          "author": "Orion",
+          "timestamp": "Tuesday, 21 July 2026 at 11:27 AM",
+          "content": "i tried bc before during alakazam meta (7/10 player in top 10 play that spoon-creature) and can reach to top 10 but regressive to top 50 after 3-4 days after new meta arrives",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "rank": [
+              "top 10",
+              "top 50"
+            ]
+          },
+          "score": 6.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:810",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 810,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:11 PM",
+          "content": "Haven't tried a transformer yet, mostly because I haven't learned about them. Feels like I don't have enough [good] replay data yet to use one, yet..? \nFor tokenizing, there's 1268 cards so I convert it to a 16-dim vector cause that's what everyone online seemed to pick for ~1000 item lists. I slap that on the end of the 64-dim for playable moves. I am doing a ***lot*** more looking into this, now. Gonna see if I can visualize how my champion interprets and clusters similar cards together. I might hand-craft additional ways for the agent to understand what the card is or does (gust, see new cards, etc).\n\nI also spent 10 minutes looking into a brier rating (haven't been tracking this myself but i made note to add this) - IDK if brier can improve rapidly or not near the end of a cycle, but it could be good to check or do some kind of piece-meal to see if your brier is accurate in the final 3 turns of a game, final 5 turns, and so on. Because if there's games where say, Alakazam sees 4 Mist Energy in the opponent's discard and is ahead two prizes, I would trust that the value head / brier metric would do a great job at predicting how the game would end.\nSlightly related - if you could get a strong estimate at what cards are in your opponent's deck, and use that info to play around when you're allowed to perform more aggressive strategy X to win the game. And maybe if it knows it's allowed to pick the aggressive strategy -> win more games, that plays into the value head / brier metric improving.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 807,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "replay_data",
+            "deck_meta_matchups",
+            "opponent_belief"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 6.3
+        }
+      ]
+    },
+    {
+      "key": "public_replays",
+      "section": "facts",
+      "title": "Replay availability enables BC, telemetry, and opponent-suite construction",
+      "finding": "Participants note downloadable leaderboard replays and daily top-episode exports, while also encountering rate limits when collecting too aggressively.",
+      "implication": "Build a cached, rate-limited replay ingestion pipeline with provenance, deck labels, and temporal splits.",
+      "patterns": [
+        "replay files",
+        "daily episode export",
+        "download.*replay",
+        "rate limited",
+        "data curat",
+        "telemetry"
+      ],
+      "preferred_topics": [
+        "replay_data"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:141",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 141,
+          "author": "thekaggleator",
+          "timestamp": "Wednesday, 17 June 2026 at 2:32 AM",
+          "content": "You can download replay files from other teams from the Leaderboard, and we will enable a daily episode export of the top rated episodes (to help BC/RL/IL). This will be posted in the competition forums.",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reinforcement_learning",
+            "replay_data"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 2.4
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:522",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 522,
+          "author": "Chris K",
+          "timestamp": "Wednesday, 1 July 2026 at 7:42 PM",
+          "content": "ill share when done if interested but making a data curation script today, it parses, cleans, organizes the replay logs for several telemetry points into a clean csv. in regards to the matches ingested. aimed to help refine both deck and agent strategy The Energy Velocity Index (EVI), 2. The Prize Map Correlation, 3. The Bench-Lock Congestion Factor, 4. The Supporter Deadweight Ratio, 5. Opponent Archetype Hard-Counters. ,",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "replay_data",
+            "deck_meta_matchups"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "community_observation",
+          "metrics": {},
+          "score": 1.6
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:510",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 510,
+          "author": "Chris K",
+          "timestamp": "Tuesday, 30 June 2026 at 4:38 PM",
+          "content": "i started doing something similar myself i also download the replays and curate the logs for benchmarking and reviews. been useful. watching replays is super helpful. Thank you for the tips",
+          "reply_to_author": "Richard McCrae",
+          "reply_to_index": null,
+          "topics": [
+            "replay_data"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 2.0
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:523",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 523,
+          "author": "Evan Kim",
+          "timestamp": "Wednesday, 1 July 2026 at 10:06 PM",
+          "content": "ack. I got rate limited after trying to downwload too many historical replays from the leaderboard arena games",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "replay_data"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 1.85
+        }
+      ]
+    },
+    {
+      "key": "compute_budget",
+      "section": "facts",
+      "title": "The execution environment makes unbounded search unattractive",
+      "finding": "The ladder runs on CPU and shares a finite game-time budget; one participant reported depth-100 MCTS consuming about 20% of a long game's allowance.",
+      "implication": "Profile per-decision latency and enforce adaptive search budgets based on tactical importance and remaining game time.",
+      "patterns": [
+        "pytorch device.*cpu",
+        "100 deep MCTS",
+        "600.*seconds",
+        "time limit",
+        "compute.*limited"
+      ],
+      "preferred_topics": [
+        "iteration_engineering",
+        "mcts_search"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:490",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 490,
+          "author": "Gregory Poist",
+          "timestamp": "Friday, 26 June 2026 at 2:08 AM",
+          "content": "I've done exactly one ladder submission so far - learned that the pytorch device is \"cpu\", and that my 100 deep MCTS consumed ~20% of the 600 \"seconds\" allotted in a 216 turn (long) game.",
+          "reply_to_author": "Patrick Graham",
+          "reply_to_index": 489,
+          "topics": [
+            "mcts_search",
+            "iteration_engineering"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 3.55
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:500",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 500,
+          "author": "Tommy Mancino",
+          "timestamp": "Monday, 29 June 2026 at 2:47 AM",
+          "content": "Lead players are most likely very tuned to deck construction and heuristic pairing with that, there is in my opinion still insufficient game play data for much more (yet) and the reality is the search time compute is very limited within the game simulator.....",
+          "reply_to_author": "Bryan Wade",
+          "reply_to_index": 470,
+          "topics": [
+            "heuristics_rules",
+            "deck_meta_matchups"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 1.25
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:329",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 329,
+          "author": "Shirag Maharaj",
+          "timestamp": "Friday, 19 June 2026 at 5:54 PM",
+          "content": "what's the game action time limit",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "iteration_engineering"
+          ],
+          "outcome": "question",
+          "evidence_type": "question",
+          "metrics": {},
+          "score": -0.45
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:338",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 338,
+          "author": "Sebastian Lashmet",
+          "timestamp": "Saturday, 20 June 2026 at 1:25 AM",
+          "content": "Hey, what is the time limit per agent?",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "iteration_engineering"
+          ],
+          "outcome": "question",
+          "evidence_type": "question",
+          "metrics": {},
+          "score": -0.45
+        }
+      ]
+    },
+    {
+      "key": "policy_value_memory",
+      "section": "architecture",
+      "title": "A concrete learned design uses an MLP, LSTM, policy head, and value head",
+      "finding": "One participant described 776 observations compressed through a 256×256×128 MLP, then a one-layer LSTM feeding policy and value heads.",
+      "implication": "Treat this as an existence proof, not a recipe: recurrent memory fits hidden/history-dependent state, while separate policy/value heads support PPO and search.",
+      "patterns": [
+        "776 observation",
+        "256x256x128",
+        "LSTM",
+        "policy head",
+        "value head"
+      ],
+      "preferred_topics": [
+        "representation_architecture",
+        "reinforcement_learning"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:804",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 804,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 12:48 PM",
+          "content": "800k params. (Don’t remember if/how I picked that) Architecture is.. 776 observation numbers, then compressed to 256x256x128 MLP.. and again into a 1 layer LSTM, then the LSTM goes to 2 outputs: a policy head that scores every possible move, a value head that predicts how good the current game state is. Then a decision is returned.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 803,
+          "topics": [
+            "reinforcement_learning",
+            "representation_architecture"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "compute": [
+              "800k params"
+            ]
+          },
+          "score": 4.95
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:810",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 810,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:11 PM",
+          "content": "Haven't tried a transformer yet, mostly because I haven't learned about them. Feels like I don't have enough [good] replay data yet to use one, yet..? \nFor tokenizing, there's 1268 cards so I convert it to a 16-dim vector cause that's what everyone online seemed to pick for ~1000 item lists. I slap that on the end of the 64-dim for playable moves. I am doing a ***lot*** more looking into this, now. Gonna see if I can visualize how my champion interprets and clusters similar cards together. I might hand-craft additional ways for the agent to understand what the card is or does (gust, see new cards, etc).\n\nI also spent 10 minutes looking into a brier rating (haven't been tracking this myself but i made note to add this) - IDK if brier can improve rapidly or not near the end of a cycle, but it could be good to check or do some kind of piece-meal to see if your brier is accurate in the final 3 turns of a game, final 5 turns, and so on. Because if there's games where say, Alakazam sees 4 Mist Energy in the opponent's discard and is ahead two prizes, I would trust that the value head / brier metric would do a great job at predicting how the game would end.\nSlightly related - if you could get a strong estimate at what cards are in your opponent's deck, and use that info to play around when you're allowed to perform more aggressive strategy X to win the game. And maybe if it knows it's allowed to pick the aggressive strategy -> win more games, that plays into the value head / brier metric improving.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 807,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "replay_data",
+            "deck_meta_matchups",
+            "opponent_belief"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 6.3
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:807",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 807,
+          "author": "Jack p",
+          "timestamp": "Wednesday, 22 July 2026 at 2:33 PM",
+          "content": "have you tried other architectures such as transformer? I couldn't get my value head to work (it only has a brier of 0.18) . How are you tokenizing the cards?",
+          "reply_to_author": "Ryan Rumble",
+          "reply_to_index": 804,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture"
+          ],
+          "outcome": "question",
+          "evidence_type": "question",
+          "metrics": {},
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "key": "card_embeddings",
+      "section": "architecture",
+      "title": "Card identity and semantics need a first-class representation",
+      "finding": "Discussed designs embed the ~1,268-card vocabulary and add hand-crafted semantic flags such as gust or information effects.",
+      "implication": "Use learned card embeddings plus structured effect features; do not represent a hand slot without the identity/effect of the occupying card.",
+      "patterns": [
+        "1268 cards",
+        "16-dim",
+        "embed",
+        "card content",
+        "what the card is or does",
+        "gust"
+      ],
+      "preferred_topics": [
+        "representation_architecture",
+        "card_identity_effects"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:810",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 810,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:11 PM",
+          "content": "Haven't tried a transformer yet, mostly because I haven't learned about them. Feels like I don't have enough [good] replay data yet to use one, yet..? \nFor tokenizing, there's 1268 cards so I convert it to a 16-dim vector cause that's what everyone online seemed to pick for ~1000 item lists. I slap that on the end of the 64-dim for playable moves. I am doing a ***lot*** more looking into this, now. Gonna see if I can visualize how my champion interprets and clusters similar cards together. I might hand-craft additional ways for the agent to understand what the card is or does (gust, see new cards, etc).\n\nI also spent 10 minutes looking into a brier rating (haven't been tracking this myself but i made note to add this) - IDK if brier can improve rapidly or not near the end of a cycle, but it could be good to check or do some kind of piece-meal to see if your brier is accurate in the final 3 turns of a game, final 5 turns, and so on. Because if there's games where say, Alakazam sees 4 Mist Energy in the opponent's discard and is ahead two prizes, I would trust that the value head / brier metric would do a great job at predicting how the game would end.\nSlightly related - if you could get a strong estimate at what cards are in your opponent's deck, and use that info to play around when you're allowed to perform more aggressive strategy X to win the game. And maybe if it knows it's allowed to pick the aggressive strategy -> win more games, that plays into the value head / brier metric improving.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 807,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "replay_data",
+            "deck_meta_matchups",
+            "opponent_belief"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 6.3
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:498",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 498,
+          "author": "Tommy Mancino",
+          "timestamp": "Sunday, 28 June 2026 at 10:48 PM",
+          "content": "The  RLVR is a tough angle here, as is using AlphaGo-style MCTS-type plays, given the massive trees available. I have a network implementation that can do OK, but not great. I am more interested in the strategy contest than in doing well in the arena game, but both are interesting.  Starting at the beginning, I am crafting a value function around the win conditions of the game (which I have never played). Building up the primitives.... first up is a card classification model that can embed the card content, text, etc., and predict the type of deck it uses as a strategy foundation.",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reinforcement_learning",
+            "mcts_search",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "deck_meta_matchups"
+          ],
+          "outcome": "negative",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 5.6
+        }
+      ]
+    },
+    {
+      "key": "belief_history",
+      "section": "architecture",
+      "title": "Partial observability calls for memory and opponent belief features",
+      "finding": "Participants discuss retaining information across observations, estimating opponent deck contents, and acting more aggressively when hidden-card evidence permits it.",
+      "implication": "Maintain a recurrent/belief state containing revealed cards, inferred archetype, remaining threats, prize information, and action history.",
+      "patterns": [
+        "remember",
+        "opponent'?s deck",
+        "estimate.*cards",
+        "imperfect[- ]information",
+        "LSTM",
+        "prize"
+      ],
+      "preferred_topics": [
+        "opponent_belief",
+        "representation_architecture"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:810",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 810,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:11 PM",
+          "content": "Haven't tried a transformer yet, mostly because I haven't learned about them. Feels like I don't have enough [good] replay data yet to use one, yet..? \nFor tokenizing, there's 1268 cards so I convert it to a 16-dim vector cause that's what everyone online seemed to pick for ~1000 item lists. I slap that on the end of the 64-dim for playable moves. I am doing a ***lot*** more looking into this, now. Gonna see if I can visualize how my champion interprets and clusters similar cards together. I might hand-craft additional ways for the agent to understand what the card is or does (gust, see new cards, etc).\n\nI also spent 10 minutes looking into a brier rating (haven't been tracking this myself but i made note to add this) - IDK if brier can improve rapidly or not near the end of a cycle, but it could be good to check or do some kind of piece-meal to see if your brier is accurate in the final 3 turns of a game, final 5 turns, and so on. Because if there's games where say, Alakazam sees 4 Mist Energy in the opponent's discard and is ahead two prizes, I would trust that the value head / brier metric would do a great job at predicting how the game would end.\nSlightly related - if you could get a strong estimate at what cards are in your opponent's deck, and use that info to play around when you're allowed to perform more aggressive strategy X to win the game. And maybe if it knows it's allowed to pick the aggressive strategy -> win more games, that plays into the value head / brier metric improving.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 807,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "replay_data",
+            "deck_meta_matchups",
+            "opponent_belief"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 6.3
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:804",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 804,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 12:48 PM",
+          "content": "800k params. (Don’t remember if/how I picked that) Architecture is.. 776 observation numbers, then compressed to 256x256x128 MLP.. and again into a 1 layer LSTM, then the LSTM goes to 2 outputs: a policy head that scores every possible move, a value head that predicts how good the current game state is. Then a decision is returned.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 803,
+          "topics": [
+            "reinforcement_learning",
+            "representation_architecture"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "compute": [
+              "800k params"
+            ]
+          },
+          "score": 4.95
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:148",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 148,
+          "author": "thekaggleator",
+          "timestamp": "Wednesday, 17 June 2026 at 2:44 AM",
+          "content": "https://arxiv.org/pdf/2303.04096 is prob the best paper on training models to be good at TCGs (wide game tree, imperfect information, etc.) via RL with limited data. there was a game called Legends of Code and Magic that had a similar competition a few years back that spawned a good amt of research AlphaGo Zero was the big push in this genre of research about a decade ago so could be interesting to read up on that",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reinforcement_learning",
+            "opponent_belief"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "community_observation",
+          "metrics": {},
+          "score": 1.6
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:570",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 570,
+          "author": "Patrick Graham",
+          "timestamp": "Monday, 6 July 2026 at 11:49 PM",
+          "content": "I think this explains it well, your init function sets up the variables that can be used later: https://www.kaggle.com/code/masamikobayashi/prize-card-tracking-1300-starmie I was about to make my own example using Ethan's Typhlosion, remembering the prizes and choosing whether to use redeemable ticket but I think there are already several examples others have provided already if you go to simulation/code and browse around a bit https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/code?competitionId=116727",
+          "reply_to_author": "Gunner Martineau",
+          "reply_to_index": 567,
+          "topics": [
+            "deck_meta_matchups"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "hypothesis",
+          "metrics": {},
+          "score": 0.7
+        }
+      ]
+    },
+    {
+      "key": "deck_agnostic_skills",
+      "section": "architecture",
+      "title": "Separate reusable game skills from deck-specific policy",
+      "finding": "A participant explicitly focused on deck-agnostic skills/parameters so training and blunder corrections could transfer from simple to complex decks.",
+      "implication": "Use a shared encoder and reusable tactical modules, with deck/archetype conditioning or lightweight deck-specific heads.",
+      "patterns": [
+        "deck agnostic",
+        "building upon previous training",
+        "skills/parameters",
+        "different decks"
+      ],
+      "preferred_topics": [
+        "representation_architecture",
+        "deck_meta_matchups"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:547",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 547,
+          "author": "Richard McCrae",
+          "timestamp": "Friday, 3 July 2026 at 7:22 AM",
+          "content": "Yes, exactly what i am doing.\n\nIve focused this week mostly on my system's architecture, less on improving my agent. i want as many skills/parameters to be deck agnostic. in that way i can step from my simple starmie/cinderace deck into more complicated decks, building upon previous training and blunder corrections.\n\nUsing a scoring for just the immediate decision available has me plateaued around 800-900. i have just now implemented a full turn matrix, to plan out a single turn cohesively. i look forward to seeing if this helps.\n\nGenerally i care less about deck choice/score, 95% system design at this stage. Your use of testing to verify weight adjustments is spot on, im doing that as well.",
+          "reply_to_author": "Patrick Graham",
+          "reply_to_index": 542,
+          "topics": [
+            "turn_planning",
+            "representation_architecture",
+            "deck_meta_matchups"
+          ],
+          "outcome": "mixed",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "score_range": [
+              "800-900"
+            ]
+          },
+          "score": 6.5
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:474",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 474,
+          "author": "djschmit",
+          "timestamp": "Wednesday, 24 June 2026 at 8:06 AM",
+          "content": "I've been able to get two different decks to 900+ with somewhat simple rules-based decision making, but I'm also having trouble getting an RL approach that matches (and hopefully exceeds) their performance.",
+          "reply_to_author": "Bryan Wade",
+          "reply_to_index": 470,
+          "topics": [
+            "reinforcement_learning"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 2.0
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:371",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 371,
+          "author": "Anthony Ellis",
+          "timestamp": "Sunday, 21 June 2026 at 7:45 AM",
+          "content": "Instead best measure of your progress is being able to consistently improve win rates in sets of like 100 against different decks locally",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [],
+          "outcome": "positive",
+          "evidence_type": "community_observation",
+          "metrics": {},
+          "score": 1.5
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:771",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 771,
+          "author": "Orion",
+          "timestamp": "Tuesday, 21 July 2026 at 11:18 AM",
+          "content": "just wondering, how do people learn the strategies for different decks? like through competition or guide to play that on youtube.",
+          "reply_to_author": "Ryan Rumble",
+          "reply_to_index": 770,
+          "topics": [],
+          "outcome": "neutral",
+          "evidence_type": "community_observation",
+          "metrics": {},
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "key": "value_calibration",
+      "section": "architecture",
+      "title": "Value calibration should be measured by game phase and matchup",
+      "finding": "Participants discuss Brier score and checking value predictions near the final three or five turns, where outcomes should be easier to predict.",
+      "implication": "Track value calibration by horizon, matchup, and prize differential; poor late-game calibration is a clearer bug signal than Elo.",
+      "patterns": [
+        "Brier",
+        "final 3 turns",
+        "final 5 turns",
+        "value head",
+        "predict.*game"
+      ],
+      "preferred_topics": [
+        "reward_value",
+        "representation_architecture"
+      ],
+      "preferred_outcomes": [],
+      "max_evidence": 4,
+      "evidence": [
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:810",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 810,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 10:11 PM",
+          "content": "Haven't tried a transformer yet, mostly because I haven't learned about them. Feels like I don't have enough [good] replay data yet to use one, yet..? \nFor tokenizing, there's 1268 cards so I convert it to a 16-dim vector cause that's what everyone online seemed to pick for ~1000 item lists. I slap that on the end of the 64-dim for playable moves. I am doing a ***lot*** more looking into this, now. Gonna see if I can visualize how my champion interprets and clusters similar cards together. I might hand-craft additional ways for the agent to understand what the card is or does (gust, see new cards, etc).\n\nI also spent 10 minutes looking into a brier rating (haven't been tracking this myself but i made note to add this) - IDK if brier can improve rapidly or not near the end of a cycle, but it could be good to check or do some kind of piece-meal to see if your brier is accurate in the final 3 turns of a game, final 5 turns, and so on. Because if there's games where say, Alakazam sees 4 Mist Energy in the opponent's discard and is ahead two prizes, I would trust that the value head / brier metric would do a great job at predicting how the game would end.\nSlightly related - if you could get a strong estimate at what cards are in your opponent's deck, and use that info to play around when you're allowed to perform more aggressive strategy X to win the game. And maybe if it knows it's allowed to pick the aggressive strategy -> win more games, that plays into the value head / brier metric improving.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 807,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture",
+            "card_identity_effects",
+            "replay_data",
+            "deck_meta_matchups",
+            "opponent_belief"
+          ],
+          "outcome": "positive",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 6.3
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:804",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 804,
+          "author": "Ryan Rumble",
+          "timestamp": "Wednesday, 22 July 2026 at 12:48 PM",
+          "content": "800k params. (Don’t remember if/how I picked that) Architecture is.. 776 observation numbers, then compressed to 256x256x128 MLP.. and again into a 1 layer LSTM, then the LSTM goes to 2 outputs: a policy head that scores every possible move, a value head that predicts how good the current game state is. Then a decision is returned.",
+          "reply_to_author": "Jack p",
+          "reply_to_index": 803,
+          "topics": [
+            "reinforcement_learning",
+            "representation_architecture"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "measured_self_report",
+          "metrics": {
+            "compute": [
+              "800k params"
+            ]
+          },
+          "score": 4.95
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:807",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 807,
+          "author": "Jack p",
+          "timestamp": "Wednesday, 22 July 2026 at 2:33 PM",
+          "content": "have you tried other architectures such as transformer? I couldn't get my value head to work (it only has a brier of 0.18) . How are you tokenizing the cards?",
+          "reply_to_author": "Ryan Rumble",
+          "reply_to_index": 804,
+          "topics": [
+            "reinforcement_learning",
+            "reward_value",
+            "representation_architecture"
+          ],
+          "outcome": "question",
+          "evidence_type": "question",
+          "metrics": {},
+          "score": 0.8
+        },
+        {
+          "uid": "discord_pokemon_tcg_ai_battle.json:688",
+          "source_file": "/Users/lydia/projects/pokemon/scripts/discord/exports/discord_pokemon_tcg_ai_battle.json",
+          "source_index": 688,
+          "author": "CodeAMANSA",
+          "timestamp": "Tuesday, 14 July 2026 at 6:07 PM",
+          "content": "Hey! Has anyone had any success trying to learn a value function? Is it even possible to get ~90%+ accuracy at predicting game outcomes? Don't need to know how, just a confirmation its possible would be great (before I go insane 😂 ). 😀",
+          "reply_to_author": null,
+          "reply_to_index": null,
+          "topics": [
+            "reward_value"
+          ],
+          "outcome": "neutral",
+          "evidence_type": "self_report",
+          "metrics": {},
+          "score": 1.85
+        }
+      ]
+    }
+  ],
+  "performance_profiles": [
+    {
+      "author": "Anthony Ellis",
+      "best_rank_claim": 7,
+      "best_score_claim": null,
+      "strategy_topics": [
+        "deck_meta_matchups",
+        "evaluation_variance",
+        "heuristics_rules",
+        "reinforcement_learning"
+      ],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:290"
+      ],
+      "notable_messages": [
+        "discord_pokemon_tcg_ai_battle.json:356",
+        "discord_pokemon_tcg_ai_battle.json:305",
+        "discord_pokemon_tcg_ai_battle.json:176"
+      ]
+    },
+    {
+      "author": "lilishyxf",
+      "best_rank_claim": 8,
+      "best_score_claim": 940,
+      "strategy_topics": [
+        "deck_meta_matchups"
+      ],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:556"
+      ],
+      "notable_messages": [
+        "discord_pokemon_tcg_ai_battle.json:556"
+      ]
+    },
+    {
+      "author": "Orion",
+      "best_rank_claim": 10,
+      "best_score_claim": null,
+      "strategy_topics": [
+        "deck_meta_matchups",
+        "evaluation_variance"
+      ],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:774"
+      ],
+      "notable_messages": [
+        "discord_pokemon_tcg_ai_battle.json:774",
+        "discord_pokemon_tcg_ai_battle.json:776",
+        "discord_pokemon_tcg_ai_battle.json:791"
+      ]
+    },
+    {
+      "author": "MagicTrashBag",
+      "best_rank_claim": 12,
+      "best_score_claim": null,
+      "strategy_topics": [],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:286"
+      ],
+      "notable_messages": []
+    },
+    {
+      "author": "peeta pit",
+      "best_rank_claim": 19,
+      "best_score_claim": null,
+      "strategy_topics": [
+        "heuristics_rules"
+      ],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:704"
+      ],
+      "notable_messages": [
+        "discord_pokemon_tcg_ai_battle.json:746"
+      ]
+    },
+    {
+      "author": "Taichi Akiyama",
+      "best_rank_claim": null,
+      "best_score_claim": 1050,
+      "strategy_topics": [
+        "reinforcement_learning",
+        "heuristics_rules",
+        "deck_meta_matchups"
+      ],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:584",
+        "discord_pokemon_tcg_ai_battle.json:615"
+      ],
+      "notable_messages": [
+        "discord_pokemon_tcg_ai_battle.json:584",
+        "discord_pokemon_tcg_ai_battle.json:586",
+        "discord_pokemon_tcg_ai_battle.json:615"
+      ]
+    },
+    {
+      "author": "Joey Kerper",
+      "best_rank_claim": null,
+      "best_score_claim": 1011,
+      "strategy_topics": [
+        "reinforcement_learning",
+        "deck_meta_matchups",
+        "evaluation_variance"
+      ],
+      "claim_messages": [
+        "discord_pokemon_tcg_ai_battle.json:360"
+      ],
+      "notable_messages": [
+        "discord_pokemon_tcg_ai_battle.json:352",
+        "discord_pokemon_tcg_ai_battle.json:348"
+      ]
+    }
+  ],
+  "technique_comparisons": [
+    {
+      "technique": "lexicographic action keys",
+      "direct_mentions": [],
+      "adjacent_evidence": [
+        "discord_pokemon_tcg_ai_battle.json:547",
+        "discord_pokemon_tcg_ai_battle.json:548",
+        "discord_pokemon_tcg_ai_battle.json:347",
+        "discord_pokemon_tcg_ai_battle.json:592",
+        "discord_pokemon_tcg_ai_battle.json:746"
+      ]
+    },
+    {
+      "technique": "priority tuples",
+      "direct_mentions": [],
+      "adjacent_evidence": [
+        "discord_pokemon_tcg_ai_battle.json:547",
+        "discord_pokemon_tcg_ai_battle.json:548",
+        "discord_pokemon_tcg_ai_battle.json:347",
+        "discord_pokemon_tcg_ai_battle.json:592",
+        "discord_pokemon_tcg_ai_battle.json:746"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "P0",
+      "action": "Build a deterministic local evaluation league",
+      "details": "Run every candidate against a fixed panel of popular archetypes, hard counters, and prior champions. Report confidence intervals and per-matchup win rates; never promote an agent from one leaderboard score.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:367",
+        "discord_pokemon_tcg_ai_battle.json:548",
+        "discord_pokemon_tcg_ai_battle.json:776",
+        "discord_pokemon_tcg_ai_battle.json:352",
+        "discord_pokemon_tcg_ai_battle.json:543",
+        "discord_pokemon_tcg_ai_battle.json:510"
+      ]
+    },
+    {
+      "priority": "P0",
+      "action": "Turn the current priority tuples into features, not the final decision rule",
+      "details": "Enumerate candidate turn plans, apply hard constraints, then score plans with state-conditioned features. This preserves the useful rules while allowing interactions that a lexicographic key cannot express.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:547",
+        "discord_pokemon_tcg_ai_battle.json:347",
+        "discord_pokemon_tcg_ai_battle.json:548"
+      ]
+    },
+    {
+      "priority": "P1",
+      "action": "Create a hybrid training curriculum",
+      "details": "Bootstrap from rules and deck-matched BC, then self-play/PPO against a rolling mixture of top archetypes, counters, and older champions.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:811",
+        "discord_pokemon_tcg_ai_battle.json:766",
+        "discord_pokemon_tcg_ai_battle.json:774",
+        "discord_pokemon_tcg_ai_battle.json:776"
+      ]
+    },
+    {
+      "priority": "P1",
+      "action": "Audit the observation representation before reward tuning",
+      "details": "Verify that the model can distinguish exact cards, effects, zones, ownership, revealed history, and opponent-deck evidence. Add learned card embeddings and structured effect flags.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:783",
+        "discord_pokemon_tcg_ai_battle.json:810",
+        "discord_pokemon_tcg_ai_battle.json:498",
+        "discord_pokemon_tcg_ai_battle.json:804"
+      ]
+    },
+    {
+      "priority": "P1",
+      "action": "Use recurrent policy/value learning with calibration diagnostics",
+      "details": "A shared encoder plus memory, policy head, and value head is a sensible baseline. Track value calibration by game phase and matchup before trusting the critic for search.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:804",
+        "discord_pokemon_tcg_ai_battle.json:810"
+      ]
+    },
+    {
+      "priority": "P2",
+      "action": "Add bounded tactical search only where it pays",
+      "details": "Use heuristics or the policy to prune actions, a value estimate at leaves, caching, and an adaptive time budget. Avoid deep generic MCTS on every move.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:490",
+        "discord_pokemon_tcg_ai_battle.json:498",
+        "discord_pokemon_tcg_ai_battle.json:500"
+      ]
+    },
+    {
+      "priority": "P2",
+      "action": "Continuously ingest and label replays",
+      "details": "Cache downloads, label archetype and patch/date, compute matchup telemetry, and preserve temporal splits so training does not silently overfit a stale meta.",
+      "evidence": [
+        "discord_pokemon_tcg_ai_battle.json:141",
+        "discord_pokemon_tcg_ai_battle.json:522",
+        "discord_pokemon_tcg_ai_battle.json:615",
+        "discord_pokemon_tcg_ai_battle.json:766"
+      ]
+    }
+  ]
+}
