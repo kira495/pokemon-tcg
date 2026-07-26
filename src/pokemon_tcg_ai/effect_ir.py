@@ -143,6 +143,7 @@ class OperationKind(str, Enum):
     TAKE_PRIZE_CARDS = "take_prize_cards"
     SET_PRIZE_CARDS = "set_prize_cards"
     END_TURN = "end_turn"
+    WIN_GAME = "win_game"
     RECORD_PAYMENT_SUCCESS = "record_payment_success"
 
 
@@ -783,7 +784,12 @@ def _validate_node(
             _validate_node(node.else_effect, dict(current), issues, f"{path}.else")
         return current
     if isinstance(node, OptionalNode):
-        _validate_node(node.effect, dict(current), issues, f"{path}.effect")
+        inner = _validate_node(node.effect, dict(current), issues, f"{path}.effect")
+        # Bindings created inside an optional effect stay visible to later
+        # siblings, but may be empty when the player declines the option.
+        for name, binding in inner.items():
+            if name not in current:
+                current[name] = Binding(binding.name, binding.value_type, may_be_empty=True)
         _add_binding(node.bind, current, issues, f"{path}.bind")
         return current
     if isinstance(node, ChoiceNode):
