@@ -588,6 +588,30 @@ def canonical_semantics_json(effect: SemanticEffect) -> str:
     return canonical_json({"activation": effect.activation, "body": effect.body})
 
 
+def replace_refs(value: Any, mapping: dict[str, Any]) -> Any:
+    """Rebuild an IR tree with reference strings swapped for other values."""
+
+    if isinstance(value, str) and not isinstance(value, Enum):
+        return mapping.get(value, value)
+    if isinstance(value, tuple):
+        return tuple(replace_refs(item, mapping) for item in value)
+    if is_dataclass(value) and not isinstance(value, type):
+        changes = {}
+        for field_info in fields(value):
+            if not field_info.init:
+                continue
+            old = getattr(value, field_info.name)
+            new = replace_refs(old, mapping)
+            if new is not old:
+                changes[field_info.name] = new
+        if changes:
+            import dataclasses as _dataclasses
+
+            return _dataclasses.replace(value, **changes)
+        return value
+    return value
+
+
 def walk_nodes(node: EffectNode):
     yield node
     if isinstance(node, (SequenceNode, SimultaneousNode)):
@@ -757,7 +781,10 @@ def _validate_node(
         if not node.children:
             issues.append(SchemaIssue(Severity.ERROR, "empty_simultaneous", path, "no children"))
         for index, child in enumerate(node.children):
-            _validate_node(child, dict(current), issues, f"{path}.children[{index}]")
+            inner = _validate_node(child, dict(current), issues, f"{path}.children[{index}]")
+            for name, binding in inner.items():
+                if name not in current:
+                    current[name] = binding
         return current
     if isinstance(node, PerformNode):
         _validate_value(node.operation, current, issues, f"{path}.operation")
@@ -779,9 +806,20 @@ def _validate_node(
         return current
     if isinstance(node, ConditionalNode):
         _validate_value(node.predicate, current, issues, f"{path}.predicate")
-        _validate_node(node.then_effect, dict(current), issues, f"{path}.then")
-        if node.else_effect is not None:
+        then_scope = _validate_node(node.then_effect, dict(current), issues, f"{path}.then")
+        else_scope = (
             _validate_node(node.else_effect, dict(current), issues, f"{path}.else")
+            if node.else_effect is not None
+            else {}
+        )
+        # Bindings created in a branch remain visible afterwards but may be
+        # empty when that branch did not execute.
+        for scope_map in (then_scope, else_scope):
+            for name, binding in scope_map.items():
+                if name not in current:
+                    current[name] = Binding(
+                        binding.name, binding.value_type, may_be_empty=True
+                    )
         return current
     if isinstance(node, OptionalNode):
         inner = _validate_node(node.effect, dict(current), issues, f"{path}.effect")
@@ -807,7 +845,12 @@ def _validate_node(
         _validate_value(node.collection, current, issues, f"{path}.collection")
         inner = dict(current)
         _add_binding(node.bind, inner, issues, f"{path}.bind")
-        _validate_node(node.effect, inner, issues, f"{path}.effect")
+        result = _validate_node(node.effect, inner, issues, f"{path}.effect")
+        for name, binding in result.items():
+            if name not in current and name != node.bind.name:
+                current[name] = Binding(
+                    binding.name, binding.value_type, may_be_empty=True
+                )
         return current
     if isinstance(node, AssignNode):
         _validate_value(node.items, current, issues, f"{path}.items")

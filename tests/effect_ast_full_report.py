@@ -1,0 +1,190 @@
+"""Generate the complete test-only AST audit report.
+
+The report combines parser coverage, independent fingerprints, deep
+source-to-operation association, semantic lints, provenance checks, and
+reviewed golden contracts.  Parser exceptions are recorded per effect instead
+of aborting the corpus run.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any, Sequence
+
+from pokemon_tcg_ai.effect_schema import (
+    CompilationStatus,
+    compile_effect,
+    load_raw_effect_records,
+)
+
+from tests.effect_ast_audit import (
+    ERROR,
+    DEFAULT_CARD_DATA,
+    AuditFinding,
+    audit_source_coverage,
+    audit_source_fingerprint,
+    high_risk_row,
+    lint_effect,
+)
+from tests.effect_ast_deep_audit import (
+    GOLDEN_CONTRACTS,
+    audit_golden_contract,
+    audit_operation_alignment,
+    contract_coverage,
+    find_contract_result,
+)
+
+
+def build_full_report(card_data: str | Path = DEFAULT_CARD_DATA) -> dict[str, Any]:
+    records, inventory = load_raw_effect_records(card_data)
+    results = []
+    effect_rows: list[dict[str, Any]] = []
+    all_findings: list[AuditFinding] = []
+    parser_exceptions: list[dict[str, Any]] = []
+
+    for record in records:
+        try:
+            result = compile_effect(record)
+        except Exception as exc:  # the audit must survive a broken parser rule
+            parser_exceptions.append(
+                {
+                    "card_id": record.card_id,
+                    "card_name": record.card_name,
+                    "source_kind": record.source_kind,
+                    "component_name": record.component_name,
+                    "row_number": record.row_number,
+                    "exception_type": type(exc).__name__,
+                    "message": str(exc),
+                    "source_text": record.raw_text,
+                }
+            )
+            continue
+
+        results.append(result)
+        findings: tuple[AuditFinding, ...] = ()
+        if result.status == CompilationStatus.EXACT:
+            findings = (
+                audit_source_fingerprint(result.effect)
+                + lint_effect(result.effect)
+                + audit_source_coverage(result)
+                + audit_operation_alignment(result.effect)
+            )
+            all_findings.extend(findings)
+        row = high_risk_row(result)
+        effect_rows.append(
+            {
+                "effect_id": result.effect.effect_id,
+                "card_id": record.card_id,
+                "card_name": record.card_name,
+                "source_kind": record.source_kind,
+                "component_name": record.component_name,
+                "row_number": record.row_number,
+                "status": result.status.value,
+                "error_count": sum(item.severity == ERROR for item in findings),
+                "warning_count": sum(item.severity != ERROR for item in findings),
+                "findings": [item.to_dict() for item in findings],
+                "high_risk": row.to_dict() if row is not None else None,
+                "source_text": record.raw_text,
+            }
+        )
+
+    golden_rows = []
+    golden_findings: list[AuditFinding] = []
+    golden_phenomena: dict[str, dict[str, int]] = {}
+    for contract in GOLDEN_CONTRACTS:
+        result = find_contract_result(results, contract)
+        findings = audit_golden_contract(result, contract)
+        golden_findings.extend(findings)
+        passed = not findings
+        for phenomenon in contract.phenomena:
+            counts = golden_phenomena.setdefault(
+                phenomenon,
+                {"total": 0, "passing": 0, "failing": 0},
+            )
+            counts["total"] += 1
+            counts["passing" if passed else "failing"] += 1
+        golden_rows.append(
+            {
+                "card_id": contract.card_id,
+                "source_kind": contract.source_kind,
+                "component_name": contract.component_name,
+                "description": contract.description,
+                "phenomena": list(contract.phenomena),
+                "passed": passed,
+                "findings": [item.to_dict() for item in findings],
+            }
+        )
+
+    all_findings.extend(golden_findings)
+    status_counts = Counter(row["status"] for row in effect_rows)
+    error_effect_ids = {
+        item.effect_id
+        for item in all_findings
+        if item.severity == ERROR and not item.code.startswith("golden_")
+    }
+    summary = {
+        "effects_total": len(records),
+        "compiled_effects": len(results),
+        "parser_exceptions": len(parser_exceptions),
+        "status_counts": dict(sorted(status_counts.items())),
+        "exact_effects_with_audit_errors": len(error_effect_ids),
+        "per_effect_tests_passing": (
+            status_counts.get(CompilationStatus.EXACT.value, 0)
+            - len(error_effect_ids)
+        ),
+        "per_effect_tests_failing": (
+            len(records)
+            - status_counts.get(CompilationStatus.EXACT.value, 0)
+            + len(error_effect_ids)
+        ),
+        "audit_error_findings": sum(
+            item.severity == ERROR for item in all_findings
+        ),
+        "audit_warning_findings": sum(
+            item.severity != ERROR for item in all_findings
+        ),
+        "golden_contracts": len(GOLDEN_CONTRACTS),
+        "golden_contracts_failed": sum(not row["passed"] for row in golden_rows),
+        "finding_codes": dict(
+            sorted(Counter(item.code for item in all_findings).items())
+        ),
+    }
+    return {
+        "summary": summary,
+        "inventory": inventory,
+        "contract_coverage": contract_coverage(),
+        "golden_phenomena": dict(sorted(golden_phenomena.items())),
+        "parser_exceptions": parser_exceptions,
+        "effects": effect_rows,
+        "golden_contracts": golden_rows,
+    }
+
+
+def _main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--card-data", type=Path, default=DEFAULT_CARD_DATA)
+    parser.add_argument("--json", type=Path, required=True)
+    parser.add_argument("--fail-on-error", action="store_true")
+    args = parser.parse_args(argv)
+
+    report = build_full_report(args.card_data)
+    args.json.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(report["summary"], sort_keys=True))
+    summary = report["summary"]
+    has_errors = (
+        summary["parser_exceptions"]
+        or summary["exact_effects_with_audit_errors"]
+        or summary["golden_contracts_failed"]
+        or summary["status_counts"].get("exact", 0) != summary["effects_total"]
+    )
+    return 1 if args.fail_on_error and has_errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

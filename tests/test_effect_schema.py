@@ -121,7 +121,8 @@ class EffectCompilerTest(unittest.TestCase):
             for node in walk_nodes(result.effect.body)
             if isinstance(node, PerformNode)
         ]
-        self.assertIn(OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE, operations)
+        # Supplementary "also does" damage resolves as effect damage.
+        self.assertIn(OperationKind.DEAL_EFFECT_DAMAGE, operations)
         self.assertNotIn(OperationKind.SWITCH, operations)
 
     def test_tera_rule_is_not_loaded_as_an_attack(self) -> None:

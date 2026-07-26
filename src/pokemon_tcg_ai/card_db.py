@@ -7,11 +7,10 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from .effects import classify_effect
+from .effect_schema import RawEffectRecord, compile_effect
 from .models import (
     AttackDefinition,
     CardDefinition,
-    EffectDefinition,
     EnergyCardDefinition,
     EvolutionGraph,
     EvolutionLink,
@@ -63,7 +62,37 @@ def _base_kwargs(card_id: int, rows: list[dict[str, str]]) -> dict:
     }
 
 
-def _attack_from_row(card_id: int, card_name: str, row: dict[str, str]) -> AttackDefinition | None:
+def _semantic_effect_from_row(
+    card_id: int,
+    card_name: str,
+    source_kind: str,
+    component_name: str,
+    component_index: int,
+    row: dict[str, str],
+):
+    effect = _clean(row.get("Effect Explanation"))
+    if not effect:
+        return None
+    record = RawEffectRecord(
+        row_number=int(row.get("__row_number") or 0),
+        card_id=card_id,
+        card_name=card_name,
+        source_kind=source_kind,
+        component_name=component_name,
+        component_index=component_index,
+        raw_text=effect,
+        raw_damage=_clean(row.get("Damage")),
+        raw_cost=_clean(row.get("Cost")),
+    )
+    return compile_effect(record).effect
+
+
+def _attack_from_row(
+    card_id: int,
+    card_name: str,
+    row: dict[str, str],
+    component_index: int,
+) -> AttackDefinition | None:
     name = _clean(row.get("Move Name"))
     cost = _clean(row.get("Cost"))
     damage = _clean(row.get("Damage"))
@@ -71,35 +100,30 @@ def _attack_from_row(card_id: int, card_name: str, row: dict[str, str]) -> Attac
     if not (name or damage or effect):
         return None
 
-    effects = ()
+    semantic_effects = ()
     if effect:
-        effects = (
-            classify_effect(
-                source_card_id=card_id,
-                source_name=card_name,
-                source_kind="ability" if name.startswith("[Ability]") else "attack",
-                raw_text=effect,
-            ),
+        source_kind = "ability" if name.startswith("[Ability]") else "attack"
+        component_name = (
+            name.removeprefix("[Ability]").strip()
+            if source_kind == "ability"
+            else name
         )
+        semantic_effect = _semantic_effect_from_row(
+            card_id,
+            card_name,
+            source_kind,
+            component_name,
+            component_index,
+            row,
+        )
+        semantic_effects = (semantic_effect,) if semantic_effect is not None else ()
     return AttackDefinition(
         name=name,
         cost=cost,
         damage=damage,
         effect=effect,
         cost_symbols=_cost_symbols(cost),
-        effects=effects,
-    )
-
-
-def _effect_from_row(card_id: int, card_name: str, source_kind: str, row: dict[str, str]):
-    effect = _clean(row.get("Effect Explanation"))
-    if not effect:
-        return None
-    return classify_effect(
-        source_card_id=card_id,
-        source_name=card_name,
-        source_kind=source_kind,
-        raw_text=effect,
+        semantic_effects=semantic_effects,
     )
 
 
@@ -117,7 +141,8 @@ def load_card_db(csv_path: str | Path) -> dict[int, CardDefinition]:
     """Load Kaggle's row-per-move CSV into immutable card definitions."""
     grouped: dict[int, list[dict[str, str]]] = defaultdict(list)
     with Path(csv_path).open(newline="", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+        for row_number, row in enumerate(csv.DictReader(f), start=2):
+            row["__row_number"] = str(row_number)
             grouped[int(row["Card ID"])].append(row)
 
     cards: dict[int, CardDefinition] = {}
@@ -127,26 +152,73 @@ def load_card_db(csv_path: str | Path) -> dict[int, CardDefinition]:
         definition_cls = _definition_class(kwargs["stage_label"])
 
         attacks: list[AttackDefinition] = []
-        effects: list[EffectDefinition] = []
+        semantic_effects = []
+        component_counts: defaultdict[str, int] = defaultdict(int)
         for row in rows:
             if definition_cls is PokemonCardDefinition:
-                attack = _attack_from_row(card_id, card_name, row)
-                if attack is not None:
-                    attacks.append(attack)
+                move_name = _clean(row.get("Move Name"))
+                if move_name == "[Tera]":
+                    component_index = component_counts["tera_rule"]
+                    component_counts["tera_rule"] += 1
+                    semantic_effect = _semantic_effect_from_row(
+                        card_id,
+                        card_name,
+                        "tera_rule",
+                        "Tera",
+                        component_index,
+                        row,
+                    )
+                    if semantic_effect is not None:
+                        semantic_effects.append(semantic_effect)
+                else:
+                    source_kind = (
+                        "ability" if move_name.startswith("[Ability]") else "attack"
+                    )
+                    component_index = component_counts[source_kind]
+                    if _clean(row.get("Effect Explanation")):
+                        component_counts[source_kind] += 1
+                    attack = _attack_from_row(
+                        card_id,
+                        card_name,
+                        row,
+                        component_index,
+                    )
+                    if attack is not None:
+                        attacks.append(attack)
             else:
-                effect = _effect_from_row(card_id, card_name, kwargs["stage_label"], row)
-                if effect is not None:
-                    effects.append(effect)
+                source_kind = kwargs["stage_label"]
+                component_index = component_counts[source_kind]
+                if _clean(row.get("Effect Explanation")):
+                    component_counts[source_kind] += 1
+                semantic_effect = _semantic_effect_from_row(
+                    card_id,
+                    card_name,
+                    source_kind,
+                    source_kind or "card_effect",
+                    component_index,
+                    row,
+                )
+                if semantic_effect is not None:
+                    semantic_effects.append(semantic_effect)
 
         cards[card_id] = definition_cls(
             **kwargs,
             attacks=tuple(attacks),
-            effects=tuple(dict.fromkeys(effects)),
+            semantic_effects=tuple(semantic_effects),
         )
     return cards
 
 
 load_card_definitions = load_card_db
+
+
+def build_semantic_effect_catalog(cards) -> tuple:
+    effects = []
+    for card in cards.values():
+        effects.extend(card.semantic_effects)
+        for attack in card.attacks:
+            effects.extend(attack.semantic_effects)
+    return tuple(effects)
 
 
 def parse_damage(damage: str) -> int:

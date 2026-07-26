@@ -48,6 +48,7 @@ from .effect_ir import (
     EventKind,
     EventPattern,
     ForEachNode,
+    replace_refs,
 )
 
 
@@ -330,6 +331,10 @@ def _source_zone(raw: str) -> Any:
 
 
 def _target_phrase(raw: str) -> Any:
+    if "." in raw:
+        # A period means a lazy capture group swallowed a sentence boundary;
+        # never build a target from cross-sentence text.
+        return None
     phrase = raw.lower().replace("pokémon", "pokemon").replace("’", "'").strip()
     direct = {
         "this pokemon": "source_pokemon",
@@ -357,6 +362,33 @@ def _target_phrase(raw: str) -> Any:
     attached = re.fullmatch(r"the (.+?) this card is attached to", phrase)
     if attached:
         return "attached_pokemon"
+    if phrase == "the pokemon you moved to your bench":
+        return "previously_benched_pokemon"
+    each_of_n = re.fullmatch(
+        r"each of (?P<count>\d+) of your opponent's (?P<benched>benched )?pokemon",
+        phrase,
+    )
+    if each_of_n:
+        count = int(each_of_n.group("count"))
+        return TargetSpec(
+            Chooser.SELF,
+            count,
+            count,
+            _entity(
+                EntityKind.POKEMON,
+                owner="opponent",
+                zones=("bench",) if each_of_n.group("benched") else ("in_play",),
+            ),
+        )
+    rulebox_each = re.fullmatch(
+        r"each of your opponent's pokemon \{ex\}(?P<v> and pokemon \{v\})?",
+        phrase,
+    )
+    if rulebox_each:
+        traits = ("rule_box:ex", "rule_box:v") if rulebox_each.group("v") else ("rule_box:ex",)
+        return _entity(
+            EntityKind.POKEMON, owner="opponent", zones=("in_play",), traits=traits
+        )
 
     match = re.fullmatch(
         r"(?:(\d+|one) of )?(your|your opponent's|their) "
@@ -364,7 +396,14 @@ def _target_phrase(raw: str) -> Any:
         phrase,
     )
     if match:
-        count = 1 if match.group(1) else None
+        raw_count = match.group(1)
+        count = (
+            None
+            if raw_count is None
+            else 1
+            if raw_count == "one"
+            else int(raw_count)
+        )
         owner = "self" if match.group(2) == "your" else "opponent"
         zones = ("bench",) if match.group(3) else ("in_play",)
         constraints: tuple[Predicate, ...] = ()
@@ -505,6 +544,8 @@ def _target_phrase(raw: str) -> Any:
 
 
 def _quantity_for_each(raw: str) -> ValueExpr | None:
+    if "." in raw.strip().rstrip("."):
+        return None
     phrase = raw.strip().rstrip(".")
     lower = phrase.lower().replace("pokémon", "pokemon").replace("’", "'")
     if lower in {"head", "heads", "tail", "tails"}:
@@ -534,7 +575,9 @@ def _quantity_for_each(raw: str) -> ValueExpr | None:
     if "prize card" in lower:
         owner = "opponent" if "opponent" in lower else "self"
         state = "remaining" if "remaining" in lower else "taken"
-        return ValueExpr("prize_card_count", ValueType.INT, (_str(owner), _str(state)))
+        return ValueExpr(
+            "prize_card_count", ValueType.INT, (_str(f"{owner}_prizes"), _str(state))
+        )
     if "special condition" in lower:
         return ValueExpr("special_condition_count", ValueType.INT, ("opponent_active",))
     if "card" in lower and ("hand" in lower or "discard pile" in lower):
@@ -586,22 +629,31 @@ def _damage_node(match: re.Match[str]) -> Any | None:
             ValueType.INT,
             (_str(qualifier), amount_expr),
         )
+    apply_modifiers = (
+        "benched" not in (target_raw or "").lower()
+        and not match.groupdict().get("wr_note")
+    )
+    # Supplementary "also does ..." damage resolves as effect damage; the
+    # attack's main strike stays primary damage even with an explicit target.
+    is_primary = not match.groupdict().get("also")
     return _perform(
-        OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE,
+        OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE
+        if is_primary
+        else OperationKind.DEAL_EFFECT_DAMAGE,
         target=target,
         amount=amount_expr,
         parameters=(
-            ("apply_weakness", _bool("benched" not in (target_raw or "").lower())),
-            ("apply_resistance", _bool("benched" not in (target_raw or "").lower())),
+            ("apply_weakness", _bool(apply_modifiers)),
+            ("apply_resistance", _bool(apply_modifiers)),
         ),
     )
 
 
 _DAMAGE_RE = re.compile(
-    r"^This attack (?:also )?does (?P<amount>\d+) (?:(?P<qualifier>more|less) )?damage"
+    r"^This attack (?P<also>also )?does (?P<amount>\d+) (?:(?P<qualifier>more|less) )?damage"
     r"(?: to (?P<target>.+?))?"
     r"(?: for each (?P<per>.+?))?"
-    r"\.(?:\s*\(Don't apply Weakness and Resistance for Benched Pokemon\.\))?$",
+    r"\.(?P<wr_note>\s*\(Don't apply Weakness and Resistance for Benched Pokemon\.\))?$",
     re.I,
 )
 
@@ -613,7 +665,7 @@ def _parse_damage(text: str) -> ExactParse | None:
         if node is not None:
             return ExactParse("damage_expression", node)
     match = re.fullmatch(
-        r"This Pokemon also does (?P<amount>\d+) damage to itself"
+        r"This Pokemon (?:also )?does (?P<amount>\d+) damage to itself"
         r"(?: for each (?P<per>.+?))?\.",
         text,
         re.I,
@@ -641,7 +693,7 @@ def _parse_status(text: str) -> ExactParse | None:
     match = re.fullmatch(
         r"(?P<target>Your opponent's Active Pokemon|This Pokemon|It|That Pokemon|"
         r"The new Active Pokemon|Their new Active Pokemon|The Attacking Pokemon|"
-        r"The Defending Pokemon) is now "
+        r"The Defending Pokemon|Your Active Pokemon) is now "
         r"(?P<statuses>[A-Za-z]+(?: and [A-Za-z]+)*)\.",
         text,
         re.I,
@@ -658,6 +710,7 @@ def _parse_status(text: str) -> ExactParse | None:
         "their new active pokemon": "new_opponent_active",
         "the attacking pokemon": "attacking_pokemon",
         "the defending pokemon": "defending_pokemon",
+        "your active pokemon": "self_active",
     }[target_lower]
     statuses = re.split(r"\s+and\s+", match.group("statuses").lower())
     if any(
@@ -688,6 +741,9 @@ def _parse_draw(text: str) -> ExactParse | None:
     if value.lower().startswith("then, "):
         value = value[6:]
         value = value[0].upper() + value[1:]
+    if re.match(r"You draw \d", value, re.I):
+        value = value[4:]
+        value = value[0].upper() + value[1:]
     match = re.fullmatch(r"Draw (?P<count>\d+) more cards?\.", value, re.I)
     if match:
         node = _perform(
@@ -707,6 +763,7 @@ def _parse_draw(text: str) -> ExactParse | None:
             OperationKind.DRAW_CARDS,
             target="self_player",
             amount=_int(count),
+            parameters=(("destination", _str("self_hand")),),
         )
         return ExactParse(
             "draw_fixed_optional" if optional else "draw_fixed",
@@ -748,11 +805,17 @@ def _parse_draw(text: str) -> ExactParse | None:
         count = 1 if match.group("count").lower() == "a" else int(match.group("count"))
         node = SimultaneousNode(
             (
-                _perform(OperationKind.DRAW_CARDS, target="self_player", amount=_int(count)),
+                _perform(
+                    OperationKind.DRAW_CARDS,
+                    target="self_player",
+                    amount=_int(count),
+                    parameters=(("destination", _str("self_hand")),),
+                ),
                 _perform(
                     OperationKind.DRAW_CARDS,
                     target="opponent_player",
                     amount=_int(count),
+                    parameters=(("destination", _str("opponent_hand")),),
                 ),
             )
         )
@@ -805,21 +868,24 @@ def _parse_discard(text: str) -> ExactParse | None:
         amount = ValueExpr("chosen_count_up_to", ValueType.INT, (_int(maximum),))
     random = "random" in match.group("filter").lower()
     card_filter = _card_filter(match.group("filter").replace("random ", ""))
+    parameters: tuple[tuple[str, Any], ...] = (
+        ("filter", card_filter),
+        ("selection", _str("random" if random else "choose")),
+        ("minimum", _int(minimum)),
+        ("maximum", _int(maximum) if maximum is not None else _str("unbounded")),
+    )
+    if str(source).startswith("selected_"):
+        parameters = parameters + (("chooser", _str("self")),)
     return ExactParse(
         "discard_from_zone",
         _perform(
             OperationKind.MOVE_CARDS,
             source=source,
             destination=(
-                "opponent_discard" if str(source).startswith("opponent") else "self_discard"
+                "opponent_discard" if "opponent" in str(source) else "self_discard"
             ),
             amount=amount,
-            parameters=(
-                ("filter", card_filter),
-                ("selection", _str("random" if random else "choose")),
-                ("minimum", _int(minimum)),
-                ("maximum", _int(maximum) if maximum is not None else _str("unbounded")),
-            ),
+            parameters=parameters,
         ),
     )
 
@@ -847,10 +913,13 @@ def _parse_switch(text: str) -> ExactParse | None:
         value,
         re.I,
     ):
+        # "Switch out ..." lets the opponent pick the replacement; "Switch in
+        # 1 of your opponent's Benched Pokemon" is chosen by the attacker.
+        opponent_picks = "your opponent chooses" in value.lower()
         node = _perform(
             OperationKind.SWITCH,
             target=TargetSpec(
-                Chooser.SELF,
+                Chooser.OPPONENT if opponent_picks else Chooser.SELF,
                 1,
                 1,
                 _entity(EntityKind.POKEMON, owner="opponent", zones=("bench",)),
@@ -859,8 +928,8 @@ def _parse_switch(text: str) -> ExactParse | None:
         )
     elif (
         switch_active := re.fullmatch(
-            r"Switch your Active (?P<qual>.+? )?Pokemon with 1 of your Benched "
-            r"(?P<qual2>.+? )?Pokemon\.",
+            r"Switch your Active (?P<qual>[^.]+? )?Pokemon with 1 of your Benched "
+            r"(?P<qual2>[^.]+? )?Pokemon\.",
             value,
             re.I,
         )
@@ -885,7 +954,7 @@ def _parse_switch(text: str) -> ExactParse | None:
         )
     elif (
         switch_in := re.fullmatch(
-            r"Switch in 1 of your opponent's Benched (?P<desc>.+? )Pokemon to the "
+            r"Switch in 1 of your opponent's Benched (?P<desc>[^.]+? )Pokemon to the "
             r"Active Spot\.",
             value,
             re.I,
@@ -918,8 +987,8 @@ def _parse_switch(text: str) -> ExactParse | None:
         )
     elif (
         switch_except := re.fullmatch(
-            r"Switch 1 of your Benched (?P<desc>.*?)Pokemon, except any "
-            r"(?P<exclude>.+?), with your Active Pokemon\.",
+            r"Switch 1 of your Benched (?P<desc>[^.]*?)Pokemon, except any "
+            r"(?P<exclude>[^.]+?), with your Active Pokemon\.",
             value,
             re.I,
         )
@@ -975,6 +1044,56 @@ def _parse_search(text: str) -> ExactParse | None:
         )
     optional = text.lower().startswith("you may ")
     value = text[8:] if optional else text
+    heads_search = re.fullmatch(
+        r"Search your deck for a number of cards up to the number of "
+        r"(?P<limit>heads|your Benched Pokemon) and "
+        r"put them into your hand\.(?P<shuffle> Then, shuffle your deck\.)?",
+        value,
+        re.I,
+    )
+    if heads_search:
+        if heads_search.group("limit").lower() == "heads":
+            limit_expr: Any = ValueExpr(
+                "random_result_field",
+                ValueType.INT,
+                (
+                    VarRef("coin_result", ValueType.STRUCTURED_RESULT),
+                    _str("heads"),
+                ),
+            )
+        else:
+            limit_expr = ValueExpr(
+                "entity_count",
+                ValueType.INT,
+                (_entity(EntityKind.POKEMON, owner="self", zones=("bench",)),),
+            )
+        heads_binding = Binding("searched_cards", ValueType.ENTITY_SET, may_be_empty=True)
+        body = _sequence(
+            PerformNode(
+                Operation(
+                    kind=OperationKind.LOOK_AT_CARDS,
+                    source="self_deck",
+                    amount=ValueExpr(
+                        "chosen_count",
+                        ValueType.INT,
+                        (_int(0), limit_expr),
+                    ),
+                ),
+                bind=heads_binding,
+            ),
+            _perform(
+                OperationKind.MOVE_CARDS,
+                source="self_deck",
+                destination="self_hand",
+                target=VarRef(heads_binding.name, heads_binding.value_type),
+            ),
+            _perform(OperationKind.SHUFFLE_ZONE, target="self_deck")
+            if heads_search.group("shuffle")
+            else None,
+        )
+        if optional:
+            body = OptionalNode(Chooser.SELF, body)
+        return ExactParse("search_deck_per_heads", body)
     partial_take = re.fullmatch(
         r"Search your deck for (?P<count>up to \d+) (?P<filter>.+?), reveal "
         r"them, and put (?P<take>\d+) of them into your hand\.",
@@ -1020,7 +1139,7 @@ def _parse_search(text: str) -> ExactParse | None:
         r"Search your deck for (?P<count>up to \d+|any number of|"
         r"up to that many|a|an|\d+)?\s*"
         r"(?P<filter>.+?)"
-        r"(?:, reveal (?:it|them),? and| and) put (?:it|them|those cards) "
+        r"(?:(?P<reveal>, reveal (?:it|them),?) and| and) put (?:it|them|those cards) "
         r"(?P<destination>into your hand|onto your Bench)"
         r"\.(?P<shuffle> Then, shuffle your deck\.)?",
         value,
@@ -1076,6 +1195,12 @@ def _parse_search(text: str) -> ExactParse | None:
     )
     body = _sequence(
         choose,
+        _perform(
+            OperationKind.REVEAL_CARDS,
+            target=VarRef(binding.name, binding.value_type),
+        )
+        if match.group("reveal")
+        else None,
         move,
         _perform(OperationKind.SHUFFLE_ZONE, target="self_deck")
         if match.group("shuffle")
@@ -1087,6 +1212,58 @@ def _parse_search(text: str) -> ExactParse | None:
 
 
 def _parse_search_attach(text: str) -> ExactParse | None:
+    heads_form = re.fullmatch(
+        r"Search your deck for an amount of (?P<filter>Basic Energy) up to the "
+        r"number of heads and attach (?:it|them) to (?P<target>[^.]+?)"
+        r"(?: in any way you like)?\.(?P<shuffle> Then, shuffle your deck\.)?",
+        text,
+        re.I,
+    )
+    if heads_form:
+        target = _target_phrase(heads_form.group("target"))
+        if target is None:
+            return None
+        binding = Binding("searched_energy", ValueType.ENTITY_SET, may_be_empty=True)
+        return ExactParse(
+            "search_and_attach_per_heads",
+            _sequence(
+                _perform(
+                    OperationKind.LOOK_AT_CARDS,
+                    source="self_deck",
+                    amount=ValueExpr(
+                        "chosen_count",
+                        ValueType.INT,
+                        (
+                            _int(0),
+                            ValueExpr(
+                                "random_result_field",
+                                ValueType.INT,
+                                (
+                                    VarRef("coin_result", ValueType.STRUCTURED_RESULT),
+                                    _str("heads"),
+                                ),
+                            ),
+                        ),
+                    ),
+                    parameters=(("filter", _card_filter(heads_form.group("filter"))),),
+                    bind=binding,
+                ),
+                _perform(
+                    OperationKind.ATTACH_CARD,
+                    source="self_deck",
+                    target=target,
+                    amount=ValueExpr(
+                        "cardinality",
+                        ValueType.INT,
+                        (VarRef(binding.name, binding.value_type),),
+                    ),
+                    parameters=(("cards", VarRef(binding.name, binding.value_type)),),
+                ),
+                _perform(OperationKind.SHUFFLE_ZONE, target="self_deck")
+                if heads_form.group("shuffle")
+                else None,
+            ),
+        )
     match = re.fullmatch(
         r"Search your deck for (?P<count>up to \d+|a|an|\d+) "
         r"(?P<filter>.+?) and attach (?:it|them) to "
@@ -1271,20 +1448,29 @@ def _parse_move_energy(text: str) -> ExactParse | None:
     match = re.fullmatch(
         r"Move (?P<count>an?|\d+|up to \d+|all|any amount of|any number of) "
         r"(?P<filter>(?:Basic )?(?:\{[A-Z]\} )?Energy) "
-        r"from (?P<source>.+?) to (?P<target>.+?)(?: in any way you like)?\.",
+        r"from (?P<rest>[^.]+?)(?: in any way you like)?\.",
         value,
         re.I,
     )
     if not match:
         return None
-    source = _source_zone(match.group("source"))
-    if source is None:
-        source_target = _target_phrase(match.group("source"))
-        if source_target is None:
-            return None
-        source = source_target
-    target = _target_phrase(match.group("target"))
-    if target is None:
+    # The source phrase may itself contain " to " ("the Pokemon you moved to
+    # your Bench"), so try every split point until both endpoints resolve.
+    rest = match.group("rest")
+    source: Any = None
+    target: Any = None
+    pieces = rest.split(" to ")
+    for split_at in range(1, len(pieces)):
+        source_raw = " to ".join(pieces[:split_at])
+        target_raw = " to ".join(pieces[split_at:])
+        candidate_source = _source_zone(source_raw)
+        if candidate_source is None:
+            candidate_source = _target_phrase(source_raw)
+        candidate_target = _target_phrase(target_raw)
+        if candidate_source is not None and candidate_target is not None:
+            source, target = candidate_source, candidate_target
+            break
+    if source is None or target is None:
         return None
     amount, minimum, maximum = _amount_semantics(match.group("count"))
     node = _perform(
@@ -1336,20 +1522,16 @@ def _parse_damage_counters_inner(text: str) -> ExactParse | None:
             if count is None:
                 return None
             amount = ValueExpr("multiply", ValueType.INT, (amount, count))
+        any_way = "any way you like" in text.lower()
         parameters: tuple[tuple[str, Any], ...] = (
             (
                 "counter_mode",
                 _str("additional" if match.group("modifier") else "place"),
             ),
-            (
-                "distribution",
-                _str(
-                    "any_way"
-                    if "any way you like" in text.lower()
-                    else "per_target"
-                ),
-            ),
+            ("distribution", _str("any_way" if any_way else "per_target")),
         )
+        if any_way:
+            parameters = parameters + (("chooser", _str("self")),)
         if match.groupdict().get("instead"):
             parameters = parameters + (("replaces", _str("default_amount")),)
         return ExactParse(
@@ -1438,6 +1620,86 @@ def _parse_damage_counters_inner(text: str) -> ExactParse | None:
 def _parse_card_movement(text: str) -> ExactParse | None:
     optional = text.lower().startswith("you may ")
     value = text[8:] if optional else text
+    heads_count = re.fullmatch(
+        r"Put a number of cards up to the number of heads from your discard "
+        r"pile into your hand\.",
+        value,
+        re.I,
+    )
+    if heads_count:
+        node = _perform(
+            OperationKind.MOVE_CARDS,
+            source="self_discard",
+            destination="self_hand",
+            amount=ValueExpr(
+                "chosen_count",
+                ValueType.INT,
+                (
+                    _int(0),
+                    ValueExpr(
+                        "random_result_field",
+                        ValueType.INT,
+                        (
+                            VarRef("coin_result", ValueType.STRUCTURED_RESULT),
+                            _str("heads"),
+                        ),
+                    ),
+                ),
+            ),
+        )
+        return ExactParse(
+            "recover_cards_per_heads_optional" if optional else "recover_cards_per_heads",
+            OptionalNode(Chooser.SELF, node) if optional else node,
+        )
+    modal = re.fullmatch(
+        r"Put a (?P<first>[^.]+?) or an? (?P<second>[^.]+?) from your discard "
+        r"pile into your hand\.",
+        value,
+        re.I,
+    )
+    if modal:
+        chosen = Binding("recovered_card", ValueType.CARD)
+        node = _sequence(
+            ChooseNode(
+                chosen,
+                TargetSpec(
+                    Chooser.SELF,
+                    1,
+                    1,
+                    _entity(
+                        EntityKind.CARD,
+                        owner="self",
+                        zones=("discard",),
+                        constraints=(
+                            Predicate(
+                                "or",
+                                (
+                                    Predicate(
+                                        "matches_filter",
+                                        (_card_filter(modal.group("first")),),
+                                    ),
+                                    Predicate(
+                                        "matches_filter",
+                                        (_card_filter(modal.group("second")),),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+            _perform(
+                OperationKind.MOVE_CARDS,
+                source="self_discard",
+                destination="self_hand",
+                target=VarRef(chosen.name, chosen.value_type),
+                amount=_int(1),
+            ),
+        )
+        return ExactParse(
+            "modal_recover_card_optional" if optional else "modal_recover_card",
+            OptionalNode(Chooser.SELF, node) if optional else node,
+        )
     match = re.fullmatch(
         r"Put (?P<count>up to \d+|a|an|\d+)?\s*"
         r"(?P<combo>in any combination of )?(?P<filter>.+?) from "
@@ -1573,21 +1835,34 @@ def _parse_card_movement(text: str) -> ExactParse | None:
         re.I,
     )
     if match:
-        node = _perform(
-            OperationKind.MOVE_CARDS,
-            source="self_in_play",
-            destination="self_hand",
-            target=TargetSpec(
-                Chooser.SELF,
-                1,
-                1,
-                _entity(
-                    EntityKind.POKEMON,
-                    owner="self",
-                    zones=("bench",) if match.group("benched") else ("in_play",),
+        returned = Binding("returned_pokemon", ValueType.POKEMON)
+        node = _sequence(
+            PerformNode(
+                Operation(
+                    kind=OperationKind.MOVE_CARDS,
+                    source="self_in_play",
+                    destination="self_hand",
+                    target=TargetSpec(
+                        Chooser.SELF,
+                        1,
+                        1,
+                        _entity(
+                            EntityKind.POKEMON,
+                            owner="self",
+                            zones=("bench",) if match.group("benched") else ("in_play",),
+                        ),
+                    ),
+                    amount=_int(1),
                 ),
+                bind=returned,
             ),
-            amount=ValueExpr("target_and_all_attachments", ValueType.INT, ()),
+            _perform(
+                OperationKind.MOVE_CARDS,
+                source=VarRef(returned.name, returned.value_type),
+                destination="self_hand",
+                amount=ValueExpr("all_matching", ValueType.INT, ()),
+                parameters=(("selection", _str("attachments")),),
+            ),
         )
         return ExactParse(
             "return_pokemon_to_hand_optional" if optional else "return_pokemon_to_hand",
@@ -1605,7 +1880,7 @@ def _parse_card_movement(text: str) -> ExactParse | None:
                 OperationKind.MOVE_CARDS,
                 source="opponent_in_play",
                 destination="opponent_deck",
-                target="previously_referenced_pokemon",
+                target=VarRef("chosen_pokemon", ValueType.ANY),
                 amount=ValueExpr("target_and_all_attachments", ValueType.INT, ()),
             ),
             _perform(OperationKind.SHUFFLE_ZONE, target="opponent_deck"),
@@ -1692,24 +1967,52 @@ def _parse_look_and_reorder(text: str) -> ExactParse | None:
 
 def _parse_copy_attack(text: str) -> ExactParse | None:
     match = re.fullmatch(
-        r"Choose 1 of (?P<source>.+?)'s attacks and use it as this attack\.",
+        r"Choose 1 of (?P<source>[^.]+?)'s attacks and use it as this attack\.",
         text,
         re.I,
     )
     if not match:
         return None
-    reference = ValueExpr(
-        "chosen_attack",
-        ValueType.ATTACK,
-        (_str(_slug(match.group("source"))),),
+    holder = match.group("source").lower().replace("pokémon", "pokemon").replace("’", "'")
+    owner = "opponent" if "opponent" in holder else "self"
+    traits: list[str] = []
+    zones: tuple[str, ...] = ()
+    if "active" in holder:
+        traits.append("source:active_pokemon")
+        zones = ("active",)
+    if "benched" in holder:
+        traits.append("source:benched_pokemon")
+        zones = ("bench",)
+    holder_traits, holder_constraints = _pokemon_descriptor_traits(
+        re.sub(
+            r"your opponent's|your|active|benched|pokemon", " ", holder
+        ).strip()
     )
+    binding = Binding("chosen_attack", ValueType.ATTACK)
     return ExactParse(
         "invoke_chosen_attack",
-        InvokeReferencedEffectNode(
-            reference,
-            mode="use_as_current_attack",
-            cost_policy="ignore_referenced_attack_energy_cost",
-            source_context_policy="current_attacker",
+        _sequence(
+            ChooseNode(
+                binding,
+                TargetSpec(
+                    Chooser.SELF,
+                    1,
+                    1,
+                    _entity(
+                        EntityKind.ATTACK,
+                        owner=owner,
+                        zones=zones,
+                        traits=tuple(traits + holder_traits),
+                        constraints=tuple(holder_constraints),
+                    ),
+                ),
+            ),
+            InvokeReferencedEffectNode(
+                VarRef(binding.name, binding.value_type),
+                mode="use_as_current_attack",
+                cost_policy="ignore_referenced_attack_energy_cost",
+                source_context_policy="current_attacker",
+            ),
         ),
     )
 
@@ -1809,7 +2112,28 @@ def _parse_triggered_body(text: str, source: SourceLocation) -> ExactParse | Non
         nested = parse_exact_clause(nested_text, source)
         if nested is None:
             return None
-        return ExactParse("on_attach_effect", nested.body)
+        host_traits, host_constraints = _pokemon_descriptor_traits(
+            re.sub(r"\s*pokemon$", "", match.group("target").lower())
+        )
+        return ExactParse(
+            "on_attach_effect",
+            InstallTriggerNode(
+                EventPattern(
+                    EventKind.CARD_MOVED,
+                    actor="self_player",
+                    subject="source_card",
+                    source="self_hand",
+                    object=_entity(
+                        EntityKind.POKEMON,
+                        owner="self",
+                        traits=tuple(host_traits),
+                        constraints=tuple(host_constraints),
+                    ),
+                ),
+                nested.body,
+                Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
+            ),
+        )
     match = re.fullmatch(
         r"Whenever your opponent plays (?P<filter>.+?) from their hand, "
         r"(?P<effect>.+)",
@@ -1928,20 +2252,33 @@ def _parse_opponent_discard(text: str) -> ExactParse | None:
 
 
 def _parse_misc_card_rules(text: str) -> ExactParse | None:
-    if re.fullmatch(r"You can use this (?:card|attack) only (?:if|when) .+\.", text, re.I):
+    if re.fullmatch(
+        r"You can use this (?:card|attack) only (?:if|when) [^.]+\.", text, re.I
+    ):
         return ExactParse(
             "activation_prerequisite_declaration",
             NoOpNode("prerequisite and activation cost are represented by ActivationSpec"),
         )
-    if re.fullmatch(
-        r"If you go (?:first|second), (?:you (?:can|can't|may)|this Pokemon (?:can|can't)) "
+    turn_order = re.fullmatch(
+        r"If you go (?P<order>first|second), (?:you (?:can|can't|may)|"
+        r"this Pokemon (?:can|can't)) "
         r"use (?:this attack|this card|attacks) during your first turn\.",
         text,
         re.I,
-    ):
+    )
+    if turn_order:
+        went_first = Predicate("player_went_first", ("self_player",))
+        predicate = (
+            went_first
+            if turn_order.group("order").lower() == "first"
+            else Predicate("not", (went_first,))
+        )
         return ExactParse(
             "attack_turn_prerequisite_declaration",
-            NoOpNode("turn prerequisite is represented by ActivationSpec"),
+            ConditionalNode(
+                predicate,
+                NoOpNode("turn prerequisite is represented by ActivationSpec"),
+            ),
         )
     match = re.fullmatch(
         r"Play this card as if it were a (?P<hp>\d+)-HP Basic (?P<type>\{[A-Z]\}) Pokemon\.",
@@ -2275,6 +2612,44 @@ def _parse_optional_sequence(text: str, source: SourceLocation) -> ExactParse | 
 
 
 def _parse_energy_provision_and_properties(text: str) -> ExactParse | None:
+    combo = re.fullmatch(
+        r"(?:As long as this card is attached to a Pokemon, it|This card|It) "
+        r"provides (?P<count>\d+) in any combination of "
+        r"(?P<first>\{[A-Z]\}) Energy and (?P<second>\{[A-Z]\}) Energy\.",
+        text,
+        re.I,
+    )
+    if combo:
+        first_type = _ENERGY_TYPES.get(
+            combo.group("first").strip("{}").upper(), combo.group("first")
+        )
+        second_type = _ENERGY_TYPES.get(
+            combo.group("second").strip("{}").upper(), combo.group("second")
+        )
+        return ExactParse(
+            "special_energy_provision",
+            InstallRuleNode(
+                RuleSpec(
+                    RuleKind.MODIFY_PROPERTY,
+                    subject="source_energy_card",
+                    property_name="energy_provided",
+                    value=ValueExpr(
+                        "energy_units_combination",
+                        ValueType.STRUCTURED_RESULT,
+                        (
+                            _str(first_type),
+                            _str(second_type),
+                            _int(int(combo.group("count"))),
+                        ),
+                    ),
+                ),
+                Lifetime(
+                    TemporalWindow.WHILE_CONDITION_HOLDS,
+                    LifetimeAnchor.ATTACHMENT,
+                    Predicate("is_attached", ("source_card",)),
+                ),
+            ),
+        )
     match = re.fullmatch(
         r"(?:As long as this card is attached to a Pokemon, it|This card|It) "
         r"provides (?P<energy>every type of Energy|(?:\{[A-Z]\})+ Energy)"
@@ -2447,7 +2822,21 @@ def _parse_corpus_control_rules(text: str) -> ExactParse | None:
                         value=_int(2),
                         parameters=(
                             ("second_attack_requires_first_attack_ko", _bool(True)),
+                            ("first_attack_ko_subject", _str("opponent_active")),
                             ("retarget_after_ko", _bool(True)),
+                            (
+                                "new_active_selection",
+                                TargetSpec(
+                                    Chooser.OPPONENT,
+                                    1,
+                                    1,
+                                    _entity(
+                                        EntityKind.POKEMON,
+                                        owner="opponent",
+                                        zones=("bench",),
+                                    ),
+                                ),
+                            ),
                         ),
                     ),
                     Lifetime(
@@ -3472,9 +3861,10 @@ def _parse_condition_generic(condition: str) -> Predicate | None:
         r"(?:you|they|either player) (?P<what>.+?) in this way", lower
     )
     if match:
-        return Predicate(
-            "previous_effect_marker", (_str(_slug(match.group("what"))),)
-        )
+        args: tuple[Any, ...] = (_str(_slug(match.group("what"))),)
+        if "your active pokemon" in match.group("what"):
+            args = args + (_str("self_active"),)
+        return Predicate("previous_effect_marker", args)
 
     # --- attachment host conditions for Special Energy cards ---
     match = re.fullmatch(
@@ -3860,12 +4250,21 @@ def _parse_generic_conditional(text: str, source: SourceLocation) -> ExactParse 
     ):
         nested_text = "Discard a Stadium in play."
     if re.match(r"it(?:'s| is| has| gets| takes| can| can't| provides)\b", nested_text, re.I):
+        marker_subject = re.fullmatch(
+            r"you attached energy to (?P<subj>[^,]+?) in this way",
+            match.group("condition"),
+            re.I,
+        )
         subject_phrase = re.match(
             r"(?P<subj>.+?) (?:is|isn't|has|have|already has)\b",
             match.group("condition"),
             re.I,
         )
-        if subject_phrase and _condition_subject(subject_phrase.group("subj")) is not None:
+        if marker_subject is not None:
+            nested_text = re.sub(
+                r"^it", marker_subject.group("subj"), nested_text, count=1, flags=re.I
+            )
+        elif subject_phrase and _condition_subject(subject_phrase.group("subj")) is not None:
             nested_text = re.sub(
                 r"^it", subject_phrase.group("subj"), nested_text, count=1, flags=re.I
             )
@@ -3941,6 +4340,8 @@ def _parse_prevention_and_reduction(text: str) -> ExactParse | None:
     )
     if match:
         subject_raw = match.group("subject")
+        if "." in subject_raw:
+            return None
         subject_lower = subject_raw.lower()
         subject: Any
         if subject_lower == "this pokemon":
@@ -4000,10 +4401,18 @@ def _parse_prevention_and_reduction(text: str) -> ExactParse | None:
     )
     if match:
         rest = match.group("rest").rstrip(".")
-        subject = "source_pokemon"
-        subject_match = re.search(r"done to (this Pokemon|your Benched Pokemon)", rest, re.I)
+        if "." in re.sub(r"\([^)]*\)", "", rest).strip().rstrip("."):
+            # The lazy tail swallowed a sentence boundary (a trailing
+            # parenthetical note after the period is fine).
+            return None
+        subject: Any = "source_pokemon"
+        subject_match = re.search(
+            r"done to (this Pokemon|your Benched Pokemon|that Pokemon)", rest, re.I
+        )
         if subject_match and subject_match.group(1).lower() == "your benched pokemon":
             subject = _entity(EntityKind.POKEMON, owner="self", zones=("bench",))
+        elif subject_match and subject_match.group(1).lower() == "that pokemon":
+            subject = VarRef("chosen_pokemon", ValueType.ANY)
         filters: list[Predicate] = []
         attacker = re.search(r"attacks? from (.+?)(?: done to|$)", rest, re.I)
         if attacker:
@@ -4095,6 +4504,8 @@ def _parse_attack_modifier_rule(text: str) -> ExactParse | None:
     )
     if not match:
         return None
+    if "." in match.group("subject"):
+        return None
     raw_amount = match.group("amount")
     amount: Any = (
         _int(int(raw_amount))
@@ -4111,6 +4522,17 @@ def _parse_attack_modifier_rule(text: str) -> ExactParse | None:
         if match.group("verb").lower() in {"cost", "costs"}
         else "outgoing_attack_damage"
     )
+    subject_lower = match.group("subject").lower().replace("’", "'")
+    known_subjects = {
+        "the defending pokemon": "defending_pokemon",
+        "this pokemon": "source_pokemon",
+        "the pokemon this card is attached to": "attached_pokemon",
+    }
+    subject_value: Any = (
+        known_subjects[subject_lower]
+        if subject_lower in known_subjects
+        else _str(_slug(match.group("subject")))
+    )
     parameters: tuple[tuple[str, Any], ...] = (
         ("energy_type", _str(_slug(raw_amount)) if not raw_amount.isdigit() else _str("")),
         ("damage_target", _str(_slug(match.group("property") or ""))),
@@ -4122,7 +4544,7 @@ def _parse_attack_modifier_rule(text: str) -> ExactParse | None:
         InstallRuleNode(
             RuleSpec(
                 RuleKind.MODIFY_PROPERTY,
-                subject=_str(_slug(match.group("subject"))),
+                subject=subject_value,
                 property_name=property_name,
                 value=ValueExpr(
                     "modify",
@@ -4151,13 +4573,20 @@ def _parse_restriction_rules(text: str) -> ExactParse | None:
         window = TemporalWindow.OPPONENT_NEXT_TURN
         anchor = LifetimeAnchor.GAME_STATE
     active = re.fullmatch(
-        r"As long as this Pokemon is in the Active Spot, (?P<body>.+)",
+        r"As long as this Pokemon is (?P<place>in the Active Spot|on your Bench), "
+        r"(?P<body>.+)",
         value,
         re.I,
     )
     if active:
         value = active.group("body")
-        termination = Predicate("in_zone", ("source_pokemon", _str("self_active")))
+        value = value[0].upper() + value[1:]
+        place = (
+            "self_active"
+            if "active" in active.group("place").lower()
+            else "self_bench"
+        )
+        termination = Predicate("in_zone", ("source_pokemon", _str(place)))
     match = re.fullmatch(
         r"(?:they|your opponent) can't play any (?P<cards>.+?) from their hand"
         r"(?P<next_turn> during their next turn)?"
@@ -4170,9 +4599,17 @@ def _parse_restriction_rules(text: str) -> ExactParse | None:
         if match.group("next_turn"):
             window = TemporalWindow.OPPONENT_NEXT_TURN
             anchor = LifetimeAnchor.GAME_STATE
+        hand_filter = _card_filter(match.group("cards"))
+        hand_filter = EntityQuery(
+            hand_filter.entity_kind,
+            "opponent",
+            ("hand",),
+            hand_filter.traits,
+            hand_filter.constraints,
+        )
         parameters: tuple[tuple[str, Any], ...] = (
             ("action", _str("play_card_from_hand")),
-            ("filter", _card_filter(match.group("cards"))),
+            ("filter", hand_filter),
         )
         if match.group("evolve"):
             parameters = parameters + (("purpose", _str("evolve")),)
@@ -4232,6 +4669,8 @@ def _parse_restriction_rules(text: str) -> ExactParse | None:
         re.I,
     )
     if match:
+        if "." in match.group("subject"):
+            return None
         parameters: list[tuple[str, Any]] = ([
             ("capability", _str("ability")),
         ])
@@ -4450,6 +4889,23 @@ def _parse_random_hand_shuffle(text: str) -> ExactParse | None:
     )
 
 
+def _parse_before_damage_optional(text: str, source: SourceLocation) -> ExactParse | None:
+    match = re.fullmatch(
+        r"Before doing damage, you may (?P<effect>.+)", text, re.I
+    )
+    if match is None:
+        return None
+    effect_text = match.group("effect")
+    effect_text = effect_text[0].upper() + effect_text[1:]
+    nested = parse_exact_clause(effect_text, source)
+    if nested is None:
+        return None
+    return ExactParse(
+        "pre_damage_optional_effect",
+        OptionalNode(Chooser.SELF, nested.body),
+    )
+
+
 def _parse_before_damage_discard(text: str) -> ExactParse | None:
     match = re.fullmatch(
         r"Before doing damage, discard all (?P<filter>.+?) from "
@@ -4512,7 +4968,7 @@ def _parse_discard_scaled_damage(text: str) -> ExactParse | None:
         r"(?P<filter>.+?) from (?P<source>.+?)[.,](?: and)? "
         r"[Tt]his attack (?P<also>also )?does (?P<amount>\d+) (?P<more>more )?damage"
         r"(?: to (?P<target>.+?))? for each (?:card|Energy card) you discarded "
-        r"in this way\.(?:\s*\(Don't apply Weakness and Resistance for Benched Pokemon\.\))?",
+        r"in this way\.(?P<wr_note>\s*\(Don't apply Weakness and Resistance for Benched Pokemon\.\))?",
         value,
         re.I,
     )
@@ -4556,15 +5012,24 @@ def _parse_discard_scaled_damage(text: str) -> ExactParse | None:
             ValueType.INT,
             (_str("more"), damage),
         )
+    apply_modifiers = (
+        "benched" not in (match.group("target") or "").lower()
+        and not match.group("wr_note")
+    )
+    if minimum == 0 and not optional:
+        # "Discard up to N ..." is an elective payment.
+        discard = OptionalNode(Chooser.SELF, discard)
     body = _sequence(
         discard,
         _perform(
-            OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE,
+            OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE
+            if match.group("target") is None
+            else OperationKind.DEAL_EFFECT_DAMAGE,
             target=target,
             amount=damage,
             parameters=(
-                ("apply_weakness", _bool("benched" not in (match.group("target") or "").lower())),
-                ("apply_resistance", _bool("benched" not in (match.group("target") or "").lower())),
+                ("apply_weakness", _bool(apply_modifiers)),
+                ("apply_resistance", _bool(apply_modifiers)),
             ),
         ),
     )
@@ -4649,19 +5114,34 @@ def _parse_simple_rules(text: str) -> ExactParse | None:
             ),
         )
     match = re.fullmatch(
-        r"During your opponent's next turn, (?:the Defending Pokemon|that Pokemon) "
-        r"can't (?P<action>retreat|use attacks)\.",
+        r"During your opponent's next turn, "
+        r"(?P<subject>the Defending Pokemon|that Pokemon|this Pokemon) "
+        r"can't (?P<action>retreat|use attacks|attack)\.",
         text,
         re.I,
     )
     if match:
+        action = match.group("action").lower()
         return ExactParse(
             "opponent_next_turn_restriction",
             InstallRuleNode(
                 RuleSpec(
                     RuleKind.RESTRICT_ACTION,
-                    subject="defending_pokemon",
-                    parameters=(("action", _str(match.group("action").lower())),),
+                    subject=(
+                        "source_pokemon"
+                        if match.group("subject").lower() == "this pokemon"
+                        else "defending_pokemon"
+                    ),
+                    parameters=(
+                        (
+                            "action",
+                            _str(
+                                "attack"
+                                if action in {"attack", "use attacks"}
+                                else action
+                            ),
+                        ),
+                    ),
                 ),
                 Lifetime(TemporalWindow.OPPONENT_NEXT_TURN, LifetimeAnchor.GAME_STATE),
             ),
@@ -4828,7 +5308,7 @@ def _parse_coin(text: str, source: SourceLocation) -> ExactParse | None:
                 ),
             ),
         )
-    match = re.fullmatch(r"Flip (?P<count>a|\d+) coins?\.", text, re.I)
+    match = re.fullmatch(r"(?:Then, )?[Ff]lip (?P<count>a|\d+) coins?\.", text)
     if match:
         count = 1 if match.group("count").lower() == "a" else int(match.group("count"))
         return ExactParse(
@@ -4890,7 +5370,10 @@ def _parse_prize_penalty(text: str) -> ExactParse | None:
                     ValueType.INT,
                     (_str("fewer"), _int(int(match.group("count")))),
                 ),
-                parameters=(("context", _str("knockout_prize_award")),),
+                parameters=(
+                    ("context", _str("knockout_prize_award")),
+                    ("prize_zone", _str("opponent_prizes")),
+                ),
             ),
         )
     if re.fullmatch(
@@ -4921,10 +5404,17 @@ def _parse_damage_response_trigger(text: str, source: SourceLocation) -> ExactPa
     prefix = re.fullmatch(
         r"During your opponent's next turn, if (?P<rest>.+)", value, re.I
     )
+    current_turn = re.fullmatch(
+        r"During this turn, if (?P<rest>.+)", value, re.I
+    )
     if prefix:
         window = TemporalWindow.OPPONENT_NEXT_TURN
         anchor = LifetimeAnchor.GAME_STATE
         rest = prefix.group("rest")
+    elif current_turn:
+        window = TemporalWindow.CURRENT_TURN
+        anchor = LifetimeAnchor.GAME_STATE
+        rest = current_turn.group("rest")
     else:
         head = re.fullmatch(r"(?:If|When|Whenever) (?P<rest>.+)", value, re.I)
         if head is None:
@@ -4934,7 +5424,7 @@ def _parse_damage_response_trigger(text: str, source: SourceLocation) -> ExactPa
         r"(?P<subject>.+?)(?P<active> is in the Active Spot and)?(?: is| would be)? "
         r"(?P<event>damaged by an attack|Knocked Out by damage from an attack|"
         r"Knocked Out by damage from this attack)"
-        r"(?P<attacker> from your opponent's [^,(]*?| used by this Pokemon)?"
+        r"(?P<attacker> from your opponent's [^,(]*?| used by [^,(]*?)?"
         r"(?:,? \(even if [^)]*\))?, "
         r"(?:and if (?P<extra>.+?), )?(?P<effect>.+)",
         rest,
@@ -4963,15 +5453,20 @@ def _parse_damage_response_trigger(text: str, source: SourceLocation) -> ExactPa
     ):
         nested = ExactParse(
             "knockout_destination_hand",
-            _perform(
-                OperationKind.MOVE_CARDS,
-                source="self_in_play",
-                destination="self_hand",
-                target="source_pokemon",
-                amount=_int(1),
-                parameters=(
-                    ("replaces", _str("discard_on_knockout")),
-                    ("attachments", _str("discard")),
+            _sequence(
+                _perform(
+                    OperationKind.MOVE_CARDS,
+                    source="self_in_play",
+                    destination="self_hand",
+                    target="source_pokemon",
+                    amount=_int(1),
+                    parameters=(("replaces", _str("discard_on_knockout")),),
+                ),
+                _perform(
+                    OperationKind.MOVE_CARDS,
+                    source="source_pokemon_attachments",
+                    destination="self_discard",
+                    amount=ValueExpr("all_matching", ValueType.INT, ()),
                 ),
             ),
         )
@@ -5085,7 +5580,7 @@ def _parse_once_per_turn_conditional(text: str, source: SourceLocation) -> Exact
 def _parse_choose_pokemon(text: str) -> ExactParse | None:
     match = re.fullmatch(
         r"Choose (?P<count>up to \d+|\d+) of your (?P<opp>opponent's )?"
-        r"(?P<benched>Benched )?(?P<desc>.*?)Pokemon(?: in play)?\.",
+        r"(?P<benched>Benched )?(?P<desc>[^.]*?)Pokemon(?: in play)?\.",
         text,
         re.I,
     )
@@ -5389,11 +5884,12 @@ def _parse_look_top_ops(text: str) -> ExactParse | None:
         )
     take_form = re.fullmatch(
         r"Look at the top (?P<count>\d+) cards of your deck and put "
-        r"(?P<take>\d+) of them into your hand\.",
+        r"(?P<take>\d+|up to \d+) of them into your hand\.",
         text,
         re.I,
     )
     if take_form:
+        take_min, take_max = _count_expr(take_form.group("take"))
         return ExactParse(
             "look_deck_take",
             _sequence(
@@ -5409,7 +5905,16 @@ def _parse_look_top_ops(text: str) -> ExactParse | None:
                     OperationKind.MOVE_CARDS,
                     source="self_deck_top",
                     destination="self_hand",
-                    amount=_int(int(take_form.group("take"))),
+                    amount=_int(take_max)
+                    if take_min == take_max and take_max is not None
+                    else ValueExpr(
+                        "chosen_count",
+                        ValueType.INT,
+                        (
+                            _int(take_min),
+                            _int(take_max) if take_max is not None else _str("unbounded"),
+                        ),
+                    ),
                     parameters=(("chooser", _str("self")),),
                 ),
             ),
@@ -5495,19 +6000,28 @@ def _parse_look_top_ops(text: str) -> ExactParse | None:
                 ),
                 OptionalNode(
                     Chooser.SELF,
-                    _perform(
-                        OperationKind.MOVE_CARDS,
-                        source=source_zone,
-                        destination="self_hand",
-                        amount=ValueExpr(
-                            "chosen_count",
-                            ValueType.INT,
-                            (
-                                _int(minimum),
-                                _int(maximum) if maximum is not None else _str("unbounded"),
-                            ),
+                    _sequence(
+                        _perform(
+                            OperationKind.REVEAL_CARDS,
+                            target=source_zone,
+                            parameters=(("filter", card_query),),
                         ),
-                        parameters=(("filter", card_query), ("reveal", _bool(True))),
+                        _perform(
+                            OperationKind.MOVE_CARDS,
+                            source=source_zone,
+                            destination="self_hand",
+                            amount=ValueExpr(
+                                "chosen_count",
+                                ValueType.INT,
+                                (
+                                    _int(minimum),
+                                    _int(maximum)
+                                    if maximum is not None
+                                    else _str("unbounded"),
+                                ),
+                            ),
+                            parameters=(("filter", card_query),),
+                        ),
                     ),
                 ),
                 _perform(
@@ -5645,6 +6159,21 @@ def _parse_look_top_ops(text: str) -> ExactParse | None:
                 ),
             ),
         )
+    if re.fullmatch(
+        r"(?:Then, )?[Ss]huffle those (?:Energy )?cards into your deck\.", text
+    ):
+        return ExactParse(
+            "shuffle_referenced_cards_into_deck",
+            _sequence(
+                _perform(
+                    OperationKind.MOVE_CARDS,
+                    source="self_discard",
+                    destination="self_deck",
+                    target="previously_referenced_cards",
+                ),
+                _perform(OperationKind.SHUFFLE_ZONE, target="self_deck"),
+            ),
+        )
     if re.fullmatch(r"Shuffle the other cards back into your deck\.", text, re.I):
         return ExactParse(
             "return_other_looked_cards",
@@ -5674,15 +6203,18 @@ def _parse_place_counters_scaled(text: str) -> ExactParse | None:
     return ExactParse(
         "place_counters_then_scaled_damage",
         _sequence(
-            _perform(
-                OperationKind.PLACE_DAMAGE_COUNTERS,
-                target="source_pokemon",
-                amount=ValueExpr(
-                    "chosen_count_up_to",
-                    ValueType.INT,
-                    (_int(int(match.group("count"))),),
+            OptionalNode(
+                Chooser.SELF,
+                _perform(
+                    OperationKind.PLACE_DAMAGE_COUNTERS,
+                    target="source_pokemon",
+                    amount=ValueExpr(
+                        "chosen_count_up_to",
+                        ValueType.INT,
+                        (_int(int(match.group("count"))),),
+                    ),
+                    bind=binding,
                 ),
-                bind=binding,
             ),
             _perform(
                 OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE,
@@ -5762,11 +6294,11 @@ def _parse_attack_cost_rules(text: str) -> ExactParse | None:
             "attack_cost_override",
             InstallRuleNode(
                 RuleSpec(
-                    RuleKind.CONTEXTUAL_OVERRIDE,
+                    RuleKind.GRANT_CAPABILITY,
                     subject="source_pokemon",
-                    property_name="attack_cost_override",
-                    value=_str(_slug(match.group("cost"))),
-                    parameters=(("attack_name", _str(_slug(match.group("name")))),),
+                    property_name="usable_attacks",
+                    value=_str(_slug(match.group("name"))),
+                    parameters=(("cost_override", _str(_slug(match.group("cost")))),),
                 ),
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
@@ -5935,6 +6467,32 @@ def _parse_misc_new_rules(text: str) -> ExactParse | None:
                 _perform(OperationKind.SHUFFLE_ZONE, target="self_deck"),
             ),
         )
+    if re.fullmatch(
+        r"Each player shuffles their hand (?P<dest>into their deck|and puts it "
+        r"on the bottom of their deck)\.",
+        text,
+        re.I,
+    ):
+        bottom = "bottom" in text.lower()
+        def refresh(owner: str) -> Any:
+            move = _perform(
+                OperationKind.MOVE_CARDS,
+                source=f"{owner}_hand",
+                destination=f"{owner}_deck_bottom" if bottom else f"{owner}_deck",
+                amount=ValueExpr(
+                    "all_cards_in_zone", ValueType.INT, (f"{owner}_hand",)
+                ),
+                parameters=(("order", _str("shuffled")),) if bottom else (),
+            )
+            if bottom:
+                return move
+            return _sequence(
+                move, _perform(OperationKind.SHUFFLE_ZONE, target=f"{owner}_deck")
+            )
+        return ExactParse(
+            "both_players_shuffle_hand_into_deck",
+            SimultaneousNode((refresh("self"), refresh("opponent"))),
+        )
     match = re.fullmatch(
         r"Each player shuffles their hand into their deck and draws "
         r"(?P<count>\d+) cards\.",
@@ -6029,17 +6587,18 @@ def _parse_for_each_pokemon(text: str, source: SourceLocation) -> ExactParse | N
     if nested is None:
         return None
     collection: Any = (
-        "previously_referenced_pokemon_set"
+        VarRef("chosen_pokemon", ValueType.ENTITY_SET)
         if match.group("group").lower() == "those pokemon"
         else _entity(EntityKind.POKEMON, owner="self", zones=("bench",))
     )
+    iterated = Binding("iterated_pokemon", ValueType.POKEMON)
+    body = replace_refs(
+        nested.body,
+        {"previously_referenced_pokemon": VarRef(iterated.name, iterated.value_type)},
+    )
     return ExactParse(
         "for_each_pokemon_effect",
-        ForEachNode(
-            collection,
-            Binding("iterated_pokemon", ValueType.POKEMON),
-            nested.body,
-        ),
+        ForEachNode(collection, iterated, body),
     )
 
 
@@ -6059,7 +6618,7 @@ def _parse_discard_with_attachments(text: str) -> ExactParse | None:
         "discard_opponent_pokemon_with_attachments",
         _perform(
             OperationKind.MOVE_CARDS,
-            source="opponent_in_play",
+            source=target,
             destination="opponent_discard",
             target=target,
             amount=ValueExpr("target_and_all_attachments", ValueType.INT, ()),
@@ -6217,13 +6776,16 @@ def _parse_self_card_ops(text: str) -> ExactParse | None:
                         EventKind.CARD_MOVED,
                         subject="source_card",
                         source="self_discard",
+                        object="self_hand"
+                        if " or deck" not in text.lower()
+                        else "self_hand_or_deck",
                     ),
                 ),
                 Lifetime(TemporalWindow.REST_OF_GAME, LifetimeAnchor.GAME_STATE),
             ),
         )
     match = re.fullmatch(
-        r"This card can only be attached to (?:a |an )?(?P<what>.+?)\.", text, re.I
+        r"This card can only be attached to (?:a |an )?(?P<what>[^.]+?)\.", text, re.I
     )
     if match:
         traits, constraints = _pokemon_descriptor_traits(match.group("what"))
@@ -6267,7 +6829,7 @@ def _parse_self_card_ops(text: str) -> ExactParse | None:
             ),
         )
     match = re.fullmatch(
-        r"Put this Pokemon into play only with the effect of (?P<name>.+?)\.",
+        r"Put this Pokemon into play only with the effect of (?P<name>[^.]+?)\.",
         text,
         re.I,
     )
@@ -6522,17 +7084,16 @@ def _parse_random_choice_ops(text: str) -> ExactParse | None:
         re.I,
     )
     if match:
+        chosen = VarRef("random_hand_card", ValueType.ANY)
         return ExactParse(
             "reveal_and_shuffle_chosen_into_deck",
             _sequence(
-                _perform(
-                    OperationKind.REVEAL_CARDS, target="previously_referenced_cards"
-                ),
+                _perform(OperationKind.REVEAL_CARDS, target=chosen),
                 _perform(
                     OperationKind.MOVE_CARDS,
                     source="opponent_hand",
                     destination="opponent_deck",
-                    target="previously_referenced_cards",
+                    target=chosen,
                 ),
                 _perform(OperationKind.SHUFFLE_ZONE, target="opponent_deck"),
             ),
@@ -6584,7 +7145,7 @@ def _parse_random_choice_ops(text: str) -> ExactParse | None:
                 OperationKind.APPLY_STATUS,
                 target="opponent_active",
                 parameters=(
-                    ("status", _str("previously_chosen_special_condition")),
+                    ("status", VarRef("chosen_special_condition", ValueType.EFFECT)),
                 ),
             ),
         )
@@ -6786,12 +7347,12 @@ def _parse_decl_notes(text: str) -> ExactParse | None:
             "activation_prerequisite_declaration",
             NoOpNode("prerequisite and activation cost are represented by ActivationSpec"),
         )
-    if re.fullmatch(r"You can use this card on .+\.", text, re.I):
+    if re.fullmatch(r"You can use this card on [^.]+\.", text, re.I):
         return ExactParse(
             "activation_target_declaration",
             NoOpNode("legal targets are represented by ActivationSpec"),
         )
-    if re.fullmatch(r"You may also use this Ability if .+\.", text, re.I):
+    if re.fullmatch(r"You may also use this Ability if [^.]+\.", text, re.I):
         return ExactParse(
             "additional_activation_window_declaration",
             NoOpNode("additional trigger window is represented by ActivationSpec"),
@@ -6902,6 +7463,36 @@ def _parse_global_rules_extra(text: str) -> ExactParse | None:
     return None
 
 
+def _event_scope_hints(event_phrase: str) -> tuple[Any, Any]:
+    """Extract endpoint scopes printed inside a trigger's event phrase."""
+
+    lower = event_phrase.lower().replace("pokémon", "pokemon").replace("’", "'")
+    event_source: Any = None
+    if "from your hand" in lower:
+        event_source = "self_hand"
+    elif "from their hand" in lower:
+        event_source = "opponent_hand"
+    elif "from your bench" in lower:
+        event_source = "self_bench"
+    elif "from the active spot" in lower:
+        event_source = "self_active"
+    event_object: Any = None
+    tail = re.search(r"\bto (?P<obj>[^,]+)$", lower)
+    zone_names = {
+        "your bench": "self_bench",
+        "the bench": "self_bench",
+        "the active spot": "self_active",
+        "their bench": "opponent_bench",
+    }
+    if tail and tail.group("obj").strip() in zone_names:
+        event_object = zone_names[tail.group("obj").strip()]
+    elif tail:
+        event_object = _target_phrase(tail.group("obj"))
+    elif "to the active spot" in lower:
+        event_object = "self_active"
+    return event_source, event_object
+
+
 def _parse_whenever_trigger(text: str, source: SourceLocation) -> ExactParse | None:
     value = text
     window = TemporalWindow.WHILE_SOURCE_IN_PLAY
@@ -6934,10 +7525,16 @@ def _parse_whenever_trigger(text: str, source: SourceLocation) -> ExactParse | N
     nested = parse_exact_clause(effect_text, source)
     if nested is None:
         return None
+    event_source, event_object = _event_scope_hints(match.group("event"))
     return ExactParse(
         "whenever_event_trigger",
         InstallTriggerNode(
-            EventPattern(EventKind.CUSTOM, cause=_slug(match.group("event"))),
+            EventPattern(
+                EventKind.CUSTOM,
+                cause=_slug(match.group("event")),
+                source=event_source,
+                object=event_object,
+            ),
             nested.body,
             Lifetime(window, anchor, condition),
         ),
@@ -6970,10 +7567,16 @@ def _parse_when_once_trigger(text: str, source: SourceLocation) -> ExactParse | 
     body: Any = OptionalNode(Chooser.SELF, nested.body)
     if predicate is not None:
         body = ConditionalNode(predicate, body)
+    event_source, event_object = _event_scope_hints(match.group("event"))
     return ExactParse(
         "once_per_turn_event_trigger",
         InstallTriggerNode(
-            EventPattern(EventKind.CUSTOM, cause=_slug(match.group("event"))),
+            EventPattern(
+                EventKind.CUSTOM,
+                cause=_slug(match.group("event")),
+                source=event_source,
+                object=event_object,
+            ),
             body,
             Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             occurrence="once_per_turn",
@@ -7042,11 +7645,22 @@ def _parse_each_player_turn(text: str, source: SourceLocation) -> ExactParse | N
         body = ConditionalNode(predicate, body)
     return ExactParse(
         "each_player_turn_action",
-        InstallTriggerNode(
-            EventPattern(EventKind.CUSTOM, actor="each_player", cause="turn_window"),
-            body,
-            Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
-            occurrence="once_per_player_turn",
+        _sequence(
+            InstallRuleNode(
+                RuleSpec(
+                    RuleKind.GRANT_CAPABILITY,
+                    subject="each_player",
+                    property_name="turn_action",
+                    value=_str("stadium_action"),
+                ),
+                Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
+            ),
+            InstallTriggerNode(
+                EventPattern(EventKind.CUSTOM, actor="each_player", cause="turn_window"),
+                body,
+                Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
+                occurrence="once_per_player_turn",
+            ),
         ),
     )
 
@@ -7072,6 +7686,84 @@ def _parse_choice_bullets(text: str, source: SourceLocation) -> ExactParse | Non
     return ExactParse(
         "choice_menu",
         ChoiceNode(Chooser.SELF, count, count, tuple(options)),
+    )
+
+
+def _parse_attach_each(text: str) -> ExactParse | None:
+    match = re.fullmatch(
+        r"Attach (?P<filter>a [^.]+?|an [^.]+?) from your discard pile to each "
+        r"of your (?P<desc>[^.]*?)Pokemon\.",
+        text,
+        re.I,
+    )
+    if match is None:
+        return None
+    traits, constraints = _pokemon_descriptor_traits(match.group("desc").strip())
+    iterated = Binding("iterated_pokemon", ValueType.POKEMON)
+    return ExactParse(
+        "attach_to_each_matching_pokemon",
+        ForEachNode(
+            _entity(
+                EntityKind.POKEMON,
+                owner="self",
+                zones=("in_play",),
+                traits=tuple(traits),
+                constraints=tuple(constraints),
+            ),
+            iterated,
+            _perform(
+                OperationKind.ATTACH_CARD,
+                source="self_discard",
+                target=VarRef(iterated.name, iterated.value_type),
+                amount=_int(1),
+                parameters=(("filter", _card_filter(match.group("filter"))),),
+            ),
+        ),
+    )
+
+
+def _parse_choose_and_attach_each(text: str) -> ExactParse | None:
+    match = re.fullmatch(
+        r"Choose (?P<count>up to \d+|\d+) of your (?P<benched>Benched )?"
+        r"(?P<desc>[^.]*?)Pokemon and attach (?P<filter>a .+?|an .+?) from your "
+        r"discard pile to each of them\.",
+        text,
+        re.I,
+    )
+    if match is None:
+        return None
+    minimum, maximum = _count_expr(match.group("count"))
+    traits, constraints = _pokemon_descriptor_traits(match.group("desc").strip())
+    binding = Binding("chosen_pokemon", ValueType.ENTITY_SET, may_be_empty=minimum == 0)
+    return ExactParse(
+        "choose_pokemon_attach_each",
+        _sequence(
+            ChooseNode(
+                binding,
+                TargetSpec(
+                    Chooser.SELF,
+                    minimum,
+                    maximum,
+                    _entity(
+                        EntityKind.POKEMON,
+                        owner="self",
+                        zones=("bench",) if match.group("benched") else ("in_play",),
+                        traits=tuple(traits),
+                        constraints=tuple(constraints),
+                    ),
+                ),
+            ),
+            _perform(
+                OperationKind.ATTACH_CARD,
+                source="self_discard",
+                target=VarRef(binding.name, binding.value_type),
+                amount=_int(1),
+                parameters=(
+                    ("filter", _card_filter(match.group("filter"))),
+                    ("distribution", _str("per_target")),
+                ),
+            ),
+        ),
     )
 
 
@@ -7138,14 +7830,8 @@ def _parse_devolve(text: str) -> ExactParse | None:
         if symbol:
             energy_type = _ENERGY_TYPES.get(symbol.group(1).upper(), symbol.group(1))
             traits.append(f"pokemon_type:{energy_type}")
-        target = TargetSpec(
-            Chooser.SELF,
-            1,
-            1,
-            _entity(
-                EntityKind.POKEMON, owner=owner, zones=("in_play",), traits=tuple(traits)
-            ),
-        )
+        chosen = Binding("devolved_pokemon", ValueType.POKEMON)
+        target = VarRef(chosen.name, chosen.value_type)
     destinations = {
         "your hand": "self_hand",
         "your opponent's hand": "opponent_hand",
@@ -7163,6 +7849,24 @@ def _parse_devolve(text: str) -> ExactParse | None:
         destination=destination,
         parameters=(("cards_removed", _str(scope)),),
     )
+    if isinstance(target, VarRef):
+        node = _sequence(
+            ChooseNode(
+                chosen,
+                TargetSpec(
+                    Chooser.SELF,
+                    1,
+                    1,
+                    _entity(
+                        EntityKind.POKEMON,
+                        owner=owner,
+                        zones=("in_play",),
+                        traits=tuple(traits),
+                    ),
+                ),
+            ),
+            node,
+        )
     if destination == "opponent_deck":
         node = _sequence(
             node, _perform(OperationKind.SHUFFLE_ZONE, target="opponent_deck")
@@ -7242,7 +7946,7 @@ def _parse_search_and_swap(text: str, source: SourceLocation) -> ExactParse | No
                 OperationKind.SWITCH,
                 target=VarRef(binding.name, binding.value_type),
                 source="source_pokemon",
-                parameters=(("mode", _str("replace_in_place")),),
+                parameters=(("mode", _str("replace_in_place")), ("player", _str("self"))),
             ),
         ),
     )
@@ -7431,22 +8135,35 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
         text,
         re.I | re.S,
     ):
+        def shrink_bench(cause: str) -> Any:
+            return InstallTriggerNode(
+                EventPattern(EventKind.CUSTOM, cause=cause),
+                _perform(
+                    OperationKind.MOVE_CARDS,
+                    source="in_play_bench",
+                    destination="owner_discard",
+                    amount=ValueExpr(
+                        "pokemon_over_bench_size", ValueType.INT, (_int(5),)
+                    ),
+                    parameters=(("owner_discards_first", _str("card_owner")),),
+                ),
+                Lifetime(TemporalWindow.REST_OF_GAME, LifetimeAnchor.GAME_STATE),
+            )
         return ExactParse(
             "tera_expanded_bench",
-            InstallRuleNode(
-                RuleSpec(
-                    RuleKind.MODIFY_PROPERTY,
-                    subject="each_player",
-                    property_name="bench_size",
-                    value=_int(8),
-                    parameters=(
-                        ("requires", _str("tera_pokemon_in_play")),
-                        ("shrink_discard_to", _int(5)),
-                        ("on_leave_play_discard_to", _int(5)),
-                        ("owner_discards_first", _bool(True)),
+            _sequence(
+                InstallRuleNode(
+                    RuleSpec(
+                        RuleKind.MODIFY_PROPERTY,
+                        subject="each_player",
+                        property_name="bench_size",
+                        value=_int(8),
+                        parameters=(("requires", _str("tera_pokemon_in_play")),),
                     ),
+                    Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
                 ),
-                Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
+                shrink_bench("player_lost_all_tera_pokemon"),
+                shrink_bench("this_card_leaves_play"),
             ),
         )
     if re.fullmatch(
@@ -7486,14 +8203,25 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
     ):
         return ExactParse(
             "setup_active_placement",
-            InstallRuleNode(
-                RuleSpec(
-                    RuleKind.GRANT_CAPABILITY,
-                    subject="source_card",
-                    property_name="setup_active_placement",
-                    value=_bool(True),
+            ConditionalNode(
+                Predicate(
+                    "in_zone_during",
+                    ("source_card", _str("self_hand"), _str("setup")),
                 ),
-                Lifetime(TemporalWindow.REST_OF_GAME, LifetimeAnchor.SOURCE),
+                OptionalNode(
+                    Chooser.SELF,
+                    _perform(
+                        OperationKind.MOVE_CARDS,
+                        source="self_hand",
+                        destination="self_active",
+                        target="source_card",
+                        amount=_int(1),
+                        parameters=(
+                            ("face_down", _bool(True)),
+                            ("timing", _str("setup")),
+                        ),
+                    ),
+                ),
             ),
         )
     if re.fullmatch(
@@ -7639,6 +8367,7 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                             Predicate("evolves_from_name", (_str("eevee"),)),
                         ),
                     ),
+                    parameters=(("play_source", _str("self_hand")),),
                 ),
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
@@ -7875,29 +8604,38 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                 ),
                 parameters=(("order", _str("shuffled")),),
             )
-        def per_player_flip(owner: str, name: str) -> Any:
-            coin = Binding(name, ValueType.STRUCTURED_RESULT)
-            return _sequence(
+        player = Binding("iterated_player", ValueType.PLAYER)
+        player_coin = Binding("player_coin_result", ValueType.STRUCTURED_RESULT)
+        per_player = ForEachNode(
+            _entity(EntityKind.PLAYER, owner="both"),
+            player,
+            _sequence(
                 SampleRandomNode(
-                    "coin_flips", coin, (("count", _int(1)), ("flipper", _str(owner)))
+                    "coin_flips",
+                    player_coin,
+                    (
+                        ("count", _int(1)),
+                        ("flipper", VarRef(player.name, player.value_type)),
+                    ),
                 ),
                 ConditionalNode(
                     Predicate(
                         "coin_result_is",
-                        (VarRef(coin.name, coin.value_type), _str("heads")),
+                        (VarRef(player_coin.name, player_coin.value_type), _str("heads")),
                     ),
                     _perform(
                         OperationKind.DRAW_CARDS,
-                        target=f"{owner}_player",
+                        target=VarRef(player.name, player.value_type),
                         amount=_int(6),
                     ),
                     _perform(
                         OperationKind.DRAW_CARDS,
-                        target=f"{owner}_player",
+                        target=VarRef(player.name, player.value_type),
                         amount=_int(3),
                     ),
                 ),
-            )
+            ),
+        )
         return ExactParse(
             "both_players_bottom_hand_flip_draw",
             _sequence(
@@ -7906,12 +8644,7 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                     Predicate(
                         "previous_effect_marker", (_str("put_cards_on_deck_bottom"),)
                     ),
-                    SimultaneousNode(
-                        (
-                            per_player_flip("self", "self_coin_result"),
-                            per_player_flip("opponent", "opponent_coin_result"),
-                        )
-                    ),
+                    per_player,
                 ),
             ),
         )
@@ -8081,22 +8814,30 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
         text,
         re.I,
     ):
+        self_mill = Binding("self_milled_card", ValueType.CARD)
+        opponent_mill = Binding("opponent_milled_card", ValueType.CARD)
         return ExactParse(
             "dual_mill_scaled_damage",
             _sequence(
                 SimultaneousNode(
                     (
-                        _perform(
-                            OperationKind.MOVE_CARDS,
-                            source="self_deck_top",
-                            destination="self_discard",
-                            amount=_int(1),
+                        PerformNode(
+                            Operation(
+                                kind=OperationKind.MOVE_CARDS,
+                                source="self_deck_top",
+                                destination="self_discard",
+                                amount=_int(1),
+                            ),
+                            bind=self_mill,
                         ),
-                        _perform(
-                            OperationKind.MOVE_CARDS,
-                            source="opponent_deck_top",
-                            destination="opponent_discard",
-                            amount=_int(1),
+                        PerformNode(
+                            Operation(
+                                kind=OperationKind.MOVE_CARDS,
+                                source="opponent_deck_top",
+                                destination="opponent_discard",
+                                amount=_int(1),
+                            ),
+                            bind=opponent_mill,
                         ),
                     )
                 ),
@@ -8114,9 +8855,16 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                                 (
                                     _int(140),
                                     ValueExpr(
-                                        "cards_discarded_this_way",
+                                        "matching_card_count",
                                         ValueType.INT,
-                                        (_card_filter("Energy cards"),),
+                                        (
+                                            VarRef(self_mill.name, self_mill.value_type),
+                                            VarRef(
+                                                opponent_mill.name,
+                                                opponent_mill.value_type,
+                                            ),
+                                            _card_filter("Energy cards"),
+                                        ),
                                     ),
                                 ),
                             ),
@@ -8132,22 +8880,33 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
         text,
         re.I,
     ):
+        returned = Binding("returned_cards", ValueType.ENTITY_SET, may_be_empty=True)
         return ExactParse(
             "opponent_hand_refresh_same_size",
             _sequence(
-                _perform(
-                    OperationKind.MOVE_CARDS,
-                    source="opponent_hand",
-                    destination="opponent_deck_bottom",
-                    amount=ValueExpr(
-                        "all_cards_in_zone", ValueType.INT, ("opponent_hand",)
+                PerformNode(
+                    Operation(
+                        kind=OperationKind.MOVE_CARDS,
+                        source="opponent_hand",
+                        destination="opponent_deck_bottom",
+                        amount=ValueExpr(
+                            "all_cards_in_zone", ValueType.INT, ("opponent_hand",)
+                        ),
+                        parameters=(("order", _str("shuffled")),),
                     ),
-                    parameters=(("order", _str("shuffled")),),
+                    bind=returned,
                 ),
-                _perform(
-                    OperationKind.DRAW_CARDS,
-                    target="opponent_player",
-                    amount=ValueExpr("previous_effect_count", ValueType.INT, ()),
+                ConditionalNode(
+                    Predicate("previous_effect_marker", (_str("they_do"),)),
+                    _perform(
+                        OperationKind.DRAW_CARDS,
+                        target="opponent_player",
+                        amount=ValueExpr(
+                            "cardinality",
+                            ValueType.INT,
+                            (VarRef(returned.name, returned.value_type),),
+                        ),
+                    ),
                 ),
             ),
         )
@@ -8239,14 +8998,40 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                 ),
             )
         )
-        invoke = InvokeReferencedEffectNode(
-            VarRef(milled.name, milled.value_type),
-            mode="use_effect_as_current_attack"
-            if is_supporter
-            else "use_chosen_attack_as_current_attack",
-            cost_policy="ignore_referenced_attack_energy_cost",
-            source_context_policy="current_attacker",
-        )
+        if is_supporter:
+            invoke: Any = InvokeReferencedEffectNode(
+                VarRef(milled.name, milled.value_type),
+                mode="use_effect_as_current_attack",
+                cost_policy="ignore_referenced_attack_energy_cost",
+                source_context_policy="current_attacker",
+            )
+        else:
+            chosen = Binding("chosen_attack", ValueType.ATTACK)
+            invoke = _sequence(
+                ChooseNode(
+                    chosen,
+                    TargetSpec(
+                        Chooser.SELF,
+                        1,
+                        1,
+                        _entity(
+                            EntityKind.ATTACK,
+                            constraints=(
+                                Predicate(
+                                    "attack_of_card",
+                                    (VarRef(milled.name, milled.value_type),),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+                InvokeReferencedEffectNode(
+                    VarRef(chosen.name, chosen.value_type),
+                    mode="use_as_current_attack",
+                    cost_policy="ignore_referenced_attack_energy_cost",
+                    source_context_policy="current_attacker",
+                ),
+            )
         return ExactParse(
             "mill_and_invoke_card",
             _sequence(
@@ -8322,24 +9107,39 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
         text,
         re.I,
     ):
+        rotom_query = _entity(
+            EntityKind.POKEMON,
+            owner="self",
+            zones=("in_play",),
+            constraints=(Predicate("name_contains", (_str("Rotom"),)),),
+        )
         return ExactParse(
             "rotom_double_tools",
-            InstallRuleNode(
-                RuleSpec(
-                    RuleKind.MODIFY_PROPERTY,
-                    subject=_entity(
-                        EntityKind.POKEMON,
-                        owner="self",
-                        zones=("in_play",),
-                        constraints=(
-                            Predicate("name_contains", (_str("Rotom"),)),
-                        ),
+            _sequence(
+                InstallRuleNode(
+                    RuleSpec(
+                        RuleKind.MODIFY_PROPERTY,
+                        subject=rotom_query,
+                        property_name="tool_capacity",
+                        value=_int(2),
                     ),
-                    property_name="tool_capacity",
-                    value=_int(2),
-                    parameters=(("on_removal_discard_to", _int(1)),),
+                    Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
                 ),
-                Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
+                InstallTriggerNode(
+                    EventPattern(EventKind.CUSTOM, cause="this_ability_removed"),
+                    _perform(
+                        OperationKind.MOVE_CARDS,
+                        source="in_play_attachments",
+                        destination="self_discard",
+                        target=rotom_query,
+                        amount=ValueExpr(
+                            "tools_over_capacity", ValueType.INT, (_int(1),)
+                        ),
+                        parameters=(("filter", _card_filter("Pokemon Tool cards")),),
+                    ),
+                    Lifetime(TemporalWindow.REST_OF_GAME, LifetimeAnchor.GAME_STATE),
+                    occurrence="next_matching_event",
+                ),
             ),
         )
     if re.fullmatch(
@@ -8367,7 +9167,14 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                                     "not",
                                     (
                                         Predicate(
-                                            "previously_chosen", ("candidate",)
+                                            "in_set",
+                                            (
+                                                "candidate",
+                                                VarRef(
+                                                    "chosen_pokemon",
+                                                    ValueType.ENTITY_SET,
+                                                ),
+                                            ),
                                         ),
                                     ),
                                 ),
@@ -8410,6 +9217,17 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
         text,
         re.I,
     ):
+        brace_event = EventPattern(
+            EventKind.KNOCK_OUT,
+            subject="attached_pokemon",
+            cause="attack_damage",
+            filters=(
+                Predicate(
+                    "remaining_hp_equals_max_hp",
+                    ("attached_pokemon",),
+                ),
+            ),
+        )
         return ExactParse(
             "survival_brace",
             _sequence(
@@ -8417,26 +9235,29 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                     RuleSpec(
                         RuleKind.REPLACE_EVENT,
                         subject="attached_pokemon",
-                        event_pattern=EventPattern(
-                            EventKind.KNOCK_OUT,
-                            subject="attached_pokemon",
-                            cause="attack_damage",
-                            filters=(
-                                Predicate(
-                                    "remaining_hp_equals_max_hp",
-                                    ("attached_pokemon",),
-                                ),
-                            ),
-                        ),
+                        event_pattern=brace_event,
                         parameters=(
                             ("prevent_knockout", _bool(True)),
                             ("set_remaining_hp", _int(10)),
-                            ("then_discard_source_card", _bool(True)),
                         ),
                     ),
                     Lifetime(
                         TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT
                     ),
+                ),
+                InstallTriggerNode(
+                    brace_event,
+                    _perform(
+                        OperationKind.MOVE_CARDS,
+                        source="self_in_play",
+                        destination="self_discard",
+                        target="source_card",
+                        amount=_int(1),
+                    ),
+                    Lifetime(
+                        TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT
+                    ),
+                    occurrence="next_matching_event",
                 ),
             ),
         )
@@ -8509,7 +9330,7 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                     amount=ValueExpr(
                         "chosen_count", ValueType.INT, (_int(0), _str("unbounded"))
                     ),
-                    parameters=(("filter", _card_filter(match.group("names")),)),
+                    parameters=(("filter", _card_filter(match.group("names"))),),
                     bind=binding,
                 ),
                 _perform(
@@ -8542,6 +9363,17 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
         energy_type = _ENERGY_TYPES.get(
             match.group("sym").strip("{}").upper(), match.group("sym").strip("{}")
         )
+        berry_event = EventPattern(
+            EventKind.DAMAGE,
+            subject="attached_pokemon",
+            cause="attack",
+            filters=(
+                Predicate(
+                    "attacker_matches",
+                    (_str(f"pokemon_type:{energy_type}"),),
+                ),
+            ),
+        )
         return ExactParse(
             "type_resist_berry",
             _sequence(
@@ -8549,26 +9381,31 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                     RuleSpec(
                         RuleKind.MODIFY_PROPERTY,
                         subject="attached_pokemon",
-                        event_pattern=EventPattern(
-                            EventKind.DAMAGE,
-                            filters=(
-                                Predicate(
-                                    "attacker_matches",
-                                    (_str(f"pokemon_type:{energy_type}"),),
-                                ),
-                            ),
-                        ),
+                        event_pattern=berry_event,
                         property_name="incoming_attack_damage",
                         value=ValueExpr(
                             "subtract",
                             ValueType.INT,
                             (_int(int(match.group("amount"))),),
                         ),
-                        parameters=(("then_discard_source_card", _bool(True)),),
                     ),
                     Lifetime(
                         TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT
                     ),
+                ),
+                InstallTriggerNode(
+                    berry_event,
+                    _perform(
+                        OperationKind.MOVE_CARDS,
+                        source="self_in_play",
+                        destination="self_discard",
+                        target="source_card",
+                        amount=_int(1),
+                    ),
+                    Lifetime(
+                        TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT
+                    ),
+                    occurrence="next_matching_event",
                 ),
             ),
         )
@@ -8737,7 +9574,7 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                                     constraints=(
                                         Predicate(
                                             "evolves_from",
-                                            ("previously_referenced_pokemon",),
+                                            (VarRef("chosen_pokemon", ValueType.ANY),),
                                         ),
                                     ),
                                 ),
@@ -8749,7 +9586,7 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                 ),
                 _perform(
                     OperationKind.EVOLVE,
-                    target="previously_referenced_pokemon",
+                    target=VarRef("chosen_pokemon", ValueType.ANY),
                     source="self_hand",
                     parameters=(("skip_stage", _str("stage_1")),),
                 ),
@@ -8800,7 +9637,7 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
                         ),
                     ),
                     source=VarRef(binding.name, binding.value_type),
-                    parameters=(("mode", _str("replace_in_place")),),
+                    parameters=(("mode", _str("replace_in_place")), ("player", _str("self"))),
                 ),
             ),
         )
@@ -8971,6 +9808,90 @@ def _parse_reviewed_card_templates(text: str, source: SourceLocation) -> ExactPa
     return None
 
 
+def _parse_cost_gate_pairs(text: str, source: SourceLocation) -> ExactParse | None:
+    """Two-sentence pay-off templates: a payment sentence gates a reward."""
+
+    match = re.fullmatch(
+        r"(?P<cost>Discard (?:a|an|\d+) [^.]*?from your hand)\. "
+        r"If you do, (?P<effect>[^.]+\.)",
+        text,
+        re.I,
+    )
+    if match is None:
+        match = re.fullmatch(
+            r"(?P<cost>Put (?P<n>\d+) cards from your hand on the bottom of "
+            r"your deck in any order)\. If you put \d+ cards on the bottom of "
+            r"your deck in this way, (?P<effect>[^.]+\.)"
+            r"(?:\s*\(If you can't [^)]*\))?",
+            text,
+            re.I,
+        )
+    if match is None:
+        gated = re.fullmatch(
+            r"(?P<cost>Discard (?P<n2>\d+) [^.]*?from your hand), and "
+            r"(?P<effect>Knock Out [^.]+?)\. "
+            r"If you can't discard \d+ cards in this way, this attack does "
+            r"nothing\.",
+            text,
+            re.I,
+        )
+        if gated is None:
+            return None
+        cost_text = gated.group("cost") + "."
+        effect_text = gated.group("effect") + "."
+        cost = parse_exact_clause(cost_text, source)
+        effect = parse_exact_clause(effect_text, source)
+        if cost is None or effect is None:
+            return None
+        return ExactParse(
+            "all_or_nothing_cost_gate",
+            _sequence(
+                CostGateNode(costs=(cost.body,), effect=effect.body),
+                NoOpNode("attack does nothing when the printed cost cannot be paid"),
+            ),
+        )
+    cost_text = match.group("cost") + "."
+    effect_text = match.group("effect")
+    effect_text = effect_text[0].upper() + effect_text[1:]
+    cost = parse_exact_clause(cost_text, source)
+    effect = parse_exact_clause(effect_text, source)
+    if cost is None or effect is None:
+        return None
+    return ExactParse(
+        "paid_effect_gate",
+        CostGateNode(costs=(cost.body,), effect=effect.body),
+    )
+
+
+def _parse_or_compound(text: str, source: SourceLocation) -> ExactParse | None:
+    lower = text.lower()
+    start = 0
+    while True:
+        index = lower.find(", or ", start)
+        if index < 0:
+            return None
+        left_text = text[:index].rstrip(",") + "."
+        right_text = text[index + len(", or "):]
+        if right_text:
+            right_text = right_text[0].upper() + right_text[1:]
+        left = parse_exact_clause(left_text, source)
+        right = parse_exact_clause(right_text, source) if right_text else None
+        if left is not None and right is not None:
+            return ExactParse(
+                "either_or_clause",
+                ChoiceNode(
+                    Chooser.SELF,
+                    1,
+                    1,
+                    (
+                        ChoiceOption("option_0", left.body),
+                        ChoiceOption("option_1", right.body),
+                    ),
+                ),
+            )
+        start = index + len(", or ")
+
+
 def _parse_and_compound(text: str, source: SourceLocation) -> ExactParse | None:
     # A trailing bench-damage reminder belongs to the damage half of the
     # compound, wherever the split lands.
@@ -9035,6 +9956,7 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
         _parse_search_attach,
         _parse_search_to_discard,
         _parse_search_evolution,
+        _parse_attach_each,
         _parse_attach,
         _parse_move_energy,
         _parse_damage_counters,
@@ -9045,6 +9967,7 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
         _parse_basic_state_rules,
         _parse_opponent_discard,
         _parse_random_hand_shuffle,
+        lambda value: _parse_before_damage_optional(value, source),
         _parse_before_damage_discard,
         _parse_misc_card_rules,
         lambda value: _parse_misc_operations(value, source),
@@ -9085,6 +10008,7 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
         lambda value: _parse_when_once_trigger(value, source),
         lambda value: _parse_each_player_turn(value, source),
         lambda value: _parse_choice_bullets(value, source),
+        _parse_choose_and_attach_each,
         _parse_choose_and_place_counters,
         _parse_devolve,
         lambda value: _parse_optional_cost_boost(value, source),
@@ -9092,7 +10016,9 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
         lambda value: _parse_discard_hand_combined(value, source),
         _parse_source_cleanup_ops,
         lambda value: _parse_reviewed_card_templates(value, source),
+        lambda value: _parse_cost_gate_pairs(value, source),
         lambda value: _parse_and_compound(value, source),
+        lambda value: _parse_or_compound(value, source),
     )
     for parser in parsers:
         parsed = parser(text)
@@ -9122,13 +10048,31 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
         )
     if re.fullmatch(r"If tails, this attack does nothing\.", text, re.I):
         return ExactParse("tails_no_op", NoOpNode("coin flip tails branch"))
-    if re.fullmatch(
+    nothing = re.fullmatch(
         r"This attack does nothing\."
-        r"(?:\s*\(Don't apply Weakness and Resistance for Benched Pokemon\.\))?",
+        r"(?P<wr_note>\s*\(Don't apply Weakness and Resistance for Benched Pokemon\.\))?",
         text,
         re.I,
-    ):
-        return ExactParse("attack_no_op", NoOpNode("printed effect makes attack do nothing"))
+    )
+    if nothing:
+        no_op = NoOpNode("printed effect makes attack do nothing")
+        if nothing.group("wr_note"):
+            return ExactParse(
+                "attack_no_op",
+                _sequence(
+                    no_op,
+                    InstallRuleNode(
+                        RuleSpec(
+                            RuleKind.CONTEXTUAL_OVERRIDE,
+                            subject="current_attack_damage",
+                            property_name="damage_calculation_ignores",
+                            value=_str("weakness_and_resistance_for_benched"),
+                        ),
+                        Lifetime(TemporalWindow.IMMEDIATE, LifetimeAnchor.GAME_STATE),
+                    ),
+                ),
+            )
+        return ExactParse("attack_no_op", no_op)
     if re.fullmatch(
         r"If you can't(?: discard \d+ cards in this way)?, this attack does nothing\.",
         text,

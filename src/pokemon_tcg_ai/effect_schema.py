@@ -14,7 +14,8 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+import dataclasses
+from dataclasses import dataclass, is_dataclass
 from enum import Enum
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -71,6 +72,7 @@ from .effect_ir import (
     opaque_node_count,
     to_data,
     validate_effect,
+    walk_nodes,
 )
 from .effect_source import source_semantic_families
 from .effect_grammar import parse_exact_clause
@@ -158,7 +160,7 @@ def _string(value: str) -> Literal:
 
 def _activation_for(record: RawEffectRecord) -> ActivationSpec:
     text = normalize_effect_text(record.raw_text).lower()
-    source = record.source_kind.lower()
+    source = record.source_kind.lower().replace("é", "e")
     usage = None
     prerequisites = None
     activation_costs: tuple[Any, ...] = ()
@@ -322,6 +324,25 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
         trigger = TriggerKind.ATTACK_RESOLUTION
     elif source in {"stadium", "pokemon tool", "special energy", "tera_rule"}:
         trigger = TriggerKind.STATIC
+        if source == "pokemon tool":
+            if "damaged by an attack" in text:
+                trigger = TriggerKind.ON_DAMAGE
+                event_pattern = EventPattern(
+                    EventKind.DAMAGE,
+                    subject="attached_pokemon",
+                    cause="attack",
+                )
+                trigger_bindings = (
+                    Binding("attacking_pokemon", ValueType.POKEMON),
+                    Binding("damage_amount", ValueType.INT),
+                )
+            elif "knocked out by damage" in text:
+                trigger = TriggerKind.ON_KNOCKOUT
+                event_pattern = EventPattern(
+                    EventKind.KNOCK_OUT,
+                    subject="attached_pokemon",
+                    cause="attack_damage",
+                )
     elif source == "ability":
         if "once during" in text:
             trigger = TriggerKind.ACTIVATED_DURING_OWN_TURN
@@ -336,6 +357,21 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                         "self_bench"
                         if "onto your bench" in text
                         else "evolution_stack"
+                    ),
+                )
+            elif "when this pokemon moves from" in text:
+                event_pattern = EventPattern(
+                    EventKind.CARD_MOVED,
+                    subject="source_pokemon",
+                    source=(
+                        "self_active"
+                        if "from the active spot" in text
+                        else "self_bench"
+                    ),
+                    object=(
+                        "self_bench"
+                        if "to your bench" in text or "to the bench" in text
+                        else "self_active"
                     ),
                 )
         elif "during pokemon checkup" in text:
@@ -409,6 +445,24 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
         trigger = TriggerKind.EVENT
     else:
         trigger = TriggerKind.IMMEDIATE
+    if prerequisites is None:
+        if activation_costs:
+            prerequisites = Predicate("can_pay_activation_costs", ())
+        else:
+            conditional_window = re.search(
+                r"once during your turn, if (?P<cond>[^,]+(?:, and if [^,]+)?), "
+                r"you may",
+                text,
+            )
+            if conditional_window is not None:
+                from .effect_grammar import _parse_condition
+
+                prerequisites = _parse_condition(conditional_window.group("cond"))
+            elif "you can't use this card during your first turn" in text:
+                prerequisites = Predicate(
+                    "not",
+                    (Predicate("is_players_first_turn", ("self_player",)),),
+                )
     return ActivationSpec(
         trigger=trigger,
         event_pattern=event_pattern,
@@ -1108,6 +1162,119 @@ def _try_full_template(text: str, source: SourceLocation):
     return None
 
 
+def _rewrite_refs(value: Any, mapping: dict[str, Any]) -> Any:
+    """Rebuild a frozen IR tree with reference strings swapped for VarRefs."""
+
+    if isinstance(value, str) and not isinstance(value, Enum):
+        return mapping.get(value, value)
+    if isinstance(value, tuple):
+        return tuple(_rewrite_refs(item, mapping) for item in value)
+    if is_dataclass(value) and not isinstance(value, type):
+        changes = {}
+        for field_info in dataclasses.fields(value):
+            if not field_info.init:
+                continue
+            old = getattr(value, field_info.name)
+            new = _rewrite_refs(old, mapping)
+            if new is not old:
+                changes[field_info.name] = new
+        return dataclasses.replace(value, **changes) if changes else value
+    return value
+
+
+def _tree_contains_string(value: Any, needle: str) -> bool:
+    if isinstance(value, str) and not isinstance(value, Enum):
+        return value == needle
+    if isinstance(value, tuple):
+        return any(_tree_contains_string(item, needle) for item in value)
+    if is_dataclass(value) and not isinstance(value, type):
+        return any(
+            _tree_contains_string(getattr(value, field_info.name), needle)
+            for field_info in dataclasses.fields(value)
+        )
+    return False
+
+
+_POKEMON_TARGET_OPERATIONS = {
+    OperationKind.ATTACH_CARD,
+    OperationKind.HEAL,
+    OperationKind.PLACE_DAMAGE_COUNTERS,
+    OperationKind.SWITCH,
+    OperationKind.MOVE_CARDS,
+}
+
+
+def _bind_first_pokemon_target(node: Any, binding: Binding) -> tuple[Any, bool]:
+    """Attach ``binding`` to the first operation that selects a Pokémon."""
+
+    if isinstance(node, PerformNode):
+        target = node.operation.target
+        if (
+            node.bind is None
+            and node.operation.kind in _POKEMON_TARGET_OPERATIONS
+            and isinstance(target, TargetSpec)
+            and target.query.entity_kind == EntityKind.POKEMON
+        ):
+            return PerformNode(node.operation, bind=binding), True
+        return node, False
+    if isinstance(node, OptionalNode):
+        inner, bound = _bind_first_pokemon_target(node.effect, binding)
+        if bound:
+            return OptionalNode(node.chooser, inner, node.bind), True
+        return node, False
+    if isinstance(node, ConditionalNode):
+        inner, bound = _bind_first_pokemon_target(node.then_effect, binding)
+        if bound:
+            return ConditionalNode(node.predicate, inner, node.else_effect), True
+        return node, False
+    if isinstance(node, SequenceNode):
+        for index, child in enumerate(node.children):
+            inner, bound = _bind_first_pokemon_target(child, binding)
+            if bound:
+                children = list(node.children)
+                children[index] = inner
+                return SequenceNode(tuple(children)), True
+        return node, False
+    return node, False
+
+
+def _link_pokemon_references(children: list[Any]) -> list[Any]:
+    """Resolve cross-sentence "that Pokémon" anaphora into typed bindings."""
+
+    references = (
+        "previously_referenced_pokemon",
+        "previously_referenced_pokemon_attachments",
+        "new_opponent_active",
+    )
+    provider: str | None = None
+    linked = list(children)
+    for index, child in enumerate(linked):
+        if provider is not None and any(
+            _tree_contains_string(child, reference) for reference in references
+        ):
+            ref = VarRef(provider, ValueType.ANY)
+            linked[index] = _rewrite_refs(
+                child, {reference: ref for reference in references}
+            )
+            child = linked[index]
+        for node in walk_nodes(child) if not isinstance(child, OpaqueEffectNode) else ():
+            if isinstance(node, ChooseNode) and node.target.query.entity_kind == EntityKind.POKEMON:
+                provider = node.bind.name
+                break
+        else:
+            if provider is None and index + 1 < len(linked) and any(
+                _tree_contains_string(later, reference)
+                for later in linked[index + 1:]
+                for reference in references
+            ):
+                binding = Binding("referenced_pokemon", ValueType.POKEMON)
+                rebuilt, bound = _bind_first_pokemon_target(child, binding)
+                if bound:
+                    linked[index] = rebuilt
+                    provider = binding.name
+    return linked
+
+
 def _split_sentences(text: str) -> tuple[tuple[str, int, int], ...]:
     pieces: list[tuple[str, int, int]] = []
     depth = 0
@@ -1233,6 +1400,7 @@ def compile_effect(record: RawEffectRecord) -> CompilationResult:
             children = [OpaqueEffectNode(raw_text, whole_source, "empty or unparsable effect text")]
             opaque_clauses = 1
             unmatched.append(whole_source)
+        children = _link_pokemon_references(children)
         body = children[0] if len(children) == 1 else SequenceNode(tuple(children))
         if opaque_clauses == len(children):
             confidence = Confidence.UNKNOWN

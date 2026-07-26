@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+
+from .effect_ir import SemanticEffect
 from typing import Any, Mapping
 
 
@@ -201,6 +203,7 @@ class AttackDefinition:
     effect: str
     cost_symbols: tuple[str, ...] = ()
     effects: tuple[EffectDefinition, ...] = ()
+    semantic_effects: tuple[SemanticEffect, ...] = ()
 
     @property
     def is_ability(self) -> bool:
@@ -232,6 +235,7 @@ class CardDefinition:
     expansion: str = ""
     collection_no: str = ""
     effects: tuple[EffectDefinition, ...] = ()
+    semantic_effects: tuple[SemanticEffect, ...] = ()
 
     @property
     def stage(self) -> str:
@@ -328,7 +332,7 @@ class CardDefinition:
     def all_effect_text(self) -> str:
         parts = [self.name, self.stage_label, self.rule, self.category]
         parts.extend(attack.effect for attack in self.attacks)
-        parts.extend(effect.raw_text for effect in self.effects)
+        parts.extend(effect.raw_text for effect in self.semantic_effects)
         return " ".join(part for part in parts if part and part != "n/a").lower()
 
 
