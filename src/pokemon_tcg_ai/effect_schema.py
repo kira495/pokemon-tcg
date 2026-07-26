@@ -329,6 +329,7 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                 trigger = TriggerKind.ON_DAMAGE
                 event_pattern = EventPattern(
                     EventKind.DAMAGE,
+                    actor="opponent_attacker",
                     subject="attached_pokemon",
                     cause="attack",
                 )
@@ -343,6 +344,15 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                     subject="attached_pokemon",
                     cause="attack_damage",
                 )
+        elif source == "special energy" and "when you attach this card" in text:
+            trigger = TriggerKind.ON_ATTACH
+            event_pattern = EventPattern(
+                EventKind.CARD_MOVED,
+                actor="self_player",
+                subject="source_card",
+                source="self_hand",
+                object="pokemon_attachment",
+            )
     elif source == "ability":
         if "once during" in text:
             trigger = TriggerKind.ACTIVATED_DURING_OWN_TURN
@@ -403,6 +413,7 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
             trigger = TriggerKind.ON_DAMAGE
             event_pattern = EventPattern(
                 EventKind.DAMAGE,
+                actor="opponent_attacker",
                 subject="source_pokemon",
                 cause="attack",
             )
@@ -1165,6 +1176,10 @@ def _try_full_template(text: str, source: SourceLocation):
 def _rewrite_refs(value: Any, mapping: dict[str, Any]) -> Any:
     """Rebuild a frozen IR tree with reference strings swapped for VarRefs."""
 
+    if isinstance(value, (VarRef, Binding)):
+        # Never rewrite inside existing references; their name fields are
+        # strings but not endpoint slots.
+        return value
     if isinstance(value, str) and not isinstance(value, Enum):
         return mapping.get(value, value)
     if isinstance(value, tuple):
@@ -1183,6 +1198,8 @@ def _rewrite_refs(value: Any, mapping: dict[str, Any]) -> Any:
 
 
 def _tree_contains_string(value: Any, needle: str) -> bool:
+    if isinstance(value, (VarRef, Binding)):
+        return False
     if isinstance(value, str) and not isinstance(value, Enum):
         return value == needle
     if isinstance(value, tuple):
@@ -1416,9 +1433,18 @@ def compile_effect(record: RawEffectRecord) -> CompilationResult:
     if _contains_non_english_script(raw_text):
         warnings.append("effect contains non-English script and requires a reviewed override")
 
+    activation = _activation_for(record)
+    if any(
+        item.name == "attacking_pokemon" for item in activation.trigger_bindings
+    ) and _tree_contains_string(body, "attacking_pokemon"):
+        # The trigger provides the attacker as a binding; reference it as a
+        # typed variable rather than a loose string.
+        body = _rewrite_refs(
+            body, {"attacking_pokemon": VarRef("attacking_pokemon", ValueType.POKEMON)}
+        )
     effect = SemanticEffect(
         source=record.source,
-        activation=_activation_for(record),
+        activation=activation,
         body=body,
         raw_text=raw_text,
     )

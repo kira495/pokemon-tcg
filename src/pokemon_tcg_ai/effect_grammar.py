@@ -908,14 +908,17 @@ def _parse_switch(text: str) -> ExactParse | None:
         )
     elif re.fullmatch(
         r"Switch (?:in 1 of your opponent's Benched Pokemon to the Active Spot|"
-        r"out your opponent's Active Pokemon to the Bench)"
+        r"out your opponent's Active Pokemon(?: to the Bench)?)"
         r"\.(?: \(Your opponent chooses the new Active Pokemon\.\))?",
         value,
         re.I,
     ):
         # "Switch out ..." lets the opponent pick the replacement; "Switch in
         # 1 of your opponent's Benched Pokemon" is chosen by the attacker.
-        opponent_picks = "your opponent chooses" in value.lower()
+        opponent_picks = (
+            "switch out" in value.lower()
+            or "your opponent chooses" in value.lower()
+        )
         node = _perform(
             OperationKind.SWITCH,
             target=TargetSpec(
@@ -2086,7 +2089,7 @@ def _parse_triggered_body(text: str, source: SourceLocation) -> ExactParse | Non
     match = re.fullmatch(
         r"When you play this Pokemon from your hand "
         r"(?:onto your Bench|to evolve 1 of your Pokemon) during your turn, "
-        r"you may (?P<effect>.+)",
+        r"(?P<optional>you may )?(?P<effect>.+)",
         text,
         re.I,
     )
@@ -2096,10 +2099,12 @@ def _parse_triggered_body(text: str, source: SourceLocation) -> ExactParse | Non
         nested = parse_exact_clause(nested_text, source)
         if nested is None:
             return None
-        return ExactParse(
-            "on_play_optional_effect",
-            OptionalNode(Chooser.SELF, nested.body),
-        )
+        if match.group("optional"):
+            return ExactParse(
+                "on_play_optional_effect",
+                OptionalNode(Chooser.SELF, nested.body),
+            )
+        return ExactParse("on_play_effect", nested.body)
     match = re.fullmatch(
         r"When you attach this card from your hand to (?P<target>.+?), "
         r"(?P<effect>.+)",
@@ -2573,7 +2578,16 @@ def _parse_optional_sequence(text: str, source: SourceLocation) -> ExactParse | 
             return None
         return ExactParse(
             "optional_then_effect",
-            OptionalNode(Chooser.SELF, _sequence(first.body, second.body)),
+            OptionalNode(
+                Chooser.SELF,
+                _sequence(
+                    first.body,
+                    ConditionalNode(
+                        Predicate("previous_optional_effect_performed", ()),
+                        second.body,
+                    ),
+                ),
+            ),
         )
     match = re.fullmatch(
         r"Once during your turn, you may (?P<first>.+?)\. "
@@ -2722,6 +2736,29 @@ def _parse_energy_provision_and_properties(text: str) -> ExactParse | None:
                     ),
                 ),
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
+            ),
+        )
+    match = re.fullmatch(
+        r"As long as this card is attached to a Pokemon, that Pokemon's "
+        r"Retreat Cost is (?P<units>\d+) less\.",
+        text,
+        re.I,
+    )
+    if match:
+        return ExactParse(
+            "retreat_cost_reduction",
+            InstallRuleNode(
+                RuleSpec(
+                    RuleKind.MODIFY_PROPERTY,
+                    subject="attached_pokemon",
+                    property_name="retreat_cost",
+                    value=ValueExpr(
+                        "subtract_colorless_units",
+                        ValueType.INT,
+                        (_int(int(match.group("units"))),),
+                    ),
+                ),
+                Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT),
             ),
         )
     match = re.fullmatch(
@@ -6174,7 +6211,88 @@ def _parse_look_top_ops(text: str) -> ExactParse | None:
                 _perform(OperationKind.SHUFFLE_ZONE, target="self_deck"),
             ),
         )
-    if re.fullmatch(r"Shuffle the other cards back into your deck\.", text, re.I):
+    match = re.fullmatch(
+        r"Look at the top (?P<count>\d+) cards of your deck\.", text, re.I
+    )
+    if match:
+        return ExactParse(
+            "look_deck_top",
+            PerformNode(
+                Operation(
+                    kind=OperationKind.LOOK_AT_CARDS,
+                    source="self_deck_top",
+                    amount=_int(int(match.group("count"))),
+                ),
+                bind=binding,
+            ),
+        )
+    if re.fullmatch(
+        r"You may look at the top card of your deck\.", text, re.I
+    ):
+        single = Binding("looked_at_card", ValueType.CARD)
+        return ExactParse(
+            "optional_look_deck_top_card",
+            OptionalNode(
+                Chooser.SELF,
+                PerformNode(
+                    Operation(
+                        kind=OperationKind.LOOK_AT_CARDS,
+                        source="self_deck_top",
+                        amount=_int(1),
+                    ),
+                    bind=single,
+                ),
+            ),
+        )
+    if re.fullmatch(r"(?:Then, )?[Yy]ou may discard that card\.", text):
+        return ExactParse(
+            "optional_discard_looked_card",
+            OptionalNode(
+                Chooser.SELF,
+                _perform(
+                    OperationKind.MOVE_CARDS,
+                    source="self_deck_top",
+                    destination="self_discard",
+                    target=VarRef("looked_at_card", ValueType.ANY),
+                    amount=_int(1),
+                ),
+            ),
+        )
+    match = re.fullmatch(
+        r"Reveal up to (?P<count>\d+) (?P<filter>.+?) you find there and put "
+        r"them into your hand\.",
+        text,
+        re.I,
+    )
+    if match:
+        revealed = Binding("revealed_cards", ValueType.ENTITY_SET, may_be_empty=True)
+        return ExactParse(
+            "reveal_looked_subset_to_hand",
+            _sequence(
+                PerformNode(
+                    Operation(
+                        kind=OperationKind.REVEAL_CARDS,
+                        target=looked_ref,
+                        amount=ValueExpr(
+                            "chosen_count",
+                            ValueType.INT,
+                            (_int(0), _int(int(match.group("count")))),
+                        ),
+                        parameters=(("filter", _card_filter(match.group("filter"))),),
+                    ),
+                    bind=revealed,
+                ),
+                _perform(
+                    OperationKind.MOVE_CARDS,
+                    source="self_deck_top",
+                    destination="self_hand",
+                    target=VarRef(revealed.name, revealed.value_type),
+                ),
+            ),
+        )
+    if re.fullmatch(
+        r"Shuffle the other cards (?:back )?into your deck\.", text, re.I
+    ):
         return ExactParse(
             "return_other_looked_cards",
             _sequence(
@@ -6575,7 +6693,8 @@ def _parse_misc_new_rules(text: str) -> ExactParse | None:
 
 def _parse_for_each_pokemon(text: str, source: SourceLocation) -> ExactParse | None:
     match = re.fullmatch(
-        r"For each of (?P<group>those Pokemon|your Benched Pokemon), (?P<effect>.+)",
+        r"For each (?:of (?P<group>those Pokemon|your Benched Pokemon)|"
+        r"(?P<chosen>Pokemon you chose)), (?P<effect>.+)",
         text,
         re.I,
     )
@@ -6586,9 +6705,10 @@ def _parse_for_each_pokemon(text: str, source: SourceLocation) -> ExactParse | N
     nested = parse_exact_clause(effect_text, source)
     if nested is None:
         return None
+    group = (match.group("group") or "").lower()
     collection: Any = (
         VarRef("chosen_pokemon", ValueType.ENTITY_SET)
-        if match.group("group").lower() == "those pokemon"
+        if match.group("chosen") or group == "those pokemon"
         else _entity(EntityKind.POKEMON, owner="self", zones=("bench",))
     )
     iterated = Binding("iterated_pokemon", ValueType.POKEMON)
@@ -7667,15 +7787,25 @@ def _parse_each_player_turn(text: str, source: SourceLocation) -> ExactParse | N
 
 def _parse_choice_bullets(text: str, source: SourceLocation) -> ExactParse | None:
     match = re.fullmatch(
-        r"Choose (?P<count>\d+):\s*(?P<options>(?:•[^•]+)+)", text.strip(), re.I
+        r"Choose (?P<count>\d+):\s*(?P<options>(?:•[^•]+)+|[^•]+;\s*or [^•]+)",
+        text.strip(),
+        re.I,
     )
     if match is None:
         return None
+    raw_options = match.group("options")
+    if "•" in raw_options:
+        pieces = raw_options.split("•")
+    else:
+        pieces = re.split(r";\s*(?:or )?", raw_options)
     options: list[ChoiceOption] = []
-    for index, option_text in enumerate(match.group("options").split("•")):
+    for index, option_text in enumerate(pieces):
         option_text = option_text.strip()
         if not option_text:
             continue
+        option_text = option_text[0].upper() + option_text[1:]
+        if not option_text.endswith("."):
+            option_text += "."
         nested = parse_exact_clause(option_text, source)
         if nested is None:
             return None
@@ -10030,6 +10160,26 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
         return ExactParse(
             "shuffle_self_deck",
             _perform(OperationKind.SHUFFLE_ZONE, target="self_deck"),
+        )
+    if re.fullmatch(
+        r"Your opponent chooses the new Active Pokemon\.", text, re.I
+    ):
+        return ExactParse(
+            "opponent_chooses_new_active",
+            InstallRuleNode(
+                RuleSpec(
+                    RuleKind.CONTEXTUAL_OVERRIDE,
+                    subject="pending_switch",
+                    property_name="new_active_selection",
+                    value=TargetSpec(
+                        Chooser.OPPONENT,
+                        1,
+                        1,
+                        _entity(EntityKind.POKEMON, owner="opponent", zones=("bench",)),
+                    ),
+                ),
+                Lifetime(TemporalWindow.IMMEDIATE, LifetimeAnchor.GAME_STATE),
+            ),
         )
     if re.fullmatch(r"Your opponent reveals their hand\.", text, re.I):
         return ExactParse(

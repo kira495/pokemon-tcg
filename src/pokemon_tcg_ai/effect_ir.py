@@ -591,6 +591,8 @@ def canonical_semantics_json(effect: SemanticEffect) -> str:
 def replace_refs(value: Any, mapping: dict[str, Any]) -> Any:
     """Rebuild an IR tree with reference strings swapped for other values."""
 
+    if isinstance(value, (VarRef, Binding)):
+        return value
     if isinstance(value, str) and not isinstance(value, Enum):
         return mapping.get(value, value)
     if isinstance(value, tuple):
