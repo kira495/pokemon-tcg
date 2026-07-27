@@ -113,6 +113,11 @@ SkillType. Link results distinguish `exact`, `ambiguous`, `card_only`,
 guess. Each observation also carries the definition-link fingerprint used for
 resolution, so recorded and live traces can prove they used the same mapping.
 
+The card layer also builds one immutable `CardDefinitionIndex` for exact name,
+trait, printed owner-group, and evolution lookups. Effect IR query operands
+are covered by the token-level `QUERY_VOCABULARY`: static entries resolve
+against definitions, while status/source entries are explicitly runtime-only.
+
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_links.py
 PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py

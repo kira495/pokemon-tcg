@@ -17,6 +17,7 @@ from enum import Enum
 from types import MappingProxyType
 from typing import Any
 
+from .card_db import build_card_definition_index
 from .actions import (
     AbilityOption,
     AttachOption,
@@ -48,6 +49,7 @@ from .events import (
 )
 from .models import (
     CardDefinition,
+    CardDefinitionIndex,
     CardInstance,
     CardReference,
     ComponentKind,
@@ -279,12 +281,16 @@ class DefinitionLinkIndexError(ValueError):
 class DefinitionLinkIndex:
     """Immutable, integrity-checked lookup over existing card definitions."""
 
-    cards: Mapping[int, CardDefinition]
+    definition_index: CardDefinitionIndex
     components_by_card: Mapping[int, tuple[ComponentCandidate, ...]]
     attacks_by_id: Mapping[int, ComponentCandidate]
     catalog_fingerprint: str
     link_fingerprint: str
     effect_count: int
+
+    @property
+    def cards(self) -> Mapping[int, CardDefinition]:
+        return self.definition_index.cards
 
     def components(
         self,
@@ -334,10 +340,16 @@ def _effect_source_matches(
 
 
 def build_definition_link_index(
-    cards: Mapping[int, CardDefinition],
+    cards: Mapping[int, CardDefinition] | CardDefinitionIndex,
 ) -> DefinitionLinkIndex:
     """Build a strict index and prove every embedded Effect IR source link."""
 
+    definition_index = (
+        cards
+        if isinstance(cards, CardDefinitionIndex)
+        else build_card_definition_index(cards)
+    )
+    cards = definition_index.cards
     issues: list[LinkIssue] = []
     grouped: dict[int, list[ComponentCandidate]] = defaultdict(list)
     attacks_by_id: dict[int, ComponentCandidate] = {}
@@ -597,7 +609,7 @@ def build_definition_link_index(
         separators=(",", ":"),
     )
     return DefinitionLinkIndex(
-        cards=MappingProxyType(dict(cards)),
+        definition_index=definition_index,
         components_by_card=MappingProxyType(
             {
                 card_id: tuple(candidates)

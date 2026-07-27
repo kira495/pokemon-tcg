@@ -16,6 +16,7 @@ from pokemon_tcg_ai.cabt_identity import (
 )
 from pokemon_tcg_ai.card_db import (
     CardDatabaseMergeError,
+    build_card_definition_index,
     build_evolution_graph,
     load_card_db_with_audit,
 )
@@ -447,6 +448,29 @@ class CardDatabaseMergeTest(unittest.TestCase):
         child = self.cards[678]
         links = graph.children_for_name(child.evolves_from)
         self.assertIn(child.card_id, {link.child_card_id for link in links})
+
+    def test_card_definition_index_is_immutable_and_complete(self) -> None:
+        index = build_card_definition_index(self.cards)
+        self.assertEqual(index.cards, self.cards)
+        self.assertEqual(
+            len(index.with_trait(CardTrait.EX)),
+            121,
+        )
+        self.assertEqual(
+            len(index.owned_by(OwnerGroup.TEAM_ROCKET)),
+            65,
+        )
+        for card in self.cards.values():
+            with self.subTest(card_id=card.card_id):
+                self.assertIn(card, index.named(card.name))
+        with self.assertRaises(TypeError):
+            index.cards[999999] = self.cards[1]
+        with self.assertRaises(TypeError):
+            index.evolution_graph.children_by_parent_name["Bulbasaur"] = ()
+
+    def test_card_definition_index_rejects_key_drift(self) -> None:
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            build_card_definition_index({999999: self.cards[1]})
 
     def test_unused_legacy_definition_layer_is_gone(self) -> None:
         for name in (

@@ -143,6 +143,7 @@ _ENERGY_TYPES = {
     "D": "darkness",
     "M": "metal",
     "C": "colorless",
+    "N": "dragon",
 }
 
 def _card_filter(raw: str) -> EntityQuery:

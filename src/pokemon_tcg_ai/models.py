@@ -681,6 +681,32 @@ class EvolutionGraph:
 
 
 @dataclass(frozen=True)
+class CardDefinitionIndex:
+    """Immutable card-level indexes derived from one definition mapping."""
+
+    cards: Mapping[int, CardDefinition]
+    cards_by_name: Mapping[str, tuple[CardDefinition, ...]]
+    cards_by_trait: Mapping[CardTrait, tuple[CardDefinition, ...]]
+    cards_by_owner_group: Mapping[OwnerGroup, tuple[CardDefinition, ...]]
+    evolution_graph: EvolutionGraph
+
+    def named(self, name: str) -> tuple[CardDefinition, ...]:
+        return self.cards_by_name.get(name, ())
+
+    def with_trait(
+        self,
+        trait: CardTrait,
+    ) -> tuple[CardDefinition, ...]:
+        return self.cards_by_trait.get(trait, ())
+
+    def owned_by(
+        self,
+        owner_group: OwnerGroup,
+    ) -> tuple[CardDefinition, ...]:
+        return self.cards_by_owner_group.get(owner_group, ())
+
+
+@dataclass(frozen=True)
 class CardReference:
     """Stable identity fields CABT exposes for a card."""
 

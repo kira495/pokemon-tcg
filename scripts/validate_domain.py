@@ -16,12 +16,16 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from pokemon_tcg_ai.card_db import (
-    build_evolution_graph,
+    build_card_definition_index,
     build_semantic_effect_catalog,
     load_card_db_with_audit,
 )
 from pokemon_tcg_ai.effect_ir import opaque_fragment_count
 from pokemon_tcg_ai.links import build_definition_link_index
+from pokemon_tcg_ai.query_vocabulary import (
+    QUERY_VOCABULARY,
+    collect_query_tokens,
+)
 
 
 def _non_empty_effect_rows(card_csv: Path) -> int:
@@ -156,9 +160,11 @@ def main() -> None:
 
     cards, catalog_audit = load_card_db_with_audit(args.cards)
     known_ids = set(cards)
-    graph = build_evolution_graph(cards)
     effects = build_semantic_effect_catalog(cards)
-    definition_links = build_definition_link_index(cards)
+    definition_index = build_card_definition_index(cards)
+    graph = definition_index.evolution_graph
+    definition_links = build_definition_link_index(definition_index)
+    query_tokens = collect_query_tokens(effects)
     effect_rows = _non_empty_effect_rows(args.cards)
 
     print(
@@ -184,11 +190,22 @@ def main() -> None:
         f"components, {definition_links.effect_count} effects, "
         f"fingerprint {definition_links.link_fingerprint}"
     )
+    print(
+        f"query vocabulary: {len(query_tokens)} emitted tokens, "
+        f"{len(QUERY_VOCABULARY)} registered resolvers"
+    )
 
     failures = 0
     if len(effects) != effect_rows:
         print("effects FAIL: effect definition count does not match CSV effect row count")
         failures += 1
+    missing_query_tokens = sorted(query_tokens - QUERY_VOCABULARY.keys())
+    if missing_query_tokens:
+        print(
+            "query vocabulary FAIL: unregistered tokens "
+            f"{missing_query_tokens}"
+        )
+        failures += len(missing_query_tokens)
     failures += _validate_trainer_kinds(cards)
 
     deck_paths = _resolve_globs(deck_globs)

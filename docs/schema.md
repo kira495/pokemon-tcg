@@ -310,12 +310,14 @@ remains `None`.
 ```mermaid
 flowchart LR
     CSV["Printed CSV rows"] --> Merge["load_card_db_with_audit"]
-    Identity["CABT attack identities"] --> Merge
+    Identity["CABT compact identities"] --> Merge
     Grammar["Effect compiler"] --> Merge
     Merge --> Cards["Mapping: card_id → CardDefinition"]
     Merge --> Audit["CardDatabaseAudit"]
-    Cards --> Evolution["EvolutionGraph"]
-    Cards --> Links["DefinitionLinkIndex"]
+    Cards --> Index["CardDefinitionIndex"]
+    Index --> Evolution["EvolutionGraph"]
+    Index --> Links["DefinitionLinkIndex"]
+    Grammar --> Vocabulary["QUERY_VOCABULARY coverage"]
 ```
 
 ### Definition vocabulary
@@ -514,9 +516,35 @@ definition. `errors` exposes the strict identity/coverage findings.
 | --- | --- |
 | `EvolutionLink` | `parent_name`, `child_card_id`, `child_name`, `child_stage`, and every resolved `parent_card_ids` entry sharing that name. |
 | `EvolutionGraph` | Immutable `children_by_parent_name` and `children_by_parent_card_id` indexes. |
+| `CardDefinitionIndex` | One immutable card-level index containing `cards`, `cards_by_name`, `cards_by_trait`, `cards_by_owner_group`, and the `evolution_graph`. |
 
 The graph is definition metadata. It does not decide whether an evolution is
 currently legal; CABT's prompt does that.
+
+`build_card_definition_index()` validates that every mapping key equals its
+definition's card ID. Name, trait, and printed owner-group indexes point to the
+same frozen `CardDefinition` objects. Attack-ID lookup remains solely in the
+component-oriented `DefinitionLinkIndex`.
+
+## Query-token vocabulary
+
+Source: `query_vocabulary.py`
+
+`QUERY_VOCABULARY` is an immutable token-level registry for query operands
+emitted by Effect IR. Each `QueryTokenResolver` contains `token`, `scope`,
+`resolver`, `wildcard`, and `historical`. `QueryTokenScope` has `STATIC` and
+`RUNTIME` members. Static resolvers answer against `CardDefinition`; runtime
+entries deliberately use `resolver=None` until a runtime evaluator consumes
+them.
+
+Derived resolvers encode unions and aliases rather than pretending every token
+is an enum member: `stage:evolution`, `category:trainer`,
+`category:any_card`, `rule_box:any`, and `trait:mega_evolution` are examples.
+Historical `rule_box:v` is valid with an empty current domain. Owner-group
+query tokens answer only owner-group Pokémon, while `CardDefinitionIndex`
+retains every whitelisted printed-name card. `collect_query_tokens()` walks
+activation and body query operands but excludes printed text and source
+metadata.
 
 ## Runtime snapshot schema
 
@@ -1042,7 +1070,7 @@ Immutable indexes:
 
 | Field | Meaning |
 | --- | --- |
-| `cards` | Exact static catalog used to build the index. |
+| `definition_index` | Shared `CardDefinitionIndex`; `cards` exposes its exact static catalog. |
 | `components_by_card` | Every `ComponentCandidate` grouped by owner. |
 | `attacks_by_id` | Exact attack lookup, including copied-attack cases. |
 | `catalog_fingerprint` | CABT attack-identity mapping. |
@@ -1455,9 +1483,10 @@ meaning of its observed/static fields.
 | Module | Public schema/data structures |
 | --- | --- |
 | `cabt_protocol.py` | Exact CABT wire enums, validation maps, protocol fingerprint |
-| `cabt_identity.py` | Compact attack ownership/order mapping |
+| `cabt_identity.py` | Compact attack ownership/order and sparse static identity mapping |
 | `models.py` | Shared vocabulary, static definitions, runtime instances/snapshots |
 | `card_db.py` | Canonical definition construction, audit, and evolution graph |
+| `query_vocabulary.py` | Static/runtime query-token registry and corpus token collector |
 | `effect_ir.py` | Canonical semantic value, activation, rule, and node schema |
 | `effect_schema.py` | Compiler input/result and exhaustive corpus audit |
 | `effect_grammar/` | Exact source-to-IR parser internals |
@@ -1477,6 +1506,8 @@ meaning of its observed/static fields.
 | `load_card_db_with_audit()` | Printed CSV and CABT identities | Card-definition mapping plus `CardDatabaseAudit`. |
 | `load_card_db()` | Same sources | Strict card-definition mapping. |
 | `build_evolution_graph()` | Definition mapping | `EvolutionGraph`. |
+| `build_card_definition_index()` | Definition mapping | Immutable `CardDefinitionIndex`. |
+| `collect_query_tokens()` | Compiled semantic effects | Every query operand token emitted by the corpus. |
 | `compile_effect()` | `RawEffectRecord` | `CompilationResult`. |
 | `audit_effect_corpus()` | Card CSV and optional deck paths | Exhaustive JSON-ready semantic coverage report. |
 | `parse_selection_prompt()` | Raw observation | `SelectionPrompt` or `None`. |

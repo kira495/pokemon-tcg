@@ -24,7 +24,10 @@ from pokemon_tcg_ai.cabt_protocol import (
     SelectContext,
     SelectType,
 )
-from pokemon_tcg_ai.card_db import load_card_db
+from pokemon_tcg_ai.card_db import (
+    build_card_definition_index,
+    load_card_db,
+)
 from pokemon_tcg_ai.events import (
     AttachEvent,
     AttackEvent,
@@ -180,9 +183,13 @@ class DefinitionLinkTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.cards = load_card_db(CARD_DATA)
-        cls.index = build_definition_link_index(cls.cards)
+        cls.card_index = build_card_definition_index(cls.cards)
+        cls.index = build_definition_link_index(cls.card_index)
 
     def test_static_index_proves_every_component_and_effect_source(self) -> None:
+        self.assertIs(self.index.definition_index, self.card_index)
+        self.assertIs(self.index.cards, self.card_index.cards)
+        self.assertFalse(hasattr(self.card_index, "attacks_by_id"))
         candidates = tuple(
             candidate
             for values in self.index.components_by_card.values()

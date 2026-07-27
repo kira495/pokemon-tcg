@@ -21,6 +21,7 @@ from .effect_schema import CompilationResult, RawEffectRecord, compile_effect
 from .models import (
     AttackDefinition,
     CardDefinition,
+    CardDefinitionIndex,
     CardKind,
     CardTrait,
     ComponentKind,
@@ -771,7 +772,9 @@ def build_semantic_effect_catalog(cards) -> tuple:
     return tuple(effects)
 
 
-def build_evolution_graph(cards: dict[int, CardDefinition]) -> EvolutionGraph:
+def build_evolution_graph(
+    cards: Mapping[int, CardDefinition],
+) -> EvolutionGraph:
     by_name: dict[str, list[CardDefinition]] = defaultdict(list)
     for card in cards.values():
         if card.is_pokemon:
@@ -799,14 +802,69 @@ def build_evolution_graph(cards: dict[int, CardDefinition]) -> EvolutionGraph:
             children_by_parent_card_id[parent_id].append(link)
 
     return EvolutionGraph(
-        children_by_parent_name={
-            name: tuple(links)
-            for name, links in children_by_parent_name.items()
-        },
-        children_by_parent_card_id={
-            card_id: tuple(links)
-            for card_id, links in children_by_parent_card_id.items()
-        },
+        children_by_parent_name=MappingProxyType(
+            {
+                name: tuple(links)
+                for name, links in children_by_parent_name.items()
+            }
+        ),
+        children_by_parent_card_id=MappingProxyType(
+            {
+                card_id: tuple(links)
+                for card_id, links in children_by_parent_card_id.items()
+            }
+        ),
+    )
+
+
+def build_card_definition_index(
+    cards: Mapping[int, CardDefinition],
+) -> CardDefinitionIndex:
+    """Build one immutable source for card-level static lookups."""
+
+    canonical_cards: dict[int, CardDefinition] = {}
+    cards_by_name: dict[str, list[CardDefinition]] = defaultdict(list)
+    cards_by_trait: dict[CardTrait, list[CardDefinition]] = {
+        trait: [] for trait in CardTrait
+    }
+    cards_by_owner_group: dict[OwnerGroup, list[CardDefinition]] = {
+        owner_group: [] for owner_group in OwnerGroup
+    }
+    for card_id, card in sorted(cards.items()):
+        if card_id != card.card_id:
+            raise ValueError(
+                "card definition mapping key does not match definition ID: "
+                f"{card_id} != {card.card_id}"
+            )
+        canonical_cards[card_id] = card
+        cards_by_name[card.name].append(card)
+        for trait in card.traits:
+            cards_by_trait[trait].append(card)
+        if card.owner_group is not None:
+            cards_by_owner_group[card.owner_group].append(card)
+
+    return CardDefinitionIndex(
+        cards=MappingProxyType(canonical_cards),
+        cards_by_name=MappingProxyType(
+            {
+                name: tuple(grouped_cards)
+                for name, grouped_cards in cards_by_name.items()
+            }
+        ),
+        cards_by_trait=MappingProxyType(
+            {
+                trait: tuple(grouped_cards)
+                for trait, grouped_cards in cards_by_trait.items()
+            }
+        ),
+        cards_by_owner_group=MappingProxyType(
+            {
+                owner_group: tuple(grouped_cards)
+                for owner_group, grouped_cards
+                in cards_by_owner_group.items()
+            }
+        ),
+        evolution_graph=build_evolution_graph(canonical_cards),
     )
 
 
@@ -814,6 +872,7 @@ __all__ = [
     "CardDatabaseAudit",
     "CardDatabaseIssue",
     "CardDatabaseMergeError",
+    "build_card_definition_index",
     "build_evolution_graph",
     "build_semantic_effect_catalog",
     "load_card_db",

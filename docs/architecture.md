@@ -41,7 +41,9 @@ flowchart LR
     subgraph Representation["pokemon_tcg_ai representation"]
         Protocol["Wire protocol"]
         Definitions["Static definitions"]
+        StaticIndex["CardDefinitionIndex"]
         Effects["Effect IR"]
+        Vocabulary["Query-token resolvers"]
         Runtime["Runtime snapshot + prompt + events"]
         Linker["Definition links"]
         Observation["ParsedObservation"]
@@ -59,8 +61,10 @@ flowchart LR
     CSV --> Definitions
     CSV --> Effects
     Definitions --> Effects
+    Definitions --> StaticIndex
+    Effects --> Vocabulary
+    StaticIndex --> Linker
     Protocol --> Runtime
-    Definitions --> Linker
     Effects --> Linker
     Runtime --> Linker
     Runtime --> Observation
@@ -85,13 +89,15 @@ pipeline. They meet only at the link layer.
 ```mermaid
 flowchart TB
     subgraph Static["Startup / catalog construction"]
-        CI["load_cabt_identity"] --> IDs["CABT attack identities"]
+        CI["load_cabt_identity"] --> IDs["CABT compact identities"]
         PCSV["Printed CSV"] --> Merge["load_card_db"]
         IDs --> Merge
         Merge --> CD["Mapping: card_id → CardDefinition"]
         Merge --> EIR["Embedded SemanticEffect values"]
-        CD --> DLI["build_definition_link_index"]
+        CD --> CDI["build_card_definition_index"]
+        CDI --> DLI["build_definition_link_index"]
         EIR --> DLI
+        EIR --> QV["QUERY_VOCABULARY coverage"]
     end
 
     subgraph Runtime["Every CABT observation"]

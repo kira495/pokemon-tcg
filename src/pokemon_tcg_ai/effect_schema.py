@@ -78,6 +78,7 @@ from .effect_ir import (
 )
 from .effect_source import source_semantic_families
 from .effect_grammar import parse_exact_clause
+from .effect_grammar.shared import _ENERGY_TYPES
 
 
 PARSER_VERSION = "effect-source-parser.v4"
@@ -203,11 +204,15 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
             raw_count = discard.group("count").lower()
             count = int(raw_count) if raw_count.isdigit() else 1
             filter_text = discard.group("filter").lower()
-            traits = (
-                ("category:energy", "energy_class:basic", f"energy_type:{filter_text[7]}")
-                if "basic {" in filter_text
-                else ("category:any_card",)
-            )
+            if "basic {" in filter_text:
+                energy_symbol = filter_text[7].upper()
+                traits = (
+                    "category:energy",
+                    "energy_class:basic",
+                    f"energy_type:{_ENERGY_TYPES[energy_symbol]}",
+                )
+            else:
+                traits = ("category:any_card",)
             activation_costs = (
                 _perform(
                     OperationKind.MOVE_CARDS,

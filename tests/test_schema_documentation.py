@@ -18,6 +18,7 @@ from pokemon_tcg_ai import (
     links,
     models,
     observation,
+    query_vocabulary,
 )
 from pokemon_tcg_ai.effect_grammar.shared import ExactParse
 
@@ -38,6 +39,7 @@ SCHEMA_MODULES = (
     links,
     models,
     observation,
+    query_vocabulary,
 )
 
 
