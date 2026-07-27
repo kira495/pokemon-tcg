@@ -11,14 +11,39 @@ from types import MappingProxyType
 from typing import Any
 
 
-CABT_IDENTITY_SCHEMA_VERSION = 2
+CABT_IDENTITY_SCHEMA_VERSION = 3
 DEFAULT_CABT_IDENTITY_PATH = (
-    Path(__file__).resolve().parent / "catalogs" / "cabt_identity_v2.json"
+    Path(__file__).resolve().parent / "catalogs" / "cabt_identity_v3.json"
 )
 TRAIT_IDENTITY_KEYS = frozenset(
-    {"ex", "mega_ex", "tera", "ace_spec", "pokemon_item"}
+    {
+        "ex",
+        "mega_ex",
+        "tera",
+        "ace_spec",
+        "pokemon_item",
+        "ancient",
+        "future",
+    }
 )
 ENERGY_KIND_IDENTITY_KEYS = frozenset({"basic", "special"})
+OWNER_GROUP_IDENTITY_KEYS = frozenset(
+    {
+        "hop",
+        "lillie",
+        "iono",
+        "n",
+        "ethan",
+        "cynthia",
+        "misty",
+        "arven",
+        "steven",
+        "marnie",
+        "erika",
+        "larry",
+        "team_rocket",
+    }
+)
 
 
 class CabtIdentityError(ValueError):
@@ -41,17 +66,20 @@ class CabtIdentity:
     attack_owners: Mapping[int, AttackOwner]
     trait_card_ids: Mapping[str, frozenset[int]]
     energy_kind_card_ids: Mapping[str, frozenset[int]]
+    owner_group_card_ids: Mapping[str, frozenset[int]]
 
 
 def cabt_identity_fingerprint(
     card_attacks: Mapping[str, Sequence[int]],
     trait_card_ids: Mapping[str, Sequence[int]],
     energy_kind_card_ids: Mapping[str, Sequence[int]],
+    owner_group_card_ids: Mapping[str, Sequence[int]],
 ) -> str:
     canonical = json.dumps(
         {
             "card_attacks": card_attacks,
             "energy_kind_card_ids": energy_kind_card_ids,
+            "owner_group_card_ids": owner_group_card_ids,
             "trait_card_ids": trait_card_ids,
         },
         ensure_ascii=False,
@@ -214,6 +242,26 @@ def load_cabt_identity(
         expected_keys=ENERGY_KIND_IDENTITY_KEYS,
         known_card_ids=known_card_ids,
     )
+    canonical_owner_group_ids, owner_group_card_ids = _sparse_card_id_sets(
+        raw,
+        key="owner_group_card_ids",
+        expected_keys=OWNER_GROUP_IDENTITY_KEYS,
+        known_card_ids=known_card_ids,
+    )
+    owner_groups_by_card: dict[int, list[str]] = {}
+    for owner_group, card_ids in owner_group_card_ids.items():
+        for card_id in card_ids:
+            owner_groups_by_card.setdefault(card_id, []).append(owner_group)
+    ambiguous_owner_ids = {
+        card_id: sorted(owner_groups)
+        for card_id, owner_groups in owner_groups_by_card.items()
+        if len(owner_groups) > 1
+    }
+    if ambiguous_owner_ids:
+        raise CabtIdentityError(
+            "identity.owner_group_card_ids assigns multiple owner groups to "
+            f"one card: {ambiguous_owner_ids}"
+        )
     overlapping_energy_ids = (
         energy_kind_card_ids["basic"] & energy_kind_card_ids["special"]
     )
@@ -228,6 +276,7 @@ def load_cabt_identity(
         card_attacks,
         canonical_trait_ids,
         canonical_energy_kind_ids,
+        canonical_owner_group_ids,
     )
     if computed != fingerprint:
         raise CabtIdentityError(
@@ -257,6 +306,7 @@ def load_cabt_identity(
         attack_owners=MappingProxyType(attack_owners),
         trait_card_ids=trait_card_ids,
         energy_kind_card_ids=energy_kind_card_ids,
+        owner_group_card_ids=owner_group_card_ids,
     )
 
 
@@ -264,6 +314,7 @@ __all__ = [
     "CABT_IDENTITY_SCHEMA_VERSION",
     "DEFAULT_CABT_IDENTITY_PATH",
     "ENERGY_KIND_IDENTITY_KEYS",
+    "OWNER_GROUP_IDENTITY_KEYS",
     "TRAIT_IDENTITY_KEYS",
     "AttackOwner",
     "CabtIdentity",

@@ -26,6 +26,7 @@ from pokemon_tcg_ai.models import (
     ComponentKind,
     EnergyKind,
     EnergyType,
+    OwnerGroup,
     PrintedDamageKind,
 )
 from pokemon_tcg_ai.effect_ir import opaque_fragment_count
@@ -50,6 +51,7 @@ class CardDatabaseMergeTest(unittest.TestCase):
             document["card_attacks"],
             document["trait_card_ids"],
             document["energy_kind_card_ids"],
+            document["owner_group_card_ids"],
         )
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -68,8 +70,8 @@ class CardDatabaseMergeTest(unittest.TestCase):
         self.assertEqual(
             self.audit.source_catalog_fingerprint,
             (
-                "ba5fd92f1f79bca1b132bf55f3ad43df"
-                "cdaea13887d4a362ca8ef47ed21a869a"
+                "1cc53cb53f5c88947cae881ea7992ff5"
+                "111b395e7c25ffa7e9a50861845f2e99"
             ),
         )
 
@@ -225,6 +227,14 @@ class CardDatabaseMergeTest(unittest.TestCase):
         )
         self.assertFalse(definition.is_ex)
         self.assertEqual(definition.prize_worth, 1)
+        self.assertEqual(
+            card_db_module._traits("", "Ancient"),
+            frozenset({CardTrait.ANCIENT}),
+        )
+        self.assertEqual(
+            card_db_module._traits("", "Future"),
+            frozenset({CardTrait.FUTURE}),
+        )
 
     def test_trait_identity_mismatch_is_per_card_and_strict(self) -> None:
         def csv_only(document) -> None:
@@ -275,6 +285,8 @@ class CardDatabaseMergeTest(unittest.TestCase):
                 CardTrait.TERA: 32,
                 CardTrait.ACE_SPEC: 29,
                 CardTrait.POKEMON_ITEM: 5,
+                CardTrait.ANCIENT: 14,
+                CardTrait.FUTURE: 10,
             },
         )
         manifest = {
@@ -291,10 +303,75 @@ class CardDatabaseMergeTest(unittest.TestCase):
         self.assertEqual(
             fingerprint,
             (
-                "fdc1ae1908c9767ddba7e4111f2a5b94"
-                "67b31e0079f0e1f4c2cd10d923fb33b4"
+                "e46994350b603ee375563153cbf8b07f"
+                "05e077bec4197aef6ce9e1debbbf720a"
             ),
         )
+
+    def test_owner_groups_are_whitelisted_and_engine_reconciled(self) -> None:
+        all_counts = Counter(
+            card.owner_group for card in self.cards.values()
+        )
+        pokemon_counts = Counter(
+            card.owner_group
+            for card in self.cards.values()
+            if card.is_pokemon and card.owner_group is not None
+        )
+        self.assertEqual(all_counts[OwnerGroup.TEAM_ROCKET], 65)
+        self.assertEqual(pokemon_counts[OwnerGroup.TEAM_ROCKET], 52)
+        self.assertEqual(
+            {
+                owner_group: pokemon_counts[owner_group]
+                for owner_group in OwnerGroup
+            },
+            {
+                OwnerGroup.ARVEN: 6,
+                OwnerGroup.CYNTHIA: 8,
+                OwnerGroup.ERIKA: 7,
+                OwnerGroup.ETHAN: 9,
+                OwnerGroup.HOP: 12,
+                OwnerGroup.IONO: 6,
+                OwnerGroup.LARRY: 8,
+                OwnerGroup.LILLIE: 4,
+                OwnerGroup.MARNIE: 8,
+                OwnerGroup.MISTY: 6,
+                OwnerGroup.N: 15,
+                OwnerGroup.STEVEN: 7,
+                OwnerGroup.TEAM_ROCKET: 52,
+            },
+        )
+        self.assertEqual(
+            card_db_module._owner_group("Team Rocket’s Hypnotizer"),
+            OwnerGroup.TEAM_ROCKET,
+        )
+        self.assertEqual(
+            card_db_module._owner_group("Nʼs Zoroark ex"),
+            OwnerGroup.N,
+        )
+        self.assertIsNone(card_db_module._owner_group("Boss’s Orders"))
+        self.assertIsNone(card_db_module._owner_group("Hero's Cape"))
+
+    def test_owner_group_mismatch_is_reported_and_strict(self) -> None:
+        def remove_team_rocket_pokemon(document) -> None:
+            document["owner_group_card_ids"]["team_rocket"].remove(24)
+
+        path = self._identity_variant(remove_team_rocket_pokemon)
+        _, audit = load_card_db_with_audit(
+            CARD_DATA,
+            cabt_identity_path=path,
+            strict=False,
+        )
+        issue = next(
+            issue
+            for issue in audit.issues
+            if issue.code == "owner_group_identity_mismatch"
+        )
+        self.assertEqual(issue.path, ("cards", 24, "owner_group"))
+        with self.assertRaises(CardDatabaseMergeError):
+            load_card_db_with_audit(
+                CARD_DATA,
+                cabt_identity_path=path,
+            )
 
     def test_energy_kinds_are_typed_and_corpus_pinned(self) -> None:
         counts = Counter(card.energy_kind for card in self.cards.values())

@@ -18,13 +18,34 @@ DEFAULT_OUTPUT = (
     / "src"
     / "pokemon_tcg_ai"
     / "catalogs"
-    / "cabt_identity_v2.json"
+    / "cabt_identity_v3.json"
 )
 # simulator/ptcg_engine/Types.h. Keep these numeric export identities local to
 # snapshot generation; runtime code consumes only the validated sparse lists.
 _POKEMON_ITEM_TYPE = 2
 _BASIC_ENERGY_CARD_TYPE = 5
 _SPECIAL_ENERGY_CARD_TYPE = 6
+# The supplied engine omits these CardMaster flags from AllCard. Apply the
+# tracked simulator/patches/cabt_identity_export_flags.patch before building;
+# keeping the tiny divergence as a patch avoids vendoring the licensed source.
+_OWNER_EXPORT_FIELDS = {
+    "arven": "arven",
+    "cynthia": "cynthia",
+    "erika": "erika",
+    "ethan": "ethan",
+    "hop": "hop",
+    "iono": "iono",
+    "larry": "larry",
+    "lillie": "lillie",
+    "marnie": "marnie",
+    "misty": "misty",
+    "n": "n",
+    "steven": "steven",
+    "team_rocket": "teamRocket",
+}
+_PATCH_PATH = (
+    ROOT / "simulator" / "patches" / "cabt_identity_export_flags.patch"
+)
 
 
 def _sha256_file(path: Path) -> str:
@@ -65,6 +86,18 @@ def _read_catalog(library_path: Path) -> tuple[list[dict], list[dict]]:
 def snapshot_identity(library_path: Path, output_path: Path) -> None:
     cards, attacks = _read_catalog(library_path)
     cards = sorted(cards, key=lambda item: item["cardId"])
+    required_export_fields = {
+        "ancient",
+        "future",
+        *_OWNER_EXPORT_FIELDS.values(),
+    }
+    for card in cards:
+        missing = sorted(required_export_fields - card.keys())
+        if missing:
+            raise RuntimeError(
+                "CABT AllCard is missing identity export fields "
+                f"{missing}; apply {_PATCH_PATH} and rebuild the library"
+            )
     card_attacks = {
         str(card["cardId"]): card["attacks"]
         for card in cards
@@ -73,7 +106,11 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
         "ace_spec": [
             card["cardId"] for card in cards if card["aceSpec"]
         ],
+        "ancient": [
+            card["cardId"] for card in cards if card["ancient"]
+        ],
         "ex": [card["cardId"] for card in cards if card["ex"]],
+        "future": [card["cardId"] for card in cards if card["future"]],
         "mega_ex": [
             card["cardId"] for card in cards if card["megaEx"]
         ],
@@ -96,6 +133,14 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
             if card["cardType"] == _SPECIAL_ENERGY_CARD_TYPE
         ],
     }
+    owner_group_card_ids = {
+        owner_group: [
+            card["cardId"]
+            for card in cards
+            if card[export_field]
+        ]
+        for owner_group, export_field in _OWNER_EXPORT_FIELDS.items()
+    }
     owned = [
         attack_id
         for attack_ids in card_attacks.values()
@@ -110,11 +155,12 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
         )
 
     document = {
-        "schema_version": 2,
+        "schema_version": 3,
         "identity_fingerprint": _fingerprint(
             {
                 "card_attacks": card_attacks,
                 "energy_kind_card_ids": energy_kind_card_ids,
+                "owner_group_card_ids": owner_group_card_ids,
                 "trait_card_ids": trait_card_ids,
             }
         ),
@@ -130,9 +176,11 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
             "api_type_header_sha256": _sha256_file(
                 ROOT / "simulator" / "ptcg_engine" / "ApiType.h"
             ),
+            "identity_export_patch_sha256": _sha256_file(_PATCH_PATH),
         },
         "card_attacks": card_attacks,
         "energy_kind_card_ids": energy_kind_card_ids,
+        "owner_group_card_ids": owner_group_card_ids,
         "trait_card_ids": trait_card_ids,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -150,6 +198,10 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
                 "energy_kinds": {
                     key: len(card_ids)
                     for key, card_ids in energy_kind_card_ids.items()
+                },
+                "owner_groups": {
+                    key: len(card_ids)
+                    for key, card_ids in owner_group_card_ids.items()
                 },
                 "traits": {
                     key: len(card_ids)

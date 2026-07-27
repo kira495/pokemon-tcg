@@ -199,8 +199,8 @@ sequenceDiagram
     participant Output as CardDefinition map
 
     Merge->>CSV: Group rows by card_id
-    Merge->>Identity: Load fingerprinted attack and sparse trait identities
-    Merge->>Merge: Validate card coverage, attacks, traits, and Energy kinds
+    Merge->>Identity: Load fingerprinted attack and sparse static identities
+    Merge->>Merge: Validate attacks, traits, owners, and Energy kinds
     Merge->>CSV: Parse canonical fields and component order
     Merge->>Grammar: Compile canonical CSV component text
     Grammar-->>Merge: SemanticEffect + source identity
@@ -209,11 +209,11 @@ sequenceDiagram
 
 The CSV is the single runtime source for card content. The identity file owns
 global attack IDs and their per-card order plus sparse engine-backed sets used
-to reconcile rules-critical traits and Basic/Special Energy. It is generated
-from the full native `AllCard`/`AllAttack` payload, records that payload's
-fingerprint, and fails loading if its compact content is altered. Three
-reviewed English text overrides cover untranslated BLK rows before Effect IR
-compilation.
+to reconcile rules-critical traits, owner-group Pokémon, and Basic/Special
+Energy. It is generated from the full native `AllCard`/`AllAttack` payload,
+records that payload's fingerprint, and fails loading if its compact content
+is altered. Three reviewed English text overrides cover untranslated BLK rows
+before Effect IR compilation.
 
 The migration from the full Engine catalog was audited field by field across
 the current 1,267 cards and 1,556 attacks. CSV `n/a` retreat values on 35

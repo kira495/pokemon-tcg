@@ -223,6 +223,22 @@ class EnergyKind(str, Enum):
         }.get(label, cls.NOT_ENERGY)
 
 
+class OwnerGroup(str, Enum):
+    HOP = "hop"
+    LILLIE = "lillie"
+    IONO = "iono"
+    N = "n"
+    ETHAN = "ethan"
+    CYNTHIA = "cynthia"
+    MISTY = "misty"
+    ARVEN = "arven"
+    STEVEN = "steven"
+    MARNIE = "marnie"
+    ERIKA = "erika"
+    LARRY = "larry"
+    TEAM_ROCKET = "team_rocket"
+
+
 class Zone(str, Enum):
     """Physical or observation-scoped location of a runtime card."""
 
@@ -361,6 +377,8 @@ class CardTrait(str, Enum):
     TERA = "tera"
     ACE_SPEC = "ace_spec"
     POKEMON_ITEM = "pokemon_item"
+    ANCIENT = "ancient"
+    FUTURE = "future"
 
 
 class PrintedDamageKind(str, Enum):
@@ -503,6 +521,7 @@ class CardDefinition:
     weakness_type: EnergyType | None = None
     resistance_type: EnergyType | None = None
     traits: frozenset[CardTrait] = frozenset()
+    owner_group: OwnerGroup | None = None
     cabt_identity_fingerprint: str = ""
 
     @property

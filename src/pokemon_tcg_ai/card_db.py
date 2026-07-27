@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -27,6 +28,7 @@ from .models import (
     EnergyType,
     EvolutionGraph,
     EvolutionLink,
+    OwnerGroup,
     PokemonStage,
     PrintedDamage,
     PrintedDamageKind,
@@ -55,7 +57,29 @@ _IDENTITY_TRAITS: Mapping[str, CardTrait] = MappingProxyType(
         "tera": CardTrait.TERA,
         "ace_spec": CardTrait.ACE_SPEC,
         "pokemon_item": CardTrait.POKEMON_ITEM,
+        "ancient": CardTrait.ANCIENT,
+        "future": CardTrait.FUTURE,
     }
+)
+_OWNER_PREFIXES: Mapping[str, OwnerGroup] = MappingProxyType(
+    {
+        "hop's ": OwnerGroup.HOP,
+        "lillie's ": OwnerGroup.LILLIE,
+        "iono's ": OwnerGroup.IONO,
+        "n's ": OwnerGroup.N,
+        "ethan's ": OwnerGroup.ETHAN,
+        "cynthia's ": OwnerGroup.CYNTHIA,
+        "misty's ": OwnerGroup.MISTY,
+        "arven's ": OwnerGroup.ARVEN,
+        "steven's ": OwnerGroup.STEVEN,
+        "marnie's ": OwnerGroup.MARNIE,
+        "erika's ": OwnerGroup.ERIKA,
+        "larry's ": OwnerGroup.LARRY,
+        "team rocket's ": OwnerGroup.TEAM_ROCKET,
+    }
+)
+_APOSTROPHE_TRANSLATION = str.maketrans(
+    {"\u2018": "'", "\u2019": "'", "\u02bc": "'"}
 )
 _TEXT_OVERRIDES = {
     (480, ComponentKind.ATTACK, 0): (
@@ -250,7 +274,24 @@ def _traits(rule: str, category: str) -> frozenset[CardTrait]:
         traits.add(CardTrait.TERA)
     if normalized_category == "fossil":
         traits.add(CardTrait.POKEMON_ITEM)
+    if normalized_category == "ancient":
+        traits.add(CardTrait.ANCIENT)
+    if normalized_category == "future":
+        traits.add(CardTrait.FUTURE)
     return frozenset(traits)
+
+
+def _owner_group(name: str) -> OwnerGroup | None:
+    normalized = unicodedata.normalize("NFKC", _clean(name))
+    normalized = normalized.translate(_APOSTROPHE_TRANSLATION).casefold()
+    return next(
+        (
+            owner_group
+            for prefix, owner_group in _OWNER_PREFIXES.items()
+            if normalized.startswith(prefix)
+        ),
+        None,
+    )
 
 
 def _expected_csv_kind(stage_label: str) -> CardKind:
@@ -291,6 +332,7 @@ def _base_fields(
     )
     category = _clean(first.get("Category"))
     rule = _clean(first.get("Rule"))
+    name = _clean(first.get("Card Name"))
     previous_stage = _clean(first.get("Previous stage"))
     retreat_text = _clean(first.get("Retreat"))
     retreat = _parse_int(retreat_text)
@@ -299,7 +341,7 @@ def _base_fields(
 
     return {
         "card_id": card_id,
-        "name": _clean(first.get("Card Name")),
+        "name": name,
         "expansion": _clean(first.get("Expansion")),
         "collection_no": _clean(first.get("Collection No.")),
         "stage_label": stage_label,
@@ -326,6 +368,7 @@ def _base_fields(
             resistance_types[0] if resistance_types else None
         ),
         "traits": _traits(rule, category),
+        "owner_group": _owner_group(name),
     }
 
 
@@ -625,6 +668,35 @@ def load_card_db_with_audit(
                 )
             )
         base["energy_kind_value"] = identity_energy_kind
+
+        csv_owner_group = base["owner_group"]
+        expected_owner_groups = frozenset(
+            {csv_owner_group}
+            if (
+                base["card_kind"] == CardKind.POKEMON
+                and csv_owner_group is not None
+            )
+            else ()
+        )
+        identity_owner_groups = frozenset(
+            owner_group
+            for owner_group in OwnerGroup
+            if card_id in identity.owner_group_card_ids[owner_group.value]
+        )
+        if expected_owner_groups != identity_owner_groups:
+            issues.append(
+                CardDatabaseIssue(
+                    code="owner_group_identity_mismatch",
+                    message=(
+                        "printed Pokémon owner group and CABT owner identity "
+                        "disagree: CSV="
+                        f"{sorted(group.value for group in expected_owner_groups)}, "
+                        "CABT="
+                        f"{sorted(group.value for group in identity_owner_groups)}"
+                    ),
+                    path=("cards", card_id, "owner_group"),
+                )
+            )
 
         attacks = _build_attacks(
             card_id=card_id,

@@ -70,7 +70,8 @@ PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
 
 `card_db.py` builds one runtime database from the printed CSV. The compact CABT
 identity mapping contributes global attack IDs and sparse engine-backed
-identity sets for the five rules-critical traits and Basic/Special Energy.
+identity sets for rules-critical traits, owner-group Pokémon, and
+Basic/Special Energy.
 Printed classifications remain independently derived from the CSV and strict
 loading fails on any disagreement. Names, effects, costs, damage notation, and
 stats come from the CSV.
@@ -78,7 +79,7 @@ For Pokémon, a blank/`n/a` printed retreat value means free retreat and is
 normalized to `0`; blank retreat values on non-Pokémon remain `None`.
 
 The checked mapping at
-`src/pokemon_tcg_ai/catalogs/cabt_identity_v2.json` is fingerprinted and bound
+`src/pokemon_tcg_ai/catalogs/cabt_identity_v3.json` is fingerprinted and bound
 to the source library and headers. Regenerate it from the native engine with:
 
 ```bash
@@ -91,8 +92,9 @@ The full `AllCard`/`AllAttack` payload is used only while regenerating the
 mapping; it is not duplicated in the runtime database. Three narrow English
 text overrides cover untranslated BLK rows while keeping the local CSV
 unchanged. The compact fingerprint protects attack ownership/order plus the
-sparse trait and Energy-kind sets. Changing either source must be accompanied
-by the strict reconciliation tests and a deliberate native-vs-CSV audit.
+sparse trait, owner-group, and Energy-kind sets. Changing either source must
+be accompanied by the strict reconciliation tests and a deliberate
+native-vs-CSV audit.
 
 ## Runtime definition and Effect IR links
 
@@ -126,8 +128,13 @@ The source is currently extracted at `simulator/ptcg_engine/`. Build it and
 install the native library into this repo's virtual environment:
 
 ```bash
+patch -p1 < simulator/patches/cabt_identity_export_flags.patch
 scripts/build_local_simulator.sh
 ```
+
+The small tracked patch extends `AllCard` with existing CardMaster identity
+flags used by the compact snapshot. The supplied engine source and build
+output remain ignored and are not redistributed.
 
 Then run a real local smoke match:
 
