@@ -7,13 +7,20 @@ a time.  They are intentionally independent of card IDs and card names.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
 from typing import Any, Sequence
 
 from pokemon_tcg_ai.effect_ir import (
+    Binding,
+    ChooseNode,
     ConditionalNode,
+    ForEachNode,
+    InstallTriggerNode,
+    OptionalNode,
     PerformNode,
+    SampleRandomNode,
     SemanticEffect,
+    VarRef,
     walk_nodes,
 )
 from pokemon_tcg_ai.effect_schema import (
@@ -47,6 +54,8 @@ class AdversarialCase:
     minimum_var_refs: int = 0
     then_operations: tuple[str, ...] = ()
     else_operations: tuple[str, ...] = ()
+    required_binding_flows: tuple[tuple[str, str, str], ...] = ()
+    required_distinct_binding_roles: tuple[tuple[str, str, str], ...] = ()
 
 
 def _case(
@@ -644,6 +653,78 @@ def _operation_kinds(node: Any) -> set[str]:
     }
 
 
+def _var_ref_names(value: Any) -> set[str]:
+    if isinstance(value, VarRef):
+        return {value.binding}
+    if isinstance(value, Binding):
+        return set()
+    if is_dataclass(value):
+        return {
+            name
+            for field_info in fields(value)
+            for name in _var_ref_names(getattr(value, field_info.name))
+        }
+    if isinstance(value, (tuple, list)):
+        return {name for item in value for name in _var_ref_names(item)}
+    if isinstance(value, dict):
+        return {name for item in value.values() for name in _var_ref_names(item)}
+    return set()
+
+
+def _binding_producers(effect: SemanticEffect) -> dict[str, set[str]]:
+    producers: dict[str, set[str]] = {
+        "activation_trigger": {
+            binding.name for binding in effect.activation.trigger_bindings
+        }
+    }
+
+    def add(selector: str, binding: Binding | None) -> None:
+        if binding is not None:
+            producers.setdefault(selector, set()).add(binding.name)
+
+    for node in walk_nodes(effect.body):
+        if isinstance(node, PerformNode):
+            add(f"operation:{node.operation.kind.value}", node.bind)
+        elif isinstance(node, ChooseNode):
+            add("choose", node.bind)
+        elif isinstance(node, SampleRandomNode):
+            add("sample_random", node.bind)
+        elif isinstance(node, ForEachNode):
+            add("for_each", node.bind)
+        elif isinstance(node, OptionalNode):
+            add("optional", node.bind)
+        elif isinstance(node, InstallTriggerNode):
+            for binding in node.trigger_bindings:
+                add("installed_trigger", binding)
+    return producers
+
+
+def _consumer_binding_refs(
+    effect: SemanticEffect,
+    consumer: str,
+    role: str,
+) -> set[str]:
+    refs: set[str] = set()
+    for node in walk_nodes(effect.body):
+        if isinstance(node, PerformNode) and node.operation.kind.value == consumer:
+            if role not in {
+                "target",
+                "amount",
+                "source",
+                "destination",
+                "parameters",
+            }:
+                continue
+            refs.update(_var_ref_names(getattr(node.operation, role)))
+        elif consumer == "conditional" and isinstance(node, ConditionalNode):
+            if role == "predicate":
+                refs.update(_var_ref_names(node.predicate))
+        elif consumer == "for_each" and isinstance(node, ForEachNode):
+            if role == "collection":
+                refs.update(_var_ref_names(node.collection))
+    return refs
+
+
 def audit_adversarial_case(
     result: CompilationResult,
     case: AdversarialCase,
@@ -716,6 +797,46 @@ def audit_adversarial_case(
         errors.append(
             f"expected at least {case.minimum_var_refs} VarRefs, found {var_refs}"
         )
+
+    producers = _binding_producers(result.effect)
+    for producer, consumer, role in case.required_binding_flows:
+        produced_names = {
+            name
+            for selector in producer.split("|")
+            for name in producers.get(selector, set())
+        }
+        consumed_names = _consumer_binding_refs(
+            result.effect,
+            consumer,
+            role,
+        )
+        if not produced_names.intersection(consumed_names):
+            errors.append(
+                f"{producer} binding does not feed {consumer}.{role}; "
+                f"produced={sorted(produced_names)}, "
+                f"consumed={sorted(consumed_names)}"
+            )
+
+    for operation_kind, first_role, second_role in case.required_distinct_binding_roles:
+        matches = []
+        for node in walk_nodes(result.effect.body):
+            if (
+                isinstance(node, PerformNode)
+                and node.operation.kind.value == operation_kind
+            ):
+                first_refs = _var_ref_names(
+                    getattr(node.operation, first_role)
+                )
+                second_refs = _var_ref_names(
+                    getattr(node.operation, second_role)
+                )
+                if first_refs and second_refs and first_refs.isdisjoint(second_refs):
+                    matches.append(node)
+        if not matches:
+            errors.append(
+                f"{operation_kind} does not use distinct bindings for "
+                f"{first_role} and {second_role}"
+            )
 
     if case.then_operations or case.else_operations:
         conditional_nodes = [

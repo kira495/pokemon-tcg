@@ -1,225 +1,871 @@
-"""Minimal CABT legal action wrappers.
+"""Lossless, typed parsing of CABT legal-selection prompts.
 
-CABT is the source of truth for legality. This module only preserves raw legal
-options and attaches stable names to the action codes we know.
+CABT remains the sole authority for legality.  This module mirrors the public
+wire payload and validates its shape; it intentionally does not collapse raw
+prompt triples into strategic action labels.
 """
 
 from __future__ import annotations
 
-from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
 from typing import Any
 
-
-SELECT_MAIN = 0
-SELECT_CARD = 1
-SELECT_ENERGY = 2
-SELECT_DISCARD_ENERGY = 4
-SELECT_ATTACK = 6
-SELECT_EFFECT_ACTION = 7
-SELECT_NUMBER = 8
-SELECT_YES_NO = 9
-
-CONTEXT_MAIN = 0
-CONTEXT_SETUP_ACTIVE = 1
-CONTEXT_SETUP_BENCH = 2
-CONTEXT_CHOOSE_NEW_ACTIVE = 3
-CONTEXT_SWITCH = 4
-CONTEXT_TO_BENCH = 5
-CONTEXT_TO_HAND = 6
-CONTEXT_CHOOSE_PRIZE = 7
-CONTEXT_CARD_DISCARD_COST = 8
-CONTEXT_RECOVER_FROM_DISCARD = 9
-CONTEXT_BOTTOM_DECK_COST = 10
-CONTEXT_RESET_PRIZES = 11
-CONTEXT_MOVE_DAMAGE_SOURCE = 13
-CONTEXT_ATTACK_TARGET = 15
-CONTEXT_MOVE_DAMAGE_TARGET = 16
-CONTEXT_EVOLUTION_EFFECT_SOURCE = 18
-CONTEXT_EVOLUTION_EFFECT_CARD = 19
-CONTEXT_ATTACH_EFFECT_TARGET = 21
-CONTEXT_ATTACH_EFFECT_SOURCE = 22
-CONTEXT_INSPECT_PRIZE = 24
-CONTEXT_DISCARD_ENERGY = 30
-CONTEXT_DISCARD = 30
-CONTEXT_ATTACH_FROM = 31
-CONTEXT_RETURN_ENERGY_TO_HAND = 31
-CONTEXT_DAMAGE_COUNTER = 32
-CONTEXT_DAMAGE_COUNTER_ANY = 33
-CONTEXT_MOVE_ENERGY_TARGET = 33
-CONTEXT_DISABLE_ATTACK = 36
-CONTEXT_RARE_CANDY_EVOLVE = 37
-CONTEXT_MULLIGAN_DRAW_COUNT = 38
-CONTEXT_CHOOSE_FIRST_PLAYER = 41
-CONTEXT_MULLIGAN_CHOICE = 42
-CONTEXT_OPTIONAL_ABILITY = 43
-CONTEXT_TOP_DECK_ORDER_CHOICE = 44
-
-OPTION_RAW_NUMBER = 0
-OPTION_YES = 1
-OPTION_NO = 2
-OPTION_CARD = 3
-OPTION_NUMBER = 4
-OPTION_ENERGY = 5
-OPTION_DISCARD_ENERGY = 6
-OPTION_PLAY = 7
-OPTION_ATTACH = 8
-OPTION_CARD_TO_POKEMON = 9
-OPTION_EVOLVE = 9
-OPTION_ABILITY = 10
-OPTION_PLAY_FOSSIL = 11
-OPTION_RETREAT = 12
-OPTION_ATTACK = 13
-OPTION_END = 14
+from .cabt_protocol import (
+    AreaType,
+    CABT_PROTOCOL_FINGERPRINT,
+    CABT_PROTOCOL_SCHEMA_VERSION,
+    CONTEXT_SELECT_TYPES,
+    OptionType,
+    SELECT_OPTION_TYPES,
+    SelectContext,
+    SelectType,
+    SpecialConditionType,
+    decode_wire_enum,
+    wire_value,
+)
+from .models import decode_player_index, PlayerIndex, WirePlayerIndex
 
 
-class ActionKind(str, Enum):
-    UNKNOWN = "unknown"
-    SETUP_ACTIVE = "setup_active"
-    SETUP_BENCH = "setup_bench"
-    CHOOSE_NEW_ACTIVE = "choose_new_active"
-    CHOOSE_PRIZE = "choose_prize"
-    CHOOSE_TURN_ORDER = "choose_turn_order"
-    PLAY_CARD = "play_card"
-    ATTACH_ENERGY = "attach_energy"
-    CARD_TO_POKEMON = "card_to_pokemon"
-    CARD_DISCARD_COST = "card_discard_cost"
-    PICK_TO_BENCH = "pick_to_bench"
-    RECOVER_FROM_DISCARD = "recover_from_discard"
-    BOTTOM_DECK_COST = "bottom_deck_cost"
-    RESET_PRIZES = "reset_prizes"
-    MOVE_DAMAGE_SOURCE = "move_damage_source"
-    MOVE_DAMAGE_TARGET = "move_damage_target"
-    EVOLUTION_EFFECT_SOURCE = "evolution_effect_source"
-    EVOLUTION_EFFECT_CARD = "evolution_effect_card"
-    ATTACH_EFFECT_SOURCE = "attach_effect_source"
-    ATTACH_EFFECT_TARGET = "attach_effect_target"
-    ATTACK_EFFECT_TARGET = "attack_effect_target"
-    INSPECT_PRIZE = "inspect_prize"
-    PLAY_FOSSIL_AS_POKEMON = "play_fossil_as_pokemon"
-    MOVE_ENERGY_EFFECT = "move_energy_effect"
-    RETURN_ENERGY_TO_HAND = "return_energy_to_hand"
-    CHOOSE_ATTACK_TO_DISABLE = "choose_attack_to_disable"
-    EFFECT_EVOLVE = "effect_evolve"
-    YES = "yes"
-    NO = "no"
-    NUMBER_CHOICE = "number_choice"
-    USE_ABILITY = "use_ability"
-    RETREAT = "retreat"
-    ATTACK = "attack"
-    END_TURN = "end_turn"
-    SELECT_ENERGY = "select_energy"
-    DISCARD_ENERGY = "discard_energy"
+WireSelectType = SelectType | int | None
+WireSelectContext = SelectContext | int | None
+WireOptionType = OptionType | int | None
+WireAreaType = AreaType | int | None
+WireSpecialConditionType = SpecialConditionType | int | None
+IssuePath = tuple[str | int, ...]
 
 
-ActionCodeKey = tuple[int | None, int | None, int | None]
+@dataclass(frozen=True, kw_only=True)
+class ProtocolIssue:
+    """A non-destructive CABT wire parsing or validation diagnostic."""
+
+    code: str
+    message: str
+    path: IssuePath
+    raw_value: Any = None
 
 
-KNOWN_ACTION_CODES: Mapping[ActionCodeKey, ActionKind] = {
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_PLAY): ActionKind.PLAY_CARD,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_ATTACH): ActionKind.ATTACH_ENERGY,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_CARD_TO_POKEMON): ActionKind.CARD_TO_POKEMON,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_ABILITY): ActionKind.USE_ABILITY,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_RETREAT): ActionKind.RETREAT,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_ATTACK): ActionKind.ATTACK,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_END): ActionKind.END_TURN,
-    (SELECT_CARD, CONTEXT_SETUP_ACTIVE, OPTION_CARD): ActionKind.SETUP_ACTIVE,
-    (SELECT_CARD, CONTEXT_SETUP_BENCH, OPTION_CARD): ActionKind.SETUP_BENCH,
-    (SELECT_CARD, CONTEXT_CHOOSE_NEW_ACTIVE, OPTION_CARD): ActionKind.CHOOSE_NEW_ACTIVE,
-    (SELECT_CARD, CONTEXT_SWITCH, OPTION_CARD): ActionKind.CHOOSE_NEW_ACTIVE,
-    (SELECT_CARD, CONTEXT_CHOOSE_PRIZE, OPTION_CARD): ActionKind.CHOOSE_PRIZE,
-    (SELECT_CARD, CONTEXT_CARD_DISCARD_COST, OPTION_CARD): ActionKind.CARD_DISCARD_COST,
-    (SELECT_CARD, CONTEXT_TO_BENCH, OPTION_CARD): ActionKind.PICK_TO_BENCH,
-    (SELECT_CARD, CONTEXT_RECOVER_FROM_DISCARD, OPTION_CARD): ActionKind.RECOVER_FROM_DISCARD,
-    (SELECT_CARD, CONTEXT_BOTTOM_DECK_COST, OPTION_CARD): ActionKind.BOTTOM_DECK_COST,
-    (SELECT_CARD, CONTEXT_RESET_PRIZES, OPTION_CARD): ActionKind.RESET_PRIZES,
-    (SELECT_CARD, CONTEXT_MOVE_DAMAGE_SOURCE, OPTION_CARD): ActionKind.MOVE_DAMAGE_SOURCE,
-    (SELECT_CARD, CONTEXT_ATTACK_TARGET, OPTION_CARD): ActionKind.ATTACK_EFFECT_TARGET,
-    (SELECT_CARD, CONTEXT_MOVE_DAMAGE_TARGET, OPTION_CARD): ActionKind.MOVE_DAMAGE_TARGET,
-    (SELECT_CARD, CONTEXT_EVOLUTION_EFFECT_SOURCE, OPTION_CARD): ActionKind.EVOLUTION_EFFECT_SOURCE,
-    (SELECT_CARD, CONTEXT_EVOLUTION_EFFECT_CARD, OPTION_CARD): ActionKind.EVOLUTION_EFFECT_CARD,
-    (SELECT_CARD, CONTEXT_ATTACH_EFFECT_TARGET, OPTION_CARD): ActionKind.ATTACH_EFFECT_TARGET,
-    (SELECT_CARD, CONTEXT_ATTACH_EFFECT_SOURCE, OPTION_CARD): ActionKind.ATTACH_EFFECT_SOURCE,
-    (SELECT_CARD, CONTEXT_INSPECT_PRIZE, OPTION_CARD): ActionKind.INSPECT_PRIZE,
-    (SELECT_ENERGY, None, OPTION_ENERGY): ActionKind.SELECT_ENERGY,
-    (SELECT_DISCARD_ENERGY, CONTEXT_DISCARD_ENERGY, OPTION_DISCARD_ENERGY): ActionKind.DISCARD_ENERGY,
-    (SELECT_DISCARD_ENERGY, CONTEXT_RETURN_ENERGY_TO_HAND, OPTION_DISCARD_ENERGY): ActionKind.RETURN_ENERGY_TO_HAND,
-    (SELECT_DISCARD_ENERGY, CONTEXT_MOVE_ENERGY_TARGET, OPTION_DISCARD_ENERGY): ActionKind.MOVE_ENERGY_EFFECT,
-    (SELECT_ATTACK, CONTEXT_DISABLE_ATTACK, OPTION_ATTACK): ActionKind.CHOOSE_ATTACK_TO_DISABLE,
-    (SELECT_EFFECT_ACTION, CONTEXT_RARE_CANDY_EVOLVE, OPTION_EVOLVE): ActionKind.EFFECT_EVOLVE,
-    (SELECT_NUMBER, CONTEXT_MULLIGAN_DRAW_COUNT, OPTION_RAW_NUMBER): ActionKind.NUMBER_CHOICE,
-    (SELECT_MAIN, CONTEXT_MAIN, OPTION_PLAY_FOSSIL): ActionKind.PLAY_FOSSIL_AS_POKEMON,
-    (SELECT_YES_NO, CONTEXT_MULLIGAN_CHOICE, OPTION_YES): ActionKind.YES,
-    (SELECT_YES_NO, CONTEXT_MULLIGAN_CHOICE, OPTION_NO): ActionKind.NO,
-    (SELECT_YES_NO, CONTEXT_OPTIONAL_ABILITY, OPTION_YES): ActionKind.YES,
-    (SELECT_YES_NO, CONTEXT_OPTIONAL_ABILITY, OPTION_NO): ActionKind.NO,
-    (SELECT_YES_NO, CONTEXT_TOP_DECK_ORDER_CHOICE, OPTION_YES): ActionKind.YES,
-    (SELECT_YES_NO, CONTEXT_TOP_DECK_ORDER_CHOICE, OPTION_NO): ActionKind.NO,
-}
-
-
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class ActionOption:
-    index: int
-    kind: ActionKind
-    raw: Mapping[str, Any]
-    select_type: int | None = None
-    context: int | None = None
-    raw_type: int | None = None
+    """Base representation shared by every legal option payload."""
+
+    choice_index: int
+    option_type: WireOptionType
+    raw: Any
+    issues: tuple[ProtocolIssue, ...] = ()
+
+    @property
+    def index(self) -> int:
+        """Compatibility name for the option's position in CABT's list."""
+
+        return self.choice_index
+
+    @property
+    def raw_type(self) -> int | None:
+        return wire_value(self.option_type)
+
+    @property
+    def is_known_type(self) -> bool:
+        return isinstance(self.option_type, OptionType)
 
 
-def _optional_int(value: Any) -> int | None:
-    return int(value) if value is not None else None
+@dataclass(frozen=True, kw_only=True)
+class NumberOption(ActionOption):
+    number: int | None
 
 
-def _kind_for(select_type: int | None, context: int | None, raw_type: int | None) -> ActionKind:
-    if select_type == SELECT_YES_NO and context == CONTEXT_CHOOSE_FIRST_PLAYER:
-        return ActionKind.CHOOSE_TURN_ORDER
-    return KNOWN_ACTION_CODES.get(
-        (select_type, context, raw_type),
-        KNOWN_ACTION_CODES.get((select_type, None, raw_type), ActionKind.UNKNOWN),
+@dataclass(frozen=True, kw_only=True)
+class YesOption(ActionOption):
+    pass
+
+
+@dataclass(frozen=True, kw_only=True)
+class NoOption(ActionOption):
+    pass
+
+
+@dataclass(frozen=True, kw_only=True)
+class CardOption(ActionOption):
+    area: WireAreaType
+    area_index: int | None
+    player_index: WirePlayerIndex | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class ToolCardOption(ActionOption):
+    area: WireAreaType
+    area_index: int | None
+    player_index: WirePlayerIndex | None
+    tool_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class EnergyCardOption(ActionOption):
+    area: WireAreaType
+    area_index: int | None
+    player_index: WirePlayerIndex | None
+    energy_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class EnergyOption(ActionOption):
+    area: WireAreaType
+    area_index: int | None
+    player_index: WirePlayerIndex | None
+    energy_index: int | None
+    count: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class PlayOption(ActionOption):
+    hand_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class AttachOption(ActionOption):
+    card_area: WireAreaType
+    card_index: int | None
+    in_play_area: WireAreaType
+    in_play_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class EvolveOption(ActionOption):
+    evolution_area: WireAreaType
+    evolution_index: int | None
+    in_play_area: WireAreaType
+    in_play_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class AbilityOption(ActionOption):
+    area: WireAreaType
+    area_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class DiscardOption(ActionOption):
+    area: WireAreaType
+    area_index: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class RetreatOption(ActionOption):
+    pass
+
+
+@dataclass(frozen=True, kw_only=True)
+class AttackOption(ActionOption):
+    attack_id: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class EndOption(ActionOption):
+    pass
+
+
+@dataclass(frozen=True, kw_only=True)
+class SkillOption(ActionOption):
+    card_id: int | None
+    serial: int | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class SpecialConditionOption(ActionOption):
+    special_condition_type: WireSpecialConditionType
+
+
+@dataclass(frozen=True, kw_only=True)
+class UnknownOption(ActionOption):
+    """An option whose type or outer JSON shape is not in this contract."""
+
+    reason: str
+
+
+LegalActionOption = (
+    NumberOption
+    | YesOption
+    | NoOption
+    | CardOption
+    | ToolCardOption
+    | EnergyCardOption
+    | EnergyOption
+    | PlayOption
+    | AttachOption
+    | EvolveOption
+    | AbilityOption
+    | DiscardOption
+    | RetreatOption
+    | AttackOption
+    | EndOption
+    | SkillOption
+    | SpecialConditionOption
+    | UnknownOption
+)
+
+
+@dataclass(frozen=True, kw_only=True)
+class SelectionPrompt:
+    """One complete CABT legal-selection prompt."""
+
+    select_type: WireSelectType
+    context: WireSelectContext
+    min_count: int | None
+    max_count: int | None
+    remain_damage_counter: int | None
+    remain_energy_cost: int | None
+    context_card: Mapping[str, Any] | None
+    effect: Mapping[str, Any] | None
+    deck: tuple[Any, ...] | None
+    options: tuple[LegalActionOption, ...]
+    raw: Any
+    issues: tuple[ProtocolIssue, ...] = ()
+    protocol_schema_version: int = CABT_PROTOCOL_SCHEMA_VERSION
+    protocol_fingerprint: str = CABT_PROTOCOL_FINGERPRINT
+
+    @property
+    def raw_type(self) -> int | None:
+        return wire_value(self.select_type)
+
+    @property
+    def raw_context(self) -> int | None:
+        return wire_value(self.context)
+
+    @property
+    def is_known_type(self) -> bool:
+        return isinstance(self.select_type, SelectType)
+
+    @property
+    def is_known_context(self) -> bool:
+        return isinstance(self.context, SelectContext)
+
+    def validate_selection(
+        self,
+        selected_indices: Sequence[Any],
+    ) -> tuple[ProtocolIssue, ...]:
+        return validate_selection_indices(self, selected_indices)
+
+
+def _issue(
+    issues: list[ProtocolIssue],
+    *,
+    code: str,
+    message: str,
+    path: IssuePath,
+    raw_value: Any = None,
+) -> None:
+    issues.append(
+        ProtocolIssue(
+            code=code,
+            message=message,
+            path=path,
+            raw_value=raw_value,
+        )
     )
+
+
+def _read_int(
+    raw: Mapping[str, Any],
+    key: str,
+    issues: list[ProtocolIssue],
+    path: IssuePath,
+) -> int | None:
+    if key not in raw:
+        _issue(
+            issues,
+            code="missing_required_field",
+            message=f"CABT field {key!r} is required",
+            path=(*path, key),
+        )
+        return None
+    value = raw[key]
+    if isinstance(value, bool) or not isinstance(value, int):
+        _issue(
+            issues,
+            code="invalid_integer_field",
+            message=f"CABT field {key!r} must be an integer",
+            path=(*path, key),
+            raw_value=value,
+        )
+        return None
+    return value
+
+
+def _read_area(
+    raw: Mapping[str, Any],
+    key: str,
+    issues: list[ProtocolIssue],
+    path: IssuePath,
+) -> WireAreaType:
+    value = _read_int(raw, key, issues, path)
+    decoded = decode_wire_enum(AreaType, value)
+    if value is not None and not isinstance(decoded, AreaType):
+        _issue(
+            issues,
+            code="unknown_area_type",
+            message=f"unknown CABT AreaType value {value}",
+            path=(*path, key),
+            raw_value=value,
+        )
+    return decoded
+
+
+def _read_special_condition(
+    raw: Mapping[str, Any],
+    issues: list[ProtocolIssue],
+    path: IssuePath,
+) -> WireSpecialConditionType:
+    key = "specialConditionType"
+    value = _read_int(raw, key, issues, path)
+    decoded = decode_wire_enum(SpecialConditionType, value)
+    if value is not None and not isinstance(decoded, SpecialConditionType):
+        _issue(
+            issues,
+            code="unknown_special_condition_type",
+            message=f"unknown CABT SpecialConditionType value {value}",
+            path=(*path, key),
+            raw_value=value,
+        )
+    return decoded
+
+
+def _read_player_index(
+    raw: Mapping[str, Any],
+    issues: list[ProtocolIssue],
+    path: IssuePath,
+) -> WirePlayerIndex | None:
+    value = _read_int(raw, "playerIndex", issues, path)
+    if value is None:
+        return None
+    decoded = decode_player_index(value)
+    if not isinstance(decoded, PlayerIndex):
+        _issue(
+            issues,
+            code="unknown_player_index",
+            message=f"unknown CABT player index {value}",
+            path=(*path, "playerIndex"),
+            raw_value=value,
+        )
+    return decoded
 
 
 def parse_action_option(
-    select: Mapping[str, Any],
-    index: int,
-    option: Mapping[str, Any],
-) -> ActionOption:
-    select_type = _optional_int(select.get("type"))
-    context = _optional_int(select.get("context"))
-    raw_type = _optional_int(option.get("type"))
-    return ActionOption(
-        index=index,
-        kind=_kind_for(select_type, context, raw_type),
-        raw=dict(option),
+    option: Any,
+    choice_index: int,
+) -> LegalActionOption:
+    """Parse one option without dropping malformed or future payloads."""
+
+    path: IssuePath = ("select", "option", choice_index)
+    issues: list[ProtocolIssue] = []
+    if not isinstance(option, Mapping):
+        _issue(
+            issues,
+            code="invalid_option_shape",
+            message="CABT option must be an object",
+            path=path,
+            raw_value=option,
+        )
+        return UnknownOption(
+            choice_index=choice_index,
+            option_type=None,
+            raw=option,
+            issues=tuple(issues),
+            reason="invalid_option_shape",
+        )
+
+    raw = dict(option)
+    raw_type = _read_int(raw, "type", issues, path)
+    option_type = decode_wire_enum(OptionType, raw_type)
+    if raw_type is None:
+        return UnknownOption(
+            choice_index=choice_index,
+            option_type=None,
+            raw=raw,
+            issues=tuple(issues),
+            reason="missing_or_invalid_option_type",
+        )
+    if not isinstance(option_type, OptionType):
+        _issue(
+            issues,
+            code="unknown_option_type",
+            message=f"unknown CABT OptionType value {raw_type}",
+            path=(*path, "type"),
+            raw_value=raw_type,
+        )
+        return UnknownOption(
+            choice_index=choice_index,
+            option_type=option_type,
+            raw=raw,
+            issues=tuple(issues),
+            reason="unknown_option_type",
+        )
+
+    base = {
+        "choice_index": choice_index,
+        "option_type": option_type,
+        "raw": raw,
+    }
+    if option_type == OptionType.NUMBER:
+        number = _read_int(raw, "number", issues, path)
+        return NumberOption(**base, number=number, issues=tuple(issues))
+    if option_type == OptionType.YES:
+        return YesOption(**base, issues=tuple(issues))
+    if option_type == OptionType.NO:
+        return NoOption(**base, issues=tuple(issues))
+    if option_type == OptionType.CARD:
+        area = _read_area(raw, "area", issues, path)
+        area_index = _read_int(raw, "index", issues, path)
+        player_index = _read_player_index(raw, issues, path)
+        return CardOption(
+            **base,
+            area=area,
+            area_index=area_index,
+            player_index=player_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.TOOL_CARD:
+        area = _read_area(raw, "area", issues, path)
+        area_index = _read_int(raw, "index", issues, path)
+        player_index = _read_player_index(raw, issues, path)
+        tool_index = _read_int(raw, "toolIndex", issues, path)
+        return ToolCardOption(
+            **base,
+            area=area,
+            area_index=area_index,
+            player_index=player_index,
+            tool_index=tool_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.ENERGY_CARD:
+        area = _read_area(raw, "area", issues, path)
+        area_index = _read_int(raw, "index", issues, path)
+        player_index = _read_player_index(raw, issues, path)
+        energy_index = _read_int(raw, "energyIndex", issues, path)
+        return EnergyCardOption(
+            **base,
+            area=area,
+            area_index=area_index,
+            player_index=player_index,
+            energy_index=energy_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.ENERGY:
+        area = _read_area(raw, "area", issues, path)
+        area_index = _read_int(raw, "index", issues, path)
+        player_index = _read_player_index(raw, issues, path)
+        energy_index = _read_int(raw, "energyIndex", issues, path)
+        count = _read_int(raw, "count", issues, path)
+        return EnergyOption(
+            **base,
+            area=area,
+            area_index=area_index,
+            player_index=player_index,
+            energy_index=energy_index,
+            count=count,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.PLAY:
+        hand_index = _read_int(raw, "index", issues, path)
+        return PlayOption(
+            **base,
+            hand_index=hand_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.ATTACH:
+        card_area = _read_area(raw, "area", issues, path)
+        card_index = _read_int(raw, "index", issues, path)
+        in_play_area = _read_area(raw, "inPlayArea", issues, path)
+        in_play_index = _read_int(raw, "inPlayIndex", issues, path)
+        return AttachOption(
+            **base,
+            card_area=card_area,
+            card_index=card_index,
+            in_play_area=in_play_area,
+            in_play_index=in_play_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.EVOLVE:
+        evolution_area = _read_area(raw, "area", issues, path)
+        evolution_index = _read_int(raw, "index", issues, path)
+        in_play_area = _read_area(raw, "inPlayArea", issues, path)
+        in_play_index = _read_int(raw, "inPlayIndex", issues, path)
+        return EvolveOption(
+            **base,
+            evolution_area=evolution_area,
+            evolution_index=evolution_index,
+            in_play_area=in_play_area,
+            in_play_index=in_play_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.ABILITY:
+        area = _read_area(raw, "area", issues, path)
+        area_index = _read_int(raw, "index", issues, path)
+        return AbilityOption(
+            **base,
+            area=area,
+            area_index=area_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.DISCARD:
+        area = _read_area(raw, "area", issues, path)
+        area_index = _read_int(raw, "index", issues, path)
+        return DiscardOption(
+            **base,
+            area=area,
+            area_index=area_index,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.RETREAT:
+        return RetreatOption(**base, issues=tuple(issues))
+    if option_type == OptionType.ATTACK:
+        attack_id = _read_int(raw, "attackId", issues, path)
+        return AttackOption(
+            **base,
+            attack_id=attack_id,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.END:
+        return EndOption(**base, issues=tuple(issues))
+    if option_type == OptionType.SKILL:
+        card_id = _read_int(raw, "cardId", issues, path)
+        serial = _read_int(raw, "serial", issues, path)
+        return SkillOption(
+            **base,
+            card_id=card_id,
+            serial=serial,
+            issues=tuple(issues),
+        )
+    if option_type == OptionType.SPECIAL_CONDITION:
+        special_condition_type = _read_special_condition(raw, issues, path)
+        return SpecialConditionOption(
+            **base,
+            special_condition_type=special_condition_type,
+            issues=tuple(issues),
+        )
+
+    raise AssertionError(f"unhandled known OptionType: {option_type!r}")
+
+
+def _optional_mapping(
+    raw: Mapping[str, Any],
+    key: str,
+    issues: list[ProtocolIssue],
+) -> Mapping[str, Any] | None:
+    value = raw.get(key)
+    if value is None:
+        return None
+    if not isinstance(value, Mapping):
+        _issue(
+            issues,
+            code="invalid_object_field",
+            message=f"CABT field {key!r} must be an object or null",
+            path=("select", key),
+            raw_value=value,
+        )
+        return None
+    return dict(value)
+
+
+def _optional_deck(
+    raw: Mapping[str, Any],
+    issues: list[ProtocolIssue],
+) -> tuple[Any, ...] | None:
+    value = raw.get("deck")
+    if value is None:
+        return None
+    if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
+        _issue(
+            issues,
+            code="invalid_deck_field",
+            message="CABT field 'deck' must be an array or null",
+            path=("select", "deck"),
+            raw_value=value,
+        )
+        return None
+    return tuple(dict(item) if isinstance(item, Mapping) else item for item in value)
+
+
+def _decode_prompt_enum(
+    raw: Mapping[str, Any],
+    key: str,
+    enum_type: type[SelectType] | type[SelectContext],
+    unknown_code: str,
+    issues: list[ProtocolIssue],
+) -> WireSelectType | WireSelectContext:
+    value = _read_int(raw, key, issues, ("select",))
+    decoded = decode_wire_enum(enum_type, value)
+    if value is not None and not isinstance(decoded, enum_type):
+        _issue(
+            issues,
+            code=unknown_code,
+            message=f"unknown CABT {enum_type.__name__} value {value}",
+            path=("select", key),
+            raw_value=value,
+        )
+    return decoded
+
+
+def parse_selection_prompt(obs: Mapping[str, Any]) -> SelectionPrompt | None:
+    """Parse ``obs['select']`` while preserving option positions and raw data."""
+
+    select = obs.get("select")
+    if select is None:
+        return None
+    if not isinstance(select, Mapping):
+        issue = ProtocolIssue(
+            code="invalid_select_shape",
+            message="CABT select must be an object or null",
+            path=("select",),
+            raw_value=select,
+        )
+        return SelectionPrompt(
+            select_type=None,
+            context=None,
+            min_count=None,
+            max_count=None,
+            remain_damage_counter=None,
+            remain_energy_cost=None,
+            context_card=None,
+            effect=None,
+            deck=None,
+            options=(),
+            raw=select,
+            issues=(issue,),
+        )
+
+    raw = dict(select)
+    issues: list[ProtocolIssue] = []
+    select_type = _decode_prompt_enum(
+        raw,
+        "type",
+        SelectType,
+        "unknown_select_type",
+        issues,
+    )
+    context = _decode_prompt_enum(
+        raw,
+        "context",
+        SelectContext,
+        "unknown_select_context",
+        issues,
+    )
+    min_count = _read_int(raw, "minCount", issues, ("select",))
+    max_count = _read_int(raw, "maxCount", issues, ("select",))
+    remain_damage_counter = _read_int(
+        raw,
+        "remainDamageCounter",
+        issues,
+        ("select",),
+    )
+    remain_energy_cost = _read_int(
+        raw,
+        "remainEnergyCost",
+        issues,
+        ("select",),
+    )
+
+    raw_options = raw.get("option")
+    if isinstance(raw_options, (str, bytes)) or not isinstance(raw_options, Sequence):
+        _issue(
+            issues,
+            code="invalid_options_field",
+            message="CABT field 'option' must be an array",
+            path=("select", "option"),
+            raw_value=raw_options,
+        )
+        raw_options = ()
+    options = tuple(
+        parse_action_option(option, choice_index)
+        for choice_index, option in enumerate(raw_options)
+    )
+    for option in options:
+        issues.extend(option.issues)
+
+    if isinstance(select_type, SelectType):
+        allowed_types = SELECT_OPTION_TYPES[select_type]
+        for option in options:
+            if isinstance(option.option_type, OptionType) and option.option_type not in allowed_types:
+                _issue(
+                    issues,
+                    code="option_type_mismatch",
+                    message=(
+                        f"{option.option_type.name} is not valid for "
+                        f"SelectType.{select_type.name}"
+                    ),
+                    path=("select", "option", option.choice_index, "type"),
+                    raw_value=option.raw_type,
+                )
+    if isinstance(context, SelectContext) and isinstance(select_type, SelectType):
+        expected_select_type = CONTEXT_SELECT_TYPES[context]
+        if expected_select_type != select_type:
+            _issue(
+                issues,
+                code="context_select_type_mismatch",
+                message=(
+                    f"SelectContext.{context.name} normally pairs with "
+                    f"SelectType.{expected_select_type.name}, not "
+                    f"SelectType.{select_type.name}"
+                ),
+                path=("select", "context"),
+                raw_value=int(context),
+            )
+    if min_count is not None and min_count < 0:
+        _issue(
+            issues,
+            code="negative_min_count",
+            message="CABT minCount cannot be negative",
+            path=("select", "minCount"),
+            raw_value=min_count,
+        )
+    if max_count is not None and max_count < 0:
+        _issue(
+            issues,
+            code="negative_max_count",
+            message="CABT maxCount cannot be negative",
+            path=("select", "maxCount"),
+            raw_value=max_count,
+        )
+    if min_count is not None and max_count is not None and min_count > max_count:
+        _issue(
+            issues,
+            code="invalid_count_range",
+            message="CABT minCount cannot exceed maxCount",
+            path=("select",),
+            raw_value={"minCount": min_count, "maxCount": max_count},
+        )
+
+    return SelectionPrompt(
         select_type=select_type,
         context=context,
-        raw_type=raw_type,
+        min_count=min_count,
+        max_count=max_count,
+        remain_damage_counter=remain_damage_counter,
+        remain_energy_cost=remain_energy_cost,
+        context_card=_optional_mapping(raw, "contextCard", issues),
+        effect=_optional_mapping(raw, "effect", issues),
+        deck=_optional_deck(raw, issues),
+        options=options,
+        raw=raw,
+        issues=tuple(issues),
     )
 
 
-def parse_action_options(obs: Mapping[str, Any]) -> tuple[ActionOption, ...]:
-    select = obs.get("select")
-    if not isinstance(select, Mapping):
-        return ()
-    options = select.get("option") or ()
-    return tuple(
-        parse_action_option(select, index, option)
-        for index, option in enumerate(options)
-        if isinstance(option, Mapping)
-    )
+def parse_action_options(
+    obs: Mapping[str, Any],
+) -> tuple[LegalActionOption, ...]:
+    """Compatibility convenience returning the parsed prompt's options."""
+
+    prompt = parse_selection_prompt(obs)
+    return () if prompt is None else prompt.options
 
 
-def action_code_key(action: ActionOption) -> ActionCodeKey:
-    return (action.select_type, action.context, action.raw_type)
+def validate_selection_indices(
+    prompt: SelectionPrompt,
+    selected_indices: Sequence[Any],
+) -> tuple[ProtocolIssue, ...]:
+    """Validate the index list an agent intends to return to CABT."""
+
+    issues: list[ProtocolIssue] = []
+    if isinstance(selected_indices, (str, bytes)) or not isinstance(
+        selected_indices,
+        Sequence,
+    ):
+        _issue(
+            issues,
+            code="invalid_selection_shape",
+            message="selection must be a sequence of integer option indexes",
+            path=("selection",),
+            raw_value=selected_indices,
+        )
+        return tuple(issues)
+
+    valid_indices: list[int] = []
+    for position, value in enumerate(selected_indices):
+        if isinstance(value, bool) or not isinstance(value, int):
+            _issue(
+                issues,
+                code="invalid_selection_index",
+                message="selected option index must be an integer",
+                path=("selection", position),
+                raw_value=value,
+            )
+            continue
+        valid_indices.append(value)
+        if value < 0 or value >= len(prompt.options):
+            _issue(
+                issues,
+                code="selection_index_out_of_range",
+                message=(
+                    f"selected option index {value} is outside "
+                    f"[0, {len(prompt.options)})"
+                ),
+                path=("selection", position),
+                raw_value=value,
+            )
+
+    seen: set[int] = set()
+    for position, value in enumerate(valid_indices):
+        if value in seen:
+            _issue(
+                issues,
+                code="duplicate_selection_index",
+                message=f"selected option index {value} is duplicated",
+                path=("selection", position),
+                raw_value=value,
+            )
+        seen.add(value)
+
+    count = len(selected_indices)
+    if prompt.min_count is not None and count < prompt.min_count:
+        _issue(
+            issues,
+            code="selection_below_min_count",
+            message=(
+                f"selection has {count} indexes but minCount is "
+                f"{prompt.min_count}"
+            ),
+            path=("selection",),
+            raw_value=count,
+        )
+    if prompt.max_count is not None and count > prompt.max_count:
+        _issue(
+            issues,
+            code="selection_above_max_count",
+            message=(
+                f"selection has {count} indexes but maxCount is "
+                f"{prompt.max_count}"
+            ),
+            path=("selection",),
+            raw_value=count,
+        )
+    return tuple(issues)
 
 
-def summarize_action_codes(actions: Iterable[ActionOption]) -> Counter[ActionCodeKey]:
-    return Counter(action_code_key(action) for action in actions)
-
-
-def unknown_actions(actions: Iterable[ActionOption]) -> tuple[ActionOption, ...]:
-    return tuple(action for action in actions if action.kind == ActionKind.UNKNOWN)
+__all__ = [
+    "AbilityOption",
+    "ActionOption",
+    "AttachOption",
+    "AttackOption",
+    "CardOption",
+    "DiscardOption",
+    "EndOption",
+    "EnergyCardOption",
+    "EnergyOption",
+    "EvolveOption",
+    "LegalActionOption",
+    "NoOption",
+    "NumberOption",
+    "PlayOption",
+    "ProtocolIssue",
+    "RetreatOption",
+    "SelectionPrompt",
+    "SkillOption",
+    "SpecialConditionOption",
+    "ToolCardOption",
+    "UnknownOption",
+    "YesOption",
+    "parse_action_option",
+    "parse_action_options",
+    "parse_selection_prompt",
+    "validate_selection_indices",
+]

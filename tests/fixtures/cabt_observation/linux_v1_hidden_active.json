@@ -1,0 +1,75 @@
+{
+  "source": "v1:tests/fixtures/runs/mini_run/battle_0001/replay.json.gz",
+  "platform": "linux/amd64",
+  "step": 3,
+  "seat": 1,
+  "observation": {
+    "current": {
+      "energyAttached": false,
+      "firstPlayer": 0,
+      "looking": null,
+      "players": [
+        {
+          "active": [null],
+          "asleep": false,
+          "bench": [],
+          "benchMax": 5,
+          "burned": false,
+          "confused": false,
+          "deckCount": 53,
+          "discard": [],
+          "hand": null,
+          "handCount": 6,
+          "paralyzed": false,
+          "poisoned": false,
+          "prize": []
+        },
+        {
+          "active": [],
+          "asleep": false,
+          "bench": [],
+          "benchMax": 5,
+          "burned": false,
+          "confused": false,
+          "deckCount": 53,
+          "discard": [],
+          "hand": [
+            {"id": 1227, "playerIndex": 1, "serial": 106},
+            {"id": 1123, "playerIndex": 1, "serial": 84},
+            {"id": 1227, "playerIndex": 1, "serial": 107},
+            {"id": 6, "playerIndex": 1, "serial": 115},
+            {"id": 6, "playerIndex": 1, "serial": 117},
+            {"id": 6, "playerIndex": 1, "serial": 119},
+            {"id": 676, "playerIndex": 1, "serial": 69}
+          ],
+          "handCount": 7,
+          "paralyzed": false,
+          "poisoned": false,
+          "prize": []
+        }
+      ],
+      "result": -1,
+      "retreated": false,
+      "stadium": [],
+      "stadiumPlayed": false,
+      "supporterPlayed": false,
+      "turn": 0,
+      "turnActionCount": 3,
+      "yourIndex": 1
+    },
+    "select": {
+      "context": 1,
+      "contextCard": null,
+      "deck": null,
+      "effect": null,
+      "maxCount": 1,
+      "minCount": 1,
+      "option": [
+        {"area": 2, "index": 6, "playerIndex": 1, "type": 3}
+      ],
+      "remainDamageCounter": 0,
+      "remainEnergyCost": 0,
+      "type": 1
+    }
+  }
+}

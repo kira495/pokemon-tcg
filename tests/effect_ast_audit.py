@@ -718,6 +718,12 @@ def source_requirements(raw_text: str) -> tuple[SourceRequirement, ...]:
                 if re.search(r"\bwhen(?:ever)?\b[^.!?]{0,20}$", lead):
                     # "whenever you attach ..." is a trigger description.
                     continue
+            if code == "knock_out":
+                lead = text[max(0, match.start() - 30):match.start()]
+                if re.search(r"\bfor that\s*$", lead):
+                    # "for that Knock Out" refers to the triggering event; it
+                    # does not instruct a second Knock Out consequence.
+                    continue
             _require(
                 requirements,
                 f"source_operation_{code}",
@@ -797,6 +803,11 @@ def source_requirements(raw_text: str) -> tuple[SourceRequirement, ...]:
         )
 
     for match in re.finditer(r"\bup to (?P<n>\d+)\b", text):
+        prefix = text[max(0, match.start() - 24):match.start()]
+        if re.search(r"(?:may|can) have\s*$", prefix):
+            # This is a capacity/property limit ("may have up to 2 Tools",
+            # "can have up to 8 Benched Pokemon"), not a 0..N selection.
+            continue
         maximum = int(match.group("n"))
         _require(
             requirements,
@@ -811,6 +822,15 @@ def source_requirements(raw_text: str) -> tuple[SourceRequirement, ...]:
         r"(?:your|your opponent's|their)\b",
         text,
     ):
+        first_comma = text.find(",")
+        if (
+            first_comma >= 0
+            and match.start() < first_comma
+            and re.match(r"^(?:when|whenever|after)\b", text)
+        ):
+            # Cardinality inside the trigger antecedent constrains the event
+            # endpoint; it is not a target selection performed by the effect.
+            continue
         count = int(match.group("n"))
         _require(
             requirements,
@@ -1135,19 +1155,38 @@ def lint_effect(effect: SemanticEffect) -> tuple[AuditFinding, ...]:
             "body",
         )
 
-    # Cross-clause pronouns should resolve through bindings, rather than being
-    # silently reinterpreted as a fresh target.
+    # Cross-clause pronouns should not survive as untyped "previous" or
+    # "remainder" placeholders. Direct source aliases and atomic selections do
+    # not need a VarRef; they already identify their subject inside one node.
     text = _normal_text(effect.raw_text)
     if re.search(
         r"\b(?:put|attach|discard|shuffle) (?:it|them|that card|those cards)\b",
         text,
     ):
-        if not any(fact.category == "var_ref" for fact in collect_ast_facts(effect)):
+        implicit_paths = tuple(
+            path
+            for path, item in _iter_values(effect.body, "body")
+            if (
+                isinstance(item, str)
+                and (
+                    item.startswith("previously_referenced_")
+                    or item in {
+                        "looked_at_cards_remainder",
+                        "previously_revealed_cards",
+                    }
+                )
+            )
+            or (
+                isinstance(item, ValueExpr)
+                and item.operator == "previous_effect_count"
+            )
+        )
+        if implicit_paths:
             emit(
                 WARNING,
                 "unbound_source_pronoun",
-                "source uses a cross-clause pronoun but AST has no VarRef",
-                "body",
+                "source pronoun remains an implicit previous/remainder placeholder",
+                *implicit_paths,
             )
 
     return tuple(findings)

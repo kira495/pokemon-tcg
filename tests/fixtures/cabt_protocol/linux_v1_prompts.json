@@ -1,0 +1,200 @@
+{
+  "fixture_kind": "cabt_protocol_prompt_excerpts",
+  "platform": "linux/amd64",
+  "protocol_fingerprint": "13109f4536692c0fabbbdb814a41f443f2fdb3d7bdf90e52fd3440616b10c732",
+  "sources": [
+    "v1:tests/fixtures/decisions/v1_vs_dragapult_g2.jsonl.gz",
+    "v1:tests/fixtures/decisions/v1_vs_mega_lucario_g1.jsonl.gz"
+  ],
+  "cases": [
+    {
+      "name": "deck_search_to_hand",
+      "source_step": 205,
+      "select": {
+        "context": 7,
+        "contextCard": null,
+        "deck": [
+          {"id": 1254, "playerIndex": 0, "serial": 39},
+          {"id": 4, "playerIndex": 0, "serial": 60},
+          {"id": 4, "playerIndex": 0, "serial": 51},
+          {"id": 1110, "playerIndex": 0, "serial": 23},
+          {"id": 269, "playerIndex": 0, "serial": 10},
+          {"id": 269, "playerIndex": 0, "serial": 9},
+          {"id": 4, "playerIndex": 0, "serial": 62}
+        ],
+        "effect": {"id": 1121, "playerIndex": 0, "serial": 25},
+        "maxCount": 1,
+        "minCount": 0,
+        "option": [
+          {"area": 1, "index": 4, "playerIndex": 0, "type": 3},
+          {"area": 1, "index": 5, "playerIndex": 0, "type": 3}
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "type": 1
+      },
+      "expected_select_type": "CARD",
+      "expected_context": "TO_HAND",
+      "expected_option_classes": ["CardOption", "CardOption"],
+      "expected_option_types": ["CARD", "CARD"],
+      "expected_areas": ["DECK", "DECK"]
+    },
+    {
+      "name": "prize_to_hand",
+      "source_step": 234,
+      "select": {
+        "context": 7,
+        "contextCard": null,
+        "deck": null,
+        "effect": null,
+        "maxCount": 1,
+        "minCount": 1,
+        "option": [
+          {"area": 6, "index": 0, "playerIndex": 1, "type": 3}
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "type": 1
+      },
+      "expected_select_type": "CARD",
+      "expected_context": "TO_HAND",
+      "expected_option_classes": ["CardOption"],
+      "expected_option_types": ["CARD"],
+      "expected_areas": ["PRIZE"]
+    },
+    {
+      "name": "main_evolve",
+      "source_step": 206,
+      "select": {
+        "context": 0,
+        "contextCard": null,
+        "deck": null,
+        "effect": null,
+        "maxCount": 1,
+        "minCount": 1,
+        "option": [
+          {
+            "area": 2,
+            "inPlayArea": 4,
+            "inPlayIndex": 0,
+            "index": 3,
+            "type": 9
+          },
+          {"type": 14}
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "type": 0
+      },
+      "expected_select_type": "MAIN",
+      "expected_context": "MAIN",
+      "expected_option_classes": ["EvolveOption", "EndOption"],
+      "expected_option_types": ["EVOLVE", "END"]
+    },
+    {
+      "name": "attached_energy_card",
+      "source_step": 35,
+      "select": {
+        "context": 26,
+        "contextCard": null,
+        "deck": null,
+        "effect": {"id": 271, "playerIndex": 0, "serial": 15},
+        "maxCount": 1,
+        "minCount": 1,
+        "option": [
+          {
+            "area": 5,
+            "energyIndex": 0,
+            "index": 0,
+            "playerIndex": 0,
+            "type": 5
+          }
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "type": 2
+      },
+      "expected_select_type": "ATTACHED_CARD",
+      "expected_context": "DISCARD_ENERGY_CARD",
+      "expected_option_classes": ["EnergyCardOption"],
+      "expected_option_types": ["ENERGY_CARD"],
+      "expected_areas": ["BENCH"]
+    },
+    {
+      "name": "energy_unit",
+      "source_step": 180,
+      "select": {
+        "context": 30,
+        "contextCard": null,
+        "deck": null,
+        "effect": null,
+        "maxCount": 1,
+        "minCount": 1,
+        "option": [
+          {
+            "area": 4,
+            "count": 1,
+            "energyIndex": 0,
+            "index": 0,
+            "playerIndex": 0,
+            "type": 6
+          }
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 1,
+        "type": 4
+      },
+      "expected_select_type": "ENERGY",
+      "expected_context": "DISCARD_ENERGY",
+      "expected_option_classes": ["EnergyOption"],
+      "expected_option_types": ["ENERGY"],
+      "expected_areas": ["ACTIVE"]
+    },
+    {
+      "name": "draw_count",
+      "source_step": 4,
+      "select": {
+        "context": 38,
+        "contextCard": null,
+        "deck": null,
+        "effect": null,
+        "maxCount": 1,
+        "minCount": 1,
+        "option": [
+          {"number": 0, "type": 0},
+          {"number": 1, "type": 0}
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "type": 8
+      },
+      "expected_select_type": "COUNT",
+      "expected_context": "DRAW_COUNT",
+      "expected_option_classes": ["NumberOption", "NumberOption"],
+      "expected_option_types": ["NUMBER", "NUMBER"]
+    },
+    {
+      "name": "choose_first",
+      "source_step": 1,
+      "select": {
+        "context": 41,
+        "contextCard": null,
+        "deck": null,
+        "effect": null,
+        "maxCount": 1,
+        "minCount": 1,
+        "option": [
+          {"type": 1},
+          {"type": 2}
+        ],
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "type": 9
+      },
+      "expected_select_type": "YES_NO",
+      "expected_context": "IS_FIRST",
+      "expected_option_classes": ["YesOption", "NoOption"],
+      "expected_option_types": ["YES", "NO"]
+    }
+  ]
+}

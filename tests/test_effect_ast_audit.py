@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pokemon_tcg_ai.effect_ir import (
     ActivationSpec,
+    ChooseNode,
     EffectSource,
     Literal,
     Operation,
@@ -12,7 +13,11 @@ from pokemon_tcg_ai.effect_ir import (
     PerformNode,
     SemanticEffect,
     TriggerKind,
+    ValueExpr,
     ValueType,
+    VarRef,
+    canonical_body_json,
+    walk_nodes,
 )
 from pokemon_tcg_ai.effect_schema import (
     CompilationStatus,
@@ -151,6 +156,14 @@ class EffectAstCorpusAuditTest(unittest.TestCase):
         cls.results = tuple(results)
         cls.parser_errors = tuple(parser_errors)
 
+    def corpus_result(self, card_id: int, component_name: str):
+        return next(
+            result
+            for result in self.results
+            if result.record.card_id == card_id
+            and result.record.component_name == component_name
+        )
+
     def test_parser_does_not_raise_for_any_effect(self) -> None:
         self.assertEqual(self.parser_errors, ())
 
@@ -208,6 +221,67 @@ class EffectAstCorpusAuditTest(unittest.TestCase):
         self.assertTrue(all(row.effect_id for row in rows))
         self.assertTrue(all(row.risks for row in rows))
         self.assertTrue(all(row.body_sha256 for row in rows))
+
+    def test_inviting_kiss_binds_the_new_benched_pokemon(self) -> None:
+        result = self.corpus_result(101, "Inviting Kiss")
+        moves = tuple(
+            node.operation
+            for node in walk_nodes(result.effect.body)
+            if isinstance(node, PerformNode)
+            and node.operation.kind == OperationKind.MOVE_ATTACHMENT
+        )
+
+        self.assertEqual(result.status, CompilationStatus.EXACT)
+        self.assertEqual(len(moves), 1)
+        self.assertIsInstance(moves[0].destination, VarRef)
+        self.assertEqual(moves[0].destination.binding, "new_benched_pokemon")
+        self.assertNotIn("previously_referenced", canonical_body_json(result.effect))
+
+    def test_perrin_search_limit_uses_the_returned_card_binding(self) -> None:
+        result = self.corpus_result(1183, "Supporter")
+        searches = tuple(
+            node.operation
+            for node in walk_nodes(result.effect.body)
+            if isinstance(node, PerformNode)
+            and node.operation.kind == OperationKind.LOOK_AT_CARDS
+            and isinstance(node.operation.amount, ValueExpr)
+            and node.operation.amount.operator == "chosen_count"
+        )
+
+        self.assertEqual(result.status, CompilationStatus.EXACT)
+        self.assertEqual(len(searches), 1)
+        maximum = searches[0].amount.args[1]
+        self.assertIsInstance(maximum, ValueExpr)
+        self.assertEqual(maximum.operator, "cardinality")
+        self.assertIsInstance(maximum.args[0], VarRef)
+        self.assertEqual(maximum.args[0].binding, "returned_pokemon_cards")
+        self.assertNotIn("previous_effect_count", canonical_body_json(result.effect))
+
+    def test_grand_tree_keeps_one_bound_evolution_target(self) -> None:
+        result = self.corpus_result(1249, "Stadium")
+        choices = tuple(
+            node
+            for node in walk_nodes(result.effect.body)
+            if isinstance(node, ChooseNode)
+            and node.bind.name == "evolution_target"
+        )
+        evolutions = tuple(
+            node.operation
+            for node in walk_nodes(result.effect.body)
+            if isinstance(node, PerformNode)
+            and node.operation.kind == OperationKind.EVOLVE
+        )
+
+        self.assertEqual(result.status, CompilationStatus.EXACT)
+        self.assertEqual(len(choices), 1)
+        self.assertEqual(len(evolutions), 2)
+        self.assertTrue(all(isinstance(item.target, VarRef) for item in evolutions))
+        self.assertEqual(evolutions[0].target.binding, "evolution_target")
+        self.assertEqual(
+            evolutions[1].target.binding,
+            "stage_one_evolved_pokemon",
+        )
+        self.assertNotIn("previously_referenced", canonical_body_json(result.effect))
 
 
 if __name__ == "__main__":

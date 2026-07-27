@@ -1,0 +1,294 @@
+"""One composed representation for a complete CABT agent observation."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from .actions import ProtocolIssue, SelectionPrompt, parse_selection_prompt
+from .events import (
+    EvidenceKind,
+    EventIssue,
+    EventVisibility,
+    ObservedEvent,
+    ResultEvent,
+    TurnStartEvent,
+    parse_events,
+)
+from .links import (
+    DefinitionLinkIndex,
+    LinkIssue,
+    ObservationLinks,
+    build_definition_link_index,
+    resolve_observation_links,
+)
+from .models import (
+    CardDefinition,
+    GameSnapshot,
+    SnapshotIssue,
+    TurnPlayerSource,
+)
+from .state import parse_snapshot
+
+
+@dataclass(frozen=True, kw_only=True)
+class ObservationIssue:
+    """A diagnostic with its representation layer made explicit."""
+
+    layer: str
+    code: str
+    message: str
+    path: tuple[str | int, ...]
+    raw_value: Any = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class DerivedFact:
+    """A conservative inference kept separate from CABT-observed events."""
+
+    kind: str
+    value: Any
+    source: str
+    evidence: EvidenceKind = EvidenceKind.DERIVED
+
+
+@dataclass(frozen=True, kw_only=True)
+class ParsedObservation:
+    snapshot: GameSnapshot | None
+    prompt: SelectionPrompt | None
+    events: tuple[ObservedEvent, ...]
+    search_begin_input: str | None
+    definition_links: ObservationLinks
+    raw: Mapping[str, Any]
+    derived_facts: tuple[DerivedFact, ...] = ()
+    issues: tuple[ObservationIssue, ...] = ()
+
+    @property
+    def redacted_events(self) -> tuple[ObservedEvent, ...]:
+        return tuple(
+            event
+            for event in self.events
+            if event.visibility == EventVisibility.REDACTED
+        )
+
+    @property
+    def visible_events(self) -> tuple[ObservedEvent, ...]:
+        return tuple(
+            event
+            for event in self.events
+            if event.visibility == EventVisibility.VISIBLE
+        )
+
+
+def _lift_issue(
+    issue: ProtocolIssue | SnapshotIssue | EventIssue | LinkIssue,
+    layer: str,
+) -> ObservationIssue:
+    return ObservationIssue(
+        layer=layer,
+        code=issue.code,
+        message=issue.message,
+        path=issue.path,
+        raw_value=issue.raw_value,
+    )
+
+
+def _latest_turn_start(
+    events: tuple[ObservedEvent, ...],
+) -> TurnStartEvent | None:
+    return next(
+        (
+            event
+            for event in reversed(events)
+            if isinstance(event, TurnStartEvent)
+            and event.player_index in (0, 1)
+        ),
+        None,
+    )
+
+
+def _cross_layer_issues(
+    snapshot: GameSnapshot | None,
+    events: tuple[ObservedEvent, ...],
+) -> list[ObservationIssue]:
+    issues: list[ObservationIssue] = []
+    turn_start = _latest_turn_start(events)
+    if (
+        snapshot is not None
+        and turn_start is not None
+        and snapshot.turn >= 1
+        and snapshot.first_player_index in (0, 1)
+    ):
+        formula_player = (
+            snapshot.first_player_index + snapshot.turn - 1
+        ) % 2
+        if turn_start.player_index != formula_player:
+            issues.append(
+                ObservationIssue(
+                    layer="observation",
+                    code="turn_player_conflict",
+                    message=(
+                        "latest TurnStart log conflicts with CABT turn/firstPlayer"
+                    ),
+                    path=("logs", turn_start.sequence_index),
+                    raw_value={
+                        "turn_start": turn_start.player_index,
+                        "turn_formula": formula_player,
+                    },
+                )
+            )
+
+    result_event = next(
+        (
+            event
+            for event in reversed(events)
+            if isinstance(event, ResultEvent)
+        ),
+        None,
+    )
+    if (
+        snapshot is not None
+        and result_event is not None
+        and snapshot.result is not None
+        and result_event.result != snapshot.result
+    ):
+        issues.append(
+            ObservationIssue(
+                layer="observation",
+                code="result_conflict",
+                message="Result log conflicts with current.result",
+                path=("logs", result_event.sequence_index),
+                raw_value={
+                    "event_result": (
+                        int(result_event.result)
+                        if result_event.result is not None
+                        else None
+                    ),
+                    "snapshot_result": int(snapshot.result),
+                },
+            )
+        )
+    return issues
+
+
+def parse_observation(
+    obs: Mapping[str, Any],
+    cards: Mapping[int, CardDefinition] | None = None,
+    *,
+    definition_index: DefinitionLinkIndex | None = None,
+) -> ParsedObservation:
+    """Parse state, legal prompt, event delta, and opaque search token together."""
+
+    if definition_index is None and cards is not None:
+        definition_index = build_definition_link_index(cards)
+    elif definition_index is not None:
+        if cards is None:
+            cards = definition_index.cards
+        elif (
+            set(cards) != set(definition_index.cards)
+            or any(
+                cards[card_id] != definition_index.cards[card_id]
+                for card_id in cards
+            )
+        ):
+            raise ValueError(
+                "cards and definition_index contain different definitions"
+            )
+
+    raw = dict(obs)
+    events = parse_events(raw.get("logs"))
+    turn_start = _latest_turn_start(events)
+    snapshot = parse_snapshot(
+        raw,
+        cards,
+        turn_player_override=(
+            turn_start.player_index if turn_start is not None else None
+        ),
+    )
+    prompt = parse_selection_prompt(raw)
+    definition_links = resolve_observation_links(
+        snapshot=snapshot,
+        prompt=prompt,
+        events=events,
+        definition_index=definition_index,
+    )
+
+    issues: list[ObservationIssue] = []
+    if raw.get("current") is not None and snapshot is None:
+        issues.append(
+            ObservationIssue(
+                layer="snapshot",
+                code="unparseable_current",
+                message=(
+                    "non-null CABT current could not produce a two-player snapshot"
+                ),
+                path=("current",),
+                raw_value=raw.get("current"),
+            )
+        )
+    if prompt is not None:
+        issues.extend(_lift_issue(issue, "prompt") for issue in prompt.issues)
+    if snapshot is not None:
+        issues.extend(
+            _lift_issue(issue, "snapshot") for issue in snapshot.issues
+        )
+    for event in events:
+        issues.extend(_lift_issue(issue, "event") for issue in event.issues)
+    issues.extend(
+        _lift_issue(issue, "link") for issue in definition_links.issues
+    )
+
+    search_token_value = raw.get("search_begin_input")
+    search_token: str | None
+    if search_token_value is None:
+        search_token = None
+    elif isinstance(search_token_value, str):
+        search_token = search_token_value
+    else:
+        search_token = None
+        issues.append(
+            ObservationIssue(
+                layer="observation",
+                code="invalid_search_begin_input",
+                message="CABT search_begin_input must be a string or null",
+                path=("search_begin_input",),
+                raw_value=search_token_value,
+            )
+        )
+
+    derived_facts: list[DerivedFact] = []
+    if (
+        snapshot is not None
+        and snapshot.turn_player_index is not None
+        and snapshot.turn_player_source == TurnPlayerSource.TURN_FORMULA
+    ):
+        derived_facts.append(
+            DerivedFact(
+                kind="turn_player_index",
+                value=snapshot.turn_player_index,
+                source="current.firstPlayer + current.turn",
+            )
+        )
+
+    issues.extend(_cross_layer_issues(snapshot, events))
+    return ParsedObservation(
+        snapshot=snapshot,
+        prompt=prompt,
+        events=events,
+        search_begin_input=search_token,
+        definition_links=definition_links,
+        raw=raw,
+        derived_facts=tuple(derived_facts),
+        issues=tuple(issues),
+    )
+
+
+__all__ = [
+    "DerivedFact",
+    "DefinitionLinkIndex",
+    "ObservationIssue",
+    "ParsedObservation",
+    "build_definition_link_index",
+    "parse_observation",
+]

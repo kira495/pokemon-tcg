@@ -15,8 +15,13 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from pokemon_tcg_ai.card_db import build_evolution_graph, load_card_db
-from pokemon_tcg_ai.effects import build_effect_catalog
+from pokemon_tcg_ai.card_db import (
+    build_evolution_graph,
+    build_semantic_effect_catalog,
+    load_card_db_with_audit,
+)
+from pokemon_tcg_ai.effect_ir import opaque_fragment_count
+from pokemon_tcg_ai.links import build_definition_link_index
 
 
 def _non_empty_effect_rows(card_csv: Path) -> int:
@@ -149,16 +154,41 @@ def main() -> None:
     deck_globs = args.deck_glob or ["configs/decks/*.csv"]
     step_globs = args.steps_glob or []
 
-    cards = load_card_db(args.cards)
+    cards, catalog_audit = load_card_db_with_audit(args.cards)
     known_ids = set(cards)
     graph = build_evolution_graph(cards)
-    effects = build_effect_catalog(cards)
+    effects = build_semantic_effect_catalog(cards)
+    definition_links = build_definition_link_index(cards)
     effect_rows = _non_empty_effect_rows(args.cards)
 
-    print(f"card db ok: {len(cards)} definitions")
+    print(
+        "card db ok: "
+        f"{len(cards)} definitions, "
+        f"{catalog_audit.attacks} attacks, "
+        f"{catalog_audit.skills} skills"
+    )
+    print(
+        "engine catalog: "
+        f"{catalog_audit.engine_catalog_fingerprint}, "
+        f"{len(catalog_audit.warnings)} acknowledged source differences"
+    )
+    if catalog_audit.warnings:
+        warning_counts = Counter(
+            issue.code for issue in catalog_audit.warnings
+        )
+        print(f"catalog warnings: {dict(sorted(warning_counts.items()))}")
     print(f"effects: {len(effects)} definitions from {effect_rows} non-empty CSV effect rows")
-    print(f"effects needing review: {sum(1 for effect in effects if effect.confidence == 'needs_review')}")
+    print(
+        "effects with unresolved semantic fragments: "
+        f"{sum(1 for effect in effects if opaque_fragment_count(effect) > 0)}"
+    )
     print(f"evolution parent names: {len(graph.children_by_parent_name)}")
+    print(
+        "definition links: "
+        f"{sum(len(items) for items in definition_links.components_by_card.values())} "
+        f"components, {definition_links.effect_count} effects, "
+        f"fingerprint {definition_links.link_fingerprint}"
+    )
 
     failures = 0
     if len(effects) != effect_rows:

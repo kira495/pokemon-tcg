@@ -1,0 +1,572 @@
+from __future__ import annotations
+
+import json
+import unittest
+from dataclasses import replace
+from pathlib import Path
+
+from pokemon_tcg_ai.actions import (
+    AbilityOption,
+    AttachOption,
+    AttackOption,
+    EndOption,
+    PlayOption,
+    SelectionPrompt,
+    SkillOption,
+)
+from pokemon_tcg_ai.cabt_protocol import (
+    AreaType,
+    OptionType,
+    SelectContext,
+    SelectType,
+)
+from pokemon_tcg_ai.card_db import load_card_db
+from pokemon_tcg_ai.events import (
+    AttachEvent,
+    AttackEvent,
+    EvidenceKind,
+    EventVisibility,
+    LogType,
+    PlayEvent,
+)
+from pokemon_tcg_ai.effect_ir import EffectSource
+from pokemon_tcg_ai.effect_schema import load_raw_effect_records
+from pokemon_tcg_ai.links import (
+    DefinitionLinkIndexError,
+    LinkEvidence,
+    LinkStatus,
+    build_definition_link_index,
+    resolve_observation_links,
+)
+from pokemon_tcg_ai.models import (
+    CardInstance,
+    CardReference,
+    ComponentKind,
+    GameSnapshot,
+    PlayerIndex,
+    PlayerSnapshot,
+    PokemonInPlay,
+    TurnPlayerSource,
+)
+from pokemon_tcg_ai.observation import parse_observation
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CARD_DATA = ROOT / "data" / "EN_Card_Data.csv"
+LINUX_PROMPTS = (
+    ROOT / "tests" / "fixtures" / "cabt_protocol" / "linux_v1_prompts.json"
+)
+
+
+def _pokemon(card_id: int, serial: int, *, zone: AreaType) -> PokemonInPlay:
+    from pokemon_tcg_ai.models import Zone
+
+    return PokemonInPlay(
+        card_id=card_id,
+        name=f"card {card_id}",
+        hp=100,
+        max_hp=100,
+        zone=Zone.ACTIVE if zone == AreaType.ACTIVE else Zone.BENCH,
+        serial=serial,
+        player_index=PlayerIndex.PLAYER_0,
+    )
+
+
+def _player(
+    index: PlayerIndex,
+    *,
+    active: PokemonInPlay | None = None,
+    bench: tuple[PokemonInPlay | None, ...] = (),
+    hand: tuple[CardInstance | None, ...] | None = (),
+) -> PlayerSnapshot:
+    return PlayerSnapshot(
+        index=index,
+        active_slots=(active,) if active is not None else (),
+        bench=bench,
+        bench_max=5,
+        hand=hand,
+        hand_count=len(hand or ()),
+        deck_count=40,
+        prizes_left=6,
+        discard=(),
+    )
+
+
+def _snapshot() -> GameSnapshot:
+    return GameSnapshot(
+        turn=2,
+        players=(
+            _player(
+                PlayerIndex.PLAYER_0,
+                # Deliberately not the owner of attack 6: copied attacks must
+                # link to the definition they execute, not the runtime actor.
+                active=_pokemon(979, 100, zone=AreaType.ACTIVE),
+                bench=(_pokemon(652, 101, zone=AreaType.BENCH),),
+                hand=(
+                    CardInstance(
+                        1099,
+                        serial=102,
+                        player_index=PlayerIndex.PLAYER_0,
+                    ),
+                    CardInstance(
+                        15,
+                        serial=103,
+                        player_index=PlayerIndex.PLAYER_0,
+                    ),
+                ),
+            ),
+            _player(PlayerIndex.PLAYER_1, hand=None),
+        ),
+        decision_player_index=PlayerIndex.PLAYER_0,
+        view_player_index=PlayerIndex.PLAYER_0,
+        first_player_index=PlayerIndex.PLAYER_0,
+        turn_player_index=PlayerIndex.PLAYER_0,
+        raw={},
+        turn_player_source=TurnPlayerSource.TURN_FORMULA,
+    )
+
+
+def _prompt(*options, context=SelectContext.MAIN, context_card=None, effect=None):
+    return SelectionPrompt(
+        select_type=SelectType.MAIN,
+        context=context,
+        min_count=1,
+        max_count=1,
+        remain_damage_counter=0,
+        remain_energy_cost=0,
+        context_card=context_card,
+        effect=effect,
+        deck=None,
+        options=tuple(options),
+        raw={},
+    )
+
+
+class DefinitionLinkTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.cards = load_card_db(CARD_DATA)
+        cls.index = build_definition_link_index(cls.cards)
+
+    def test_static_index_proves_every_component_and_effect_source(self) -> None:
+        candidates = tuple(
+            candidate
+            for values in self.index.components_by_card.values()
+            for candidate in values
+        )
+        self.assertEqual(len(candidates), 2014)
+        self.assertEqual(len(self.index.attacks_by_id), 1556)
+        self.assertEqual(self.index.effect_count, 1481)
+        self.assertEqual(
+            sum(len(candidate.effect_ids) for candidate in candidates),
+            1481,
+        )
+        self.assertEqual(
+            len({candidate.reference for candidate in candidates}),
+            len(candidates),
+        )
+        self.assertEqual(
+            self.index.link_fingerprint,
+            "ab62d668b7fb6729c400687293df4802390dea1d5d75208a319057171f9e318e",
+        )
+        self.assertEqual(
+            self.index.link_fingerprint,
+            build_definition_link_index(self.cards).link_fingerprint,
+        )
+
+    def test_component_identity_does_not_depend_on_display_name(self) -> None:
+        old = EffectSource(652, "Mega Venusaur ex", "ability", "Old", 0)
+        renamed = EffectSource(
+            652,
+            "Localized Card Name",
+            "ability",
+            "Renamed Ability",
+            0,
+        )
+        self.assertEqual(old.stable_id, renamed.stable_id)
+
+        attack_before = EffectSource(
+            24,
+            "Card",
+            "attack",
+            "Old Attack Name",
+            0,
+            attack_id=6,
+        )
+        attack_after = EffectSource(
+            24,
+            "Card",
+            "attack",
+            "New Attack Name",
+            99,
+            attack_id=6,
+        )
+        self.assertEqual(attack_before.stable_id, attack_after.stable_id)
+
+    def test_audit_loader_and_production_definitions_share_exact_ids(
+        self,
+    ) -> None:
+        records, _ = load_raw_effect_records(CARD_DATA)
+        records_by_id = {
+            record.source.stable_id: record for record in records
+        }
+        definition_effect_ids = {
+            effect_id
+            for candidates in self.index.components_by_card.values()
+            for candidate in candidates
+            for effect_id in candidate.effect_ids
+        }
+        self.assertEqual(set(records_by_id), definition_effect_ids)
+
+        # The printed fossil rows are Play then Ability, while CABT skills[]
+        # orders Ability then Play. Reporting preserves the printed label;
+        # link identity uses exact engine component order.
+        fossil = [
+            record for record in records if record.card_id == 1099
+        ]
+        play = next(
+            record
+            for record in fossil
+            if record.source.component_kind == "play_effect"
+        )
+        self.assertEqual(play.source_kind, "Item")
+        self.assertEqual(play.component_index, 0)
+        self.assertEqual(play.source.component_index, 1)
+
+    def test_index_rejects_owner_or_component_order_drift(self) -> None:
+        card = self.cards[24]
+        broken_attack = replace(card.attacks[0], card_id=999)
+        broken_cards = dict(self.cards)
+        broken_cards[24] = replace(
+            card,
+            attacks=(broken_attack, *card.attacks[1:]),
+        )
+        with self.assertRaises(DefinitionLinkIndexError):
+            build_definition_link_index(broken_cards)
+
+    def test_option_links_are_position_stable_and_never_guess(self) -> None:
+        prompt = _prompt(
+            AttackOption(
+                choice_index=0,
+                option_type=OptionType.ATTACK,
+                raw={},
+                attack_id=6,
+            ),
+            AbilityOption(
+                choice_index=1,
+                option_type=OptionType.ABILITY,
+                raw={},
+                area=AreaType.BENCH,
+                area_index=0,
+            ),
+            SkillOption(
+                choice_index=2,
+                option_type=OptionType.SKILL,
+                raw={},
+                card_id=1099,
+                serial=102,
+            ),
+            PlayOption(
+                choice_index=3,
+                option_type=OptionType.PLAY,
+                raw={},
+                hand_index=0,
+            ),
+            AttachOption(
+                choice_index=4,
+                option_type=OptionType.ATTACH,
+                raw={},
+                card_area=AreaType.HAND,
+                card_index=1,
+                in_play_area=AreaType.ACTIVE,
+                in_play_index=0,
+            ),
+            EndOption(
+                choice_index=5,
+                option_type=OptionType.END,
+                raw={},
+            ),
+        )
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=prompt,
+            events=(),
+            definition_index=self.index,
+        )
+
+        attack = links.option(0)
+        self.assertEqual(attack.status, LinkStatus.EXACT)
+        self.assertEqual(attack.runtime_card.card_id, 979)
+        self.assertEqual(attack.definition_card_id, 24)
+        self.assertEqual(attack.exact_component.reference.attack_id, 6)
+
+        ability = links.option(1)
+        self.assertEqual(ability.status, LinkStatus.EXACT)
+        self.assertEqual(
+            ability.exact_component.reference.kind,
+            ComponentKind.ABILITY,
+        )
+        self.assertEqual(ability.definition_card_id, 652)
+
+        skill = links.option(2)
+        self.assertEqual(skill.status, LinkStatus.AMBIGUOUS)
+        self.assertEqual(
+            {candidate.reference.card_id for candidate in skill.candidates},
+            {1099},
+        )
+        self.assertEqual(
+            {candidate.reference.kind for candidate in skill.candidates},
+            {ComponentKind.ABILITY, ComponentKind.PLAY_EFFECT},
+        )
+
+        play = links.option(3)
+        self.assertEqual(play.status, LinkStatus.EXACT)
+        self.assertEqual(
+            play.exact_component.reference.kind,
+            ComponentKind.PLAY_EFFECT,
+        )
+
+        attach = links.option(4)
+        self.assertEqual(attach.status, LinkStatus.EXACT)
+        self.assertEqual(
+            attach.exact_component.reference.kind,
+            ComponentKind.ATTACH_EFFECT,
+        )
+        self.assertEqual(
+            links.option(5).status,
+            LinkStatus.NOT_APPLICABLE,
+        )
+
+    def test_unknown_attack_id_is_unresolved_instead_of_name_matched(
+        self,
+    ) -> None:
+        prompt = _prompt(
+            AttackOption(
+                choice_index=0,
+                option_type=OptionType.ATTACK,
+                raw={"attackId": 999999},
+                attack_id=999999,
+            )
+        )
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=prompt,
+            events=(),
+            definition_index=self.index,
+        )
+        link = links.option(0)
+        self.assertEqual(link.status, LinkStatus.UNRESOLVED)
+        self.assertEqual(link.candidates, ())
+        self.assertIn("unknown_attack_id", {i.code for i in link.issues})
+
+    def test_activate_context_is_card_exact_and_component_honest(self) -> None:
+        raw_card = {"id": 652, "serial": 101, "playerIndex": 0}
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                context=SelectContext.ACTIVATE,
+                context_card=raw_card,
+                effect=raw_card,
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        self.assertEqual(links.prompt_context.status, LinkStatus.EXACT)
+        self.assertEqual(links.prompt_effect.status, LinkStatus.EXACT)
+        self.assertEqual(
+            links.prompt_effect.exact_component.reference.kind,
+            ComponentKind.ABILITY,
+        )
+        self.assertIn(
+            LinkEvidence.CONTEXT_CARD,
+            links.prompt_effect.evidence,
+        )
+
+        fossil = {"id": 1099, "serial": 102, "playerIndex": 0}
+        ambiguous = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                context=SelectContext.ACTIVATE,
+                context_card=fossil,
+                effect=fossil,
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        self.assertEqual(
+            ambiguous.prompt_context.status,
+            LinkStatus.AMBIGUOUS,
+        )
+        self.assertEqual(
+            {c.reference.card_id for c in ambiguous.prompt_context.candidates},
+            {1099},
+        )
+
+    def test_attack_event_disambiguates_prompt_effect_component(self) -> None:
+        card = CardReference(24, serial=200, player_index=0)
+        event = AttackEvent(
+            sequence_index=0,
+            log_type=LogType.ATTACK,
+            raw={},
+            evidence=EvidenceKind.OBSERVED,
+            visibility=EventVisibility.VISIBLE,
+            player_index=PlayerIndex.PLAYER_0,
+            card=card,
+            attack_id=6,
+        )
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                effect={"id": 24, "serial": 200, "playerIndex": 0},
+            ),
+            events=(event,),
+            definition_index=self.index,
+        )
+        self.assertEqual(links.prompt_effect.status, LinkStatus.EXACT)
+        self.assertEqual(
+            links.prompt_effect.exact_component.reference.attack_id,
+            6,
+        )
+        self.assertIn(
+            LinkEvidence.EVENT_ATTACK_ID,
+            links.prompt_effect.evidence,
+        )
+        self.assertEqual(links.events[0].link.status, LinkStatus.EXACT)
+
+    def test_play_and_attach_events_link_only_the_applicable_component(
+        self,
+    ) -> None:
+        events = (
+            PlayEvent(
+                sequence_index=0,
+                log_type=LogType.PLAY,
+                raw={},
+                player_index=PlayerIndex.PLAYER_0,
+                card=CardReference(1099, 102, PlayerIndex.PLAYER_0),
+            ),
+            AttachEvent(
+                sequence_index=1,
+                log_type=LogType.ATTACH,
+                raw={},
+                player_index=PlayerIndex.PLAYER_0,
+                card=CardReference(15, 103, PlayerIndex.PLAYER_0),
+                target=CardReference(979, 100, PlayerIndex.PLAYER_0),
+            ),
+        )
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=None,
+            events=events,
+            definition_index=self.index,
+        )
+        self.assertEqual(links.events[0].link.status, LinkStatus.EXACT)
+        self.assertEqual(
+            links.events[0].link.exact_component.reference.kind,
+            ComponentKind.PLAY_EFFECT,
+        )
+        self.assertEqual(links.events[1].link.status, LinkStatus.EXACT)
+        self.assertEqual(
+            links.events[1].link.exact_component.reference.kind,
+            ComponentKind.ATTACH_EFFECT,
+        )
+
+    def test_parsed_observation_exposes_the_validated_links(self) -> None:
+        parsed = parse_observation(
+            {
+                "logs": [
+                    {
+                        "type": int(LogType.ATTACK),
+                        "playerIndex": 0,
+                        "cardId": 24,
+                        "serial": 200,
+                        "attackId": 6,
+                    }
+                ]
+            },
+            definition_index=self.index,
+        )
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(
+            parsed.definition_links.events[0].link.status,
+            LinkStatus.EXACT,
+        )
+        self.assertEqual(
+            parsed.definition_links.events[0]
+            .link.exact_component.reference.stable_id,
+            "card:24:attack-id:6",
+        )
+
+    def test_catalog_absence_is_explicit_but_runtime_identity_survives(
+        self,
+    ) -> None:
+        prompt = _prompt(
+            SkillOption(
+                choice_index=0,
+                option_type=OptionType.SKILL,
+                raw={},
+                card_id=1099,
+                serial=102,
+            )
+        )
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=prompt,
+            events=(),
+            definition_index=None,
+        )
+        link = links.option(0)
+        self.assertEqual(link.status, LinkStatus.UNRESOLVED)
+        self.assertEqual(link.runtime_card, CardReference(1099, 102))
+        self.assertEqual(link.definition_card_id, 1099)
+
+    def test_observation_rejects_a_definition_catalog_mismatch(self) -> None:
+        cards = dict(self.cards)
+        cards[24] = replace(cards[24], name="drifted definition")
+        with self.assertRaisesRegex(ValueError, "different definitions"):
+            parse_observation(
+                {},
+                cards,
+                definition_index=self.index,
+            )
+
+    def test_recorded_linux_trace_links_are_stable_without_hidden_state(
+        self,
+    ) -> None:
+        fixture = json.loads(LINUX_PROMPTS.read_text(encoding="utf-8"))
+        case = next(
+            case
+            for case in fixture["cases"]
+            if case["name"] == "deck_search_to_hand"
+        )
+        parsed = parse_observation(
+            {"select": case["select"]},
+            definition_index=self.index,
+        )
+        self.assertEqual(parsed.issues, ())
+        self.assertEqual(
+            [
+                (item.link.status, item.link.definition_card_id)
+                for item in parsed.definition_links.options
+            ],
+            [
+                (LinkStatus.CARD_ONLY, 269),
+                (LinkStatus.CARD_ONLY, 269),
+            ],
+        )
+        self.assertEqual(
+            parsed.definition_links.prompt_effect.status,
+            LinkStatus.EXACT,
+        )
+        self.assertEqual(
+            parsed.definition_links.prompt_effect
+            .exact_component.reference.stable_id,
+            "card:1121:play_effect:0",
+        )
+        self.assertEqual(
+            parsed.definition_links.link_fingerprint,
+            "ab62d668b7fb6729c400687293df4802390dea1d5d75208a319057171f9e318e",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,50 +1,259 @@
-"""Convert CABT observations into structured game snapshots."""
+"""Lossless conversion of CABT ``current`` payloads into runtime snapshots."""
 
 from __future__ import annotations
 
-from typing import Any, Mapping
+from collections.abc import Mapping, Sequence
+from dataclasses import replace
+from typing import Any
 
+from .cabt_protocol import AreaType, GameResult, decode_wire_enum
 from .models import (
+    BadStatus,
     CardDefinition,
     CardInstance,
+    CardReference,
+    decode_dense_energy,
+    decode_player_index,
     GameSnapshot,
+    PlayerIndex,
     PlayerSnapshot,
     PokemonInPlay,
-    StatusCondition,
+    SnapshotIssue,
+    SpecialConditions,
+    TurnPlayerSource,
     TurnUsageSnapshot,
+    WirePlayerIndex,
     Zone,
 )
 
 
-AREA_HAND = 2
-AREA_ACTIVE = 4
-AREA_BENCH = 5
+IssuePath = tuple[str | int, ...]
 
 
-def _card_instance_from_raw(raw: Any, zone: Zone) -> CardInstance | None:
-    if not isinstance(raw, Mapping):
+def _issue(
+    issues: list[SnapshotIssue],
+    *,
+    code: str,
+    message: str,
+    path: IssuePath,
+    raw_value: Any = None,
+) -> None:
+    issues.append(
+        SnapshotIssue(
+            code=code,
+            message=message,
+            path=path,
+            raw_value=raw_value,
+        )
+    )
+
+
+def _read_int(
+    raw: Mapping[str, Any],
+    key: str,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+    *,
+    required: bool = True,
+) -> int | None:
+    if key not in raw:
+        if required:
+            _issue(
+                issues,
+                code="missing_required_field",
+                message=f"CABT field {key!r} is required",
+                path=(*path, key),
+            )
         return None
-    card_id = raw.get("id")
+    value = raw[key]
+    if value is None and not required:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int):
+        _issue(
+            issues,
+            code="invalid_integer_field",
+            message=f"CABT field {key!r} must be an integer",
+            path=(*path, key),
+            raw_value=value,
+        )
+        return None
+    return value
+
+
+def _read_bool(
+    raw: Mapping[str, Any],
+    key: str,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+) -> bool:
+    value = raw.get(key)
+    if not isinstance(value, bool):
+        _issue(
+            issues,
+            code="invalid_boolean_field",
+            message=f"CABT field {key!r} must be a boolean",
+            path=(*path, key),
+            raw_value=value,
+        )
+        return False
+    return value
+
+
+def _read_player_index(
+    raw: Mapping[str, Any],
+    key: str,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+    *,
+    required: bool = True,
+    allow_unset: bool = False,
+) -> WirePlayerIndex | None:
+    value = _read_int(
+        raw,
+        key,
+        issues,
+        path,
+        required=required,
+    )
+    if value is None:
+        return None
+    if allow_unset and value == -1:
+        return None
+    decoded = decode_player_index(value)
+    if not isinstance(decoded, PlayerIndex):
+        _issue(
+            issues,
+            code="unknown_player_index",
+            message=f"unknown CABT player index {value}",
+            path=(*path, key),
+            raw_value=value,
+        )
+    return decoded
+
+
+def _as_sequence(
+    value: Any,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+    *,
+    nullable: bool = False,
+) -> Sequence[Any] | None:
+    if value is None and nullable:
+        return None
+    if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
+        _issue(
+            issues,
+            code="invalid_array_field",
+            message="CABT field must be an array" + (" or null" if nullable else ""),
+            path=path,
+            raw_value=value,
+        )
+        return None if nullable else ()
+    return value
+
+
+def _card_instance_from_raw(
+    raw: Any,
+    zone: Zone,
+    zone_index: int,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+    *,
+    attached_to: CardReference | None = None,
+    host_zone: Zone | None = None,
+    host_index: int | None = None,
+) -> CardInstance | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, Mapping):
+        _issue(
+            issues,
+            code="invalid_card_shape",
+            message="CABT card must be an object or a hidden null slot",
+            path=path,
+            raw_value=raw,
+        )
+        return None
+
+    card_id = _read_int(raw, "id", issues, path)
+    serial = _read_int(raw, "serial", issues, path)
+    player_index = _read_player_index(
+        raw,
+        "playerIndex",
+        issues,
+        path,
+    )
     if card_id is None:
         return None
     return CardInstance(
-        card_id=int(card_id),
-        serial=int(raw["serial"]) if raw.get("serial") is not None else None,
-        player_index=int(raw["playerIndex"]) if raw.get("playerIndex") is not None else None,
+        card_id=card_id,
+        serial=serial,
+        player_index=player_index,
         zone=zone,
+        zone_index=zone_index,
+        attached_to=attached_to,
+        host_zone=host_zone,
+        host_index=host_index,
         raw=dict(raw),
     )
 
 
-def _card_instances(raw_cards: Any, zone: Zone) -> tuple[CardInstance, ...]:
+def _card_slots(
+    raw_cards: Any,
+    zone: Zone,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+    *,
+    nullable: bool = False,
+    attached_to: CardReference | None = None,
+    host_zone: Zone | None = None,
+    host_index: int | None = None,
+) -> tuple[CardInstance | None, ...] | None:
+    values = _as_sequence(raw_cards, issues, path, nullable=nullable)
+    if values is None:
+        return None
     return tuple(
-        card
-        for raw in (raw_cards or ())
-        if (card := _card_instance_from_raw(raw, zone)) is not None
+        _card_instance_from_raw(
+            item,
+            zone,
+            index,
+            issues,
+            (*path, index),
+            attached_to=attached_to,
+            host_zone=host_zone,
+            host_index=host_index,
+        )
+        for index, item in enumerate(values)
     )
 
 
-def _card_name(card_id: int, raw: Mapping[str, Any], cards: Mapping[int, CardDefinition] | None) -> str:
+def _attachment_slots(
+    raw_cards: Any,
+    zone: Zone,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+    *,
+    attached_to: CardReference,
+    host_zone: Zone,
+    host_index: int,
+) -> tuple[CardInstance | None, ...]:
+    slots = _card_slots(
+        raw_cards,
+        zone,
+        issues,
+        path,
+        attached_to=attached_to,
+        host_zone=host_zone,
+        host_index=host_index,
+    )
+    return slots or ()
+
+
+def _card_name(
+    card_id: int,
+    raw: Mapping[str, Any],
+    cards: Mapping[int, CardDefinition] | None,
+) -> str:
     if cards and card_id in cards:
         return cards[card_id].name
     return str(raw.get("name") or f"card #{card_id}")
@@ -55,157 +264,482 @@ def _pokemon_from_raw(
     zone: Zone,
     index: int,
     cards: Mapping[int, CardDefinition] | None,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
 ) -> PokemonInPlay | None:
-    if not isinstance(raw, Mapping):
+    if raw is None:
         return None
-    card_id = raw.get("id")
+    if not isinstance(raw, Mapping):
+        _issue(
+            issues,
+            code="invalid_pokemon_shape",
+            message="CABT Pokémon must be an object or a hidden null slot",
+            path=path,
+            raw_value=raw,
+        )
+        return None
+
+    card_id = _read_int(raw, "id", issues, path)
+    serial = _read_int(raw, "serial", issues, path)
+    player_index = _read_player_index(
+        raw,
+        "playerIndex",
+        issues,
+        path,
+    )
+    hp = _read_int(raw, "hp", issues, path)
+    max_hp = _read_int(raw, "maxHp", issues, path)
     if card_id is None:
         return None
-    card_id = int(card_id)
+
+    host = CardReference(
+        card_id=card_id,
+        serial=serial,
+        player_index=player_index,
+    )
+    raw_energies = _as_sequence(
+        raw.get("energies"),
+        issues,
+        (*path, "energies"),
+    )
+    energies = []
+    for energy_index, value in enumerate(raw_energies or ()):
+        if isinstance(value, bool) or not isinstance(value, int):
+            _issue(
+                issues,
+                code="invalid_energy_unit",
+                message="effective CABT energy units must be integer indices",
+                path=(*path, "energies", energy_index),
+                raw_value=value,
+            )
+        else:
+            energies.append(decode_dense_energy(value))
+
+    appeared = raw.get("appearThisTurn")
+    if not isinstance(appeared, bool):
+        _issue(
+            issues,
+            code="invalid_boolean_field",
+            message="CABT field 'appearThisTurn' must be a boolean",
+            path=(*path, "appearThisTurn"),
+            raw_value=appeared,
+        )
+        appeared = False
+
     return PokemonInPlay(
         card_id=card_id,
         name=_card_name(card_id, raw, cards),
-        hp=int(raw.get("hp") or 0),
-        max_hp=int(raw.get("maxHp") or raw.get("hp") or 0),
-        energies=tuple(int(e) for e in (raw.get("energies") or ())),
+        hp=hp if hp is not None else 0,
+        max_hp=max_hp if max_hp is not None else 0,
+        energies=tuple(energies),
         zone=zone,
         index=index,
-        serial=int(raw["serial"]) if raw.get("serial") is not None else None,
-        player_index=int(raw["playerIndex"]) if raw.get("playerIndex") is not None else None,
-        appeared_this_turn=bool(raw.get("appearThisTurn")),
-        energy_cards=_card_instances(raw.get("energyCards"), zone),
-        tools=_card_instances(raw.get("tools"), zone),
-        evolution_stack=_card_instances(raw.get("preEvolution"), zone),
+        serial=serial,
+        player_index=player_index,
+        appeared_this_turn=appeared,
+        energy_cards=_attachment_slots(
+            raw.get("energyCards"),
+            Zone.ENERGY,
+            issues,
+            (*path, "energyCards"),
+            attached_to=host,
+            host_zone=zone,
+            host_index=index,
+        ),
+        tools=_attachment_slots(
+            raw.get("tools"),
+            Zone.TOOL,
+            issues,
+            (*path, "tools"),
+            attached_to=host,
+            host_zone=zone,
+            host_index=index,
+        ),
+        evolution_stack=_attachment_slots(
+            raw.get("preEvolution"),
+            Zone.PRE_EVOLUTION,
+            issues,
+            (*path, "preEvolution"),
+            attached_to=host,
+            host_zone=zone,
+            host_index=index,
+        ),
         raw=dict(raw),
     )
 
 
-def _statuses(raw: Mapping[str, Any]) -> frozenset[StatusCondition]:
-    found: set[StatusCondition] = set()
-    if raw.get("asleep"):
-        found.add(StatusCondition.ASLEEP)
-    if raw.get("burned"):
-        found.add(StatusCondition.BURNED)
-    if raw.get("confused"):
-        found.add(StatusCondition.CONFUSED)
-    if raw.get("paralyzed"):
-        found.add(StatusCondition.PARALYZED)
-    if raw.get("poisoned"):
-        found.add(StatusCondition.POISONED)
-    return frozenset(found)
+def _pokemon_slots(
+    raw_pokemon: Any,
+    zone: Zone,
+    cards: Mapping[int, CardDefinition] | None,
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+) -> tuple[PokemonInPlay | None, ...]:
+    values = _as_sequence(raw_pokemon, issues, path)
+    return tuple(
+        _pokemon_from_raw(
+            item,
+            zone,
+            index,
+            cards,
+            issues,
+            (*path, index),
+        )
+        for index, item in enumerate(values or ())
+    )
+
+
+def _special_conditions(
+    raw: Mapping[str, Any],
+    issues: list[SnapshotIssue],
+    path: IssuePath,
+) -> SpecialConditions:
+    bad_statuses = tuple(
+        condition
+        for field, condition in (
+            ("asleep", BadStatus.ASLEEP),
+            ("paralyzed", BadStatus.PARALYZED),
+            ("confused", BadStatus.CONFUSED),
+        )
+        if _read_bool(raw, field, issues, path)
+    )
+    if len(bad_statuses) > 1:
+        _issue(
+            issues,
+            code="conflicting_special_conditions",
+            message="asleep, confused, and paralyzed are mutually exclusive",
+            path=path,
+            raw_value=sorted(condition.value for condition in bad_statuses),
+        )
+    return SpecialConditions(
+        # Keep one deterministic value while retaining an invariant diagnostic.
+        bad_status=bad_statuses[0] if bad_statuses else None,
+        poisoned=_read_bool(raw, "poisoned", issues, path),
+        burned=_read_bool(raw, "burned", issues, path),
+    )
 
 
 def _player_snapshot(
-    raw: Mapping[str, Any],
+    raw: Any,
     index: int,
-    visible_hand: bool,
     cards: Mapping[int, CardDefinition] | None,
+    issues: list[SnapshotIssue],
 ) -> PlayerSnapshot:
-    active_cards = raw.get("active") or ()
-    active = _pokemon_from_raw(active_cards[0] if active_cards else None, Zone.ACTIVE, 0, cards)
-    bench_cards = tuple(
-        pokemon
-        for i, card in enumerate(raw.get("bench") or ())
-        if (pokemon := _pokemon_from_raw(card, Zone.BENCH, i, cards)) is not None
-    )
-    prize_cards = _card_instances(raw.get("prize"), Zone.PRIZE)
-    hand_cards = _card_instances(raw.get("hand"), Zone.HAND)
-    hand_count = raw.get("handCount")
+    path: IssuePath = ("current", "players", index)
+    if not isinstance(raw, Mapping):
+        _issue(
+            issues,
+            code="invalid_player_shape",
+            message="CABT player state must be an object",
+            path=path,
+            raw_value=raw,
+        )
+        raw = {}
 
+    special_conditions = _special_conditions(raw, issues, path)
+    active_slots = _pokemon_slots(
+        raw.get("active"),
+        Zone.ACTIVE,
+        cards,
+        issues,
+        (*path, "active"),
+    )
+    if len(active_slots) > 1:
+        _issue(
+            issues,
+            code="invalid_active_slot_count",
+            message="CABT Active array must contain zero or one slot",
+            path=(*path, "active"),
+            raw_value=len(active_slots),
+        )
+    if active_slots and active_slots[0] is not None:
+        active_slots = (
+            replace(
+                active_slots[0],
+                special_conditions=special_conditions,
+            ),
+            *active_slots[1:],
+        )
+
+    bench = _pokemon_slots(
+        raw.get("bench"),
+        Zone.BENCH,
+        cards,
+        issues,
+        (*path, "bench"),
+    )
+    hand = _card_slots(
+        raw.get("hand"),
+        Zone.HAND,
+        issues,
+        (*path, "hand"),
+        nullable=True,
+    )
+    prize = _card_slots(
+        raw.get("prize"),
+        Zone.PRIZE,
+        issues,
+        (*path, "prize"),
+    )
+    discard = _card_slots(
+        raw.get("discard"),
+        Zone.DISCARD,
+        issues,
+        (*path, "discard"),
+    )
+    deck = _card_slots(
+        raw.get("deck"),
+        Zone.DECK,
+        issues,
+        (*path, "deck"),
+        nullable=True,
+    )
+
+    bench_max = _read_int(raw, "benchMax", issues, path)
+    hand_count = _read_int(raw, "handCount", issues, path)
+    deck_count = _read_int(raw, "deckCount", issues, path)
     return PlayerSnapshot(
-        index=index,
-        active=active,
-        bench=bench_cards,
-        bench_max=int(raw.get("benchMax") or 5),
-        hand_cards=hand_cards,
-        hand_count=int(hand_count) if hand_count is not None else len(hand_cards),
-        hand_visible=visible_hand,
-        deck_count=int(raw.get("deckCount") or 0),
-        prizes_left=len(raw.get("prize") or ()),
-        discard=_card_instances(raw.get("discard"), Zone.DISCARD),
-        prize_cards=prize_cards,
-        statuses=_statuses(raw),
+        index=PlayerIndex(index),
+        active_slots=active_slots,
+        bench=bench,
+        bench_max=bench_max if bench_max is not None else 0,
+        hand=hand,
+        hand_count=hand_count if hand_count is not None else len(hand or ()),
+        deck_count=deck_count if deck_count is not None else len(deck or ()),
+        prizes_left=len(prize or ()),
+        discard=discard or (),
+        prize=prize or (),
+        deck=deck,
+        active_special_conditions=special_conditions,
         raw=dict(raw),
     )
 
 
-def _turn_usage(current: Mapping[str, Any]) -> TurnUsageSnapshot:
+def _turn_usage(
+    current: Mapping[str, Any],
+    issues: list[SnapshotIssue],
+) -> TurnUsageSnapshot:
+    path: IssuePath = ("current",)
+    first_player = _read_player_index(
+        current,
+        "firstPlayer",
+        issues,
+        path,
+        allow_unset=True,
+    )
     return TurnUsageSnapshot(
-        first_player=int(current["firstPlayer"]) if current.get("firstPlayer") is not None else None,
-        supporter_played=bool(current.get("supporterPlayed")),
-        stadium_played=bool(current.get("stadiumPlayed")),
-        energy_attached=bool(current.get("energyAttached")),
-        retreated=bool(current.get("retreated")),
-        turn_action_count=int(current.get("turnActionCount") or 0),
+        first_player=first_player,
+        supporter_played=_read_bool(current, "supporterPlayed", issues, path),
+        stadium_played=_read_bool(current, "stadiumPlayed", issues, path),
+        energy_attached=_read_bool(current, "energyAttached", issues, path),
+        retreated=_read_bool(current, "retreated", issues, path),
+        turn_action_count=_read_int(
+            current,
+            "turnActionCount",
+            issues,
+            path,
+        )
+        or 0,
     )
 
 
-def _active_player(current: Mapping[str, Any], perspective_player: int) -> int:
-    for key in (
-        "activePlayer",
-        "activePlayerIndex",
-        "currentPlayer",
-        "currentPlayerIndex",
-        "turnPlayer",
-        "turnPlayerIndex",
-    ):
-        if current.get(key) is not None:
-            return int(current[key])
-
-    first_player = current.get("firstPlayer")
-    turn = current.get("turn")
-    if first_player is not None and turn is not None:
-        return (int(first_player) + int(turn)) % 2
-
-    return perspective_player
+def _turn_player(
+    *,
+    turn: int,
+    first_player: PlayerIndex | None,
+    override: int | None,
+    issues: list[SnapshotIssue],
+) -> tuple[PlayerIndex | None, TurnPlayerSource]:
+    if override is not None:
+        if override in (0, 1):
+            return PlayerIndex(override), TurnPlayerSource.TURN_START_LOG
+        _issue(
+            issues,
+            code="invalid_turn_player_override",
+            message="TurnStart player index must be 0 or 1",
+            path=("logs",),
+            raw_value=override,
+        )
+    if turn == 0:
+        return None, TurnPlayerSource.SETUP
+    if first_player in (0, 1):
+        return (
+            PlayerIndex((first_player + turn - 1) % 2),
+            TurnPlayerSource.TURN_FORMULA,
+        )
+    return None, TurnPlayerSource.UNKNOWN
 
 
 def parse_snapshot(
     obs: Mapping[str, Any],
     cards: Mapping[int, CardDefinition] | None = None,
+    *,
+    turn_player_override: int | None = None,
 ) -> GameSnapshot | None:
+    """Parse ``obs['current']`` without collapsing hidden positional slots."""
+
     current = obs.get("current")
     if not isinstance(current, Mapping):
         return None
 
-    players = current.get("players") or ()
-    if len(players) < 2:
+    raw_players = current.get("players")
+    if (
+        isinstance(raw_players, (str, bytes))
+        or not isinstance(raw_players, Sequence)
+        or len(raw_players) < 2
+    ):
         return None
 
-    player_index = int(current.get("yourIndex") or 0)
-    opponent_index = 1 - player_index
-    us = _player_snapshot(players[player_index], player_index, True, cards)
-    opponent = _player_snapshot(players[opponent_index], opponent_index, False, cards)
+    issues: list[SnapshotIssue] = []
+    if len(raw_players) != 2:
+        _issue(
+            issues,
+            code="invalid_player_count",
+            message="CABT current.players must contain exactly two players",
+            path=("current", "players"),
+            raw_value=len(raw_players),
+        )
+    players = (
+        _player_snapshot(raw_players[0], 0, cards, issues),
+        _player_snapshot(raw_players[1], 1, cards, issues),
+    )
+
+    path: IssuePath = ("current",)
+    decision_player = _read_player_index(
+        current,
+        "yourIndex",
+        issues,
+        path,
+    )
+    if not isinstance(decision_player, PlayerIndex):
+        _issue(
+            issues,
+            code="invalid_player_index",
+            message="CABT yourIndex must be 0 or 1",
+            path=("current", "yourIndex"),
+            raw_value=decision_player,
+        )
+        decision_player = PlayerIndex.PLAYER_0
+
+    turn = _read_int(current, "turn", issues, path)
+    turn = turn if turn is not None else 0
+    first_player = _read_player_index(
+        current,
+        "firstPlayer",
+        issues,
+        path,
+        allow_unset=True,
+    )
+    first_player_index = (
+        first_player if isinstance(first_player, PlayerIndex) else None
+    )
+    if first_player not in (-1, 0, 1, None):
+        _issue(
+            issues,
+            code="invalid_first_player",
+            message="CABT firstPlayer must be -1, 0, or 1",
+            path=("current", "firstPlayer"),
+            raw_value=first_player,
+        )
+    turn_player, turn_source = _turn_player(
+        turn=turn,
+        first_player=first_player_index,
+        override=turn_player_override,
+        issues=issues,
+    )
+
+    raw_result = _read_int(current, "result", issues, path)
+    result = decode_wire_enum(GameResult, raw_result)
+    if raw_result is not None and not isinstance(result, GameResult):
+        _issue(
+            issues,
+            code="unknown_game_result",
+            message=f"unknown CABT game result value {raw_result}",
+            path=("current", "result"),
+            raw_value=raw_result,
+        )
+
+    stadium = _card_slots(
+        current.get("stadium"),
+        Zone.STADIUM,
+        issues,
+        ("current", "stadium"),
+    )
+    looking = _card_slots(
+        current.get("looking"),
+        Zone.LOOKING,
+        issues,
+        ("current", "looking"),
+        nullable=True,
+    )
+
     return GameSnapshot(
-        active_player=_active_player(current, player_index),
-        turn=int(current.get("turn") or 0),
-        us=us,
-        opponent=opponent,
+        turn=turn,
+        players=players,
+        decision_player_index=decision_player,
+        view_player_index=decision_player,
+        first_player_index=first_player_index,
+        turn_player_index=turn_player,
         raw=dict(current),
-        turn_usage=_turn_usage(current),
-        stadium=_card_instances(current.get("stadium"), Zone.UNKNOWN),
-        looking=current.get("looking"),
-        result=int(current["result"]) if current.get("result") is not None else None,
+        turn_usage=_turn_usage(current, issues),
+        stadium=stadium or (),
+        looking=looking,
+        result=result,
+        turn_player_source=turn_source,
+        issues=tuple(issues),
     )
 
 
-def card_from_hand(snapshot: GameSnapshot, hand_index: int) -> dict[str, Any] | None:
-    if hand_index < 0 or hand_index >= len(snapshot.us.hand_cards):
+def card_from_hand(
+    snapshot: GameSnapshot,
+    hand_index: int,
+) -> dict[str, Any] | None:
+    """Resolve a CABT hand index without reindexing around hidden slots."""
+
+    hand = snapshot.decision_player.hand
+    if hand is None or hand_index < 0 or hand_index >= len(hand):
         return None
-    return dict(snapshot.us.hand_cards[hand_index].raw)
+    card = hand[hand_index]
+    return None if card is None else dict(card.raw)
 
 
-def target_from_option(snapshot: GameSnapshot, option: dict[str, Any]) -> PokemonInPlay | None:
-    area = option.get("inPlayArea", option.get("area"))
-    index = int(option.get("inPlayIndex", option.get("index")) or 0)
-    player_index = int(option.get("playerIndex", snapshot.us.index))
-    if player_index != snapshot.us.index:
-        player = snapshot.opponent
+def target_from_option(
+    snapshot: GameSnapshot,
+    option: Mapping[str, Any] | Any,
+) -> PokemonInPlay | None:
+    """Resolve a typed or raw in-play option against fixed player indices."""
+
+    if isinstance(option, Mapping):
+        area = option.get("inPlayArea", option.get("area"))
+        index_value = option.get("inPlayIndex", option.get("index"))
+        player_value = option.get("playerIndex")
     else:
-        player = snapshot.us
+        area = getattr(
+            option,
+            "in_play_area",
+            getattr(option, "area", None),
+        )
+        index_value = getattr(
+            option,
+            "in_play_index",
+            getattr(option, "area_index", None),
+        )
+        player_value = getattr(option, "player_index", None)
 
-    if area == AREA_ACTIVE:
-        return player.active
-    if area == AREA_BENCH and 0 <= index < len(player.bench):
+    index = index_value if isinstance(index_value, int) else 0
+    player_index = (
+        player_value
+        if isinstance(player_value, int)
+        else snapshot.decision_player_index
+    )
+    if player_index not in (0, 1):
+        return None
+    player = snapshot.player(player_index)
+
+    if area == AreaType.ACTIVE:
+        if 0 <= index < len(player.active_slots):
+            return player.active_slots[index]
+        return None
+    if area == AreaType.BENCH and 0 <= index < len(player.bench):
         return player.bench[index]
     return None

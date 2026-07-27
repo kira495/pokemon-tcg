@@ -190,11 +190,17 @@ class EffectSource:
     component_kind: str
     component_name: str = ""
     component_index: int = 0
+    attack_id: int | None = None
+    source_row: int | None = None
 
     @property
     def stable_id(self) -> str:
-        component = self.component_name or str(self.component_index)
-        return f"card:{self.card_id}:{self.component_kind}:{self.component_index}:{component}"
+        if self.attack_id is not None:
+            return f"card:{self.card_id}:attack-id:{self.attack_id}"
+        return (
+            f"card:{self.card_id}:{self.component_kind}:"
+            f"{self.component_index}"
+        )
 
 
 @dataclass(frozen=True)

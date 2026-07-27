@@ -37,6 +37,15 @@ from tests.effect_ast_adversarial import (
     audit_adversarial_case,
     compile_adversarial_case,
 )
+from tests.effect_ast_adversarial_v2 import (
+    ADVERSARIAL_V2_CASES,
+    adversarial_v2_coverage,
+)
+from tests.effect_ast_adversarial_v3 import (
+    ADVERSARIAL_V3_CASES,
+    adversarial_v3_coverage,
+    audit_adversarial_v3_case,
+)
 from tests.effect_ast_deep_audit import (
     GOLDEN_CONTRACTS,
     audit_golden_contract,
@@ -157,6 +166,36 @@ def build_full_report(card_data: str | Path = DEFAULT_CARD_DATA) -> dict[str, An
                 "findings": [item.to_dict() for item in findings],
             }
         )
+    adversarial_v2_rows = []
+    for index, case in enumerate(ADVERSARIAL_V2_CASES):
+        result = compile_adversarial_case(case, 1_000 + index)
+        errors = audit_adversarial_case(result, case)
+        adversarial_v2_rows.append(
+            {
+                "name": case.name,
+                "risk_class": case.risk_class,
+                "source_kind": case.source_kind,
+                "source_text": case.text,
+                "status": result.status.value,
+                "passed": not errors,
+                "errors": list(errors),
+            }
+        )
+    adversarial_v3_rows = []
+    for index, case in enumerate(ADVERSARIAL_V3_CASES):
+        result = compile_adversarial_case(case, 2_000 + index)
+        errors = audit_adversarial_v3_case(result, case)
+        adversarial_v3_rows.append(
+            {
+                "name": case.name,
+                "risk_class": case.risk_class,
+                "source_kind": case.source_kind,
+                "source_text": case.text,
+                "status": result.status.value,
+                "passed": not errors,
+                "errors": list(errors),
+            }
+        )
 
     status_counts = Counter(row["status"] for row in effect_rows)
     error_effect_ids = {
@@ -195,6 +234,14 @@ def build_full_report(card_data: str | Path = DEFAULT_CARD_DATA) -> dict[str, An
         "adversarial_pairs_failed": sum(
             not row["passed"] for row in adversarial_pair_rows
         ),
+        "adversarial_v2_cases": len(adversarial_v2_rows),
+        "adversarial_v2_cases_failed": sum(
+            not row["passed"] for row in adversarial_v2_rows
+        ),
+        "adversarial_v3_cases": len(adversarial_v3_rows),
+        "adversarial_v3_cases_failed": sum(
+            not row["passed"] for row in adversarial_v3_rows
+        ),
         "finding_codes": dict(
             sorted(Counter(item.code for item in all_findings).items())
         ),
@@ -211,6 +258,10 @@ def build_full_report(card_data: str | Path = DEFAULT_CARD_DATA) -> dict[str, An
             "coverage": adversarial_coverage(),
             "cases": adversarial_rows,
             "pairs": adversarial_pair_rows,
+            "v2_coverage": adversarial_v2_coverage(),
+            "v2_cases": adversarial_v2_rows,
+            "v3_coverage": adversarial_v3_coverage(),
+            "v3_cases": adversarial_v3_rows,
         },
     }
 
@@ -235,6 +286,8 @@ def _main(argv: Sequence[str] | None = None) -> int:
         or summary["golden_contracts_failed"]
         or summary["adversarial_cases_failed"]
         or summary["adversarial_pairs_failed"]
+        or summary["adversarial_v2_cases_failed"]
+        or summary["adversarial_v3_cases_failed"]
         or summary["status_counts"].get("exact", 0) != summary["effects_total"]
     )
     return 1 if args.fail_on_error and has_errors else 0

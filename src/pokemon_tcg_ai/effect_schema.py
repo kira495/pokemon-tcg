@@ -113,15 +113,30 @@ class RawEffectRecord:
     raw_text: str
     raw_damage: str = ""
     raw_cost: str = ""
+    attack_id: int | None = None
+    card_type_label: str = ""
+    definition_component_kind: str = ""
+    definition_component_name: str = ""
+    definition_component_index: int | None = None
 
     @property
     def source(self) -> EffectSource:
         return EffectSource(
             card_id=self.card_id,
             card_name=self.card_name,
-            component_kind=self.source_kind,
-            component_name=self.component_name,
-            component_index=self.component_index,
+            component_kind=(
+                self.definition_component_kind or self.source_kind
+            ),
+            component_name=(
+                self.definition_component_name or self.component_name
+            ),
+            component_index=(
+                self.definition_component_index
+                if self.definition_component_index is not None
+                else self.component_index
+            ),
+            attack_id=self.attack_id,
+            source_row=self.row_number,
         )
 
 
@@ -161,6 +176,14 @@ def _string(value: str) -> Literal:
 def _activation_for(record: RawEffectRecord) -> ActivationSpec:
     text = normalize_effect_text(record.raw_text).lower()
     source = record.source_kind.lower().replace("é", "e")
+    card_type = record.card_type_label.lower().replace("é", "e")
+    if source == "play_effect" and card_type in {
+        "stadium",
+        "pokemon tool",
+    }:
+        source = card_type
+    elif source == "attach_effect":
+        source = "special energy"
     usage = None
     prerequisites = None
     activation_costs: tuple[Any, ...] = ()
@@ -210,10 +233,11 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                     ),
                 ),
             )
-        elif lower_body in {
-            "any of your pokemon were knocked out during your opponent's last turn",
-            "any of your team rocket's pokemon were knocked out during your opponent's last turn",
-        }:
+        elif re.fullmatch(
+            r"(?:any|1) of your (?:team rocket's )?pokemon (?:was|were) "
+            r"knocked out during your opponent's last turn",
+            lower_body,
+        ):
             traits = (
                 ("owner_group:team_rocket",)
                 if "team rocket" in lower_body
@@ -324,8 +348,22 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
         trigger = TriggerKind.ATTACK_RESOLUTION
     elif source in {"stadium", "pokemon tool", "special energy", "tera_rule"}:
         trigger = TriggerKind.STATIC
-        if source == "pokemon tool":
-            if "damaged by an attack" in text:
+        if re.fullmatch(
+            r"at the end of your turn, discard this card from the pokemon "
+            r"it is attached to\.",
+            text,
+        ):
+            trigger = TriggerKind.TURN_END
+            event_pattern = EventPattern(
+                EventKind.TURN_END,
+                actor="self_player",
+            )
+        elif source == "pokemon tool":
+            if re.search(
+                r"damaged by an attack|takes damage from (?:an? |your )?"
+                r"opponent's attack",
+                text,
+            ):
                 trigger = TriggerKind.ON_DAMAGE
                 event_pattern = EventPattern(
                     EventKind.DAMAGE,
@@ -344,7 +382,9 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                     subject="attached_pokemon",
                     cause="attack_damage",
                 )
-        elif source == "special energy" and "when you attach this card" in text:
+        elif source == "special energy" and re.search(
+            r"\b(?:when|after) you attach this card\b", text
+        ):
             trigger = TriggerKind.ON_ATTACH
             event_pattern = EventPattern(
                 EventKind.CARD_MOVED,
@@ -409,15 +449,39 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                 source="self_hand",
                 object="pokemon_attachment",
             )
-        elif "damaged by an attack" in text:
+        elif re.search(
+            r"damaged by an attack|takes damage from (?:an? |your )?"
+            r"opponent's attack",
+            text,
+        ):
             trigger = TriggerKind.ON_DAMAGE
+            damaged_subject: Any = "source_pokemon"
+            damaged_binding: tuple[Binding, ...] = ()
+            if "1 of your benched pokemon" in text:
+                damaged_subject = EntityQuery(
+                    EntityKind.POKEMON,
+                    owner="self",
+                    zones=("bench",),
+                )
+                damaged_binding = (
+                    Binding("damaged_pokemon", ValueType.POKEMON),
+                )
+            elif "1 of your pokemon" in text:
+                damaged_subject = EntityQuery(
+                    EntityKind.POKEMON,
+                    owner="self",
+                    zones=("in_play",),
+                )
+                damaged_binding = (
+                    Binding("damaged_pokemon", ValueType.POKEMON),
+                )
             event_pattern = EventPattern(
                 EventKind.DAMAGE,
                 actor="opponent_attacker",
-                subject="source_pokemon",
+                subject=damaged_subject,
                 cause="attack",
             )
-            trigger_bindings = (
+            trigger_bindings = damaged_binding + (
                 Binding("attacking_pokemon", ValueType.POKEMON),
                 Binding("damage_amount", ValueType.INT),
             )
@@ -435,16 +499,26 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                     actor="opponent_player",
                     source="opponent_hand",
                 )
-            elif "moves to the bench" in text:
+            elif re.search(
+                r"moves (?:from .+? )?to (?:your|the) bench", text
+            ):
+                opponent_move = "opponent" in text
                 event_pattern = EventPattern(
                     EventKind.CARD_MOVED,
-                    actor="opponent_player",
-                    source="opponent_active",
-                    object="opponent_bench",
+                    actor="opponent_player" if opponent_move else None,
+                    subject=None if opponent_move else "source_pokemon",
+                    source=(
+                        "opponent_active"
+                        if opponent_move
+                        else "self_active"
+                        if "from the active spot" in text
+                        else "self_bench"
+                    ),
+                    object="opponent_bench" if opponent_move else "self_bench",
                 )
         else:
             trigger = TriggerKind.STATIC
-    elif "when you attach" in text:
+    elif re.search(r"\b(?:when|after) you attach\b", text):
         trigger = TriggerKind.ON_ATTACH
     elif "when you play" in text:
         trigger = TriggerKind.ON_PLAY
@@ -1536,11 +1610,41 @@ def compile_effect(record: RawEffectRecord) -> CompilationResult:
 
 
 def load_raw_effect_records(csv_path: str | Path) -> tuple[tuple[RawEffectRecord, ...], dict[str, int]]:
+    """Load printed text with identities reconciled to strict definitions.
+
+    The CSV alone cannot supply exact ``skills[]`` order or attack ownership.
+    Reusing the strict merged definitions keeps audit, runtime, and production
+    effect identities identical.
+    """
+
+    from .card_db import load_card_db
+
+    cards = load_card_db(csv_path)
+    sources_by_row: dict[int, EffectSource] = {}
+    for card in cards.values():
+        effects = list(card.semantic_effects)
+        for skill in card.skills:
+            effects.extend(skill.semantic_effects)
+        for attack in card.attacks:
+            effects.extend(attack.semantic_effects)
+        for effect in effects:
+            source_row = effect.source.source_row
+            if source_row is None:
+                raise ValueError(
+                    f"{effect.effect_id} has no printed source row"
+                )
+            if source_row in sources_by_row:
+                raise ValueError(
+                    f"multiple effects link to CSV row {source_row}"
+                )
+            sources_by_row[source_row] = effect.source
+
     records: list[RawEffectRecord] = []
     card_ids: set[int] = set()
     attack_rows = 0
     card_rule_rows = 0
     effect_rows = 0
+    consumed_source_rows: set[int] = set()
     component_counts: Counter[tuple[int, str]] = Counter()
     with Path(csv_path).open(newline="", encoding="utf-8-sig") as handle:
         for row_number, row in enumerate(csv.DictReader(handle), start=2):
@@ -1549,14 +1653,21 @@ def load_raw_effect_records(csv_path: str | Path) -> tuple[tuple[RawEffectRecord
             move_name = (row.get("Move Name") or "").strip()
             effect_text = (row.get("Effect Explanation") or "").strip()
             stage = (row.get("Stage (Pokémon)/Type (Energy and Trainer)") or "").strip()
-            if move_name == "[Tera]":
+            is_tera = move_name.strip("[] ").casefold() == "tera"
+            if is_tera:
                 card_rule_rows += 1
             elif move_name and move_name != "n/a":
                 attack_rows += 1
             if not effect_text or effect_text == "n/a":
                 continue
             effect_rows += 1
-            if move_name == "[Tera]":
+            source = sources_by_row.get(row_number)
+            if source is None:
+                raise ValueError(
+                    f"CSV effect row {row_number} has no strict definition link"
+                )
+            consumed_source_rows.add(row_number)
+            if is_tera:
                 source_kind = "tera_rule"
                 component_name = "Tera"
             elif move_name.startswith("[Ability]"):
@@ -1575,15 +1686,26 @@ def load_raw_effect_records(csv_path: str | Path) -> tuple[tuple[RawEffectRecord
                 RawEffectRecord(
                     row_number=row_number,
                     card_id=card_id,
-                    card_name=(row.get("Card Name") or "").strip(),
+                    card_name=source.card_name,
                     source_kind=source_kind,
                     component_name=component_name,
                     component_index=component_index,
                     raw_text=effect_text,
                     raw_damage=(row.get("Damage") or "").strip(),
                     raw_cost=(row.get("Cost") or "").strip(),
+                    attack_id=source.attack_id,
+                    card_type_label=stage,
+                    definition_component_kind=source.component_kind,
+                    definition_component_name=source.component_name,
+                    definition_component_index=source.component_index,
                 )
             )
+    unconsumed = set(sources_by_row) - consumed_source_rows
+    if unconsumed:
+        raise ValueError(
+            "strict definitions contain effects without printed rows: "
+            f"{sorted(unconsumed)[:8]}"
+        )
     return tuple(records), {
         "cards_total": len(card_ids),
         "all_card_ids": sorted(card_ids),
