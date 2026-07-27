@@ -548,26 +548,63 @@ def _turn_player(
     turn: int,
     first_player: PlayerIndex | None,
     override: int | None,
+    override_path: IssuePath,
     issues: list[SnapshotIssue],
 ) -> tuple[PlayerIndex | None, TurnPlayerSource]:
+    if turn == 0:
+        if override is not None:
+            _issue(
+                issues,
+                code="turn_start_ignored_during_setup",
+                message="TurnStart evidence is ignored while current.turn is setup",
+                path=override_path,
+                raw_value=override,
+            )
+        return None, TurnPlayerSource.SETUP
+
+    formula_player = turn_player_from_formula(turn, first_player)
     if override is not None:
         if override in (0, 1):
-            return PlayerIndex(override), TurnPlayerSource.TURN_START_LOG
+            override_player = PlayerIndex(override)
+            if (
+                formula_player is not None
+                and override_player != formula_player
+            ):
+                _issue(
+                    issues,
+                    code="turn_player_conflict",
+                    message=(
+                        "latest TurnStart log conflicts with "
+                        "CABT turn/firstPlayer"
+                    ),
+                    path=override_path,
+                    raw_value={
+                        "turn_start": override_player,
+                        "turn_formula": formula_player,
+                    },
+                )
+            return override_player, TurnPlayerSource.TURN_START_LOG
         _issue(
             issues,
             code="invalid_turn_player_override",
             message="TurnStart player index must be 0 or 1",
-            path=("logs",),
+            path=override_path,
             raw_value=override,
         )
-    if turn == 0:
-        return None, TurnPlayerSource.SETUP
-    if first_player in (0, 1):
-        return (
-            PlayerIndex((first_player + turn - 1) % 2),
-            TurnPlayerSource.TURN_FORMULA,
-        )
+    if formula_player is not None:
+        return formula_player, TurnPlayerSource.TURN_FORMULA
     return None, TurnPlayerSource.UNKNOWN
+
+
+def turn_player_from_formula(
+    turn: int,
+    first_player: PlayerIndex | None,
+) -> PlayerIndex | None:
+    """Derive the turn player from CABT's one-based turn counter."""
+
+    if turn < 1 or first_player not in (0, 1):
+        return None
+    return PlayerIndex((int(first_player) + turn - 1) % 2)
 
 
 def parse_snapshot(
@@ -575,6 +612,7 @@ def parse_snapshot(
     cards: Mapping[int, CardDefinition] | None = None,
     *,
     turn_player_override: int | None = None,
+    turn_player_override_path: IssuePath = ("logs",),
 ) -> GameSnapshot | None:
     """Parse ``obs['current']`` without collapsing hidden positional slots."""
 
@@ -645,6 +683,7 @@ def parse_snapshot(
         turn=turn,
         first_player=first_player_index,
         override=turn_player_override,
+        override_path=turn_player_override_path,
         issues=issues,
     )
 
@@ -688,58 +727,3 @@ def parse_snapshot(
         turn_player_source=turn_source,
         issues=tuple(issues),
     )
-
-
-def card_from_hand(
-    snapshot: GameSnapshot,
-    hand_index: int,
-) -> dict[str, Any] | None:
-    """Resolve a CABT hand index without reindexing around hidden slots."""
-
-    hand = snapshot.decision_player.hand
-    if hand is None or hand_index < 0 or hand_index >= len(hand):
-        return None
-    card = hand[hand_index]
-    return None if card is None else dict(card.raw)
-
-
-def target_from_option(
-    snapshot: GameSnapshot,
-    option: Mapping[str, Any] | Any,
-) -> PokemonInPlay | None:
-    """Resolve a typed or raw in-play option against fixed player indices."""
-
-    if isinstance(option, Mapping):
-        area = option.get("inPlayArea", option.get("area"))
-        index_value = option.get("inPlayIndex", option.get("index"))
-        player_value = option.get("playerIndex")
-    else:
-        area = getattr(
-            option,
-            "in_play_area",
-            getattr(option, "area", None),
-        )
-        index_value = getattr(
-            option,
-            "in_play_index",
-            getattr(option, "area_index", None),
-        )
-        player_value = getattr(option, "player_index", None)
-
-    index = index_value if isinstance(index_value, int) else 0
-    player_index = (
-        player_value
-        if isinstance(player_value, int)
-        else snapshot.decision_player_index
-    )
-    if player_index not in (0, 1):
-        return None
-    player = snapshot.player(player_index)
-
-    if area == AreaType.ACTIVE:
-        if 0 <= index < len(player.active_slots):
-            return player.active_slots[index]
-        return None
-    if area == AreaType.BENCH and 0 <= index < len(player.bench):
-        return player.bench[index]
-    return None

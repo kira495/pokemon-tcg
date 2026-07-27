@@ -4,19 +4,16 @@ import json
 import unittest
 from pathlib import Path
 
-from pokemon_tcg_ai.cabt_protocol import AreaType, GameResult
+from pokemon_tcg_ai.cabt_protocol import GameResult
 from pokemon_tcg_ai.models import (
     BadStatus,
     EnergyType,
+    GameResultState,
     StatusCondition,
     TurnPlayerSource,
     Zone,
 )
-from pokemon_tcg_ai.state import (
-    card_from_hand,
-    parse_snapshot,
-    target_from_option,
-)
+from pokemon_tcg_ai.state import parse_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,28 +167,14 @@ class SnapshotRepresentationTest(unittest.TestCase):
         )
         assert snapshot_from_zero is not None
         self.assertEqual(
-            card_from_hand(snapshot_from_zero, 2)["id"],
+            snapshot_from_zero.player(0).hand[2].card_id,
             2,
         )
-        target = target_from_option(
-            snapshot_from_zero,
-            {
-                "inPlayArea": AreaType.BENCH,
-                "inPlayIndex": 1,
-                "playerIndex": 0,
-            },
+        self.assertEqual(
+            snapshot_from_zero.player(0).bench[1].card_id,
+            20,
         )
-        self.assertEqual(target.card_id, 20)
-        self.assertIsNone(
-            target_from_option(
-                snapshot_from_zero,
-                {
-                    "inPlayArea": AreaType.BENCH,
-                    "inPlayIndex": 0,
-                    "playerIndex": 0,
-                },
-            )
-        )
+        self.assertIsNone(snapshot_from_zero.player(0).bench[0])
 
     def test_attachments_have_physical_locations_and_host_identity(self) -> None:
         active = _pokemon(
@@ -383,12 +366,16 @@ class SnapshotRepresentationTest(unittest.TestCase):
         snapshot = parse_snapshot(_observation(result=0))
         assert snapshot is not None
         self.assertEqual(snapshot.result, GameResult.PLAYER_0_WIN)
+        self.assertEqual(snapshot.result_state, GameResultState.FINISHED)
         self.assertTrue(snapshot.is_finished)
         self.assertEqual(snapshot.winner_index, 0)
 
         snapshot = parse_snapshot(_observation(result=99))
         assert snapshot is not None
         self.assertEqual(snapshot.result, 99)
+        self.assertEqual(snapshot.result_state, GameResultState.UNKNOWN)
+        self.assertFalse(snapshot.is_finished)
+        self.assertIsNone(snapshot.winner_index)
         self.assertIn(
             "unknown_game_result",
             {issue.code for issue in snapshot.issues},

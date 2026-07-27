@@ -38,8 +38,12 @@ from pokemon_tcg_ai.events import (
     parse_event,
     parse_events,
 )
-from pokemon_tcg_ai.models import TurnPlayerSource
-from pokemon_tcg_ai.observation import parse_observation
+from pokemon_tcg_ai.actions import PromptState
+from pokemon_tcg_ai.models import GameResultState, TurnPlayerSource
+from pokemon_tcg_ai.observation import (
+    ObservationIssueSeverity,
+    parse_observation,
+)
 
 
 ALL_EVENT_CASES = [
@@ -241,9 +245,15 @@ def _player(hand: list[dict] | None) -> dict:
     }
 
 
-def _observation(*, logs: list[dict], turn: int = 2) -> dict:
+def _observation(
+    *,
+    logs: list[dict],
+    turn: int = 2,
+    result: int = -1,
+    select: dict | None = None,
+) -> dict:
     return {
-        "select": None,
+        "select": select,
         "logs": logs,
         "search_begin_input": "opaque:do-not-interpret",
         "current": {
@@ -255,11 +265,26 @@ def _observation(*, logs: list[dict], turn: int = 2) -> dict:
             "stadiumPlayed": False,
             "energyAttached": False,
             "retreated": False,
-            "result": -1,
+            "result": result,
             "stadium": [],
             "looking": None,
             "players": [_player(None), _player([])],
         },
+    }
+
+
+def _wire_zero_select() -> dict:
+    return {
+        "type": 0,
+        "context": 0,
+        "minCount": 0,
+        "maxCount": 0,
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "contextCard": None,
+        "effect": None,
+        "deck": None,
+        "option": [],
     }
 
 
@@ -305,6 +330,80 @@ class EventRepresentationTest(unittest.TestCase):
         self.assertEqual(result.result, GameResult.PLAYER_1_WIN)
         self.assertEqual(result.reason, FinishReason.OTHER)
         self.assertEqual(result.winner_index, 1)
+
+    def test_engine_internal_areas_are_typed_with_advisory_issues(self) -> None:
+        from_internal = parse_event(
+            {
+                "type": int(LogType.MOVE_CARD),
+                "playerIndex": 0,
+                "cardId": 10,
+                "serial": 100,
+                "fromArea": int(AreaType.ME),
+                "toArea": int(AreaType.HAND),
+            },
+            0,
+        )
+        to_internal = parse_event(
+            {
+                "type": int(LogType.MOVE_CARD),
+                "playerIndex": 0,
+                "cardId": 10,
+                "serial": 100,
+                "fromArea": int(AreaType.HAND),
+                "toArea": int(AreaType.ME),
+            },
+            1,
+        )
+        self.assertIsInstance(from_internal, MoveCardEvent)
+        self.assertIsInstance(to_internal, MoveCardEvent)
+        self.assertEqual(from_internal.from_area, AreaType.ME)
+        self.assertEqual(to_internal.to_area, AreaType.ME)
+        for event in (from_internal, to_internal):
+            with self.subTest(event=event):
+                self.assertEqual(
+                    {issue.code for issue in event.issues},
+                    {"internal_or_unobserved_area_on_wire"},
+                )
+
+    def test_internal_area_is_info_and_survives_smoke_strictness(self) -> None:
+        parsed = parse_observation(
+            {
+                "select": {
+                    "type": 1,
+                    "context": 7,
+                    "minCount": 1,
+                    "maxCount": 1,
+                    "remainDamageCounter": 0,
+                    "remainEnergyCost": 0,
+                    "contextCard": None,
+                    "effect": None,
+                    "deck": None,
+                    "option": [
+                        {
+                            "type": 3,
+                            "area": int(AreaType.ME),
+                            "index": 0,
+                            "playerIndex": 0,
+                        }
+                    ],
+                }
+            }
+        )
+        self.assertEqual(len(parsed.issues), 1)
+        issue = parsed.issues[0]
+        self.assertEqual(
+            issue.code,
+            "internal_or_unobserved_area_on_wire",
+        )
+        self.assertEqual(issue.severity, ObservationIssueSeverity.INFO)
+        self.assertEqual(
+            tuple(
+                item
+                for item in parsed.issues
+                if item.severity != ObservationIssueSeverity.INFO
+            ),
+            (),
+        )
 
     def test_redacted_events_expose_fact_without_inventing_identity(self) -> None:
         draw = parse_event({"type": 5, "playerIndex": 1}, 0)
@@ -395,6 +494,79 @@ class ParsedObservationTest(unittest.TestCase):
             "turn_player_conflict",
             {issue.code for issue in parsed.issues},
         )
+        conflict = next(
+            issue
+            for issue in parsed.issues
+            if issue.code == "turn_player_conflict"
+        )
+        self.assertEqual(conflict.path, ("logs", 0))
+
+    def test_setup_state_ignores_stale_turn_start(self) -> None:
+        parsed = parse_observation(
+            _observation(
+                logs=[{"type": 2, "playerIndex": 1}],
+                turn=0,
+            )
+        )
+        assert parsed.snapshot is not None
+        self.assertIsNone(parsed.snapshot.turn_player_index)
+        self.assertEqual(
+            parsed.snapshot.turn_player_source,
+            TurnPlayerSource.SETUP,
+        )
+        self.assertIn(
+            "turn_start_ignored_during_setup",
+            {issue.code for issue in parsed.issues},
+        )
+
+    def test_finished_wire_zero_prompt_is_preserved_but_not_actionable(self) -> None:
+        parsed = parse_observation(
+            _observation(
+                logs=[],
+                result=0,
+                select=_wire_zero_select(),
+            )
+        )
+        assert parsed.snapshot is not None
+        assert parsed.prompt is not None
+        self.assertEqual(
+            parsed.snapshot.result_state,
+            GameResultState.FINISHED,
+        )
+        self.assertEqual(parsed.prompt.state, PromptState.GAME_FINISHED)
+        self.assertFalse(parsed.prompt.is_actionable)
+        self.assertIsNone(parsed.actionable_prompt)
+        terminal_issue = next(
+            issue
+            for issue in parsed.issues
+            if issue.code == "finished_game_wire_zero_prompt"
+        )
+        self.assertEqual(
+            terminal_issue.severity,
+            ObservationIssueSeverity.INFO,
+        )
+        validation_issues = parsed.prompt.validate_selection([0])
+        self.assertEqual(
+            {issue.code for issue in validation_issues},
+            {"selection_on_finished_prompt"},
+        )
+
+    def test_unknown_result_does_not_suppress_an_active_prompt(self) -> None:
+        unknown = parse_observation(
+            _observation(
+                logs=[],
+                result=99,
+                select=_wire_zero_select(),
+            )
+        )
+        assert unknown.snapshot is not None
+        assert unknown.prompt is not None
+        self.assertEqual(
+            unknown.snapshot.result_state,
+            GameResultState.UNKNOWN,
+        )
+        self.assertEqual(unknown.prompt.state, PromptState.ACTIVE)
+        self.assertIs(unknown.actionable_prompt, unknown.prompt)
 
     def test_initial_deck_selection_observation_is_valid(self) -> None:
         parsed = parse_observation(

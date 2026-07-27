@@ -9,7 +9,11 @@ from pokemon_tcg_ai.actions import (
     AbilityOption,
     AttachOption,
     AttackOption,
+    CardOption,
     EndOption,
+    EnergyCardOption,
+    EnergyOption,
+    EvolveOption,
     PlayOption,
     SelectionPrompt,
     SkillOption,
@@ -24,9 +28,12 @@ from pokemon_tcg_ai.card_db import load_card_db
 from pokemon_tcg_ai.events import (
     AttachEvent,
     AttackEvent,
+    DevolveEvent,
     EvidenceKind,
     EventVisibility,
+    EvolveEvent,
     LogType,
+    MoveAttachedEvent,
     PlayEvent,
 )
 from pokemon_tcg_ai.effect_ir import EffectSource
@@ -42,6 +49,7 @@ from pokemon_tcg_ai.models import (
     CardInstance,
     CardReference,
     ComponentKind,
+    EnergyType,
     GameSnapshot,
     PlayerIndex,
     PlayerSnapshot,
@@ -58,7 +66,14 @@ LINUX_PROMPTS = (
 )
 
 
-def _pokemon(card_id: int, serial: int, *, zone: AreaType) -> PokemonInPlay:
+def _pokemon(
+    card_id: int,
+    serial: int,
+    *,
+    zone: AreaType,
+    energies=(),
+    energy_cards=(),
+) -> PokemonInPlay:
     from pokemon_tcg_ai.models import Zone
 
     return PokemonInPlay(
@@ -69,6 +84,8 @@ def _pokemon(card_id: int, serial: int, *, zone: AreaType) -> PokemonInPlay:
         zone=Zone.ACTIVE if zone == AreaType.ACTIVE else Zone.BENCH,
         serial=serial,
         player_index=PlayerIndex.PLAYER_0,
+        energies=tuple(energies),
+        energy_cards=tuple(energy_cards),
     )
 
 
@@ -100,7 +117,24 @@ def _snapshot() -> GameSnapshot:
                 PlayerIndex.PLAYER_0,
                 # Deliberately not the owner of attack 6: copied attacks must
                 # link to the definition they execute, not the runtime actor.
-                active=_pokemon(979, 100, zone=AreaType.ACTIVE),
+                active=_pokemon(
+                    979,
+                    100,
+                    zone=AreaType.ACTIVE,
+                    energies=(EnergyType.FIRE, EnergyType.COLORLESS),
+                    energy_cards=(
+                        CardInstance(
+                            2,
+                            serial=110,
+                            player_index=PlayerIndex.PLAYER_0,
+                        ),
+                        CardInstance(
+                            1,
+                            serial=111,
+                            player_index=PlayerIndex.PLAYER_0,
+                        ),
+                    ),
+                ),
                 bench=(_pokemon(652, 101, zone=AreaType.BENCH),),
                 hand=(
                     CardInstance(
@@ -281,8 +315,27 @@ class DefinitionLinkTest(unittest.TestCase):
                 in_play_area=AreaType.ACTIVE,
                 in_play_index=0,
             ),
-            EndOption(
+            EvolveOption(
                 choice_index=5,
+                option_type=OptionType.EVOLVE,
+                raw={},
+                evolution_area=AreaType.HAND,
+                evolution_index=0,
+                in_play_area=AreaType.ACTIVE,
+                in_play_index=0,
+            ),
+            EnergyOption(
+                choice_index=6,
+                option_type=OptionType.ENERGY,
+                raw={},
+                area=AreaType.ACTIVE,
+                area_index=0,
+                player_index=PlayerIndex.PLAYER_0,
+                energy_index=1,
+                count=1,
+            ),
+            EndOption(
+                choice_index=7,
                 option_type=OptionType.END,
                 raw={},
             ),
@@ -333,9 +386,233 @@ class DefinitionLinkTest(unittest.TestCase):
             ComponentKind.ATTACH_EFFECT,
         )
         self.assertEqual(
-            links.option(5).status,
+            links.options[4].target.definition_card_id,
+            979,
+        )
+        self.assertEqual(
+            links.options[4].target.status,
+            LinkStatus.CARD_ONLY,
+        )
+
+        evolve_item = links.options[5]
+        self.assertEqual(evolve_item.subject.definition_card_id, 1099)
+        self.assertEqual(evolve_item.target.definition_card_id, 979)
+        self.assertEqual(evolve_item.target.status, LinkStatus.CARD_ONLY)
+
+        energy_item = links.options[6]
+        self.assertIsNone(energy_item.subject)
+        self.assertEqual(energy_item.target.definition_card_id, 1)
+        self.assertEqual(energy_item.target.runtime_card.serial, 111)
+        self.assertIsNotNone(energy_item.energy_selection)
+        self.assertEqual(
+            energy_item.energy_selection.host.card_id,
+            979,
+        )
+        self.assertEqual(energy_item.energy_selection.energy_index, 1)
+        self.assertEqual(energy_item.energy_selection.count, 1)
+        self.assertEqual(
+            energy_item.energy_selection.effective_type,
+            EnergyType.COLORLESS,
+        )
+        self.assertEqual(
+            links.option(7).status,
             LinkStatus.NOT_APPLICABLE,
         )
+
+    def test_energy_card_option_targets_the_physical_attachment_only(
+        self,
+    ) -> None:
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                EnergyCardOption(
+                    choice_index=0,
+                    option_type=OptionType.ENERGY_CARD,
+                    raw={},
+                    area=AreaType.ACTIVE,
+                    area_index=0,
+                    player_index=PlayerIndex.PLAYER_0,
+                    energy_index=0,
+                )
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        item = links.options[0]
+        self.assertIsNone(item.subject)
+        self.assertEqual(item.target.definition_card_id, 2)
+        self.assertEqual(item.target.runtime_card.serial, 110)
+        self.assertIsNone(item.energy_selection)
+
+    def test_multi_energy_card_does_not_shift_effective_type_lookup(
+        self,
+    ) -> None:
+        snapshot = _snapshot()
+        active = _pokemon(
+            979,
+            100,
+            zone=AreaType.ACTIVE,
+            energies=(
+                EnergyType.COLORLESS,
+                EnergyType.COLORLESS,
+                EnergyType.FIRE,
+            ),
+            energy_cards=(
+                CardInstance(
+                    10,
+                    serial=110,
+                    player_index=PlayerIndex.PLAYER_0,
+                ),
+                CardInstance(
+                    2,
+                    serial=111,
+                    player_index=PlayerIndex.PLAYER_0,
+                ),
+            ),
+        )
+        snapshot = replace(
+            snapshot,
+            players=(
+                replace(snapshot.players[0], active_slots=(active,)),
+                snapshot.players[1],
+            ),
+        )
+        links = resolve_observation_links(
+            snapshot=snapshot,
+            prompt=_prompt(
+                EnergyOption(
+                    choice_index=0,
+                    option_type=OptionType.ENERGY,
+                    raw={},
+                    area=AreaType.ACTIVE,
+                    area_index=0,
+                    player_index=PlayerIndex.PLAYER_0,
+                    energy_index=1,
+                    count=1,
+                )
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        item = links.options[0]
+        self.assertEqual(item.target.definition_card_id, 2)
+        self.assertIsNone(item.energy_selection.effective_type)
+
+    def test_required_option_player_never_defaults_to_decision_player(
+        self,
+    ) -> None:
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                CardOption(
+                    choice_index=0,
+                    option_type=OptionType.CARD,
+                    raw={"area": 4, "index": 0},
+                    area=AreaType.ACTIVE,
+                    area_index=0,
+                    player_index=None,
+                )
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        target = links.options[0].target
+        self.assertIsNotNone(target)
+        self.assertEqual(target.status, LinkStatus.UNRESOLVED)
+        self.assertIsNone(target.runtime_card)
+        self.assertIn(
+            "missing_required_option_player_index",
+            {issue.code for issue in target.issues},
+        )
+
+    def test_invalid_required_option_player_is_link_local_issue(
+        self,
+    ) -> None:
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                CardOption(
+                    choice_index=0,
+                    option_type=OptionType.CARD,
+                    raw={},
+                    area=AreaType.ACTIVE,
+                    area_index=0,
+                    player_index=9,
+                ),
+                EnergyOption(
+                    choice_index=1,
+                    option_type=OptionType.ENERGY,
+                    raw={},
+                    area=AreaType.ACTIVE,
+                    area_index=0,
+                    player_index=9,
+                    energy_index=0,
+                    count=1,
+                ),
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        for item in links.options:
+            with self.subTest(choice_index=item.choice_index):
+                self.assertEqual(item.target.status, LinkStatus.UNRESOLVED)
+                self.assertIn(
+                    "invalid_option_player_index",
+                    {issue.code for issue in item.target.issues},
+                )
+        self.assertIn(
+            "invalid_option_player_index",
+            {
+                issue.code
+                for issue in links.options[1].energy_selection.issues
+            },
+        )
+
+    def test_missing_in_play_index_never_defaults_to_active_slot_zero(
+        self,
+    ) -> None:
+        links = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                AttachOption(
+                    choice_index=0,
+                    option_type=OptionType.ATTACH,
+                    raw={},
+                    card_area=AreaType.HAND,
+                    card_index=1,
+                    in_play_area=AreaType.ACTIVE,
+                    in_play_index=None,
+                )
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        target = links.options[0].target
+        self.assertEqual(target.status, LinkStatus.UNRESOLVED)
+        self.assertIsNone(target.runtime_card)
+        self.assertNotEqual(target.definition_card_id, 979)
+
+    def test_missing_energy_count_is_not_claimed_as_evidence(self) -> None:
+        links = resolve_observation_links(
+            snapshot=None,
+            prompt=_prompt(
+                EnergyOption(
+                    choice_index=0,
+                    option_type=OptionType.ENERGY,
+                    raw={},
+                    area=AreaType.ACTIVE,
+                    area_index=0,
+                    player_index=PlayerIndex.PLAYER_0,
+                    energy_index=0,
+                    count=None,
+                )
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        selection = links.options[0].energy_selection
+        self.assertIn(LinkEvidence.ENERGY_UNIT_INDEX, selection.evidence)
+        self.assertNotIn(LinkEvidence.ENERGY_UNIT_COUNT, selection.evidence)
 
     def test_unknown_attack_id_is_unresolved_instead_of_name_matched(
         self,
@@ -402,6 +679,30 @@ class DefinitionLinkTest(unittest.TestCase):
             {1099},
         )
 
+        attacks_only = {"id": 24, "serial": 200, "playerIndex": 0}
+        inconsistent = resolve_observation_links(
+            snapshot=_snapshot(),
+            prompt=_prompt(
+                context=SelectContext.ACTIVATE,
+                context_card=attacks_only,
+                effect=attacks_only,
+            ),
+            events=(),
+            definition_index=self.index,
+        )
+        self.assertEqual(
+            inconsistent.prompt_context.status,
+            LinkStatus.UNRESOLVED,
+        )
+        self.assertEqual(
+            inconsistent.prompt_effect.status,
+            LinkStatus.UNRESOLVED,
+        )
+        self.assertIn(
+            "unresolved_component_link",
+            {issue.code for issue in inconsistent.issues},
+        )
+
     def test_attack_event_disambiguates_prompt_effect_component(self) -> None:
         card = CardReference(24, serial=200, player_index=0)
         event = AttackEvent(
@@ -433,7 +734,7 @@ class DefinitionLinkTest(unittest.TestCase):
         )
         self.assertEqual(links.events[0].link.status, LinkStatus.EXACT)
 
-    def test_play_and_attach_events_link_only_the_applicable_component(
+    def test_event_links_preserve_every_source_and_target_identity(
         self,
     ) -> None:
         events = (
@@ -452,6 +753,31 @@ class DefinitionLinkTest(unittest.TestCase):
                 card=CardReference(15, 103, PlayerIndex.PLAYER_0),
                 target=CardReference(979, 100, PlayerIndex.PLAYER_0),
             ),
+            EvolveEvent(
+                sequence_index=2,
+                log_type=LogType.EVOLVE,
+                raw={},
+                player_index=PlayerIndex.PLAYER_0,
+                card=CardReference(1099, 104, PlayerIndex.PLAYER_0),
+                target=CardReference(979, 100, PlayerIndex.PLAYER_0),
+            ),
+            DevolveEvent(
+                sequence_index=3,
+                log_type=LogType.DEVOLVE,
+                raw={},
+                player_index=PlayerIndex.PLAYER_0,
+                card=CardReference(1099, 104, PlayerIndex.PLAYER_0),
+                target=CardReference(979, 100, PlayerIndex.PLAYER_0),
+            ),
+            MoveAttachedEvent(
+                sequence_index=4,
+                log_type=LogType.MOVE_ATTACHED,
+                raw={},
+                player_index=PlayerIndex.PLAYER_0,
+                card=CardReference(15, 103, PlayerIndex.PLAYER_0),
+                before=CardReference(979, 100, PlayerIndex.PLAYER_0),
+                after=CardReference(652, 101, PlayerIndex.PLAYER_0),
+            ),
         )
         links = resolve_observation_links(
             snapshot=_snapshot(),
@@ -468,6 +794,34 @@ class DefinitionLinkTest(unittest.TestCase):
         self.assertEqual(
             links.events[1].link.exact_component.reference.kind,
             ComponentKind.ATTACH_EFFECT,
+        )
+        self.assertEqual(
+            links.events[1].target.definition_card_id,
+            979,
+        )
+        self.assertEqual(
+            links.events[2].source.definition_card_id,
+            1099,
+        )
+        self.assertEqual(
+            links.events[2].target.definition_card_id,
+            979,
+        )
+        self.assertEqual(
+            links.events[3].target.definition_card_id,
+            979,
+        )
+        self.assertEqual(
+            links.events[4].source.definition_card_id,
+            15,
+        )
+        self.assertEqual(
+            links.events[4].before.definition_card_id,
+            979,
+        )
+        self.assertEqual(
+            links.events[4].after.definition_card_id,
+            652,
         )
 
     def test_parsed_observation_exposes_the_validated_links(self) -> None:

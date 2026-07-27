@@ -32,10 +32,17 @@ from .actions import (
     ToolCardOption,
     AttackOption,
 )
-from .cabt_protocol import AreaType, SelectContext
+from .cabt_protocol import (
+    AreaType,
+    OPTION_EXPLICIT_PLAYER_INDEX_TYPES,
+    SelectContext,
+)
 from .events import (
     AttachEvent,
     AttackEvent,
+    DevolveEvent,
+    EvolveEvent,
+    MoveAttachedEvent,
     ObservedEvent,
     PlayEvent,
 )
@@ -47,6 +54,7 @@ from .models import (
     ComponentReference,
     GameSnapshot,
     PokemonInPlay,
+    WireEnergyType,
     WirePlayerIndex,
     decode_player_index,
 )
@@ -69,6 +77,9 @@ class LinkRole(str, Enum):
     OPTION_SUBJECT = "option_subject"
     OPTION_TARGET = "option_target"
     EVENT_SOURCE = "event_source"
+    EVENT_TARGET = "event_target"
+    EVENT_BEFORE = "event_before"
+    EVENT_AFTER = "event_after"
 
 
 class LinkEvidence(str, Enum):
@@ -78,9 +89,14 @@ class LinkEvidence(str, Enum):
     AREA_INDEX = "area_index"
     CONTEXT_CARD = "context_card"
     EFFECT_CARD = "effect_card"
-    ENGINE_COMPONENT_ORDER = "engine_component_order"
+    COMPONENT_ORDER = "component_order"
     EVENT_ATTACK_ID = "event_attack_id"
     EVENT_CARD = "event_card"
+    EVENT_TARGET = "event_target"
+    EVENT_BEFORE = "event_before"
+    EVENT_AFTER = "event_after"
+    ENERGY_UNIT_INDEX = "energy_unit_index"
+    ENERGY_UNIT_COUNT = "energy_unit_count"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -152,13 +168,76 @@ class DefinitionLink:
 @dataclass(frozen=True)
 class OptionDefinitionLink:
     choice_index: int
-    link: DefinitionLink
+    links: tuple[DefinitionLink, ...]
+    energy_selection: EnergyUnitSelection | None = None
+
+    def __post_init__(self) -> None:
+        if not self.links:
+            raise ValueError("option definition links cannot be empty")
+
+    @property
+    def link(self) -> DefinitionLink:
+        """Compatibility accessor for the option's primary resolution."""
+
+        return self.links[0]
+
+    @property
+    def subject(self) -> DefinitionLink | None:
+        return self._for_role(LinkRole.OPTION_SUBJECT)
+
+    @property
+    def target(self) -> DefinitionLink | None:
+        return self._for_role(LinkRole.OPTION_TARGET)
+
+    def _for_role(self, role: LinkRole) -> DefinitionLink | None:
+        return next((link for link in self.links if link.role == role), None)
 
 
 @dataclass(frozen=True)
 class EventDefinitionLink:
     sequence_index: int
-    link: DefinitionLink
+    links: tuple[DefinitionLink, ...]
+
+    def __post_init__(self) -> None:
+        if not self.links:
+            raise ValueError("event definition links cannot be empty")
+
+    @property
+    def link(self) -> DefinitionLink:
+        """Compatibility accessor for the event's primary source."""
+
+        return self.links[0]
+
+    @property
+    def source(self) -> DefinitionLink | None:
+        return self._for_role(LinkRole.EVENT_SOURCE)
+
+    @property
+    def target(self) -> DefinitionLink | None:
+        return self._for_role(LinkRole.EVENT_TARGET)
+
+    @property
+    def before(self) -> DefinitionLink | None:
+        return self._for_role(LinkRole.EVENT_BEFORE)
+
+    @property
+    def after(self) -> DefinitionLink | None:
+        return self._for_role(LinkRole.EVENT_AFTER)
+
+    def _for_role(self, role: LinkRole) -> DefinitionLink | None:
+        return next((link for link in self.links if link.role == role), None)
+
+
+@dataclass(frozen=True, kw_only=True)
+class EnergyUnitSelection:
+    """Effective contribution supplied by one attached Energy card."""
+
+    host: CardReference | None
+    energy_index: int | None
+    count: int | None
+    effective_type: WireEnergyType | None
+    evidence: tuple[LinkEvidence, ...] = ()
+    issues: tuple[LinkIssue, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -307,8 +386,8 @@ def build_definition_link_index(
                 raw_value=card.card_id,
             )
             continue
-        if card.engine_catalog_fingerprint:
-            catalog_fingerprints.add(card.engine_catalog_fingerprint)
+        if card.cabt_identity_fingerprint:
+            catalog_fingerprints.add(card.cabt_identity_fingerprint)
 
         for attack_index, attack in enumerate(card.attacks):
             reference = attack.component_reference
@@ -491,8 +570,8 @@ def build_definition_link_index(
     if len(catalog_fingerprints) != 1:
         _link_issue(
             issues,
-            code="mixed_engine_catalog_fingerprints",
-            message="definitions do not share one engine catalog fingerprint",
+            code="mixed_cabt_identity_fingerprints",
+            message="definitions do not share one CABT identity fingerprint",
             path=("cards",),
             raw_value=sorted(catalog_fingerprints),
         )
@@ -603,8 +682,16 @@ def _reference(value: CardInstance | PokemonInPlay | None) -> CardReference | No
 def _player_index(
     snapshot: GameSnapshot,
     value: WirePlayerIndex | None,
-) -> WirePlayerIndex:
-    return snapshot.decision_player_index if value is None else value
+    *,
+    default_to_decision_player: bool,
+) -> WirePlayerIndex | None:
+    if value is not None:
+        return value
+    return (
+        snapshot.decision_player_index
+        if default_to_decision_player
+        else None
+    )
 
 
 def _pokemon_at(
@@ -612,10 +699,16 @@ def _pokemon_at(
     area: Any,
     index: int | None,
     player_index: WirePlayerIndex | None,
+    *,
+    default_to_decision_player: bool = False,
 ) -> PokemonInPlay | None:
     if index is None:
         return None
-    owner = _player_index(snapshot, player_index)
+    owner = _player_index(
+        snapshot,
+        player_index,
+        default_to_decision_player=default_to_decision_player,
+    )
     if owner not in (0, 1):
         return None
     player = snapshot.player(owner)
@@ -631,13 +724,25 @@ def _card_at(
     area: Any,
     index: int | None,
     player_index: WirePlayerIndex | None = None,
+    *,
+    default_to_decision_player: bool = False,
 ) -> CardReference | None:
     if index is None:
         return None
-    pokemon = _pokemon_at(snapshot, area, index, player_index)
+    pokemon = _pokemon_at(
+        snapshot,
+        area,
+        index,
+        player_index,
+        default_to_decision_player=default_to_decision_player,
+    )
     if pokemon is not None:
         return _reference(pokemon)
-    owner = _player_index(snapshot, player_index)
+    owner = _player_index(
+        snapshot,
+        player_index,
+        default_to_decision_player=default_to_decision_player,
+    )
     if owner not in (0, 1):
         return None
     player = snapshot.player(owner)
@@ -669,6 +774,7 @@ def _attached_card_at(
     player_index: WirePlayerIndex | None,
     attachment_index: int | None,
     kind: ComponentKind,
+    default_to_decision_player: bool = False,
 ) -> CardReference | None:
     if attachment_index is None:
         return None
@@ -677,6 +783,7 @@ def _attached_card_at(
         area,
         area_index,
         player_index,
+        default_to_decision_player=default_to_decision_player,
     )
     if pokemon is None:
         return None
@@ -700,6 +807,33 @@ def _not_applicable(
         status=LinkStatus.NOT_APPLICABLE,
         path=path,
     )
+
+
+def _required_option_player_issue(
+    *,
+    player_index: WirePlayerIndex | None,
+    path: LinkPath,
+) -> LinkIssue | None:
+    if player_index is None:
+        return LinkIssue(
+            code="missing_required_option_player_index",
+            message=(
+                "CABT option type requires playerIndex; positional "
+                "resolution cannot default to the decision player"
+            ),
+            path=(*path, "playerIndex"),
+        )
+    if (
+        isinstance(player_index, bool)
+        or player_index not in (0, 1)
+    ):
+        return LinkIssue(
+            code="invalid_option_player_index",
+            message="CABT option playerIndex must identify player 0 or 1",
+            path=(*path, "playerIndex"),
+            raw_value=player_index,
+        )
+    return None
 
 
 def _resolve_card_components(
@@ -885,7 +1019,7 @@ def _resolve_option(
             runtime_card=runtime_card,
             evidence=(
                 LinkEvidence.ATTACK_ID,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
         )
     if isinstance(option, SkillOption):
@@ -909,10 +1043,22 @@ def _resolve_option(
             evidence=(
                 LinkEvidence.CARD_ID,
                 LinkEvidence.CARD_SERIAL,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
             unresolved_code="skill_option_has_no_skill_component",
         )
+    if option.option_type in OPTION_EXPLICIT_PLAYER_INDEX_TYPES:
+        player_issue = _required_option_player_issue(
+            player_index=getattr(option, "player_index", None),
+            path=path,
+        )
+        if player_issue is not None:
+            return DefinitionLink(
+                role=LinkRole.OPTION_TARGET,
+                status=LinkStatus.UNRESOLVED,
+                path=path,
+                issues=(player_issue,),
+            )
     if (
         isinstance(option, CardOption)
         and option.area == AreaType.DECK
@@ -957,6 +1103,7 @@ def _resolve_option(
             snapshot,
             option.area,
             option.area_index,
+            default_to_decision_player=True,
         )
         # CABT exposes Stadium activations through OptionType.Ability even
         # though the printed component is represented as a Trainer play
@@ -980,7 +1127,7 @@ def _resolve_option(
             component_expected=True,
             evidence=(
                 LinkEvidence.AREA_INDEX,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
             unresolved_code="ability_option_has_no_ability_component",
         )
@@ -989,6 +1136,7 @@ def _resolve_option(
             snapshot,
             AreaType.HAND,
             option.hand_index,
+            default_to_decision_player=True,
         )
         return _resolve_card_components(
             index=index,
@@ -998,7 +1146,7 @@ def _resolve_option(
             kinds=frozenset({ComponentKind.PLAY_EFFECT}),
             evidence=(
                 LinkEvidence.AREA_INDEX,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
         )
     if isinstance(option, AttachOption):
@@ -1006,6 +1154,7 @@ def _resolve_option(
             snapshot,
             option.card_area,
             option.card_index,
+            default_to_decision_player=True,
         )
         return _resolve_card_components(
             index=index,
@@ -1015,7 +1164,7 @@ def _resolve_option(
             kinds=frozenset({ComponentKind.ATTACH_EFFECT}),
             evidence=(
                 LinkEvidence.AREA_INDEX,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
         )
     if isinstance(option, EvolveOption):
@@ -1023,6 +1172,7 @@ def _resolve_option(
             snapshot,
             option.evolution_area,
             option.evolution_index,
+            default_to_decision_player=True,
         )
         return _resolve_card_components(
             index=index,
@@ -1037,6 +1187,7 @@ def _resolve_option(
             snapshot,
             option.area,
             option.area_index,
+            default_to_decision_player=True,
         )
         return _resolve_card_components(
             index=index,
@@ -1067,11 +1218,13 @@ def _resolve_option(
         )
         role = LinkRole.OPTION_TARGET
     elif isinstance(option, EnergyOption):
-        runtime_card = _card_at(
+        runtime_card = _attached_card_at(
             snapshot,
-            option.area,
-            option.area_index,
-            option.player_index,
+            area=option.area,
+            area_index=option.area_index,
+            player_index=option.player_index,
+            attachment_index=option.energy_index,
+            kind=ComponentKind.ATTACH_EFFECT,
         )
         role = LinkRole.OPTION_TARGET
     elif isinstance(option, CardOption):
@@ -1096,6 +1249,133 @@ def _resolve_option(
     return result
 
 
+def _resolve_option_target(
+    option: LegalActionOption,
+    *,
+    snapshot: GameSnapshot | None,
+    index: DefinitionLinkIndex | None,
+) -> DefinitionLink | None:
+    if not isinstance(option, (AttachOption, EvolveOption)):
+        return None
+    path = ("select", "option", option.choice_index, "inPlayIndex")
+    if snapshot is None:
+        return DefinitionLink(
+            role=LinkRole.OPTION_TARGET,
+            status=LinkStatus.UNRESOLVED,
+            path=path,
+        )
+    runtime_card = _card_at(
+        snapshot,
+        option.in_play_area,
+        option.in_play_index,
+        default_to_decision_player=True,
+    )
+    return _resolve_card_components(
+        index=index,
+        role=LinkRole.OPTION_TARGET,
+        path=path,
+        runtime_card=runtime_card,
+        include_components=False,
+        evidence=(LinkEvidence.AREA_INDEX,),
+    )
+
+
+def _energy_unit_selection(
+    option: LegalActionOption,
+    *,
+    snapshot: GameSnapshot | None,
+) -> EnergyUnitSelection | None:
+    if not isinstance(option, EnergyOption):
+        return None
+    path = ("select", "option", option.choice_index)
+    player_issue = _required_option_player_issue(
+        player_index=option.player_index,
+        path=path,
+    )
+    evidence: list[LinkEvidence] = []
+    if option.energy_index is not None:
+        evidence.append(LinkEvidence.ENERGY_UNIT_INDEX)
+    if option.count is not None:
+        evidence.append(LinkEvidence.ENERGY_UNIT_COUNT)
+    if snapshot is None or player_issue is not None:
+        return EnergyUnitSelection(
+            host=None,
+            energy_index=option.energy_index,
+            count=option.count,
+            effective_type=None,
+            evidence=tuple(evidence),
+            issues=(() if player_issue is None else (player_issue,)),
+        )
+    pokemon = _pokemon_at(
+        snapshot,
+        option.area,
+        option.area_index,
+        option.player_index,
+    )
+    host = _reference(pokemon)
+    effective_type: WireEnergyType | None = None
+    issues: list[LinkIssue] = []
+    if pokemon is not None and option.energy_index is not None:
+        if not 0 <= option.energy_index < len(pokemon.energy_cards):
+            _link_issue(
+                issues,
+                code="invalid_attached_energy_index",
+                message=(
+                    "EnergyOption.energyIndex is outside the host Pokémon's "
+                    "attached Energy-card list"
+                ),
+                path=(*path, "energyIndex"),
+                raw_value={
+                    "energy_index": option.energy_index,
+                    "attached_energy_count": len(pokemon.energy_cards),
+                },
+            )
+        elif len(pokemon.energies) == len(pokemon.energy_cards):
+            # CABT's energyIndex counts physical attached Energy cards,
+            # whereas current.energies repeats a type by its effective count.
+            # Direct indexing is sound only when every card contributes one.
+            effective_type = pokemon.energies[option.energy_index]
+    return EnergyUnitSelection(
+        host=host,
+        energy_index=option.energy_index,
+        count=option.count,
+        effective_type=effective_type,
+        evidence=(
+            LinkEvidence.AREA_INDEX,
+            *evidence,
+        ),
+        issues=tuple(issues),
+    )
+
+
+def _resolve_option_links(
+    option: LegalActionOption,
+    *,
+    snapshot: GameSnapshot | None,
+    prompt: SelectionPrompt,
+    index: DefinitionLinkIndex | None,
+) -> OptionDefinitionLink:
+    primary = _resolve_option(
+        option,
+        snapshot=snapshot,
+        prompt=prompt,
+        index=index,
+    )
+    target = _resolve_option_target(
+        option,
+        snapshot=snapshot,
+        index=index,
+    )
+    return OptionDefinitionLink(
+        choice_index=option.choice_index,
+        links=(primary,) if target is None else (primary, target),
+        energy_selection=_energy_unit_selection(
+            option,
+            snapshot=snapshot,
+        ),
+    )
+
+
 def _resolve_prompt_cards(
     prompt: SelectionPrompt | None,
     events: tuple[ObservedEvent, ...],
@@ -1115,24 +1395,47 @@ def _resolve_prompt_cards(
         path=("select", "effect"),
         issues=parsing_issues,
     )
+    context_matches_effect = (
+        context_card is not None
+        and effect_card is not None
+        and context_card.card_id == effect_card.card_id
+        and (
+            context_card.serial is None
+            or effect_card.serial is None
+            or context_card.serial == effect_card.serial
+        )
+    )
+    context_implies_skill_source = (
+        prompt.context in {SelectContext.ACTIVATE, SelectContext.FIRST_EFFECT}
+        and context_matches_effect
+    )
     context_link = (
         _resolve_card_components(
             index=index,
             role=LinkRole.PROMPT_CONTEXT,
             path=("select", "contextCard"),
             runtime_card=context_card,
-            kinds=frozenset(
-                {
-                    ComponentKind.ABILITY,
-                    ComponentKind.PLAY_EFFECT,
-                    ComponentKind.ATTACH_EFFECT,
-                }
+            kinds=(
+                frozenset(
+                    {
+                        ComponentKind.ABILITY,
+                        ComponentKind.PLAY_EFFECT,
+                        ComponentKind.ATTACH_EFFECT,
+                    }
+                )
+                if context_implies_skill_source
+                else None
             ),
-            require_effect=True,
-            component_expected=True,
+            require_effect=context_implies_skill_source,
+            component_expected=context_implies_skill_source,
+            include_components=context_implies_skill_source,
             evidence=(
                 LinkEvidence.CONTEXT_CARD,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                *(
+                    (LinkEvidence.EFFECT_CARD, LinkEvidence.COMPONENT_ORDER)
+                    if context_implies_skill_source
+                    else ()
+                ),
             ),
         )
         if context_card is not None
@@ -1164,19 +1467,10 @@ def _resolve_prompt_cards(
                 evidence=(
                     LinkEvidence.EFFECT_CARD,
                     LinkEvidence.EVENT_ATTACK_ID,
-                    LinkEvidence.ENGINE_COMPONENT_ORDER,
+                    LinkEvidence.COMPONENT_ORDER,
                 ),
             )
-        elif (
-            prompt.context == SelectContext.ACTIVATE
-            and context_card is not None
-            and context_card.card_id == effect_card.card_id
-            and (
-                context_card.serial is None
-                or effect_card.serial is None
-                or context_card.serial == effect_card.serial
-            )
-        ):
+        elif context_implies_skill_source:
             effect_link = _resolve_card_components(
                 index=index,
                 role=LinkRole.PROMPT_EFFECT,
@@ -1194,7 +1488,7 @@ def _resolve_prompt_cards(
                 evidence=(
                     LinkEvidence.EFFECT_CARD,
                     LinkEvidence.CONTEXT_CARD,
-                    LinkEvidence.ENGINE_COMPONENT_ORDER,
+                    LinkEvidence.COMPONENT_ORDER,
                 ),
             )
         else:
@@ -1207,7 +1501,7 @@ def _resolve_prompt_cards(
                 component_expected=True,
                 evidence=(
                     LinkEvidence.EFFECT_CARD,
-                    LinkEvidence.ENGINE_COMPONENT_ORDER,
+                    LinkEvidence.COMPONENT_ORDER,
                 ),
             )
     return context_link, effect_link, parsing_issues
@@ -1229,7 +1523,7 @@ def _resolve_event(
             evidence=(
                 LinkEvidence.EVENT_CARD,
                 LinkEvidence.EVENT_ATTACK_ID,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
         )
     if isinstance(event, PlayEvent):
@@ -1241,7 +1535,7 @@ def _resolve_event(
             kinds=frozenset({ComponentKind.PLAY_EFFECT}),
             evidence=(
                 LinkEvidence.EVENT_CARD,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
         )
     if isinstance(event, AttachEvent):
@@ -1253,10 +1547,78 @@ def _resolve_event(
             kinds=frozenset({ComponentKind.ATTACH_EFFECT}),
             evidence=(
                 LinkEvidence.EVENT_CARD,
-                LinkEvidence.ENGINE_COMPONENT_ORDER,
+                LinkEvidence.COMPONENT_ORDER,
             ),
         )
+    if isinstance(event, (EvolveEvent, DevolveEvent, MoveAttachedEvent)):
+        return _resolve_card_components(
+            index=index,
+            role=LinkRole.EVENT_SOURCE,
+            path=path,
+            runtime_card=event.card,
+            include_components=False,
+            evidence=(LinkEvidence.EVENT_CARD,),
+        )
     return _not_applicable(role=LinkRole.EVENT_SOURCE, path=path)
+
+
+def _resolve_event_relation(
+    runtime_card: CardReference,
+    *,
+    sequence_index: int,
+    role: LinkRole,
+    evidence: LinkEvidence,
+    index: DefinitionLinkIndex | None,
+) -> DefinitionLink:
+    return _resolve_card_components(
+        index=index,
+        role=role,
+        path=("logs", sequence_index, role.value),
+        runtime_card=runtime_card,
+        include_components=False,
+        evidence=(evidence,),
+    )
+
+
+def _resolve_event_links(
+    event: ObservedEvent,
+    *,
+    index: DefinitionLinkIndex | None,
+) -> EventDefinitionLink:
+    links = [_resolve_event(event, index=index)]
+    if isinstance(event, (AttachEvent, EvolveEvent, DevolveEvent)):
+        links.append(
+            _resolve_event_relation(
+                event.target,
+                sequence_index=event.sequence_index,
+                role=LinkRole.EVENT_TARGET,
+                evidence=LinkEvidence.EVENT_TARGET,
+                index=index,
+            )
+        )
+    elif isinstance(event, MoveAttachedEvent):
+        links.extend(
+            (
+                _resolve_event_relation(
+                    event.before,
+                    sequence_index=event.sequence_index,
+                    role=LinkRole.EVENT_BEFORE,
+                    evidence=LinkEvidence.EVENT_BEFORE,
+                    index=index,
+                ),
+                _resolve_event_relation(
+                    event.after,
+                    sequence_index=event.sequence_index,
+                    role=LinkRole.EVENT_AFTER,
+                    evidence=LinkEvidence.EVENT_AFTER,
+                    index=index,
+                ),
+            )
+        )
+    return EventDefinitionLink(
+        sequence_index=event.sequence_index,
+        links=tuple(links),
+    )
 
 
 def resolve_observation_links(
@@ -1274,21 +1636,18 @@ def resolve_observation_links(
         index=definition_index,
     )
     options = tuple(
-        OptionDefinitionLink(
-            choice_index=option.choice_index,
-            link=_resolve_option(
-                option,
-                snapshot=snapshot,
-                prompt=prompt,
-                index=definition_index,
-            ),
+        _resolve_option_links(
+            option,
+            snapshot=snapshot,
+            prompt=prompt,
+            index=definition_index,
         )
         for option in (prompt.options if prompt is not None else ())
     )
     events_links = tuple(
-        EventDefinitionLink(
-            sequence_index=event.sequence_index,
-            link=_resolve_event(event, index=definition_index),
+        _resolve_event_links(
+            event,
+            index=definition_index,
         )
         for event in events
     )
@@ -1297,9 +1656,13 @@ def resolve_observation_links(
         if link is not None:
             all_issues.extend(link.issues)
     for item in options:
-        all_issues.extend(item.link.issues)
+        for link in item.links:
+            all_issues.extend(link.issues)
+        if item.energy_selection is not None:
+            all_issues.extend(item.energy_selection.issues)
     for item in events_links:
-        all_issues.extend(item.link.issues)
+        for link in item.links:
+            all_issues.extend(link.issues)
     return ObservationLinks(
         catalog_fingerprint=(
             definition_index.catalog_fingerprint
@@ -1324,6 +1687,7 @@ __all__ = [
     "DefinitionLink",
     "DefinitionLinkIndex",
     "DefinitionLinkIndexError",
+    "EnergyUnitSelection",
     "EventDefinitionLink",
     "LinkEvidence",
     "LinkIssue",

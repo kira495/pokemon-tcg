@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from enum import Enum
 from typing import Any
 
-from .actions import ProtocolIssue, SelectionPrompt, parse_selection_prompt
+from .actions import (
+    PromptState,
+    ProtocolIssue,
+    SelectionPrompt,
+    parse_selection_prompt,
+)
 from .events import (
     EvidenceKind,
     EventIssue,
@@ -25,11 +31,18 @@ from .links import (
 )
 from .models import (
     CardDefinition,
+    GameResultState,
     GameSnapshot,
     SnapshotIssue,
     TurnPlayerSource,
 )
 from .state import parse_snapshot
+
+
+class ObservationIssueSeverity(str, Enum):
+    INFO = "info"
+    WARNING = "warning"
+    ERROR = "error"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -41,6 +54,7 @@ class ObservationIssue:
     message: str
     path: tuple[str | int, ...]
     raw_value: Any = None
+    severity: ObservationIssueSeverity = ObservationIssueSeverity.WARNING
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -80,17 +94,31 @@ class ParsedObservation:
             if event.visibility == EventVisibility.VISIBLE
         )
 
+    @property
+    def actionable_prompt(self) -> SelectionPrompt | None:
+        """Return only a legal prompt that search may answer."""
+
+        if self.prompt is None or not self.prompt.is_actionable:
+            return None
+        return self.prompt
+
 
 def _lift_issue(
     issue: ProtocolIssue | SnapshotIssue | EventIssue | LinkIssue,
     layer: str,
 ) -> ObservationIssue:
+    severity = (
+        ObservationIssueSeverity.INFO
+        if issue.code == "internal_or_unobserved_area_on_wire"
+        else ObservationIssueSeverity.WARNING
+    )
     return ObservationIssue(
         layer=layer,
         code=issue.code,
         message=issue.message,
         path=issue.path,
         raw_value=issue.raw_value,
+        severity=severity,
     )
 
 
@@ -113,32 +141,6 @@ def _cross_layer_issues(
     events: tuple[ObservedEvent, ...],
 ) -> list[ObservationIssue]:
     issues: list[ObservationIssue] = []
-    turn_start = _latest_turn_start(events)
-    if (
-        snapshot is not None
-        and turn_start is not None
-        and snapshot.turn >= 1
-        and snapshot.first_player_index in (0, 1)
-    ):
-        formula_player = (
-            snapshot.first_player_index + snapshot.turn - 1
-        ) % 2
-        if turn_start.player_index != formula_player:
-            issues.append(
-                ObservationIssue(
-                    layer="observation",
-                    code="turn_player_conflict",
-                    message=(
-                        "latest TurnStart log conflicts with CABT turn/firstPlayer"
-                    ),
-                    path=("logs", turn_start.sequence_index),
-                    raw_value={
-                        "turn_start": turn_start.player_index,
-                        "turn_formula": formula_player,
-                    },
-                )
-            )
-
     result_event = next(
         (
             event
@@ -150,6 +152,7 @@ def _cross_layer_issues(
     if (
         snapshot is not None
         and result_event is not None
+        and result_event.result is not None
         and snapshot.result is not None
         and result_event.result != snapshot.result
     ):
@@ -205,8 +208,43 @@ def parse_observation(
         turn_player_override=(
             turn_start.player_index if turn_start is not None else None
         ),
+        turn_player_override_path=(
+            ("logs", turn_start.sequence_index)
+            if turn_start is not None
+            else ("logs",)
+        ),
     )
     prompt = parse_selection_prompt(raw)
+    terminal_prompt_issue: ObservationIssue | None = None
+    if (
+        prompt is not None
+        and snapshot is not None
+        and snapshot.result_state == GameResultState.FINISHED
+    ):
+        prompt = replace(prompt, state=PromptState.GAME_FINISHED)
+        if prompt.raw_type == 0:
+            terminal_prompt_issue = ObservationIssue(
+                layer="observation",
+                code="finished_game_wire_zero_prompt",
+                message=(
+                    "CABT retained its wire-0 select sentinel after game end; "
+                    "the prompt is preserved but is not actionable"
+                ),
+                path=("select",),
+                raw_value=prompt.raw,
+                severity=ObservationIssueSeverity.INFO,
+            )
+        else:
+            terminal_prompt_issue = ObservationIssue(
+                layer="observation",
+                code="finished_game_nonzero_prompt",
+                message=(
+                    "CABT retained a nonzero select payload after game end; "
+                    "the prompt is preserved but is not actionable"
+                ),
+                path=("select", "type"),
+                raw_value=prompt.raw_type,
+            )
     definition_links = resolve_observation_links(
         snapshot=snapshot,
         prompt=prompt,
@@ -215,6 +253,8 @@ def parse_observation(
     )
 
     issues: list[ObservationIssue] = []
+    if terminal_prompt_issue is not None:
+        issues.append(terminal_prompt_issue)
     if raw.get("current") is not None and snapshot is None:
         issues.append(
             ObservationIssue(
@@ -288,6 +328,7 @@ __all__ = [
     "DerivedFact",
     "DefinitionLinkIndex",
     "ObservationIssue",
+    "ObservationIssueSeverity",
     "ParsedObservation",
     "build_definition_link_index",
     "parse_observation",

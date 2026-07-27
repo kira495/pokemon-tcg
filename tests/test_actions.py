@@ -31,6 +31,7 @@ from pokemon_tcg_ai.actions import (
 )
 from pokemon_tcg_ai.cabt_protocol import (
     AreaType,
+    CABT_ADVISORY_FINGERPRINT,
     CABT_PROTOCOL_FINGERPRINT,
     OptionType,
     SelectContext,
@@ -78,6 +79,10 @@ class SelectionPromptFixtureTest(unittest.TestCase):
         self.assertEqual(
             self.fixture["protocol_fingerprint"],
             CABT_PROTOCOL_FINGERPRINT,
+        )
+        self.assertEqual(
+            self.fixture["protocol_advisory_fingerprint"],
+            CABT_ADVISORY_FINGERPRINT,
         )
         self.assertEqual(self.fixture["platform"], "linux/amd64")
 
@@ -376,6 +381,35 @@ class ForwardCompatibilityTest(unittest.TestCase):
             {issue.code for issue in special.issues},
             {"unknown_special_condition_type"},
         )
+
+    def test_engine_internal_areas_are_typed_with_advisory_issues(self) -> None:
+        card = parse_action_option(
+            {"type": 3, "area": 15, "index": 0, "playerIndex": 0},
+            0,
+        )
+        all_area = parse_action_option(
+            {"type": 3, "area": 0, "index": 0, "playerIndex": 0},
+            1,
+        )
+        attach = parse_action_option(
+            {
+                "type": 8,
+                "area": 2,
+                "index": 0,
+                "inPlayArea": 15,
+                "inPlayIndex": 0,
+            },
+            2,
+        )
+        self.assertEqual(card.area, AreaType.ME)
+        self.assertEqual(all_area.area, AreaType.ALL)
+        self.assertEqual(attach.in_play_area, AreaType.ME)
+        for option in (card, all_area, attach):
+            with self.subTest(option=option):
+                self.assertEqual(
+                    {issue.code for issue in option.issues},
+                    {"internal_or_unobserved_area_on_wire"},
+                )
 
     def test_non_integer_wire_values_are_not_silently_coerced(self) -> None:
         prompt = parse_selection_prompt(

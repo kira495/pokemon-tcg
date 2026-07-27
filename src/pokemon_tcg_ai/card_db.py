@@ -1,35 +1,28 @@
-"""Strictly merge printed CSV definitions with CABT's static engine catalog."""
+"""Build the canonical card database from printed CSV and CABT identities."""
 
 from __future__ import annotations
 
 import csv
 import re
-import unicodedata
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
-from .effect_schema import RawEffectRecord, compile_effect
-from .engine_catalog import (
-    DEFAULT_ENGINE_CATALOG_PATH,
-    EngineCardRecord,
-    EngineCardType,
-    EngineCatalog,
-    EngineEvolutionType,
-    EnginePokemonType,
-    EngineSkillRecord,
-    load_engine_catalog,
+from .cabt_identity import (
+    DEFAULT_CABT_IDENTITY_PATH,
+    CabtIdentity,
+    load_cabt_identity,
 )
+from .effect_schema import CompilationResult, RawEffectRecord, compile_effect
 from .models import (
     AttackDefinition,
     CardDefinition,
     CardKind,
     CardTrait,
     ComponentKind,
-    DefinitionIssue,
-    DefinitionIssueSeverity,
-    DefinitionSource,
     EnergyCost,
     EnergyType,
     EvolutionGraph,
@@ -39,24 +32,31 @@ from .models import (
     PrintedDamageKind,
     SkillDefinition,
     TrainerKind,
-    WireEnergyType,
 )
 
 
-_ACKNOWLEDGED_ATTACK_NAME_ANOMALIES = {
-    (979, 0, "Orichalcum Fang", "Tera"),
-    (979, 1, "Impact Blow", "Orichalcum Fang"),
-}
-_ACKNOWLEDGED_SHIFTED_ATTACK_TEXT = {(979, 0), (979, 1)}
-_ACKNOWLEDGED_NON_ENGLISH_TEXT_CARDS = {480, 481}
-_ENGINE_ENERGY_TYPE_OVERRIDES = {
-    # ApiAllCard deliberately flattens Psychic|Darkness to Colorless.
+_ENERGY_TYPE_OVERRIDES = {
+    # The printed type is a named Special Energy; its effect supplies P or D.
     15: EnergyType.PSYCHIC_DARKNESS,
+}
+_TEXT_OVERRIDES = {
+    (480, ComponentKind.ATTACK, 0): (
+        "Flip a coin. If heads, your opponent’s Active Pokémon is now "
+        "Paralyzed."
+    ),
+    (481, ComponentKind.ABILITY, 0): (
+        "Attacks used by your Pokémon do 20 more damage to your opponent’s "
+        "Active Pokémon (before applying Weakness and Resistance)."
+    ),
+    (481, ComponentKind.ATTACK, 0): (
+        "You may search your deck for up to 3 cards and put them into your "
+        "hand. Then, shuffle your deck."
+    ),
 }
 
 
 class CardDatabaseMergeError(ValueError):
-    def __init__(self, issues: tuple[DefinitionIssue, ...]):
+    def __init__(self, issues: tuple[CardDatabaseIssue, ...]):
         self.issues = issues
         preview = "; ".join(
             f"{issue.code}@{issue.path}" for issue in issues[:8]
@@ -66,37 +66,34 @@ class CardDatabaseMergeError(ValueError):
 
 
 @dataclass(frozen=True)
+class CardDatabaseIssue:
+    code: str
+    message: str
+    path: tuple[str | int, ...]
+
+
+@dataclass(frozen=True)
 class CardDatabaseAudit:
     csv_cards: int
-    engine_cards: int
+    identity_cards: int
     merged_cards: int
     attacks: int
     skills: int
     semantic_effects: int
-    engine_catalog_fingerprint: str
-    issues: tuple[DefinitionIssue, ...]
+    cabt_identity_fingerprint: str
+    source_catalog_fingerprint: str
+    issues: tuple[CardDatabaseIssue, ...]
+    compilation_results: Mapping[str, CompilationResult]
 
     @property
-    def errors(self) -> tuple[DefinitionIssue, ...]:
-        return tuple(
-            issue
-            for issue in self.issues
-            if issue.severity == DefinitionIssueSeverity.ERROR
-        )
-
-    @property
-    def warnings(self) -> tuple[DefinitionIssue, ...]:
-        return tuple(
-            issue
-            for issue in self.issues
-            if issue.severity == DefinitionIssueSeverity.WARNING
-        )
+    def errors(self) -> tuple[CardDatabaseIssue, ...]:
+        return self.issues
 
 
 @dataclass(frozen=True)
 class _CsvSkillCandidate:
     row: dict[str, str]
-    printed_component_index: int
+    source_index: int
     kind: ComponentKind
     name: str
     text: str
@@ -105,17 +102,6 @@ class _CsvSkillCandidate:
 def _clean(value: str | None) -> str:
     value = (value or "").strip()
     return "" if value == "n/a" else value
-
-
-def _normalize_text(value: str) -> str:
-    normalized = unicodedata.normalize("NFKC", value)
-    normalized = (
-        normalized.replace("Pokémon", "Pokemon")
-        .replace("’", "'")
-        .replace("‘", "'")
-        .replace("\xa0", " ")
-    )
-    return re.sub(r"\s+", " ", normalized).strip().casefold()
 
 
 def _parse_int(value: str | None) -> int | None:
@@ -179,28 +165,16 @@ def _is_tera_component(move_name: str) -> bool:
     return move_name.strip("[] ").casefold() == "tera"
 
 
-def _issue(
-    issues: list[DefinitionIssue],
-    *,
-    code: str,
-    message: str,
-    path: tuple[str | int, ...],
-    severity: DefinitionIssueSeverity,
-    csv_value: Any = None,
-    engine_value: Any = None,
-    acknowledged: bool = False,
-) -> DefinitionIssue:
-    issue = DefinitionIssue(
-        code=code,
-        message=message,
-        path=path,
-        severity=severity,
-        csv_value=csv_value,
-        engine_value=engine_value,
-        acknowledged=acknowledged,
+def _canonical_text(
+    card_id: int,
+    kind: ComponentKind,
+    component_index: int,
+    printed_text: str,
+) -> str:
+    return _TEXT_OVERRIDES.get(
+        (card_id, kind, component_index),
+        printed_text,
     )
-    issues.append(issue)
-    return issue
 
 
 def _semantic_effect(
@@ -212,6 +186,7 @@ def _semantic_effect(
     component_index: int,
     row: dict[str, str],
     canonical_text: str,
+    compilation_results: dict[str, CompilationResult],
     attack_id: int | None = None,
 ):
     if not canonical_text:
@@ -241,50 +216,26 @@ def _semantic_effect(
         definition_component_name=component_name,
         definition_component_index=component_index,
     )
-    return compile_effect(record).effect
+    result = compile_effect(record)
+    effect_id = result.effect.effect_id
+    if effect_id in compilation_results:
+        raise ValueError(f"duplicate compiled effect identity {effect_id}")
+    compilation_results[effect_id] = result
+    return result.effect
 
 
-def _card_kind(engine: EngineCardRecord) -> CardKind:
-    if engine.card_type == EngineCardType.POKEMON:
-        return CardKind.POKEMON
-    if engine.card_type in {
-        EngineCardType.BASIC_ENERGY,
-        EngineCardType.SPECIAL_ENERGY,
-    }:
-        return CardKind.ENERGY
-    return CardKind.TRAINER
-
-
-def _trainer_kind(engine: EngineCardRecord) -> TrainerKind:
-    return {
-        EngineCardType.ITEM: TrainerKind.ITEM,
-        EngineCardType.TOOL: TrainerKind.TOOL,
-        EngineCardType.SUPPORTER: TrainerKind.SUPPORTER,
-        EngineCardType.STADIUM: TrainerKind.STADIUM,
-    }.get(engine.card_type, TrainerKind.NOT_TRAINER)
-
-
-def _pokemon_stage(engine: EngineCardRecord) -> PokemonStage:
-    if engine.card_type != EngineCardType.POKEMON:
-        return PokemonStage.NOT_POKEMON
-    return {
-        EngineEvolutionType.BASIC: PokemonStage.BASIC,
-        EngineEvolutionType.STAGE_1: PokemonStage.STAGE_1,
-        EngineEvolutionType.STAGE_2: PokemonStage.STAGE_2,
-    }.get(engine.evolution_type, PokemonStage.NOT_POKEMON)
-
-
-def _traits(engine: EngineCardRecord) -> frozenset[CardTrait]:
+def _traits(rule: str, category: str) -> frozenset[CardTrait]:
     traits: set[CardTrait] = set()
-    if engine.ex:
-        traits.add(CardTrait.EX)
-    if engine.mega_ex:
+    normalized_rule = rule.casefold()
+    if "mega" in normalized_rule and "ex" in normalized_rule:
         traits.add(CardTrait.MEGA_EX)
-    if engine.tera:
+    elif "ex" in normalized_rule:
+        traits.add(CardTrait.EX)
+    if "tera" in category.casefold():
         traits.add(CardTrait.TERA)
-    if engine.ace_spec:
+    if "ace spec" in normalized_rule:
         traits.add(CardTrait.ACE_SPEC)
-    if engine.pokemon_type == EnginePokemonType.POKEMON_ITEM:
+    if category.casefold() == "fossil":
         traits.add(CardTrait.POKEMON_ITEM)
     return frozenset(traits)
 
@@ -302,186 +253,64 @@ def _expected_csv_kind(stage_label: str) -> CardKind:
 def _base_fields(
     card_id: int,
     rows: list[dict[str, str]],
-    engine: EngineCardRecord,
-    issues: list[DefinitionIssue],
 ) -> dict[str, Any]:
     first = rows[0]
-    path = ("cards", card_id)
-    printed_name = _clean(first.get("Card Name"))
-    if _normalize_text(printed_name) != _normalize_text(engine.name):
-        _issue(
-            issues,
-            code="card_name_mismatch",
-            message="CSV and engine card names disagree",
-            path=(*path, "name"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=printed_name,
-            engine_value=engine.name,
-        )
-
     stage_label = _clean(
         first.get("Stage (Pokémon)/Type (Energy and Trainer)")
     )
-    expected_kind = _expected_csv_kind(stage_label)
-    actual_kind = _card_kind(engine)
-    if expected_kind != actual_kind:
-        _issue(
-            issues,
-            code="card_kind_mismatch",
-            message="CSV and engine card kinds disagree",
-            path=(*path, "kind"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=expected_kind.value,
-            engine_value=actual_kind.value,
+    card_kind = _expected_csv_kind(stage_label)
+    pokemon_stage = PokemonStage.from_label(stage_label)
+    trainer_kind = TrainerKind.from_label(stage_label)
+    card_type = _clean(first.get("Type"))
+    printed_types = _energy_tokens(card_type)
+    energy_type = (
+        _ENERGY_TYPE_OVERRIDES.get(
+            card_id,
+            printed_types[0] if printed_types else EnergyType.UNKNOWN,
         )
-
-    csv_hp = _parse_int(first.get("HP"))
-    if csv_hp is not None and csv_hp != engine.hp:
-        _issue(
-            issues,
-            code="hp_mismatch",
-            message="CSV and engine HP disagree",
-            path=(*path, "hp"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=csv_hp,
-            engine_value=engine.hp,
-        )
-    csv_retreat = _parse_int(first.get("Retreat"))
-    if csv_retreat is not None and csv_retreat != engine.retreat_cost:
-        _issue(
-            issues,
-            code="retreat_cost_mismatch",
-            message="CSV and engine retreat costs disagree",
-            path=(*path, "retreat"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=csv_retreat,
-            engine_value=engine.retreat_cost,
-        )
-
-    printed_weakness = _energy_tokens(_clean(first.get("Weakness")))
-    if (
-        printed_weakness
-        and printed_weakness[0] != engine.weakness
-    ):
-        _issue(
-            issues,
-            code="weakness_mismatch",
-            message="CSV and engine weakness disagree",
-            path=(*path, "weakness"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=printed_weakness,
-            engine_value=engine.weakness,
-        )
-    printed_resistance = _energy_tokens(
-        _clean(first.get("Resistance (Type)"))
-    )
-    if (
-        printed_resistance
-        and printed_resistance[0] != engine.resistance
-    ):
-        _issue(
-            issues,
-            code="resistance_mismatch",
-            message="CSV and engine resistance disagree",
-            path=(*path, "resistance"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=printed_resistance,
-            engine_value=engine.resistance,
-        )
-
-    printed_types = _energy_tokens(_clean(first.get("Type")))
-    canonical_energy_type = (
-        _ENGINE_ENERGY_TYPE_OVERRIDES.get(card_id, engine.energy_type)
-        if actual_kind != CardKind.TRAINER
+        if card_kind != CardKind.TRAINER
         else EnergyType.UNKNOWN
     )
-    if card_id in _ENGINE_ENERGY_TYPE_OVERRIDES:
-        _issue(
-            issues,
-            code="engine_dual_energy_type_flattened",
-            message=(
-                "ApiAllCard flattens Psychic|Darkness to Colorless; "
-                "the canonical override restores the engine source value"
-            ),
-            path=(*path, "energy_type"),
-            severity=DefinitionIssueSeverity.WARNING,
-            csv_value=printed_types,
-            engine_value=engine.energy_type,
-            acknowledged=True,
-        )
-    elif (
-        actual_kind == CardKind.POKEMON
-        and printed_types
-        and printed_types[0] != canonical_energy_type
-    ):
-        _issue(
-            issues,
-            code="energy_type_mismatch",
-            message="CSV and engine card energy types disagree",
-            path=(*path, "energy_type"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=printed_types,
-            engine_value=canonical_energy_type,
-        )
-
-    traits = _traits(engine)
+    weakness_types = _energy_tokens(_clean(first.get("Weakness")))
+    resistance_types = _energy_tokens(
+        _clean(first.get("Resistance (Type)"))
+    )
     category = _clean(first.get("Category"))
     rule = _clean(first.get("Rule"))
-    csv_tera = "tera" in category.casefold()
-    csv_mega = "mega" in rule.casefold() and "ex" in rule.casefold()
-    csv_ex = "ex" in rule.casefold() and not csv_mega
-    csv_ace = "ace spec" in rule.casefold()
-    comparisons = (
-        ("tera", csv_tera, CardTrait.TERA in traits),
-        ("mega_ex", csv_mega, CardTrait.MEGA_EX in traits),
-        ("ex", csv_ex, CardTrait.EX in traits),
-        ("ace_spec", csv_ace, CardTrait.ACE_SPEC in traits),
-    )
-    for field_name, csv_value, engine_value in comparisons:
-        if csv_value != engine_value:
-            _issue(
-                issues,
-                code=f"{field_name}_mismatch",
-                message=f"CSV and engine {field_name} flags disagree",
-                path=(*path, "traits", field_name),
-                severity=DefinitionIssueSeverity.ERROR,
-                csv_value=csv_value,
-                engine_value=engine_value,
-            )
+    previous_stage = _clean(first.get("Previous stage"))
+    retreat_text = _clean(first.get("Retreat"))
+    retreat = _parse_int(retreat_text)
+    if card_kind == CardKind.POKEMON and not retreat_text:
+        retreat = 0
 
     return {
         "card_id": card_id,
-        "name": engine.name,
+        "name": _clean(first.get("Card Name")),
         "expansion": _clean(first.get("Expansion")),
         "collection_no": _clean(first.get("Collection No.")),
         "stage_label": stage_label,
         "rule": rule,
         "category": category,
-        "previous_stage": _clean(first.get("Previous stage")),
-        "evolves_from": engine.evolves_from or "",
-        "hp": engine.hp or csv_hp,
-        "card_type": _clean(first.get("Type")),
+        "previous_stage": previous_stage,
+        "evolves_from": (
+            previous_stage if card_kind == CardKind.POKEMON else ""
+        ),
+        "hp": _parse_int(first.get("HP")),
+        "card_type": card_type,
         "weakness": _clean(first.get("Weakness")),
         "resistance": _clean(first.get("Resistance (Type)")),
-        "retreat": (
-            engine.retreat_cost
-            if actual_kind == CardKind.POKEMON
-            else csv_retreat
+        "retreat": retreat,
+        "card_kind": card_kind,
+        "pokemon_stage_value": pokemon_stage,
+        "trainer_kind_value": trainer_kind,
+        "energy_type_value": energy_type,
+        "weakness_type": (
+            weakness_types[0] if weakness_types else None
         ),
-        "card_kind": actual_kind,
-        "pokemon_stage_value": _pokemon_stage(engine),
-        "trainer_kind_value": _trainer_kind(engine),
-        "energy_type_value": canonical_energy_type,
-        "engine_energy_type_value": engine.energy_type,
-        "energy_type_source": (
-            DefinitionSource.ENGINE_SOURCE_OVERRIDE
-            if card_id in _ENGINE_ENERGY_TYPE_OVERRIDES
-            else DefinitionSource.ENGINE_CATALOG
+        "resistance_type": (
+            resistance_types[0] if resistance_types else None
         ),
-        "printed_energy_types": printed_types,
-        "weakness_type": engine.weakness,
-        "resistance_type": engine.resistance,
-        "traits": traits,
+        "traits": _traits(rule, category),
     }
 
 
@@ -515,7 +344,7 @@ def _skill_candidates(
             candidates.append(
                 _CsvSkillCandidate(
                     row=row,
-                    printed_component_index=len(candidates),
+                    source_index=len(candidates),
                     kind=ComponentKind.ABILITY,
                     name=move_name.removeprefix("[Ability]").strip(),
                     text=text,
@@ -525,7 +354,7 @@ def _skill_candidates(
             candidates.append(
                 _CsvSkillCandidate(
                     row=row,
-                    printed_component_index=len(candidates),
+                    source_index=len(candidates),
                     kind=(
                         ComponentKind.ATTACH_EFFECT
                         if card_kind == CardKind.ENERGY
@@ -538,361 +367,110 @@ def _skill_candidates(
     return candidates
 
 
-def _skill_match_score(
-    engine: EngineSkillRecord,
-    candidate: _CsvSkillCandidate,
-) -> int:
-    score = 0
-    if _normalize_text(engine.name) == _normalize_text(candidate.name):
-        score += 8
-    if _normalize_text(engine.text) == _normalize_text(candidate.text):
-        score += 16
-    return score
-
-
-def _merge_skills(
+def _build_skills(
     *,
     card_id: int,
     card_name: str,
     rows: list[dict[str, str]],
-    engine: EngineCardRecord,
     card_kind: CardKind,
-    issues: list[DefinitionIssue],
+    compilation_results: dict[str, CompilationResult],
 ) -> tuple[SkillDefinition, ...]:
     candidates = _skill_candidates(rows, card_name, card_kind)
-    if len(candidates) != len(engine.skills):
-        _issue(
-            issues,
-            code="skill_count_mismatch",
-            message="CSV effect components and engine skills[] disagree",
-            path=("cards", card_id, "skills"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=len(candidates),
-            engine_value=len(engine.skills),
+    candidates.sort(
+        key=lambda candidate: (
+            0 if candidate.kind == ComponentKind.ABILITY else 1,
+            candidate.source_index,
         )
-
-    unused = set(range(len(candidates)))
-    merged: list[SkillDefinition] = []
-    for component_index, engine_skill in enumerate(engine.skills):
-        ranked = sorted(
-            (
-                (_skill_match_score(engine_skill, candidates[index]), index)
-                for index in unused
-            ),
-            reverse=True,
+    )
+    skills: list[SkillDefinition] = []
+    for component_index, candidate in enumerate(candidates):
+        text = _canonical_text(
+            card_id,
+            candidate.kind,
+            component_index,
+            candidate.text,
         )
-        if not ranked or ranked[0][0] == 0:
-            _issue(
-                issues,
-                code="unmatched_engine_skill",
-                message="engine skill could not be reconciled to a CSV component",
-                path=("cards", card_id, "skills", component_index),
-                severity=DefinitionIssueSeverity.ERROR,
-                engine_value={
-                    "name": engine_skill.name,
-                    "text": engine_skill.text,
-                },
-            )
-            continue
-        best_score, candidate_index = ranked[0]
-        if len(ranked) > 1 and ranked[1][0] == best_score:
-            _issue(
-                issues,
-                code="ambiguous_engine_skill",
-                message="engine skill matches multiple CSV components equally",
-                path=("cards", card_id, "skills", component_index),
-                severity=DefinitionIssueSeverity.ERROR,
-                engine_value=engine_skill.name,
-            )
-            continue
-        unused.remove(candidate_index)
-        candidate = candidates[candidate_index]
-        skill_issues: list[DefinitionIssue] = []
-        if _normalize_text(engine_skill.name) != _normalize_text(
-            candidate.name
-        ):
-            skill_issues.append(
-                _issue(
-                    issues,
-                    code="skill_name_mismatch",
-                    message="CSV and engine skill names differ",
-                    path=("cards", card_id, "skills", component_index, "name"),
-                    severity=DefinitionIssueSeverity.WARNING,
-                    csv_value=candidate.name,
-                    engine_value=engine_skill.name,
-                    acknowledged=True,
-                )
-            )
-        if _normalize_text(engine_skill.text) != _normalize_text(
-            candidate.text
-        ):
-            acknowledged = card_id in _ACKNOWLEDGED_NON_ENGLISH_TEXT_CARDS
-            skill_issues.append(
-                _issue(
-                    issues,
-                    code="skill_text_mismatch",
-                    message="CSV and engine skill text differ",
-                    path=("cards", card_id, "skills", component_index, "text"),
-                    severity=(
-                        DefinitionIssueSeverity.WARNING
-                        if acknowledged
-                        else DefinitionIssueSeverity.ERROR
-                    ),
-                    csv_value=candidate.text,
-                    engine_value=engine_skill.text,
-                    acknowledged=acknowledged,
-                )
-            )
         semantic = _semantic_effect(
             card_id=card_id,
             card_name=card_name,
             source_kind=candidate.kind,
-            component_name=engine_skill.name,
+            component_name=candidate.name,
             component_index=component_index,
             row=candidate.row,
-            canonical_text=engine_skill.text,
+            canonical_text=text,
+            compilation_results=compilation_results,
         )
-        merged.append(
+        skills.append(
             SkillDefinition(
                 card_id=card_id,
                 component_index=component_index,
-                name=engine_skill.name,
-                text=engine_skill.text,
+                name=candidate.name,
+                text=text,
                 kind=candidate.kind,
-                printed_name=candidate.name,
-                printed_text=candidate.text,
-                printed_component_index=candidate.printed_component_index,
                 semantic_effects=(semantic,) if semantic is not None else (),
-                issues=tuple(skill_issues),
             )
         )
-    for candidate_index in sorted(unused):
-        _issue(
-            issues,
-            code="unmatched_csv_skill",
-            message="CSV effect component has no engine skills[] entry",
-            path=("cards", card_id, "skills"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=candidates[candidate_index].name,
-        )
-    return tuple(merged)
+    return tuple(skills)
 
 
-def _merge_attacks(
+def _build_attacks(
     *,
     card_id: int,
     card_name: str,
     rows: list[dict[str, str]],
-    engine: EngineCardRecord,
-    catalog: EngineCatalog,
-    issues: list[DefinitionIssue],
+    identity: CabtIdentity,
+    compilation_results: dict[str, CompilationResult],
 ) -> tuple[AttackDefinition, ...]:
     printed_rows = _attack_rows(rows)
-    if len(printed_rows) != len(engine.attack_ids):
-        _issue(
-            issues,
-            code="attack_count_mismatch",
-            message="CSV attack rows and engine card attack ownership disagree",
-            path=("cards", card_id, "attacks"),
-            severity=DefinitionIssueSeverity.ERROR,
-            csv_value=len(printed_rows),
-            engine_value=len(engine.attack_ids),
-        )
-
-    merged: list[AttackDefinition] = []
+    attack_ids = identity.attack_ids_by_card.get(card_id, ())
+    attacks: list[AttackDefinition] = []
     for attack_index, (row, attack_id) in enumerate(
-        zip(printed_rows, engine.attack_ids)
+        zip(printed_rows, attack_ids)
     ):
-        engine_attack = catalog.attacks[attack_id]
-        printed_name = _clean(row.get("Move Name"))
-        printed_effect = _clean(row.get("Effect Explanation"))
-        printed_cost = _clean(row.get("Cost"))
-        printed_cost_types = _cost_types(printed_cost)
-        printed = _printed_damage(_clean(row.get("Damage")))
-        attack_issues: list[DefinitionIssue] = []
-
-        if tuple(printed_cost_types) != engine_attack.energies:
-            attack_issues.append(
-                _issue(
-                    issues,
-                    code="attack_cost_mismatch",
-                    message="CSV and engine attack costs disagree",
-                    path=(
-                        "cards",
-                        card_id,
-                        "attacks",
-                        attack_index,
-                        "cost",
-                    ),
-                    severity=DefinitionIssueSeverity.ERROR,
-                    csv_value=printed_cost_types,
-                    engine_value=engine_attack.energies,
-                )
-            )
-
-        if (
-            printed.kind in {
-                PrintedDamageKind.FIXED,
-                PrintedDamageKind.NONE,
-            }
-            and (printed.amount or 0) != engine_attack.damage
-        ):
-            attack_issues.append(
-                _issue(
-                    issues,
-                    code="attack_base_damage_mismatch",
-                    message="CSV and engine attack base damage disagree",
-                    path=(
-                        "cards",
-                        card_id,
-                        "attacks",
-                        attack_index,
-                        "damage",
-                    ),
-                    severity=DefinitionIssueSeverity.ERROR,
-                    csv_value=printed,
-                    engine_value=engine_attack.damage,
-                )
-            )
-        elif (
-            printed.kind == PrintedDamageKind.MULTIPLIER
-            and engine_attack.damage == 0
-        ):
-            attack_issues.append(
-                _issue(
-                    issues,
-                    code="dynamic_printed_damage_engine_zero",
-                    message=(
-                        "CABT stores multiplier attacks with executable base 0; "
-                        "the printed multiplier amount is retained separately"
-                    ),
-                    path=(
-                        "cards",
-                        card_id,
-                        "attacks",
-                        attack_index,
-                        "damage",
-                    ),
-                    severity=DefinitionIssueSeverity.WARNING,
-                    csv_value=printed,
-                    engine_value=engine_attack.damage,
-                    acknowledged=True,
-                )
-            )
-
-        if _normalize_text(printed_name) != _normalize_text(
-            engine_attack.name
-        ):
-            known = (
-                card_id,
-                attack_index,
-                printed_name,
-                engine_attack.name,
-            ) in _ACKNOWLEDGED_ATTACK_NAME_ANOMALIES
-            attack_issues.append(
-                _issue(
-                    issues,
-                    code="attack_name_mismatch",
-                    message="CSV and engine attack names disagree",
-                    path=(
-                        "cards",
-                        card_id,
-                        "attacks",
-                        attack_index,
-                        "name",
-                    ),
-                    severity=(
-                        DefinitionIssueSeverity.WARNING
-                        if known
-                        else DefinitionIssueSeverity.ERROR
-                    ),
-                    csv_value=printed_name,
-                    engine_value=engine_attack.name,
-                    acknowledged=known,
-                )
-            )
-
-        if _normalize_text(printed_effect) != _normalize_text(
-            engine_attack.text
-        ):
-            shifted = (
-                card_id,
-                attack_index,
-            ) in _ACKNOWLEDGED_SHIFTED_ATTACK_TEXT
-            acknowledged = (
-                shifted
-                or card_id in _ACKNOWLEDGED_NON_ENGLISH_TEXT_CARDS
-            )
-            attack_issues.append(
-                _issue(
-                    issues,
-                    code="attack_text_mismatch",
-                    message=(
-                        "CABT attack text is attached to the preceding "
-                        "component"
-                        if shifted
-                        else "CSV and engine attack text differ"
-                    ),
-                    path=(
-                        "cards",
-                        card_id,
-                        "attacks",
-                        attack_index,
-                        "effect",
-                    ),
-                    severity=(
-                        DefinitionIssueSeverity.WARNING
-                        if acknowledged
-                        else DefinitionIssueSeverity.ERROR
-                    ),
-                    csv_value=printed_effect,
-                    engine_value=engine_attack.text,
-                    acknowledged=acknowledged,
-                )
-            )
-
-        shifted_text = (
+        name = _clean(row.get("Move Name"))
+        effect = _canonical_text(
             card_id,
+            ComponentKind.ATTACK,
             attack_index,
-        ) in _ACKNOWLEDGED_SHIFTED_ATTACK_TEXT
-        canonical_effect = (
-            printed_effect if shifted_text else engine_attack.text
+            _clean(row.get("Effect Explanation")),
+        )
+        cost = _clean(row.get("Cost"))
+        printed_damage = _printed_damage(_clean(row.get("Damage")))
+        base_damage = (
+            0
+            if printed_damage.kind in {
+                PrintedDamageKind.NONE,
+                PrintedDamageKind.MULTIPLIER,
+            }
+            else printed_damage.amount or 0
         )
         semantic = _semantic_effect(
             card_id=card_id,
             card_name=card_name,
             source_kind=ComponentKind.ATTACK,
-            component_name=printed_name,
+            component_name=name,
             component_index=attack_index,
             row=row,
-            canonical_text=canonical_effect,
+            canonical_text=effect,
+            compilation_results=compilation_results,
             attack_id=attack_id,
         )
-        merged.append(
+        attacks.append(
             AttackDefinition(
                 attack_id=attack_id,
                 card_id=card_id,
                 component_index=attack_index,
-                name=printed_name,
-                engine_name=engine_attack.name,
-                cost=printed_cost,
-                cost_types=engine_attack.energies,
-                damage=printed.raw,
-                printed_damage=printed,
-                base_damage=engine_attack.damage,
-                effect=canonical_effect,
-                printed_effect=printed_effect,
-                engine_effect=engine_attack.text,
-                effect_source=(
-                    DefinitionSource.PRINTED_CSV_OVERRIDE
-                    if shifted_text
-                    else DefinitionSource.ENGINE_CATALOG
-                ),
+                name=name,
+                cost=cost,
+                cost_types=_cost_types(cost),
+                damage=printed_damage.raw,
+                printed_damage=printed_damage,
+                base_damage=base_damage,
+                effect=effect,
                 semantic_effects=(semantic,) if semantic is not None else (),
-                issues=tuple(attack_issues),
             )
         )
-    return tuple(merged)
+    return tuple(attacks)
 
 
 def _card_rule_effects(
@@ -900,6 +478,7 @@ def _card_rule_effects(
     card_id: int,
     card_name: str,
     rows: list[dict[str, str]],
+    compilation_results: dict[str, CompilationResult],
 ) -> tuple:
     effects = []
     rule_index = 0
@@ -916,6 +495,7 @@ def _card_rule_effects(
             component_index=rule_index,
             row=row,
             canonical_text=text,
+            compilation_results=compilation_results,
         )
         rule_index += 1
         if semantic is not None:
@@ -926,10 +506,10 @@ def _card_rule_effects(
 def load_card_db_with_audit(
     csv_path: str | Path,
     *,
-    engine_catalog_path: str | Path = DEFAULT_ENGINE_CATALOG_PATH,
+    cabt_identity_path: str | Path = DEFAULT_CABT_IDENTITY_PATH,
     strict: bool = True,
 ) -> tuple[dict[int, CardDefinition], CardDatabaseAudit]:
-    """Load definitions, requiring an exact engine-backed merge by default."""
+    """Load CSV definitions and attach stable CABT attack identities."""
 
     grouped: dict[int, list[dict[str, str]]] = defaultdict(list)
     with Path(csv_path).open(newline="", encoding="utf-8-sig") as handle:
@@ -937,73 +517,87 @@ def load_card_db_with_audit(
             row["__row_number"] = str(row_number)
             grouped[int(row["Card ID"])].append(row)
 
-    catalog = load_engine_catalog(engine_catalog_path)
-    issues: list[DefinitionIssue] = []
+    identity = load_cabt_identity(cabt_identity_path)
+    issues: list[CardDatabaseIssue] = []
+    compilation_results: dict[str, CompilationResult] = {}
     csv_ids = set(grouped)
-    engine_ids = set(catalog.cards)
-    for card_id in sorted(csv_ids - engine_ids):
-        _issue(
-            issues,
-            code="card_missing_from_engine",
-            message="CSV card has no engine catalog record",
-            path=("cards", card_id),
-            severity=DefinitionIssueSeverity.ERROR,
+    identity_ids = set(identity.attack_ids_by_card)
+    for card_id in sorted(csv_ids - identity_ids):
+        issues.append(
+            CardDatabaseIssue(
+                code="card_missing_from_cabt_identity",
+                message="CSV card has no CABT identity record",
+                path=("cards", card_id),
+            )
         )
-    for card_id in sorted(engine_ids - csv_ids):
-        _issue(
-            issues,
-            code="card_missing_from_csv",
-            message="engine card has no CSV definition",
-            path=("cards", card_id),
-            severity=DefinitionIssueSeverity.ERROR,
+    for card_id in sorted(identity_ids - csv_ids):
+        issues.append(
+            CardDatabaseIssue(
+                code="card_missing_from_csv",
+                message="CABT identity has no CSV definition",
+                path=("cards", card_id),
+            )
         )
+    for card_id in sorted(csv_ids & identity_ids):
+        printed_attack_count = len(_attack_rows(grouped[card_id]))
+        identity_attack_count = len(identity.attack_ids_by_card[card_id])
+        if printed_attack_count != identity_attack_count:
+            issues.append(
+                CardDatabaseIssue(
+                    code="attack_count_mismatch",
+                    message=(
+                        "CSV attack rows and CABT attack identities disagree"
+                    ),
+                    path=("cards", card_id, "attacks"),
+                )
+            )
 
     cards: dict[int, CardDefinition] = {}
-    for card_id in sorted(csv_ids & engine_ids):
+    for card_id in sorted(csv_ids & identity_ids):
         rows = grouped[card_id]
-        engine = catalog.cards[card_id]
-        issue_start = len(issues)
-        base = _base_fields(card_id, rows, engine, issues)
-        attacks = _merge_attacks(
+        base = _base_fields(card_id, rows)
+        attacks = _build_attacks(
             card_id=card_id,
             card_name=base["name"],
             rows=rows,
-            engine=engine,
-            catalog=catalog,
-            issues=issues,
+            identity=identity,
+            compilation_results=compilation_results,
         )
-        skills = _merge_skills(
+        skills = _build_skills(
             card_id=card_id,
             card_name=base["name"],
             rows=rows,
-            engine=engine,
             card_kind=base["card_kind"],
-            issues=issues,
+            compilation_results=compilation_results,
         )
         semantic_effects = _card_rule_effects(
             card_id=card_id,
             card_name=base["name"],
             rows=rows,
+            compilation_results=compilation_results,
         )
         cards[card_id] = CardDefinition(
             **base,
             attacks=attacks,
             skills=skills,
             semantic_effects=semantic_effects,
-            catalog_issues=tuple(issues[issue_start:]),
-            engine_catalog_fingerprint=catalog.fingerprint,
+            cabt_identity_fingerprint=identity.fingerprint,
         )
 
     semantic_effect_count = len(build_semantic_effect_catalog(cards))
     audit = CardDatabaseAudit(
         csv_cards=len(csv_ids),
-        engine_cards=len(engine_ids),
+        identity_cards=len(identity_ids),
         merged_cards=len(cards),
         attacks=sum(len(card.attacks) for card in cards.values()),
         skills=sum(len(card.skills) for card in cards.values()),
         semantic_effects=semantic_effect_count,
-        engine_catalog_fingerprint=catalog.fingerprint,
+        cabt_identity_fingerprint=identity.fingerprint,
+        source_catalog_fingerprint=identity.source_catalog_fingerprint,
         issues=tuple(issues),
+        compilation_results=MappingProxyType(
+            dict(compilation_results)
+        ),
     )
     if strict and audit.errors:
         raise CardDatabaseMergeError(audit.errors)
@@ -1013,12 +607,12 @@ def load_card_db_with_audit(
 def load_card_db(
     csv_path: str | Path,
     *,
-    engine_catalog_path: str | Path = DEFAULT_ENGINE_CATALOG_PATH,
+    cabt_identity_path: str | Path = DEFAULT_CABT_IDENTITY_PATH,
     strict: bool = True,
 ) -> dict[int, CardDefinition]:
     cards, _ = load_card_db_with_audit(
         csv_path,
-        engine_catalog_path=engine_catalog_path,
+        cabt_identity_path=cabt_identity_path,
         strict=strict,
     )
     return cards
@@ -1133,6 +727,7 @@ def evolution_children(
 
 __all__ = [
     "CardDatabaseAudit",
+    "CardDatabaseIssue",
     "CardDatabaseMergeError",
     "attack_cost_count",
     "best_damage",

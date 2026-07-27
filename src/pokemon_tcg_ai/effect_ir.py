@@ -24,6 +24,21 @@ class Confidence(str, Enum):
     UNKNOWN = "unknown"
 
 
+class CompilationStatus(str, Enum):
+    EXACT = "exact"
+    PARTIAL = "partial"
+    OPAQUE = "opaque"
+    SCHEMA_ERROR = "schema_error"
+
+
+@dataclass(frozen=True)
+class EffectQuality:
+    """Compiler confidence carried with an effect but excluded from meaning."""
+
+    status: CompilationStatus
+    has_opaque_fragments: bool
+
+
 class Severity(str, Enum):
     ERROR = "error"
     WARNING = "warning"
@@ -521,6 +536,11 @@ class SemanticEffect:
     body: EffectNode
     raw_text: str
     schema_version: str = SCHEMA_VERSION
+    quality: EffectQuality | None = field(
+        default=None,
+        compare=False,
+        repr=False,
+    )
 
     @property
     def effect_id(self) -> str:
@@ -923,10 +943,12 @@ __all__ = [
     "ChoiceNode",
     "ChoiceOption",
     "Chooser",
+    "CompilationStatus",
     "Confidence",
     "ConditionalNode",
     "CostGateNode",
     "EffectNode",
+    "EffectQuality",
     "EffectSource",
     "EntityKind",
     "EntityQuery",

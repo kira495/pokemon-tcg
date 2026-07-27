@@ -168,15 +168,10 @@ def main() -> None:
         f"{catalog_audit.skills} skills"
     )
     print(
-        "engine catalog: "
-        f"{catalog_audit.engine_catalog_fingerprint}, "
-        f"{len(catalog_audit.warnings)} acknowledged source differences"
+        "CABT identity: "
+        f"{catalog_audit.cabt_identity_fingerprint}, "
+        f"source catalog {catalog_audit.source_catalog_fingerprint}"
     )
-    if catalog_audit.warnings:
-        warning_counts = Counter(
-            issue.code for issue in catalog_audit.warnings
-        )
-        print(f"catalog warnings: {dict(sorted(warning_counts.items()))}")
     print(f"effects: {len(effects)} definitions from {effect_rows} non-empty CSV effect rows")
     print(
         "effects with unresolved semantic fragments: "

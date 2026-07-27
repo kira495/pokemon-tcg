@@ -1,4 +1,4 @@
-"""Regenerate the checked-in CABT static card/attack catalog snapshot."""
+"""Regenerate the compact CABT card/attack identity mapping."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ DEFAULT_OUTPUT = (
     / "src"
     / "pokemon_tcg_ai"
     / "catalogs"
-    / "cabt_engine_v1.json"
+    / "cabt_identity_v1.json"
 )
 
 
@@ -57,12 +57,33 @@ def _read_catalog(library_path: Path) -> tuple[list[dict], list[dict]]:
     return records[0], records[1]
 
 
-def snapshot_catalog(library_path: Path, output_path: Path) -> None:
+def snapshot_identity(library_path: Path, output_path: Path) -> None:
     cards, attacks = _read_catalog(library_path)
-    catalog = {"cards": cards, "attacks": attacks}
+    card_attacks = {
+        str(card["cardId"]): card["attacks"]
+        for card in sorted(cards, key=lambda item: item["cardId"])
+    }
+    owned = [
+        attack_id
+        for attack_ids in card_attacks.values()
+        for attack_id in attack_ids
+    ]
+    attack_ids = [attack["attackId"] for attack in attacks]
+    if len(owned) != len(set(owned)):
+        raise RuntimeError("CABT assigns an attack ID to multiple cards")
+    if set(owned) != set(attack_ids):
+        raise RuntimeError(
+            "CABT AllCard attack ownership and AllAttack identities disagree"
+        )
+
     document = {
         "schema_version": 1,
-        "catalog_fingerprint": _fingerprint(catalog),
+        "identity_fingerprint": _fingerprint(
+            {"card_attacks": card_attacks}
+        ),
+        "source_catalog_fingerprint": _fingerprint(
+            {"cards": cards, "attacks": attacks}
+        ),
         "source": {
             "platform": f"{platform.system().lower()}/{platform.machine()}",
             "library_sha256": _sha256_file(library_path),
@@ -73,16 +94,11 @@ def snapshot_catalog(library_path: Path, output_path: Path) -> None:
                 ROOT / "simulator" / "ptcg_engine" / "ApiType.h"
             ),
         },
-        **catalog,
+        "card_attacks": card_attacks,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
-        json.dumps(
-            document,
-            ensure_ascii=False,
-            indent=2,
-            sort_keys=True,
-        )
+        json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True)
         + "\n",
         encoding="utf-8",
     )
@@ -90,9 +106,12 @@ def snapshot_catalog(library_path: Path, output_path: Path) -> None:
         json.dumps(
             {
                 "output": str(output_path),
-                "cards": len(cards),
-                "attacks": len(attacks),
-                "catalog_fingerprint": document["catalog_fingerprint"],
+                "cards": len(card_attacks),
+                "attacks": len(owned),
+                "identity_fingerprint": document["identity_fingerprint"],
+                "source_catalog_fingerprint": document[
+                    "source_catalog_fingerprint"
+                ],
             },
             indent=2,
         )
@@ -104,7 +123,7 @@ def main() -> None:
     parser.add_argument("--library", type=Path, default=DEFAULT_LIBRARY)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    snapshot_catalog(args.library.resolve(), args.output.resolve())
+    snapshot_identity(args.library.resolve(), args.output.resolve())
 
 
 if __name__ == "__main__":

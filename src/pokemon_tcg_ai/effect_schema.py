@@ -25,9 +25,11 @@ from .effect_ir import (
     Binding,
     Chooser,
     ChooseNode,
+    CompilationStatus,
     ConditionalNode,
     Confidence,
     EffectSource,
+    EffectQuality,
     EntityKind,
     EntityQuery,
     EventKind,
@@ -93,13 +95,6 @@ _TRANSLATION_OVERRIDES = {
         "then shuffle your deck."
     ),
 }
-
-
-class CompilationStatus(str, Enum):
-    EXACT = "exact"
-    PARTIAL = "partial"
-    OPAQUE = "opaque"
-    SCHEMA_ERROR = "schema_error"
 
 
 @dataclass(frozen=True)
@@ -1599,6 +1594,16 @@ def compile_effect(record: RawEffectRecord) -> CompilationResult:
         unmatched_spans=tuple(unmatched),
         warnings=tuple(warnings),
     )
+    effect = dataclasses.replace(
+        effect,
+        quality=EffectQuality(
+            status=status,
+            has_opaque_fragments=bool(
+                opaque_fragment_count(effect.activation)
+                + opaque_fragment_count(effect.body)
+            ),
+        ),
+    )
     return CompilationResult(
         record=record,
         effect=effect,
@@ -1609,17 +1614,22 @@ def compile_effect(record: RawEffectRecord) -> CompilationResult:
     )
 
 
-def load_raw_effect_records(csv_path: str | Path) -> tuple[tuple[RawEffectRecord, ...], dict[str, int]]:
-    """Load printed text with identities reconciled to strict definitions.
+def load_raw_effect_records(
+    csv_path: str | Path,
+    *,
+    cards: Any = None,
+) -> tuple[tuple[RawEffectRecord, ...], dict[str, int]]:
+    """Load printed text with identities aligned to canonical definitions.
 
-    The CSV alone cannot supply exact ``skills[]`` order or attack ownership.
-    Reusing the strict merged definitions keeps audit, runtime, and production
-    effect identities identical.
+    Reusing the production definitions preserves canonical skill ordering,
+    CABT attack ownership, reviewed text overrides, and identical effect
+    identities across audit and runtime consumers.
     """
 
-    from .card_db import load_card_db
+    if cards is None:
+        from .card_db import load_card_db
 
-    cards = load_card_db(csv_path)
+        cards = load_card_db(csv_path)
     sources_by_row: dict[int, EffectSource] = {}
     for card in cards.values():
         effects = list(card.semantic_effects)
@@ -1817,9 +1827,15 @@ def audit_effect_corpus(
     *,
     deck_paths: Iterable[str | Path] = (),
 ) -> dict[str, Any]:
-    records, inventory = load_raw_effect_records(csv_path)
+    from .card_db import load_card_db_with_audit
+
+    cards, card_audit = load_card_db_with_audit(csv_path)
+    records, inventory = load_raw_effect_records(csv_path, cards=cards)
     all_card_ids = set(inventory.pop("all_card_ids"))
-    results = tuple(compile_effect(record) for record in records)
+    results = tuple(
+        card_audit.compilation_results[record.source.stable_id]
+        for record in records
+    )
     deck_inventory = load_deck_card_inventory(deck_paths)
     deck_card_ids = frozenset(deck_inventory["card_ids"])
     status_counts = Counter(result.status.value for result in results)

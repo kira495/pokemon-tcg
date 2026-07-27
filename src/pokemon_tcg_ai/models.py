@@ -2,7 +2,7 @@
 
 The project has two very different kinds of data:
 
-* immutable card definitions reconciled from printed CSV and CABT catalogs
+* immutable card definitions built from printed CSV and CABT identities
 * mutable card instances and Pokemon-in-play objects from CABT observations
 
 Keeping those separate prevents runtime state from being smuggled into card
@@ -305,6 +305,14 @@ class TurnPlayerSource(str, Enum):
     UNKNOWN = "unknown"
 
 
+class GameResultState(str, Enum):
+    """Semantic state of CABT's losslessly preserved result value."""
+
+    IN_PROGRESS = "in_progress"
+    FINISHED = "finished"
+    UNKNOWN = "unknown"
+
+
 class ComponentKind(str, Enum):
     ATTACK = "attack"
     ABILITY = "ability"
@@ -360,31 +368,6 @@ class PrintedDamage:
     kind: PrintedDamageKind = PrintedDamageKind.NONE
 
 
-class DefinitionIssueSeverity(str, Enum):
-    WARNING = "warning"
-    ERROR = "error"
-
-
-class DefinitionSource(str, Enum):
-    """Authoritative source selected for one reconciled definition field."""
-
-    PRINTED_CSV = "printed_csv"
-    ENGINE_CATALOG = "engine_catalog"
-    PRINTED_CSV_OVERRIDE = "printed_csv_override"
-    ENGINE_SOURCE_OVERRIDE = "engine_source_override"
-
-
-@dataclass(frozen=True, kw_only=True)
-class DefinitionIssue:
-    code: str
-    message: str
-    path: tuple[str | int, ...]
-    severity: DefinitionIssueSeverity
-    csv_value: Any = None
-    engine_value: Any = None
-    acknowledged: bool = False
-
-
 @dataclass(frozen=True)
 class EnergyCost:
     units: tuple[WireEnergyType, ...] = ()
@@ -428,14 +411,7 @@ class AttackDefinition:
     cost_types: tuple[WireEnergyType, ...] = ()
     printed_damage: PrintedDamage = field(default_factory=PrintedDamage)
     base_damage: int = 0
-    printed_effect: str = ""
-    engine_name: str = ""
-    engine_effect: str = ""
-    name_source: DefinitionSource = DefinitionSource.PRINTED_CSV
-    mechanics_source: DefinitionSource = DefinitionSource.ENGINE_CATALOG
-    effect_source: DefinitionSource = DefinitionSource.ENGINE_CATALOG
     semantic_effects: tuple[SemanticEffect, ...] = ()
-    issues: tuple[DefinitionIssue, ...] = ()
 
     @property
     def is_ability(self) -> bool:
@@ -467,21 +443,14 @@ class AttackDefinition:
 
 @dataclass(frozen=True)
 class SkillDefinition:
-    """One engine ``skills[]`` entry; CABT exposes order but no skill ID/type."""
+    """One canonical ability, play effect, or attach effect."""
 
     component_index: int
     name: str
     text: str
     kind: ComponentKind
     card_id: int | None = None
-    printed_name: str = ""
-    printed_text: str = ""
-    printed_component_index: int | None = None
-    kind_source: DefinitionSource = DefinitionSource.PRINTED_CSV
-    mechanics_source: DefinitionSource = DefinitionSource.ENGINE_CATALOG
-    text_source: DefinitionSource = DefinitionSource.ENGINE_CATALOG
     semantic_effects: tuple[SemanticEffect, ...] = ()
-    issues: tuple[DefinitionIssue, ...] = ()
 
     @property
     def component_reference(self) -> ComponentReference | None:
@@ -516,16 +485,11 @@ class CardDefinition:
     pokemon_stage_value: PokemonStage = PokemonStage.NOT_POKEMON
     trainer_kind_value: TrainerKind = TrainerKind.NOT_TRAINER
     energy_type_value: EnergyType = EnergyType.UNKNOWN
-    engine_energy_type_value: WireEnergyType = EnergyType.UNKNOWN
-    energy_type_source: DefinitionSource = DefinitionSource.ENGINE_CATALOG
-    printed_energy_types: tuple[EnergyType | str, ...] = ()
     evolves_from: str = ""
     weakness_type: EnergyType | None = None
     resistance_type: EnergyType | None = None
     traits: frozenset[CardTrait] = frozenset()
-    catalog_issues: tuple[DefinitionIssue, ...] = ()
-    engine_catalog_fingerprint: str = ""
-    mechanics_source: DefinitionSource = DefinitionSource.ENGINE_CATALOG
+    cabt_identity_fingerprint: str = ""
 
     @property
     def stage(self) -> str:
@@ -922,8 +886,20 @@ class GameSnapshot:
         return self.player(self.decision_player_index)
 
     @property
+    def result_state(self) -> GameResultState:
+        if self.result == GameResult.IN_PROGRESS:
+            return GameResultState.IN_PROGRESS
+        if self.result in (
+            GameResult.PLAYER_0_WIN,
+            GameResult.PLAYER_1_WIN,
+            GameResult.DRAW,
+        ):
+            return GameResultState.FINISHED
+        return GameResultState.UNKNOWN
+
+    @property
     def is_finished(self) -> bool:
-        return self.result not in (None, GameResult.IN_PROGRESS, -1)
+        return self.result_state == GameResultState.FINISHED
 
     @property
     def winner_index(self) -> PlayerIndex | None:

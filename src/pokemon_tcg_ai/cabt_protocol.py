@@ -17,7 +17,8 @@ from typing import TypeVar
 
 
 CABT_PROTOCOL_NAME = "cabt-observation-api"
-CABT_PROTOCOL_SCHEMA_VERSION = 2
+CABT_PROTOCOL_SCHEMA_VERSION = 3
+CABT_ADVISORY_SCHEMA_VERSION = 1
 
 
 class SelectType(IntEnum):
@@ -107,6 +108,7 @@ class OptionType(IntEnum):
 
 
 class AreaType(IntEnum):
+    ALL = 0
     DECK = 1
     HAND = 2
     DISCARD = 3
@@ -119,6 +121,42 @@ class AreaType(IntEnum):
     PRE_EVOLUTION = 10
     PLAYER = 11
     LOOKING = 12
+    PLAYING = 13
+    DECK_BOTTOM = 14
+    ME = 15
+    EFFECTED = 16
+    EFFECTED_PRE_TARGET = 17
+    SELECTED_LIST = 18
+    TRIGGER_SUBJECT = 19
+    TRIGGER_OBJECT = 20
+    ATTACH = 21
+    TURN_PLAY = 22
+    ATTACK_PRE_MY_TURN = 23
+    TEMPORARY = 24
+
+
+# CABT's one AreaType enum serves both concrete card locations and internal
+# effect-addressing modes.  The latter are still modeled exactly so a future
+# serializer change remains lossless.  This classification is advisory:
+# appearance on the wire is noteworthy, not invalid.
+AREA_INTERNAL_OR_UNOBSERVED: frozenset[AreaType] = frozenset(
+    {
+        AreaType.ALL,
+        AreaType.ME,
+        AreaType.EFFECTED,
+        AreaType.EFFECTED_PRE_TARGET,
+        AreaType.SELECTED_LIST,
+        AreaType.TRIGGER_SUBJECT,
+        AreaType.TRIGGER_OBJECT,
+        AreaType.ATTACH,
+        AreaType.TURN_PLAY,
+        AreaType.ATTACK_PRE_MY_TURN,
+        AreaType.TEMPORARY,
+    }
+)
+AREA_PUBLIC_OR_UNCERTAIN: frozenset[AreaType] = frozenset(AreaType).difference(
+    AREA_INTERNAL_OR_UNOBSERVED
+)
 
 
 class SpecialConditionType(IntEnum):
@@ -319,6 +357,11 @@ OPTION_REQUIRED_FIELDS: Mapping[OptionType, tuple[str, ...]] = MappingProxyType(
         OptionType.SPECIAL_CONDITION: ("specialConditionType",),
     }
 )
+OPTION_EXPLICIT_PLAYER_INDEX_TYPES: frozenset[OptionType] = frozenset(
+    option_type
+    for option_type, fields in OPTION_REQUIRED_FIELDS.items()
+    if "playerIndex" in fields
+)
 
 
 WIRE_ENUM_OFFSETS: Mapping[str, int] = MappingProxyType(
@@ -358,8 +401,8 @@ def wire_value(value: IntEnum | int | None) -> int | None:
     return None if value is None else int(value)
 
 
-def cabt_protocol_manifest() -> dict[str, object]:
-    """Return the canonical, JSON-serializable contract used for fingerprinting."""
+def cabt_wire_manifest() -> dict[str, object]:
+    """Return only CABT-emitted contract data used for wire fingerprinting."""
 
     enum_types = (
         SelectType,
@@ -382,6 +425,19 @@ def cabt_protocol_manifest() -> dict[str, object]:
             }
             for enum_type in enum_types
         },
+        "option_required_fields": {
+            option_type.name: list(fields)
+            for option_type, fields in OPTION_REQUIRED_FIELDS.items()
+        },
+    }
+
+
+def cabt_advisory_manifest() -> dict[str, object]:
+    """Return repository expectations that diagnose, but do not define, CABT."""
+
+    return {
+        "name": f"{CABT_PROTOCOL_NAME}-advisory",
+        "schema_version": CABT_ADVISORY_SCHEMA_VERSION,
         "select_option_types": {
             select_type.name: [
                 option_type.name
@@ -393,45 +449,81 @@ def cabt_protocol_manifest() -> dict[str, object]:
             context.name: select_type.name
             for context, select_type in CONTEXT_SELECT_TYPES.items()
         },
-        "option_required_fields": {
-            option_type.name: list(fields)
-            for option_type, fields in OPTION_REQUIRED_FIELDS.items()
+        "area_reachability": {
+            "public_or_uncertain": [
+                area.name
+                for area in sorted(AREA_PUBLIC_OR_UNCERTAIN, key=int)
+            ],
+            "internal_or_unobserved": [
+                area.name
+                for area in sorted(AREA_INTERNAL_OR_UNOBSERVED, key=int)
+            ],
         },
     }
 
 
-def cabt_protocol_fingerprint() -> str:
-    """Hash the exact public wire contract, independent of platform."""
-
-    canonical = json.dumps(
-        cabt_protocol_manifest(),
-        sort_keys=True,
-        separators=(",", ":"),
-    )
+def _fingerprint(manifest: Mapping[str, object]) -> str:
+    canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-CABT_PROTOCOL_FINGERPRINT = cabt_protocol_fingerprint()
+def cabt_wire_fingerprint() -> str:
+    """Hash the exact public wire contract, independent of platform."""
+
+    return _fingerprint(cabt_wire_manifest())
+
+
+def cabt_advisory_fingerprint() -> str:
+    """Hash local mismatch expectations independently of the CABT contract."""
+
+    return _fingerprint(cabt_advisory_manifest())
+
+
+def cabt_protocol_manifest() -> dict[str, object]:
+    """Compatibility name for the wire-only protocol manifest."""
+
+    return cabt_wire_manifest()
+
+
+def cabt_protocol_fingerprint() -> str:
+    """Compatibility name for the wire-only protocol fingerprint."""
+
+    return cabt_wire_fingerprint()
+
+
+CABT_WIRE_FINGERPRINT = cabt_wire_fingerprint()
+CABT_ADVISORY_FINGERPRINT = cabt_advisory_fingerprint()
+CABT_PROTOCOL_FINGERPRINT = CABT_WIRE_FINGERPRINT
 
 
 __all__ = [
     "AreaType",
+    "AREA_INTERNAL_OR_UNOBSERVED",
+    "AREA_PUBLIC_OR_UNCERTAIN",
+    "CABT_ADVISORY_FINGERPRINT",
+    "CABT_ADVISORY_SCHEMA_VERSION",
     "CABT_PROTOCOL_FINGERPRINT",
     "CABT_PROTOCOL_NAME",
     "CABT_PROTOCOL_SCHEMA_VERSION",
+    "CABT_WIRE_FINGERPRINT",
     "CONTEXT_SELECT_TYPES",
     "FinishReason",
     "GameResult",
     "LogType",
     "OPTION_REQUIRED_FIELDS",
+    "OPTION_EXPLICIT_PLAYER_INDEX_TYPES",
     "OptionType",
     "SELECT_OPTION_TYPES",
     "SelectContext",
     "SelectType",
     "SpecialConditionType",
     "WIRE_ENUM_OFFSETS",
+    "cabt_advisory_fingerprint",
+    "cabt_advisory_manifest",
     "cabt_protocol_fingerprint",
     "cabt_protocol_manifest",
+    "cabt_wire_fingerprint",
+    "cabt_wire_manifest",
     "decode_wire_enum",
     "wire_value",
 ]

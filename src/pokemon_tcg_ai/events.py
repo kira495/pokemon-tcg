@@ -9,6 +9,7 @@ from typing import Any
 
 from .cabt_protocol import (
     AreaType,
+    AREA_INTERNAL_OR_UNOBSERVED,
     FinishReason,
     GameResult,
     LogType,
@@ -349,6 +350,17 @@ def _read_area(
             issues,
             code="unknown_area_type",
             message=f"unknown CABT AreaType value {value}",
+            path=(*path, key),
+            raw_value=value,
+        )
+    elif decoded in AREA_INTERNAL_OR_UNOBSERVED:
+        _issue(
+            issues,
+            code="internal_or_unobserved_area_on_wire",
+            message=(
+                f"engine-internal or previously unobserved AreaType "
+                f"{decoded.name} appeared in a CABT event"
+            ),
             path=(*path, key),
             raw_value=value,
         )

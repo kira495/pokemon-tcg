@@ -66,36 +66,38 @@ representation invariant:
 PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
 ```
 
-## Engine-backed card definitions
+## Canonical card definitions
 
-`card_db.py` strictly reconciles the printed CSV with CABT's static catalogs.
-Card attack ownership and order come from `AllCard`; attack cost and executable
-base damage come from `AllAttack`; printed damage notation such as `30×`
-remains separate. Engine `skills[]` are matched back to printed Ability,
-Play-effect, and Attach-effect rows while retaining both engine and printed
-component order. A production load fails on any unacknowledged mismatch.
+`card_db.py` builds one runtime database from the printed CSV. The compact CABT
+identity mapping contributes only the global attack IDs and their owning card
+order, which the observation API does not otherwise expose. Names, effects,
+costs, damage notation, classifications, and stats come from the CSV.
+For Pokémon, a blank/`n/a` printed retreat value means free retreat and is
+normalized to `0`; blank retreat values on non-Pokémon remain `None`.
 
-The checked catalog at
-`src/pokemon_tcg_ai/catalogs/cabt_engine_v1.json` includes its content
-fingerprint and source-library/header hashes. Regenerate it from the native
-engine and verify the fingerprint with:
+The checked mapping at
+`src/pokemon_tcg_ai/catalogs/cabt_identity_v1.json` is fingerprinted and bound
+to the source library and headers. Regenerate it from the native engine with:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/snapshot_engine_catalog.py
+PYTHONPATH=src .venv/bin/python scripts/snapshot_cabt_identity.py
 PYTHONPATH=src .venv/bin/python -m pytest -q \
-  tests/test_engine_catalog.py tests/test_card_db.py tests/test_vocabulary.py
+  tests/test_cabt_identity.py tests/test_card_db.py tests/test_vocabulary.py
 ```
 
-Known CABT source anomalies are retained as explicit definition issues rather
-than silently normalized. This includes the API's lossy
-Psychic-or-Darkness-to-Colorless Energy flattening and the shifted name/text
-metadata for Koraidon ex (card 979).
+The full `AllCard`/`AllAttack` payload is used only while regenerating the
+mapping; it is not duplicated in the runtime database. Three narrow English
+text overrides cover untranslated BLK rows while keeping the local CSV
+unchanged. The compact fingerprint protects attack ownership and order, not
+field-by-field CSV content: changing either source should be accompanied by
+the corpus tests and a deliberate native-vs-CSV audit when that comparison is
+needed.
 
 ## Runtime definition and Effect IR links
 
 `links.py` builds a strict index over the existing `CardDefinition`,
 `AttackDefinition`, and `SkillDefinition` objects. The index rejects owner,
-engine-order, attack-ID, component-kind, or Effect IR source drift before
+component-order, attack-ID, component-kind, or Effect IR source drift before
 search sees the data.
 
 `parse_observation(..., definition_index=index)` then links CABT prompts and

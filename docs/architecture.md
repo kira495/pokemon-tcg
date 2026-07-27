@@ -21,7 +21,7 @@ CABT remains responsible for:
 The Python representation is responsible for:
 
 - decoding CABT without shifting or dropping information;
-- reconciling static card definitions with the exact engine catalog;
+- binding CSV card definitions to CABT's exact attack identities;
 - compiling printed effect language into inspectable semantic IR;
 - connecting runtime identities to definitions and effects;
 - surfacing uncertainty, provenance, and invariant failures before search uses
@@ -33,7 +33,7 @@ The Python representation is responsible for:
 flowchart LR
     subgraph Sources["Authoritative and evidentiary inputs"]
         Engine["CABT native engine"]
-        Snapshot["Checked engine catalog JSON"]
+        Identity["Compact CABT identity JSON"]
         CSV["Printed card CSV"]
         Decks["Deck ID lists"]
     end
@@ -55,7 +55,7 @@ flowchart LR
     end
 
     Engine -->|"observation JSON + legal options"| Protocol
-    Snapshot --> Definitions
+    Identity --> Definitions
     CSV --> Definitions
     CSV --> Effects
     Definitions --> Effects
@@ -85,9 +85,9 @@ pipeline. They meet only at the link layer.
 ```mermaid
 flowchart TB
     subgraph Static["Startup / catalog construction"]
-        EC["load_engine_catalog"] --> ER["EngineCatalog"]
+        CI["load_cabt_identity"] --> IDs["CABT attack identities"]
         PCSV["Printed CSV"] --> Merge["load_card_db"]
-        ER --> Merge
+        IDs --> Merge
         Merge --> CD["Mapping: card_id → CardDefinition"]
         Merge --> EIR["Embedded SemanticEffect values"]
         CD --> DLI["build_definition_link_index"]
@@ -129,7 +129,7 @@ and link fingerprints.
 flowchart TD
     CP["cabt_protocol.py"]
     EI["effect_ir.py"]
-    EC["engine_catalog.py"]
+    CI["cabt_identity.py"]
     ES["effect_schema.py"]
     EG["effect_grammar/"]
     M["models.py"]
@@ -148,8 +148,7 @@ flowchart TD
     EI --> ES
     EG --> ES
     ES --> CDB
-    EC --> CDB
-    M --> EC
+    CI --> CDB
     M --> CDB
     M --> S
     M --> L
@@ -175,10 +174,10 @@ locally only for corpus audits.
 | Is an action legal now? | CABT prompt | `SelectionPrompt.options` |
 | Which option is selected? | Agent returns CABT list position | `ActionOption.choice_index` |
 | What is the exact wire code? | CABT public protocol | `SelectType`, `OptionType`, `LogType`, etc. |
-| What cards/attacks/skills exist? | Engine catalog reconciled with printed CSV | `CardDefinition`, `AttackDefinition`, `SkillDefinition` |
-| Who owns an attack and in what order? | Engine `AllCard.attack_ids` | `AttackDefinition.card_id/component_index` |
-| What are executable attack cost/base damage values? | Engine `AllAttack` | `cost_types`, `base_damage` |
-| What was printed, including `+`/`×` notation? | Printed CSV | `PrintedDamage`, printed evidence fields |
+| What cards/attacks/skills exist? | Canonical printed CSV | `CardDefinition`, `AttackDefinition`, `SkillDefinition` |
+| Who owns an attack and in what order? | Compact identity derived from `AllCard.attack_ids` | `AttackDefinition.card_id/component_index` |
+| What are attack costs and numeric damage baselines? | Printed CSV | `cost_types`, `base_damage` |
+| What was printed, including multiplier coefficients and `+`/`×` notation? | Printed CSV | `PrintedDamage` and canonical string fields |
 | What does effect text mean? | Compiled descriptive IR with explicit confidence | `SemanticEffect` |
 | What happened in this observation delta? | CABT logs | `ObservedEvent` |
 | Which definition produced a runtime action/event? | Validated identity evidence | `DefinitionLink` |
@@ -189,33 +188,44 @@ This table is the quickest way to decide where new data belongs.
 
 ## Static-definition architecture
 
-### Source reconciliation
+### Source construction
 
 ```mermaid
 sequenceDiagram
     participant CSV as Printed CSV
-    participant Catalog as EngineCatalog
+    participant Identity as CABT identity mapping
     participant Merge as card_db
     participant Grammar as Effect compiler
     participant Output as CardDefinition map
 
     Merge->>CSV: Group rows by card_id
-    Merge->>Catalog: Load fingerprinted cards/attacks
-    Merge->>Merge: Compare card kind, HP, retreat, typing, traits
-    Merge->>Catalog: Resolve attack ownership/order from card.attack_ids
-    Merge->>Catalog: Resolve attack mechanics from global attacks
-    Merge->>Merge: Match printed components to engine skills[] order
-    Merge->>Grammar: Compile canonical component text
+    Merge->>Identity: Load fingerprinted card-to-attack IDs
+    Merge->>Merge: Validate card coverage and attack counts
+    Merge->>CSV: Parse canonical fields and component order
+    Merge->>Grammar: Compile canonical CSV component text
     Grammar-->>Merge: SemanticEffect + source identity
-    Merge-->>Output: Frozen definitions + provenance + issues
+    Merge-->>Output: Frozen definitions with CABT attack IDs
 ```
 
-Source choice is field-specific:
+The CSV is the single runtime source for card content. The identity file owns
+only global attack IDs and their per-card order. It is generated from the full
+native `AllCard`/`AllAttack` payload, records that payload's fingerprint, and
+fails loading if its compact content is altered. Three reviewed English text
+overrides cover untranslated BLK rows before Effect IR compilation.
 
-- Engine catalog owns executable mechanics and component order.
-- Printed CSV owns printed notation and metadata the engine cannot express.
-- Known source anomalies use narrow explicit overrides.
-- Unacknowledged disagreement is a strict load error.
+The migration from the full Engine catalog was audited field by field across
+the current 1,267 cards and 1,556 attacks. CSV `n/a` retreat values on 35
+Pokémon correspond to CABT retreat cost `0`, so the loader normalizes those
+Pokémon to free retreat; blank retreat values on non-Pokémon stay `None`.
+Printed `{A}` Special Energy types remain `ANY`, and CSV component text avoids
+known malformed or shifted native text.
+
+This simplification intentionally removes runtime double-entry bookkeeping.
+The compact and source-catalog fingerprints prove which attack mapping and
+native snapshot produced the identity file, but they do not compare every CSV
+field with the native catalog. When the CSV or native catalog changes, the
+corpus tests must be rerun and a field-level native-vs-CSV audit should be
+performed deliberately if content equivalence is required.
 
 ### Definition object graph
 
@@ -306,7 +316,7 @@ flowchart TD
     Raw --> Token["search_begin_input"]
 
     Current --> Snapshot["GameSnapshot"]
-    Select --> Prompt["SelectionPrompt"]
+    Select --> Prompt["SelectionPrompt (raw-preserving)"]
     Logs --> Events["tuple[ObservedEvent]"]
     Token --> Opaque["Opaque token"]
 
@@ -321,7 +331,10 @@ The five views are complementary:
 
 - `GameSnapshot` is the latest materialized public/private state visible to
   this player.
-- `SelectionPrompt` is the exact legal decision surface.
+- `SelectionPrompt` preserves CABT's exact selection payload and explicitly
+  distinguishes `ACTIVE` from `GAME_FINISHED`. Search consumes
+  `ParsedObservation.actionable_prompt`, so the terminal wire-0 sentinel is
+  never mistaken for a legal decision surface.
 - `events` describe the delta/history CABT exposed in this observation.
 - `search_begin_input` is engine-owned continuation state.
 - `ObservationLinks` joins runtime identities to static meaning.
@@ -361,8 +374,10 @@ flowchart LR
 ```
 
 The three indices may coincide, but their meanings are not interchangeable.
-`TurnStartEvent` is preferred evidence for turn ownership; the
-`firstPlayer + turn` formula is retained as an explicitly derived fallback.
+During setup (`turn == 0`), setup state wins over a stale `TurnStartEvent`.
+After setup, `TurnStartEvent` is preferred evidence for turn ownership; one
+shared `firstPlayer + turn` implementation supplies the explicitly derived
+fallback and reports disagreements without silently choosing parity.
 
 ## Identity-link architecture
 
@@ -373,19 +388,21 @@ consumers without pretending CABT exposed more identity than it did.
 flowchart LR
     Runtime["Runtime identity evidence"]
     Index["DefinitionLinkIndex"]
-    Result["DefinitionLink"]
+    Result["Role-specific DefinitionLinks"]
 
     Runtime --> AID["attackId"]
     Runtime --> CID["cardId + serial"]
     Runtime --> Pos["area + index"]
     Runtime --> Ctx["contextCard / effect"]
-    Runtime --> Event["event source"]
+    Runtime --> Event["event source / target / before / after"]
+    Runtime --> Units["effective energy unit"]
 
     AID --> Index
     CID --> Index
     Pos --> Index
     Ctx --> Index
     Event --> Index
+    Units --> Result
     Index --> Result
 
     Result --> Exact["EXACT: one component"]
@@ -400,7 +417,7 @@ flowchart LR
 An `AttackOption` supplies `attackId`, so its component can be exact.
 
 A `SkillOption` supplies only `cardId` and `serial`. If that card has several
-entries in engine `skills[]`, the component cannot be proven from the option
+canonical skill components, the component cannot be proven from the option
 alone. Returning all compatible components on that one card is a more useful
 and truthful representation than either:
 
@@ -416,15 +433,18 @@ semantic edges from entering search.
 
 ### Fingerprints
 
-Two fingerprints travel through the system:
+Independent fingerprints travel through the system:
 
 | Fingerprint | Covers |
 | --- | --- |
-| Engine catalog fingerprint | Static `AllCard`/`AllAttack` snapshot and source version. |
+| Wire-contract fingerprint | Exact CABT enum values, offsets, and required option fields. |
+| Advisory fingerprint | Local validation/classification tables, independently versioned from the wire. |
+| CABT identity fingerprint | Compact attack ownership/order mapping. |
+| Source catalog fingerprint | Native `AllCard`/`AllAttack` version used to generate that mapping. |
 | Definition-link fingerprint | Canonical component identities and embedded Effect IR IDs. |
 
-A recorded trace can therefore prove which wire protocol, static catalog, and
-link mapping were used.
+A recorded trace can therefore prove which wire protocol, attack identity
+mapping, and definition links were used.
 
 ## Composed class relationships
 
@@ -443,6 +463,9 @@ classDiagram
     class RuntimeEvent
     class ObservationLinks
     class DefinitionLink
+    class OptionDefinitionLink
+    class EventDefinitionLink
+    class EnergyUnitSelection
     class CardReference
 
     class DefinitionLinkIndex
@@ -466,6 +489,11 @@ classDiagram
     RuntimeEvent --> CardReference
     DefinitionLink --> CardReference
     ObservationLinks *-- DefinitionLink
+    ObservationLinks *-- OptionDefinitionLink
+    ObservationLinks *-- EventDefinitionLink
+    OptionDefinitionLink *-- DefinitionLink
+    EventDefinitionLink *-- DefinitionLink
+    OptionDefinitionLink *-- EnergyUnitSelection
 
     DefinitionLinkIndex o-- CardDefinition
     DefinitionLinkIndex o-- ComponentReference
@@ -487,6 +515,12 @@ There are three separate conditions that should not be collapsed:
    unresolved link without inventing identity.
 3. **Malformed or contradictory data** — represented by an issue and, for
    strict static construction, potentially a fatal exception.
+
+Known terminal results are separate from unknown future result integers:
+`GameSnapshot.result_state` is `IN_PROGRESS`, `FINISHED`, or `UNKNOWN`.
+Likewise, observation issues carry `INFO`, `WARNING`, or `ERROR` severity so
+expected terminal protocol artifacts remain inspectable without failing live
+representation smoke checks.
 
 ```mermaid
 flowchart TD
@@ -510,7 +544,7 @@ When search is implemented, its representation input should be:
 ```text
 ParsedObservation
 ├── GameSnapshot                 current materialized state
-├── SelectionPrompt              exact legal choices
+├── SelectionPrompt              raw-preserved prompt; actionable while active
 ├── tuple[ObservedEvent]         visible/redacted event evidence
 ├── ObservationLinks             definitions and semantic effects
 ├── derived_facts                explicitly labeled conservative inference
@@ -551,9 +585,9 @@ Each catches a different failure class:
 
 | Check | Primary protection |
 | --- | --- |
-| Unit/adversarial tests | Local parser, schema, binding, and invariant regressions. |
+| Unit/adversarial tests | Local parser, schema, binding, and corpus invariants, including free-retreat normalization. |
 | Recorded fixtures | Historical platform compatibility and index preservation. |
-| Domain validation | Catalog/CSV reconciliation, component/effect identity counts, deck references. |
+| Domain validation | Identity/CSV coverage, component/effect counts, and deck references. |
 | Effect audit | Semantic coverage, opaque fragments, duplicate/conflicting parses. |
 | Live smoke match | Installed engine drift and end-to-end observation/link behavior. |
 
@@ -570,10 +604,13 @@ Each catches a different failure class:
 
 ### Adding definition metadata
 
-1. Decide whether CSV or engine is authoritative.
+1. Decide whether the field is printed content owned by CSV or identity owned
+   by CABT.
 2. Add the field to the existing owning definition class.
-3. Preserve both source values if disagreement is meaningful.
-4. Add strict merge validation and a narrow acknowledged override if required.
+3. Add an explicit normalization or narrow reviewed override when the printed
+   encoding is incomplete, such as `n/a` meaning free retreat.
+4. Add corpus-wide validation for the invariant rather than restoring a
+   duplicate runtime catalog.
 5. Include identity-affecting changes in link validation/fingerprinting.
 
 ### Adding Effect IR expressiveness
@@ -605,7 +642,7 @@ The short list worth memorizing:
 3. Option/event array positions are never compacted.
 4. Unknown future integers are preserved.
 5. Definitions are strict; runtime parsing is lossless and diagnostic.
-6. Attack identity uses `attack_id`; skill order uses exact engine `skills[]`.
+6. Attack identity uses `attack_id`; skill order is canonical and deterministic.
 7. Ambiguous component links never cross card boundaries.
 8. Effect IR describes semantics but does not execute them.
 9. Derived facts never masquerade as observed events.

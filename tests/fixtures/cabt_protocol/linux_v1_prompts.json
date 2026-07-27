@@ -1,7 +1,8 @@
 {
   "fixture_kind": "cabt_protocol_prompt_excerpts",
   "platform": "linux/amd64",
-  "protocol_fingerprint": "13109f4536692c0fabbbdb814a41f443f2fdb3d7bdf90e52fd3440616b10c732",
+  "protocol_fingerprint": "3fae3c40bbf6f8f39754f7d05d0d0ba6074adc579bb6404b42f18a11dde2f81c",
+  "protocol_advisory_fingerprint": "d667c440775331cfeb36f6141b8b52687b105324ea811edf83d541a51469a961",
   "sources": [
     "v1:tests/fixtures/decisions/v1_vs_dragapult_g2.jsonl.gz",
     "v1:tests/fixtures/decisions/v1_vs_mega_lucario_g1.jsonl.gz"

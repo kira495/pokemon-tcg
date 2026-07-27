@@ -9,11 +9,11 @@ from pathlib import Path
 
 from pokemon_tcg_ai import (
     actions,
+    cabt_identity,
     cabt_protocol,
     card_db,
     effect_ir,
     effect_schema,
-    engine_catalog,
     events,
     links,
     models,
@@ -29,11 +29,11 @@ README = ROOT / "README.md"
 
 SCHEMA_MODULES = (
     actions,
+    cabt_identity,
     cabt_protocol,
     card_db,
     effect_ir,
     effect_schema,
-    engine_catalog,
     events,
     links,
     models,

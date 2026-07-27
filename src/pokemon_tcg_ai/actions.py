@@ -9,10 +9,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from enum import Enum
 from typing import Any
 
 from .cabt_protocol import (
     AreaType,
+    AREA_INTERNAL_OR_UNOBSERVED,
+    CABT_ADVISORY_FINGERPRINT,
     CABT_PROTOCOL_FINGERPRINT,
     CABT_PROTOCOL_SCHEMA_VERSION,
     CONTEXT_SELECT_TYPES,
@@ -43,6 +46,13 @@ class ProtocolIssue:
     message: str
     path: IssuePath
     raw_value: Any = None
+
+
+class PromptState(str, Enum):
+    """Whether a parsed CABT selection is an actionable legal prompt."""
+
+    ACTIVE = "active"
+    GAME_FINISHED = "game_finished"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -220,8 +230,10 @@ class SelectionPrompt:
     options: tuple[LegalActionOption, ...]
     raw: Any
     issues: tuple[ProtocolIssue, ...] = ()
+    state: PromptState = PromptState.ACTIVE
     protocol_schema_version: int = CABT_PROTOCOL_SCHEMA_VERSION
     protocol_fingerprint: str = CABT_PROTOCOL_FINGERPRINT
+    protocol_advisory_fingerprint: str = CABT_ADVISORY_FINGERPRINT
 
     @property
     def raw_type(self) -> int | None:
@@ -238,6 +250,10 @@ class SelectionPrompt:
     @property
     def is_known_context(self) -> bool:
         return isinstance(self.context, SelectContext)
+
+    @property
+    def is_actionable(self) -> bool:
+        return self.state == PromptState.ACTIVE
 
     def validate_selection(
         self,
@@ -304,6 +320,17 @@ def _read_area(
             issues,
             code="unknown_area_type",
             message=f"unknown CABT AreaType value {value}",
+            path=(*path, key),
+            raw_value=value,
+        )
+    elif decoded in AREA_INTERNAL_OR_UNOBSERVED:
+        _issue(
+            issues,
+            code="internal_or_unobserved_area_on_wire",
+            message=(
+                f"engine-internal or previously unobserved AreaType "
+                f"{decoded.name} appeared in a CABT option"
+            ),
             path=(*path, key),
             raw_value=value,
         )
@@ -766,6 +793,15 @@ def validate_selection_indices(
     """Validate the index list an agent intends to return to CABT."""
 
     issues: list[ProtocolIssue] = []
+    if prompt.state == PromptState.GAME_FINISHED:
+        _issue(
+            issues,
+            code="selection_on_finished_prompt",
+            message="a finished-game prompt cannot accept a selection",
+            path=("selection",),
+            raw_value=selected_indices,
+        )
+        return tuple(issues)
     if isinstance(selected_indices, (str, bytes)) or not isinstance(
         selected_indices,
         Sequence,
@@ -856,6 +892,7 @@ __all__ = [
     "NoOption",
     "NumberOption",
     "PlayOption",
+    "PromptState",
     "ProtocolIssue",
     "RetreatOption",
     "SelectionPrompt",
