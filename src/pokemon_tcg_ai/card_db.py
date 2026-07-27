@@ -23,7 +23,6 @@ from .models import (
     CardKind,
     CardTrait,
     ComponentKind,
-    EnergyCost,
     EnergyType,
     EvolutionGraph,
     EvolutionLink,
@@ -39,6 +38,15 @@ _ENERGY_TYPE_OVERRIDES = {
     # The printed type is a named Special Energy; its effect supplies P or D.
     15: EnergyType.PSYCHIC_DARKNESS,
 }
+_RULE_TRAITS: Mapping[str, frozenset[CardTrait]] = MappingProxyType(
+    {
+        "pokémon ex": frozenset({CardTrait.EX}),
+        "pokemon ex": frozenset({CardTrait.EX}),
+        "mega pokémon ex": frozenset({CardTrait.MEGA_EX}),
+        "mega pokemon ex": frozenset({CardTrait.MEGA_EX}),
+        "ace spec": frozenset({CardTrait.ACE_SPEC}),
+    }
+)
 _TEXT_OVERRIDES = {
     (480, ComponentKind.ATTACK, 0): (
         "Flip a coin. If heads, your opponent’s Active Pokémon is now "
@@ -225,17 +233,12 @@ def _semantic_effect(
 
 
 def _traits(rule: str, category: str) -> frozenset[CardTrait]:
-    traits: set[CardTrait] = set()
-    normalized_rule = rule.casefold()
-    if "mega" in normalized_rule and "ex" in normalized_rule:
-        traits.add(CardTrait.MEGA_EX)
-    elif "ex" in normalized_rule:
-        traits.add(CardTrait.EX)
-    if "tera" in category.casefold():
+    normalized_rule = " ".join(_clean(rule).casefold().split())
+    normalized_category = " ".join(_clean(category).casefold().split())
+    traits = set(_RULE_TRAITS.get(normalized_rule, ()))
+    if re.fullmatch(r"tera\([^)]+\)", normalized_category):
         traits.add(CardTrait.TERA)
-    if "ace spec" in normalized_rule:
-        traits.add(CardTrait.ACE_SPEC)
-    if category.casefold() == "fossil":
+    if normalized_category == "fossil":
         traits.add(CardTrait.POKEMON_ITEM)
     return frozenset(traits)
 
@@ -618,9 +621,6 @@ def load_card_db(
     return cards
 
 
-load_card_definitions = load_card_db
-
-
 def build_semantic_effect_catalog(cards) -> tuple:
     effects = []
     for card in cards.values():
@@ -630,48 +630,6 @@ def build_semantic_effect_catalog(cards) -> tuple:
         for attack in card.attacks:
             effects.extend(attack.semantic_effects)
     return tuple(effects)
-
-
-def parse_damage(damage: str) -> int:
-    """Return the printed coefficient/base from values like 120 or 30×."""
-
-    if not damage or damage == "n/a":
-        return 0
-    match = re.search(r"\d+", damage)
-    return int(match.group()) if match else 0
-
-
-def best_damage(card: CardDefinition | None) -> int:
-    if not card:
-        return 0
-    return max(
-        (
-            attack.printed_damage.amount or attack.base_damage
-            for attack in card.attacks
-        ),
-        default=0,
-    )
-
-
-def attack_cost_count(cost: str) -> int:
-    return EnergyCost(_cost_types(cost)).total
-
-
-def cheapest_attack_cost(card: CardDefinition | None) -> int | None:
-    if not card or not card.attacks:
-        return None
-    return min(attack.energy_cost.total for attack in card.attacks)
-
-
-def has_ability(card: CardDefinition | None) -> bool:
-    return bool(card and card.has_ability)
-
-
-def effect_contains(card: CardDefinition | None, *needles: str) -> bool:
-    if not card:
-        return False
-    text = card.all_effect_text
-    return any(needle.lower() in text for needle in needles)
 
 
 def build_evolution_graph(cards: dict[int, CardDefinition]) -> EvolutionGraph:
@@ -713,32 +671,12 @@ def build_evolution_graph(cards: dict[int, CardDefinition]) -> EvolutionGraph:
     )
 
 
-def evolution_children(
-    cards: dict[int, CardDefinition],
-) -> dict[str, list[CardDefinition]]:
-    """Compatibility helper keyed by canonical previous-stage name."""
-
-    by_previous: dict[str, list[CardDefinition]] = defaultdict(list)
-    for card in cards.values():
-        if card.evolves_from:
-            by_previous[card.evolves_from].append(card)
-    return dict(by_previous)
-
-
 __all__ = [
     "CardDatabaseAudit",
     "CardDatabaseIssue",
     "CardDatabaseMergeError",
-    "attack_cost_count",
-    "best_damage",
     "build_evolution_graph",
     "build_semantic_effect_catalog",
-    "cheapest_attack_cost",
-    "effect_contains",
-    "evolution_children",
-    "has_ability",
     "load_card_db",
     "load_card_db_with_audit",
-    "load_card_definitions",
-    "parse_damage",
 ]

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import unittest
+from collections import Counter
 from pathlib import Path
 
 import pokemon_tcg_ai.card_db as card_db_module
@@ -176,6 +179,48 @@ class CardDatabaseMergeTest(unittest.TestCase):
         self.assertTrue(fossil.can_be_pokemon_in_play)
         self.assertEqual(fossil.energy_type, EnergyType.UNKNOWN)
 
+    def test_trait_classifier_rejects_ex_substrings(self) -> None:
+        for rule in ("except", "extra", "explosive"):
+            with self.subTest(rule=rule):
+                traits = card_db_module._traits(rule, "n/a")
+                self.assertNotIn(CardTrait.EX, traits)
+                self.assertNotIn(CardTrait.MEGA_EX, traits)
+
+    def test_trait_assignments_are_corpus_pinned(self) -> None:
+        counts = Counter(
+            trait
+            for card in self.cards.values()
+            for trait in card.traits
+        )
+        self.assertEqual(
+            counts,
+            {
+                CardTrait.EX: 121,
+                CardTrait.MEGA_EX: 30,
+                CardTrait.TERA: 32,
+                CardTrait.ACE_SPEC: 29,
+                CardTrait.POKEMON_ITEM: 5,
+            },
+        )
+        manifest = {
+            str(card_id): sorted(trait.value for trait in card.traits)
+            for card_id, card in sorted(self.cards.items())
+        }
+        fingerprint = hashlib.sha256(
+            json.dumps(
+                manifest,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+        self.assertEqual(
+            fingerprint,
+            (
+                "fdc1ae1908c9767ddba7e4111f2a5b94"
+                "67b31e0079f0e1f4c2cd10d923fb33b4"
+            ),
+        )
+
     def test_named_special_energy_has_canonical_effective_type(
         self,
     ) -> None:
@@ -217,6 +262,17 @@ class CardDatabaseMergeTest(unittest.TestCase):
             "TrainerCardDefinition",
         ):
             self.assertFalse(hasattr(models, name), name)
+        for name in (
+            "attack_cost_count",
+            "best_damage",
+            "cheapest_attack_cost",
+            "effect_contains",
+            "evolution_children",
+            "has_ability",
+            "load_card_definitions",
+            "parse_damage",
+        ):
+            self.assertFalse(hasattr(card_db_module, name), name)
 
 
 if __name__ == "__main__":
