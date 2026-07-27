@@ -1,4 +1,4 @@
-"""Regenerate the compact CABT card/attack identity mapping."""
+"""Regenerate the compact CABT attack and static identity mapping."""
 
 from __future__ import annotations
 
@@ -18,8 +18,13 @@ DEFAULT_OUTPUT = (
     / "src"
     / "pokemon_tcg_ai"
     / "catalogs"
-    / "cabt_identity_v1.json"
+    / "cabt_identity_v2.json"
 )
+# simulator/ptcg_engine/Types.h. Keep these numeric export identities local to
+# snapshot generation; runtime code consumes only the validated sparse lists.
+_POKEMON_ITEM_TYPE = 2
+_BASIC_ENERGY_CARD_TYPE = 5
+_SPECIAL_ENERGY_CARD_TYPE = 6
 
 
 def _sha256_file(path: Path) -> str:
@@ -59,9 +64,37 @@ def _read_catalog(library_path: Path) -> tuple[list[dict], list[dict]]:
 
 def snapshot_identity(library_path: Path, output_path: Path) -> None:
     cards, attacks = _read_catalog(library_path)
+    cards = sorted(cards, key=lambda item: item["cardId"])
     card_attacks = {
         str(card["cardId"]): card["attacks"]
-        for card in sorted(cards, key=lambda item: item["cardId"])
+        for card in cards
+    }
+    trait_card_ids = {
+        "ace_spec": [
+            card["cardId"] for card in cards if card["aceSpec"]
+        ],
+        "ex": [card["cardId"] for card in cards if card["ex"]],
+        "mega_ex": [
+            card["cardId"] for card in cards if card["megaEx"]
+        ],
+        "pokemon_item": [
+            card["cardId"]
+            for card in cards
+            if card["pokemonType"] == _POKEMON_ITEM_TYPE
+        ],
+        "tera": [card["cardId"] for card in cards if card["tera"]],
+    }
+    energy_kind_card_ids = {
+        "basic": [
+            card["cardId"]
+            for card in cards
+            if card["cardType"] == _BASIC_ENERGY_CARD_TYPE
+        ],
+        "special": [
+            card["cardId"]
+            for card in cards
+            if card["cardType"] == _SPECIAL_ENERGY_CARD_TYPE
+        ],
     }
     owned = [
         attack_id
@@ -77,9 +110,13 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
         )
 
     document = {
-        "schema_version": 1,
+        "schema_version": 2,
         "identity_fingerprint": _fingerprint(
-            {"card_attacks": card_attacks}
+            {
+                "card_attacks": card_attacks,
+                "energy_kind_card_ids": energy_kind_card_ids,
+                "trait_card_ids": trait_card_ids,
+            }
         ),
         "source_catalog_fingerprint": _fingerprint(
             {"cards": cards, "attacks": attacks}
@@ -95,6 +132,8 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
             ),
         },
         "card_attacks": card_attacks,
+        "energy_kind_card_ids": energy_kind_card_ids,
+        "trait_card_ids": trait_card_ids,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
@@ -108,6 +147,14 @@ def snapshot_identity(library_path: Path, output_path: Path) -> None:
                 "output": str(output_path),
                 "cards": len(card_attacks),
                 "attacks": len(owned),
+                "energy_kinds": {
+                    key: len(card_ids)
+                    for key, card_ids in energy_kind_card_ids.items()
+                },
+                "traits": {
+                    key: len(card_ids)
+                    for key, card_ids in trait_card_ids.items()
+                },
                 "identity_fingerprint": document["identity_fingerprint"],
                 "source_catalog_fingerprint": document[
                     "source_catalog_fingerprint"

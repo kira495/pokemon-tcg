@@ -26,8 +26,8 @@ class CabtIdentityTest(unittest.TestCase):
         self.assertEqual(
             identity.fingerprint,
             (
-                "fffa38d9f71eb8e7fb6e15236783d167"
-                "ae6394d05cd10acb42f243d682d5bd72"
+                "46d0d3a0d70460c77bdb53b4845000d"
+                "dee39953480f388ef9e84f53ddb49ee62"
             ),
         )
         self.assertEqual(
@@ -41,6 +41,26 @@ class CabtIdentityTest(unittest.TestCase):
         self.assertTrue(identity.source["library_sha256"])
         self.assertTrue(identity.source["api_header_sha256"])
         self.assertTrue(identity.source["api_type_header_sha256"])
+        self.assertEqual(
+            {
+                key: len(card_ids)
+                for key, card_ids in identity.trait_card_ids.items()
+            },
+            {
+                "ace_spec": 29,
+                "ex": 121,
+                "mega_ex": 30,
+                "pokemon_item": 5,
+                "tera": 32,
+            },
+        )
+        self.assertEqual(
+            {
+                key: len(card_ids)
+                for key, card_ids in identity.energy_kind_card_ids.items()
+            },
+            {"basic": 8, "special": 12},
+        )
 
     def test_mapping_cannot_change_without_fingerprint_update(self) -> None:
         document = json.loads(
@@ -55,6 +75,39 @@ class CabtIdentityTest(unittest.TestCase):
                 "fingerprint mismatch",
             ):
                 load_cabt_identity(path)
+
+    def test_sparse_identity_schema_is_strict(self) -> None:
+        cases = {
+            "unknown key": lambda document: document[
+                "trait_card_ids"
+            ].__setitem__("radiant", []),
+            "missing key": lambda document: document[
+                "trait_card_ids"
+            ].pop("tera"),
+            "sorted": lambda document: document["trait_card_ids"][
+                "ex"
+            ].__setitem__(
+                slice(0, 2),
+                list(reversed(document["trait_card_ids"]["ex"][:2])),
+            ),
+            "duplicate": lambda document: document["trait_card_ids"][
+                "ex"
+            ].insert(0, document["trait_card_ids"]["ex"][0]),
+            "unknown card IDs": lambda document: document[
+                "trait_card_ids"
+            ]["ex"].append(999999),
+        }
+        for message, mutate in cases.items():
+            with self.subTest(message=message):
+                document = json.loads(
+                    DEFAULT_CABT_IDENTITY_PATH.read_text(encoding="utf-8")
+                )
+                mutate(document)
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "invalid.json"
+                    path.write_text(json.dumps(document), encoding="utf-8")
+                    with self.assertRaisesRegex(CabtIdentityError, message):
+                        load_cabt_identity(path)
 
     @unittest.skipUnless(
         NATIVE_LIBRARY.exists(),
@@ -87,6 +140,11 @@ class CabtIdentityTest(unittest.TestCase):
         self.assertEqual(
             regenerated.attack_ids_by_card,
             checked.attack_ids_by_card,
+        )
+        self.assertEqual(regenerated.trait_card_ids, checked.trait_card_ids)
+        self.assertEqual(
+            regenerated.energy_kind_card_ids,
+            checked.energy_kind_card_ids,
         )
 
 

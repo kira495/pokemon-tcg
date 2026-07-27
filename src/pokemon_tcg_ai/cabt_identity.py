@@ -1,4 +1,4 @@
-"""Compact, validated CABT attack identity mapping."""
+"""Compact, validated CABT attack and static identity mapping."""
 
 from __future__ import annotations
 
@@ -11,10 +11,14 @@ from types import MappingProxyType
 from typing import Any
 
 
-CABT_IDENTITY_SCHEMA_VERSION = 1
+CABT_IDENTITY_SCHEMA_VERSION = 2
 DEFAULT_CABT_IDENTITY_PATH = (
-    Path(__file__).resolve().parent / "catalogs" / "cabt_identity_v1.json"
+    Path(__file__).resolve().parent / "catalogs" / "cabt_identity_v2.json"
 )
+TRAIT_IDENTITY_KEYS = frozenset(
+    {"ex", "mega_ex", "tera", "ace_spec", "pokemon_item"}
+)
+ENERGY_KIND_IDENTITY_KEYS = frozenset({"basic", "special"})
 
 
 class CabtIdentityError(ValueError):
@@ -35,13 +39,21 @@ class CabtIdentity:
     source: Mapping[str, str]
     attack_ids_by_card: Mapping[int, tuple[int, ...]]
     attack_owners: Mapping[int, AttackOwner]
+    trait_card_ids: Mapping[str, frozenset[int]]
+    energy_kind_card_ids: Mapping[str, frozenset[int]]
 
 
 def cabt_identity_fingerprint(
     card_attacks: Mapping[str, Sequence[int]],
+    trait_card_ids: Mapping[str, Sequence[int]],
+    energy_kind_card_ids: Mapping[str, Sequence[int]],
 ) -> str:
     canonical = json.dumps(
-        {"card_attacks": card_attacks},
+        {
+            "card_attacks": card_attacks,
+            "energy_kind_card_ids": energy_kind_card_ids,
+            "trait_card_ids": trait_card_ids,
+        },
         ensure_ascii=False,
         sort_keys=True,
         separators=(",", ":"),
@@ -60,6 +72,65 @@ def _string(raw: Mapping[str, Any], key: str, path: str) -> str:
     if not isinstance(value, str):
         raise CabtIdentityError(f"{path}.{key} must be a string")
     return value
+
+
+def _sparse_card_id_sets(
+    raw: Mapping[str, Any],
+    *,
+    key: str,
+    expected_keys: frozenset[str],
+    known_card_ids: frozenset[int],
+) -> tuple[
+    dict[str, tuple[int, ...]],
+    Mapping[str, frozenset[int]],
+]:
+    path = f"identity.{key}"
+    raw_sets = _object(raw.get(key), path)
+    actual_keys = set(raw_sets)
+    if actual_keys != expected_keys:
+        unknown = sorted(actual_keys - expected_keys, key=repr)
+        missing = sorted(expected_keys - actual_keys)
+        details = []
+        if unknown:
+            details.append(f"unknown keys {unknown}")
+        if missing:
+            details.append(f"missing keys {missing}")
+        raise CabtIdentityError(
+            f"{path} must contain the exact supported key set: "
+            + ", ".join(details)
+        )
+
+    canonical: dict[str, tuple[int, ...]] = {}
+    loaded: dict[str, frozenset[int]] = {}
+    for set_key in sorted(expected_keys):
+        set_path = f"{path}.{set_key}"
+        raw_ids = raw_sets[set_key]
+        if isinstance(raw_ids, (str, bytes)) or not isinstance(
+            raw_ids,
+            Sequence,
+        ):
+            raise CabtIdentityError(f"{set_path} must be an array")
+        ids: list[int] = []
+        for index, card_id in enumerate(raw_ids):
+            if isinstance(card_id, bool) or not isinstance(card_id, int):
+                raise CabtIdentityError(
+                    f"{set_path}[{index}] must be an integer"
+                )
+            ids.append(card_id)
+        if len(ids) != len(set(ids)):
+            raise CabtIdentityError(f"{set_path} contains duplicate card IDs")
+        if ids != sorted(ids):
+            raise CabtIdentityError(
+                f"{set_path} card IDs must be sorted in ascending order"
+            )
+        unknown_ids = sorted(set(ids) - known_card_ids)
+        if unknown_ids:
+            raise CabtIdentityError(
+                f"{set_path} contains unknown card IDs {unknown_ids}"
+            )
+        canonical[set_key] = tuple(ids)
+        loaded[set_key] = frozenset(ids)
+    return canonical, MappingProxyType(loaded)
 
 
 def load_cabt_identity(
@@ -130,8 +201,34 @@ def load_cabt_identity(
         card_attacks[raw_card_id] = tuple(attack_ids)
         attack_ids_by_card[card_id] = tuple(attack_ids)
 
+    known_card_ids = frozenset(attack_ids_by_card)
+    canonical_trait_ids, trait_card_ids = _sparse_card_id_sets(
+        raw,
+        key="trait_card_ids",
+        expected_keys=TRAIT_IDENTITY_KEYS,
+        known_card_ids=known_card_ids,
+    )
+    canonical_energy_kind_ids, energy_kind_card_ids = _sparse_card_id_sets(
+        raw,
+        key="energy_kind_card_ids",
+        expected_keys=ENERGY_KIND_IDENTITY_KEYS,
+        known_card_ids=known_card_ids,
+    )
+    overlapping_energy_ids = (
+        energy_kind_card_ids["basic"] & energy_kind_card_ids["special"]
+    )
+    if overlapping_energy_ids:
+        raise CabtIdentityError(
+            "identity.energy_kind_card_ids assigns cards to both basic and "
+            f"special energy: {sorted(overlapping_energy_ids)}"
+        )
+
     fingerprint = _string(raw, "identity_fingerprint", "identity")
-    computed = cabt_identity_fingerprint(card_attacks)
+    computed = cabt_identity_fingerprint(
+        card_attacks,
+        canonical_trait_ids,
+        canonical_energy_kind_ids,
+    )
     if computed != fingerprint:
         raise CabtIdentityError(
             "CABT identity fingerprint mismatch: "
@@ -158,12 +255,16 @@ def load_cabt_identity(
         source=MappingProxyType(source),
         attack_ids_by_card=MappingProxyType(attack_ids_by_card),
         attack_owners=MappingProxyType(attack_owners),
+        trait_card_ids=trait_card_ids,
+        energy_kind_card_ids=energy_kind_card_ids,
     )
 
 
 __all__ = [
     "CABT_IDENTITY_SCHEMA_VERSION",
     "DEFAULT_CABT_IDENTITY_PATH",
+    "ENERGY_KIND_IDENTITY_KEYS",
+    "TRAIT_IDENTITY_KEYS",
     "AttackOwner",
     "CabtIdentity",
     "CabtIdentityError",

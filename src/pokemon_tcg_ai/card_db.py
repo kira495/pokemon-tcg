@@ -23,6 +23,7 @@ from .models import (
     CardKind,
     CardTrait,
     ComponentKind,
+    EnergyKind,
     EnergyType,
     EvolutionGraph,
     EvolutionLink,
@@ -45,6 +46,15 @@ _RULE_TRAITS: Mapping[str, frozenset[CardTrait]] = MappingProxyType(
         "mega pokémon ex": frozenset({CardTrait.MEGA_EX}),
         "mega pokemon ex": frozenset({CardTrait.MEGA_EX}),
         "ace spec": frozenset({CardTrait.ACE_SPEC}),
+    }
+)
+_IDENTITY_TRAITS: Mapping[str, CardTrait] = MappingProxyType(
+    {
+        "ex": CardTrait.EX,
+        "mega_ex": CardTrait.MEGA_EX,
+        "tera": CardTrait.TERA,
+        "ace_spec": CardTrait.ACE_SPEC,
+        "pokemon_item": CardTrait.POKEMON_ITEM,
     }
 )
 _TEXT_OVERRIDES = {
@@ -264,6 +274,7 @@ def _base_fields(
     card_kind = _expected_csv_kind(stage_label)
     pokemon_stage = PokemonStage.from_label(stage_label)
     trainer_kind = TrainerKind.from_label(stage_label)
+    energy_kind = EnergyKind.from_label(stage_label)
     card_type = _clean(first.get("Type"))
     printed_types = _energy_tokens(card_type)
     energy_type = (
@@ -306,6 +317,7 @@ def _base_fields(
         "card_kind": card_kind,
         "pokemon_stage_value": pokemon_stage,
         "trainer_kind_value": trainer_kind,
+        "energy_kind_value": energy_kind,
         "energy_type_value": energy_type,
         "weakness_type": (
             weakness_types[0] if weakness_types else None
@@ -315,6 +327,28 @@ def _base_fields(
         ),
         "traits": _traits(rule, category),
     }
+
+
+def _identity_traits(
+    identity: CabtIdentity,
+    card_id: int,
+) -> frozenset[CardTrait]:
+    return frozenset(
+        trait
+        for key, trait in _IDENTITY_TRAITS.items()
+        if card_id in identity.trait_card_ids[key]
+    )
+
+
+def _identity_energy_kind(
+    identity: CabtIdentity,
+    card_id: int,
+) -> EnergyKind:
+    if card_id in identity.energy_kind_card_ids["basic"]:
+        return EnergyKind.BASIC
+    if card_id in identity.energy_kind_card_ids["special"]:
+        return EnergyKind.SPECIAL
+    return EnergyKind.NOT_ENERGY
 
 
 def _attack_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -512,7 +546,7 @@ def load_card_db_with_audit(
     cabt_identity_path: str | Path = DEFAULT_CABT_IDENTITY_PATH,
     strict: bool = True,
 ) -> tuple[dict[int, CardDefinition], CardDatabaseAudit]:
-    """Load CSV definitions and attach stable CABT attack identities."""
+    """Load CSV definitions and reconcile compact CABT identities."""
 
     grouped: dict[int, list[dict[str, str]]] = defaultdict(list)
     with Path(csv_path).open(newline="", encoding="utf-8-sig") as handle:
@@ -559,6 +593,39 @@ def load_card_db_with_audit(
     for card_id in sorted(csv_ids & identity_ids):
         rows = grouped[card_id]
         base = _base_fields(card_id, rows)
+        csv_traits = base["traits"]
+        identity_traits = _identity_traits(identity, card_id)
+        if csv_traits != identity_traits:
+            issues.append(
+                CardDatabaseIssue(
+                    code="trait_identity_mismatch",
+                    message=(
+                        "CSV and CABT trait identities disagree: "
+                        f"CSV={sorted(trait.value for trait in csv_traits)}, "
+                        "CABT="
+                        f"{sorted(trait.value for trait in identity_traits)}"
+                    ),
+                    path=("cards", card_id, "traits"),
+                )
+            )
+        base["traits"] = identity_traits
+
+        csv_energy_kind = base["energy_kind_value"]
+        identity_energy_kind = _identity_energy_kind(identity, card_id)
+        if csv_energy_kind != identity_energy_kind:
+            issues.append(
+                CardDatabaseIssue(
+                    code="energy_kind_identity_mismatch",
+                    message=(
+                        "CSV and CABT energy kinds disagree: "
+                        f"CSV={csv_energy_kind.value}, "
+                        f"CABT={identity_energy_kind.value}"
+                    ),
+                    path=("cards", card_id, "energy_kind"),
+                )
+            )
+        base["energy_kind_value"] = identity_energy_kind
+
         attacks = _build_attacks(
             card_id=card_id,
             card_name=base["name"],

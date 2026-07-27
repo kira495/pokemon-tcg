@@ -23,8 +23,11 @@ These rules are as important as any individual field:
 - **CABT owns legality and game execution.** These models describe what CABT
   exposed; they do not reimplement legal-action generation.
 - **Printed content and CABT identity have separate authority.** The CSV owns
-  card content; the compact CABT mapping owns global attack IDs and order.
-  Reviewed normalizations and overrides remain narrow and tested.
+  card content and supplies independently classified traits. The compact CABT
+  mapping owns global attack IDs/order and the sparse engine identities used
+  to reconcile rules-critical traits and Energy kinds. Strict loading rejects
+  disagreement. Reviewed normalizations and overrides remain narrow and
+  tested.
 - **Definitions and instances are different things.** `CardDefinition`
   describes a card ID; `CardInstance` and `PokemonInPlay` describe runtime
   objects with serials and locations.
@@ -271,14 +274,15 @@ wire-facing `AreaType`.
 
 Source: `cabt_identity.py`
 
-The checked-in JSON stores only CABT's card-to-attack-ID relationship, not a
-second copy of card content. `snapshot_cabt_identity.py` derives it from the
-native `AllCard` and `AllAttack` payloads.
+The checked-in JSON stores CABT's card-to-attack-ID relationship plus sparse
+card-ID sets for rules-critical traits and Basic/Special Energy. It does not
+duplicate card content. `snapshot_cabt_identity.py` derives it from the native
+`AllCard` and `AllAttack` payloads.
 
 | Class | Fields | Role |
 | --- | --- | --- |
 | `AttackOwner` | `card_id`, `component_index` | Owning canonical card and attack position for one global attack ID. |
-| `CabtIdentity` | `schema_version`, `fingerprint`, `source_catalog_fingerprint`, `source`, `attack_ids_by_card`, `attack_owners` | Validated immutable attack identity indexes. |
+| `CabtIdentity` | `schema_version`, `fingerprint`, `source_catalog_fingerprint`, `source`, `attack_ids_by_card`, `attack_owners`, `trait_card_ids`, `energy_kind_card_ids` | Validated immutable attack, trait, and Energy-kind identity indexes. |
 
 `CabtIdentityError` is fatal. The `identity_fingerprint` authenticates the
 compact mapping. `source_catalog_fingerprint` binds it to the complete native
@@ -322,6 +326,7 @@ flowchart LR
 | `PlayerIndex` | Fixed absolute CABT player identity: player 0 or player 1. |
 | `PokemonStage` | Basic, Stage 1, Stage 2, or not a Pokémon. `level` maps the three stages to `0/1/2`. |
 | `TrainerKind` | Item, Supporter, Stadium, Tool, or not a Trainer. Tool is not treated as Item. |
+| `EnergyKind` | Basic Energy, Special Energy, or not Energy. |
 | `EnergyType` | Canonical energy identity shared across CSV symbols and dense observation indices. |
 | `CardTrait` | ex, Mega ex, Tera, Ace Spec, or Pokémon Item/fossil. |
 | `ComponentKind` | Attack, ability, play effect, attach effect, Tera rule, card rule, or unknown. |
@@ -344,6 +349,9 @@ PokemonStage
 
 TrainerKind
   ITEM, SUPPORTER, STADIUM, TOOL, NOT_TRAINER
+
+EnergyKind
+  BASIC, SPECIAL, NOT_ENERGY
 
 EnergyType
   COLORLESS, GRASS, FIRE, WATER, LIGHTNING, PSYCHIC, FIGHTING,
@@ -456,7 +464,7 @@ The complete immutable definition for a card ID.
 | Printed identity | `card_id`, `name`, `stage_label`, `rule`, `category`, `previous_stage`, `expansion`, `collection_no` |
 | Printed/mechanical stats | `hp`, `card_type`, `weakness`, `resistance`, `retreat` |
 | Components | `attacks`, `skills`, card-level `semantic_effects` |
-| Canonical classification | `card_kind`, `pokemon_stage_value`, `trainer_kind_value`, `traits` |
+| Canonical classification | `card_kind`, `pokemon_stage_value`, `trainer_kind_value`, `energy_kind_value`, `traits` |
 | Energy typing | `energy_type_value` |
 | Evolution/combat typing | `evolves_from`, `weakness_type`, `resistance_type` |
 | Identity binding | `cabt_identity_fingerprint` |

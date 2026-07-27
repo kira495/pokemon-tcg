@@ -2,21 +2,29 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
 
 import pokemon_tcg_ai.card_db as card_db_module
 import pokemon_tcg_ai.models as models
-from pokemon_tcg_ai.cabt_identity import load_cabt_identity
+from pokemon_tcg_ai.cabt_identity import (
+    DEFAULT_CABT_IDENTITY_PATH,
+    cabt_identity_fingerprint,
+    load_cabt_identity,
+)
 from pokemon_tcg_ai.card_db import (
+    CardDatabaseMergeError,
     build_evolution_graph,
     load_card_db_with_audit,
 )
 from pokemon_tcg_ai.models import (
+    CardDefinition,
     CardKind,
     CardTrait,
     ComponentKind,
+    EnergyKind,
     EnergyType,
     PrintedDamageKind,
 )
@@ -32,6 +40,22 @@ class CardDatabaseMergeTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.cards, cls.audit = load_card_db_with_audit(CARD_DATA)
         cls.identity = load_cabt_identity()
+
+    def _identity_variant(self, mutate) -> Path:
+        document = json.loads(
+            DEFAULT_CABT_IDENTITY_PATH.read_text(encoding="utf-8")
+        )
+        mutate(document)
+        document["identity_fingerprint"] = cabt_identity_fingerprint(
+            document["card_attacks"],
+            document["trait_card_ids"],
+            document["energy_kind_card_ids"],
+        )
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        path = Path(directory.name) / "identity.json"
+        path.write_text(json.dumps(document), encoding="utf-8")
+        return path
 
     def test_entire_corpus_merges_strictly_without_silent_gaps(self) -> None:
         self.assertEqual(self.audit.csv_cards, 1267)
@@ -186,6 +210,57 @@ class CardDatabaseMergeTest(unittest.TestCase):
                 self.assertNotIn(CardTrait.EX, traits)
                 self.assertNotIn(CardTrait.MEGA_EX, traits)
 
+        definition = CardDefinition(
+            card_id=999999,
+            name="Substring regression",
+            stage_label="Basic Pokémon",
+            rule="This text says except, extra, and explosive.",
+            category="n/a",
+            previous_stage="",
+            hp=10,
+            card_type="C",
+            weakness="",
+            resistance="",
+            retreat=0,
+        )
+        self.assertFalse(definition.is_ex)
+        self.assertEqual(definition.prize_worth, 1)
+
+    def test_trait_identity_mismatch_is_per_card_and_strict(self) -> None:
+        def csv_only(document) -> None:
+            document["trait_card_ids"]["ex"].remove(24)
+
+        def engine_only(document) -> None:
+            document["trait_card_ids"]["ex"].append(1)
+            document["trait_card_ids"]["ex"].sort()
+
+        for label, mutate, card_id, expected_ex in (
+            ("csv_only", csv_only, 24, False),
+            ("engine_only", engine_only, 1, True),
+        ):
+            with self.subTest(label=label):
+                path = self._identity_variant(mutate)
+                cards, audit = load_card_db_with_audit(
+                    CARD_DATA,
+                    cabt_identity_path=path,
+                    strict=False,
+                )
+                issue = next(
+                    issue
+                    for issue in audit.issues
+                    if issue.code == "trait_identity_mismatch"
+                )
+                self.assertEqual(issue.path, ("cards", card_id, "traits"))
+                self.assertEqual(
+                    CardTrait.EX in cards[card_id].traits,
+                    expected_ex,
+                )
+                with self.assertRaises(CardDatabaseMergeError):
+                    load_card_db_with_audit(
+                        CARD_DATA,
+                        cabt_identity_path=path,
+                    )
+
     def test_trait_assignments_are_corpus_pinned(self) -> None:
         counts = Counter(
             trait
@@ -220,6 +295,50 @@ class CardDatabaseMergeTest(unittest.TestCase):
                 "67b31e0079f0e1f4c2cd10d923fb33b4"
             ),
         )
+
+    def test_energy_kinds_are_typed_and_corpus_pinned(self) -> None:
+        counts = Counter(card.energy_kind for card in self.cards.values())
+        self.assertEqual(
+            counts,
+            {
+                EnergyKind.BASIC: 8,
+                EnergyKind.SPECIAL: 12,
+                EnergyKind.NOT_ENERGY: 1247,
+            },
+        )
+        for card in self.cards.values():
+            with self.subTest(card_id=card.card_id):
+                self.assertEqual(
+                    card.is_basic_energy,
+                    card.energy_kind == EnergyKind.BASIC,
+                )
+                self.assertEqual(
+                    card.is_special_energy,
+                    card.energy_kind == EnergyKind.SPECIAL,
+                )
+
+    def test_energy_kind_mismatch_is_reported_and_strict(self) -> None:
+        def remove_basic_energy(document) -> None:
+            document["energy_kind_card_ids"]["basic"].remove(1)
+
+        path = self._identity_variant(remove_basic_energy)
+        cards, audit = load_card_db_with_audit(
+            CARD_DATA,
+            cabt_identity_path=path,
+            strict=False,
+        )
+        issue = next(
+            issue
+            for issue in audit.issues
+            if issue.code == "energy_kind_identity_mismatch"
+        )
+        self.assertEqual(issue.path, ("cards", 1, "energy_kind"))
+        self.assertEqual(cards[1].energy_kind, EnergyKind.NOT_ENERGY)
+        with self.assertRaises(CardDatabaseMergeError):
+            load_card_db_with_audit(
+                CARD_DATA,
+                cabt_identity_path=path,
+            )
 
     def test_named_special_energy_has_canonical_effective_type(
         self,

@@ -210,6 +210,19 @@ class TrainerKind(str, Enum):
         return mapping.get(label, cls.NOT_TRAINER)
 
 
+class EnergyKind(str, Enum):
+    BASIC = "basic"
+    SPECIAL = "special"
+    NOT_ENERGY = "not_energy"
+
+    @classmethod
+    def from_label(cls, label: str) -> EnergyKind:
+        return {
+            "Basic Energy": cls.BASIC,
+            "Special Energy": cls.SPECIAL,
+        }.get(label, cls.NOT_ENERGY)
+
+
 class Zone(str, Enum):
     """Physical or observation-scoped location of a runtime card."""
 
@@ -484,6 +497,7 @@ class CardDefinition:
     card_kind: CardKind = CardKind.UNKNOWN
     pokemon_stage_value: PokemonStage = PokemonStage.NOT_POKEMON
     trainer_kind_value: TrainerKind = TrainerKind.NOT_TRAINER
+    energy_kind_value: EnergyKind = EnergyKind.NOT_ENERGY
     energy_type_value: EnergyType = EnergyType.UNKNOWN
     evolves_from: str = ""
     weakness_type: EnergyType | None = None
@@ -531,6 +545,10 @@ class CardDefinition:
         return EnergyType.from_symbol(self.card_type)
 
     @property
+    def energy_kind(self) -> EnergyKind:
+        return self.energy_kind_value
+
+    @property
     def is_pokemon(self) -> bool:
         return self.kind == CardKind.POKEMON
 
@@ -552,11 +570,11 @@ class CardDefinition:
 
     @property
     def is_basic_energy(self) -> bool:
-        return self.stage_label == "Basic Energy"
+        return self.energy_kind == EnergyKind.BASIC
 
     @property
     def is_special_energy(self) -> bool:
-        return self.stage_label == "Special Energy"
+        return self.energy_kind == EnergyKind.SPECIAL
 
     @property
     def is_trainer(self) -> bool:
@@ -583,7 +601,6 @@ class CardDefinition:
         return (
             CardTrait.EX in self.traits
             or CardTrait.MEGA_EX in self.traits
-            or "ex" in self.rule.lower()
         )
 
     @property
