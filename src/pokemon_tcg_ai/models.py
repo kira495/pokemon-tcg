@@ -16,7 +16,9 @@ from enum import Enum, IntEnum
 from typing import Any, Mapping
 
 from .cabt_protocol import AreaType, GameResult
+from .component_identity import ComponentKind, ComponentReference
 from .effect_ir import SemanticEffect
+from .frozen_json import freeze_json
 
 
 class CardKind(str, Enum):
@@ -312,17 +314,18 @@ class SpecialConditions:
     """The legal CABT status shape for one Active Pokémon."""
 
     bad_status: BadStatus | None = None
-    poisoned: bool = False
-    burned: bool = False
+    bad_status_known: bool = True
+    poisoned: bool | None = False
+    burned: bool | None = False
 
     @property
     def all(self) -> frozenset[StatusCondition]:
         statuses: set[StatusCondition] = set()
         if self.bad_status is not None:
             statuses.add(StatusCondition(self.bad_status.value))
-        if self.poisoned:
+        if self.poisoned is True:
             statuses.add(StatusCondition.POISONED)
-        if self.burned:
+        if self.burned is True:
             statuses.add(StatusCondition.BURNED)
         return frozenset(statuses)
 
@@ -340,35 +343,6 @@ class GameResultState(str, Enum):
     IN_PROGRESS = "in_progress"
     FINISHED = "finished"
     UNKNOWN = "unknown"
-
-
-class ComponentKind(str, Enum):
-    ATTACK = "attack"
-    ABILITY = "ability"
-    PLAY_EFFECT = "play_effect"
-    ATTACH_EFFECT = "attach_effect"
-    TERA_RULE = "tera_rule"
-    CARD_RULE = "card_rule"
-    UNKNOWN = "unknown"
-
-
-@dataclass(frozen=True)
-class ComponentReference:
-    """Stable identity of one semantic component on one card definition."""
-
-    card_id: int
-    kind: ComponentKind
-    component_index: int
-    attack_id: int | None = None
-
-    @property
-    def stable_id(self) -> str:
-        if self.attack_id is not None:
-            return f"card:{self.card_id}:attack-id:{self.attack_id}"
-        return (
-            f"card:{self.card_id}:{self.kind.value}:"
-            f"{self.component_index}"
-        )
 
 
 class CardTrait(str, Enum):
@@ -512,17 +486,137 @@ class CardDefinition:
     expansion: str = ""
     collection_no: str = ""
     semantic_effects: tuple[SemanticEffect, ...] = ()
-    card_kind: CardKind = CardKind.UNKNOWN
-    pokemon_stage_value: PokemonStage = PokemonStage.NOT_POKEMON
-    trainer_kind_value: TrainerKind = TrainerKind.NOT_TRAINER
-    energy_kind_value: EnergyKind = EnergyKind.NOT_ENERGY
-    energy_type_value: EnergyType = EnergyType.UNKNOWN
+    card_kind: CardKind | None = None
+    pokemon_stage_value: PokemonStage | None = None
+    trainer_kind_value: TrainerKind | None = None
+    energy_kind_value: EnergyKind | None = None
+    energy_type_value: EnergyType | None = None
     evolves_from: str = ""
     weakness_type: EnergyType | None = None
     resistance_type: EnergyType | None = None
     traits: frozenset[CardTrait] = frozenset()
     owner_group: OwnerGroup | None = None
     cabt_identity_fingerprint: str = ""
+
+    def __post_init__(self) -> None:
+        """Normalize legacy raw fields once and reject contradictory tags."""
+
+        inferred_stage = PokemonStage.from_label(self.stage_label)
+        inferred_trainer = TrainerKind.from_label(self.stage_label)
+        inferred_energy_kind = EnergyKind.from_label(self.stage_label)
+        if inferred_stage != PokemonStage.NOT_POKEMON:
+            inferred_kind = CardKind.POKEMON
+        elif inferred_energy_kind != EnergyKind.NOT_ENERGY:
+            inferred_kind = CardKind.ENERGY
+        elif inferred_trainer != TrainerKind.NOT_TRAINER:
+            inferred_kind = CardKind.TRAINER
+        else:
+            inferred_kind = CardKind.UNKNOWN
+
+        if (
+            self.card_kind is not None
+            and inferred_kind != CardKind.UNKNOWN
+            and self.card_kind != inferred_kind
+        ):
+            raise ValueError(
+                "card_kind conflicts with stage_label: "
+                f"{self.card_kind.value} != {inferred_kind.value}"
+            )
+        if (
+            self.pokemon_stage_value is not None
+            and inferred_stage != PokemonStage.NOT_POKEMON
+            and self.pokemon_stage_value != inferred_stage
+        ):
+            raise ValueError(
+                "pokemon_stage_value conflicts with stage_label: "
+                f"{self.pokemon_stage_value.value} != {inferred_stage.value}"
+            )
+        if (
+            self.trainer_kind_value is not None
+            and inferred_trainer != TrainerKind.NOT_TRAINER
+            and self.trainer_kind_value != inferred_trainer
+        ):
+            raise ValueError(
+                "trainer_kind_value conflicts with stage_label: "
+                f"{self.trainer_kind_value.value} != {inferred_trainer.value}"
+            )
+        if (
+            self.energy_kind_value is not None
+            and inferred_energy_kind != EnergyKind.NOT_ENERGY
+            and self.energy_kind_value != inferred_energy_kind
+        ):
+            raise ValueError(
+                "energy_kind_value conflicts with stage_label: "
+                f"{self.energy_kind_value.value} != "
+                f"{inferred_energy_kind.value}"
+            )
+
+        canonical_kind = (
+            inferred_kind
+            if self.card_kind is None
+            else self.card_kind
+        )
+        canonical_stage = (
+            inferred_stage
+            if self.pokemon_stage_value is None
+            else self.pokemon_stage_value
+        )
+        canonical_trainer = (
+            inferred_trainer
+            if self.trainer_kind_value is None
+            else self.trainer_kind_value
+        )
+        canonical_energy_kind = (
+            inferred_energy_kind
+            if self.energy_kind_value is None
+            else self.energy_kind_value
+        )
+        inferred_energy_type = EnergyType.from_symbol(self.card_type)
+        canonical_energy_type = (
+            inferred_energy_type
+            if self.energy_type_value is None
+            and canonical_kind != CardKind.TRAINER
+            else self.energy_type_value
+        )
+        if canonical_energy_type is None:
+            canonical_energy_type = EnergyType.UNKNOWN
+
+        if (
+            canonical_kind != CardKind.POKEMON
+            and canonical_stage != PokemonStage.NOT_POKEMON
+        ):
+            raise ValueError("non-Pokémon card cannot have a Pokémon stage")
+        if (
+            canonical_kind != CardKind.TRAINER
+            and canonical_trainer != TrainerKind.NOT_TRAINER
+        ):
+            raise ValueError("non-Trainer card cannot have a Trainer subtype")
+        if (
+            canonical_kind != CardKind.ENERGY
+            and canonical_energy_kind != EnergyKind.NOT_ENERGY
+        ):
+            raise ValueError("non-Energy card cannot have an Energy kind")
+        if (
+            canonical_kind == CardKind.POKEMON
+            and canonical_stage == PokemonStage.NOT_POKEMON
+        ):
+            raise ValueError("Pokémon card requires a Pokémon stage")
+        if (
+            canonical_kind == CardKind.TRAINER
+            and canonical_trainer == TrainerKind.NOT_TRAINER
+        ):
+            raise ValueError("Trainer card requires a Trainer subtype")
+        if (
+            canonical_kind == CardKind.ENERGY
+            and canonical_energy_kind == EnergyKind.NOT_ENERGY
+        ):
+            raise ValueError("Energy card requires an Energy kind")
+
+        object.__setattr__(self, "card_kind", canonical_kind)
+        object.__setattr__(self, "pokemon_stage_value", canonical_stage)
+        object.__setattr__(self, "trainer_kind_value", canonical_trainer)
+        object.__setattr__(self, "energy_kind_value", canonical_energy_kind)
+        object.__setattr__(self, "energy_type_value", canonical_energy_type)
 
     @property
     def stage(self) -> str:
@@ -531,21 +625,13 @@ class CardDefinition:
 
     @property
     def kind(self) -> CardKind:
-        if self.card_kind != CardKind.UNKNOWN:
-            return self.card_kind
-        if self.pokemon_stage != PokemonStage.NOT_POKEMON:
-            return CardKind.POKEMON
-        if "Energy" in self.stage_label:
-            return CardKind.ENERGY
-        if self.trainer_kind != TrainerKind.NOT_TRAINER:
-            return CardKind.TRAINER
-        return CardKind.UNKNOWN
+        assert self.card_kind is not None
+        return self.card_kind
 
     @property
     def pokemon_stage(self) -> PokemonStage:
-        if self.pokemon_stage_value != PokemonStage.NOT_POKEMON:
-            return self.pokemon_stage_value
-        return PokemonStage.from_label(self.stage_label)
+        assert self.pokemon_stage_value is not None
+        return self.pokemon_stage_value
 
     @property
     def stage_level(self) -> int | None:
@@ -553,18 +639,17 @@ class CardDefinition:
 
     @property
     def trainer_kind(self) -> TrainerKind:
-        if self.trainer_kind_value != TrainerKind.NOT_TRAINER:
-            return self.trainer_kind_value
-        return TrainerKind.from_label(self.stage_label)
+        assert self.trainer_kind_value is not None
+        return self.trainer_kind_value
 
     @property
     def energy_type(self) -> EnergyType:
-        if self.energy_type_value != EnergyType.UNKNOWN:
-            return self.energy_type_value
-        return EnergyType.from_symbol(self.card_type)
+        assert self.energy_type_value is not None
+        return self.energy_type_value
 
     @property
     def energy_kind(self) -> EnergyKind:
+        assert self.energy_kind_value is not None
         return self.energy_kind_value
 
     @property
@@ -716,6 +801,9 @@ class SnapshotIssue:
     path: tuple[str | int, ...]
     raw_value: Any = None
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw_value", freeze_json(self.raw_value))
+
 
 @dataclass(frozen=True)
 class CardInstance:
@@ -728,6 +816,9 @@ class CardInstance:
     host_zone: Zone | None = None
     host_index: int | None = None
     raw: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     @property
     def id(self) -> int:
@@ -746,14 +837,14 @@ class CardInstance:
 class PokemonInPlay:
     card_id: int
     name: str
-    hp: int
-    max_hp: int
+    hp: int | None
+    max_hp: int | None
     energies: tuple[WireEnergyType, ...] = ()
     zone: Zone = Zone.UNKNOWN
     index: int = 0
     serial: int | None = None
     player_index: WirePlayerIndex | None = None
-    appeared_this_turn: bool = False
+    appeared_this_turn: bool | None = False
     energy_cards: tuple[CardInstance | None, ...] = ()
     tools: tuple[CardInstance | None, ...] = ()
     evolution_stack: tuple[CardInstance | None, ...] = ()
@@ -762,8 +853,13 @@ class PokemonInPlay:
     )
     raw: Mapping[str, Any] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
+
     @property
-    def damage(self) -> int:
+    def damage(self) -> int | None:
+        if self.max_hp is None or self.hp is None:
+            return None
         return max(0, self.max_hp - self.hp)
 
     @property
@@ -822,11 +918,11 @@ class PokemonInPlay:
 @dataclass(frozen=True)
 class TurnUsageSnapshot:
     first_player: PlayerIndex | None = None
-    supporter_played: bool = False
-    stadium_played: bool = False
-    energy_attached: bool = False
-    retreated: bool = False
-    turn_action_count: int = 0
+    supporter_played: bool | None = False
+    stadium_played: bool | None = False
+    energy_attached: bool | None = False
+    retreated: bool | None = False
+    turn_action_count: int | None = 0
 
 
 @dataclass(frozen=True)
@@ -834,11 +930,11 @@ class PlayerSnapshot:
     index: PlayerIndex
     active_slots: tuple[PokemonInPlay | None, ...]
     bench: tuple[PokemonInPlay | None, ...]
-    bench_max: int
+    bench_max: int | None
     hand: tuple[CardInstance | None, ...] | None
-    hand_count: int
-    deck_count: int
-    prizes_left: int
+    hand_count: int | None
+    deck_count: int | None
+    prizes_left: int | None
     discard: tuple[CardInstance | None, ...]
     prize: tuple[CardInstance | None, ...] = ()
     deck: tuple[CardInstance | None, ...] | None = None
@@ -846,6 +942,9 @@ class PlayerSnapshot:
         default_factory=SpecialConditions
     )
     raw: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     @property
     def active(self) -> PokemonInPlay | None:
@@ -894,16 +993,18 @@ class PlayerSnapshot:
         return tuple(pokemon for pokemon in self.bench if pokemon is not None)
 
     @property
-    def bench_available_slots(self) -> int:
+    def bench_available_slots(self) -> int | None:
+        if self.bench_max is None:
+            return None
         return max(0, self.bench_max - len(self.bench))
 
 
 @dataclass(frozen=True)
 class GameSnapshot:
-    turn: int
+    turn: int | None
     players: tuple[PlayerSnapshot, PlayerSnapshot]
-    decision_player_index: PlayerIndex
-    view_player_index: PlayerIndex
+    decision_player_index: PlayerIndex | None
+    view_player_index: PlayerIndex | None
     first_player_index: PlayerIndex | None
     turn_player_index: PlayerIndex | None
     raw: Mapping[str, Any]
@@ -913,6 +1014,9 @@ class GameSnapshot:
     result: GameResult | int | None = None
     turn_player_source: TurnPlayerSource = TurnPlayerSource.UNKNOWN
     issues: tuple[SnapshotIssue, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     def player(self, player_index: WirePlayerIndex) -> PlayerSnapshot:
         if player_index not in (0, 1):
@@ -926,17 +1030,23 @@ class GameSnapshot:
         return self.turn_player_index
 
     @property
-    def us(self) -> PlayerSnapshot:
+    def us(self) -> PlayerSnapshot | None:
         """View-relative accessor over fixed-index internal players."""
 
+        if self.view_player_index is None:
+            return None
         return self.player(self.view_player_index)
 
     @property
-    def opponent(self) -> PlayerSnapshot:
+    def opponent(self) -> PlayerSnapshot | None:
+        if self.view_player_index is None:
+            return None
         return self.player(PlayerIndex(1 - self.view_player_index))
 
     @property
-    def decision_player(self) -> PlayerSnapshot:
+    def decision_player(self) -> PlayerSnapshot | None:
+        if self.decision_player_index is None:
+            return None
         return self.player(self.decision_player_index)
 
     @property

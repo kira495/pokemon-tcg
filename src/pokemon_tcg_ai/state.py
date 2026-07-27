@@ -85,7 +85,7 @@ def _read_bool(
     key: str,
     issues: list[SnapshotIssue],
     path: IssuePath,
-) -> bool:
+) -> bool | None:
     value = raw.get(key)
     if not isinstance(value, bool):
         _issue(
@@ -95,7 +95,7 @@ def _read_bool(
             path=(*path, key),
             raw_value=value,
         )
-        return False
+        return None
     return value
 
 
@@ -324,13 +324,13 @@ def _pokemon_from_raw(
             path=(*path, "appearThisTurn"),
             raw_value=appeared,
         )
-        appeared = False
+        appeared = None
 
     return PokemonInPlay(
         card_id=card_id,
         name=_card_name(card_id, raw, cards),
-        hp=hp if hp is not None else 0,
-        max_hp=max_hp if max_hp is not None else 0,
+        hp=hp,
+        max_hp=max_hp,
         energies=tuple(energies),
         zone=zone,
         index=index,
@@ -394,14 +394,21 @@ def _special_conditions(
     issues: list[SnapshotIssue],
     path: IssuePath,
 ) -> SpecialConditions:
-    bad_statuses = tuple(
-        condition
+    bad_status_values = tuple(
+        (
+            condition,
+            _read_bool(raw, field, issues, path),
+        )
         for field, condition in (
             ("asleep", BadStatus.ASLEEP),
             ("paralyzed", BadStatus.PARALYZED),
             ("confused", BadStatus.CONFUSED),
         )
-        if _read_bool(raw, field, issues, path)
+    )
+    bad_statuses = tuple(
+        condition
+        for condition, enabled in bad_status_values
+        if enabled is True
     )
     if len(bad_statuses) > 1:
         _issue(
@@ -414,6 +421,9 @@ def _special_conditions(
     return SpecialConditions(
         # Keep one deterministic value while retaining an invariant diagnostic.
         bad_status=bad_statuses[0] if bad_statuses else None,
+        bad_status_known=all(
+            enabled is not None for _, enabled in bad_status_values
+        ),
         poisoned=_read_bool(raw, "poisoned", issues, path),
         burned=_read_bool(raw, "burned", issues, path),
     )
@@ -475,8 +485,9 @@ def _player_snapshot(
         (*path, "hand"),
         nullable=True,
     )
+    raw_prize = raw.get("prize")
     prize = _card_slots(
-        raw.get("prize"),
+        raw_prize,
         Zone.PRIZE,
         issues,
         (*path, "prize"),
@@ -502,11 +513,16 @@ def _player_snapshot(
         index=PlayerIndex(index),
         active_slots=active_slots,
         bench=bench,
-        bench_max=bench_max if bench_max is not None else 0,
+        bench_max=bench_max,
         hand=hand,
-        hand_count=hand_count if hand_count is not None else len(hand or ()),
-        deck_count=deck_count if deck_count is not None else len(deck or ()),
-        prizes_left=len(prize or ()),
+        hand_count=hand_count,
+        deck_count=deck_count,
+        prizes_left=(
+            len(prize or ())
+            if isinstance(raw_prize, Sequence)
+            and not isinstance(raw_prize, (str, bytes))
+            else None
+        ),
         discard=discard or (),
         prize=prize or (),
         deck=deck,
@@ -528,7 +544,9 @@ def _turn_usage(
         allow_unset=True,
     )
     return TurnUsageSnapshot(
-        first_player=first_player,
+        first_player=(
+            first_player if isinstance(first_player, PlayerIndex) else None
+        ),
         supporter_played=_read_bool(current, "supporterPlayed", issues, path),
         stadium_played=_read_bool(current, "stadiumPlayed", issues, path),
         energy_attached=_read_bool(current, "energyAttached", issues, path),
@@ -538,14 +556,13 @@ def _turn_usage(
             "turnActionCount",
             issues,
             path,
-        )
-        or 0,
+        ),
     )
 
 
 def _turn_player(
     *,
-    turn: int,
+    turn: int | None,
     first_player: PlayerIndex | None,
     override: int | None,
     override_path: IssuePath,
@@ -562,7 +579,11 @@ def _turn_player(
             )
         return None, TurnPlayerSource.SETUP
 
-    formula_player = turn_player_from_formula(turn, first_player)
+    formula_player = (
+        turn_player_from_formula(turn, first_player)
+        if turn is not None
+        else None
+    )
     if override is not None:
         if override in (0, 1):
             override_player = PlayerIndex(override)
@@ -657,10 +678,9 @@ def parse_snapshot(
             path=("current", "yourIndex"),
             raw_value=decision_player,
         )
-        decision_player = PlayerIndex.PLAYER_0
+        decision_player = None
 
     turn = _read_int(current, "turn", issues, path)
-    turn = turn if turn is not None else 0
     first_player = _read_player_index(
         current,
         "firstPlayer",

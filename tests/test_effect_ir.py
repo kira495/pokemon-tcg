@@ -5,19 +5,29 @@ import unittest
 from pokemon_tcg_ai.effect_ir import (
     ActivationSpec,
     Binding,
+    ChooseNode,
+    Chooser,
+    ConditionalNode,
     EffectSource,
+    EntityKind,
+    EntityQuery,
     Literal,
     NoOpNode,
     OpaqueValueExpr,
     Operation,
     OperationKind,
     PerformNode,
+    Predicate,
     SampleRandomNode,
     SemanticEffect,
     SequenceNode,
     Severity,
     SourceLocation,
+    TargetSpec,
     TriggerKind,
+    UsageLimit,
+    UsageScope,
+    ResetWindow,
     ValueExpr,
     ValueType,
     VarRef,
@@ -131,6 +141,153 @@ class EffectIRTest(unittest.TestCase):
 
         self.assertEqual(validate_effect(no_op), ())
         self.assertEqual(opaque_fragment_count(unresolved), 1)
+
+    def test_validator_rejects_invalid_literal_and_cardinality(self) -> None:
+        invalid_literal = SemanticEffect(
+            EffectSource(1, "A", "attack", "Broken literal"),
+            ActivationSpec(TriggerKind.ATTACK_RESOLUTION),
+            PerformNode(
+                Operation(
+                    OperationKind.DRAW_CARDS,
+                    amount=Literal(True, ValueType.INT),
+                )
+            ),
+            "Broken literal.",
+        )
+        invalid_target = SemanticEffect(
+            EffectSource(2, "B", "attack", "Broken target"),
+            ActivationSpec(TriggerKind.ATTACK_RESOLUTION),
+            ChooseNode(
+                Binding("cards", ValueType.ENTITY_SET),
+                TargetSpec(
+                    Chooser.SELF,
+                    3,
+                    1,
+                    EntityQuery(EntityKind.CARD),
+                ),
+            ),
+            "Broken target.",
+        )
+        invalid_usage = SemanticEffect(
+            EffectSource(3, "C", "ability", "Broken usage"),
+            ActivationSpec(
+                TriggerKind.ACTIVATED_DURING_OWN_TURN,
+                usage_limit=UsageLimit(
+                    -1,
+                    ResetWindow.TURN,
+                    UsageScope.PLAYER,
+                ),
+            ),
+            NoOpNode("test"),
+            "Broken usage.",
+        )
+        invalid_expression = SemanticEffect(
+            EffectSource(4, "D", "attack", "Broken expression"),
+            ActivationSpec(TriggerKind.ATTACK_RESOLUTION),
+            PerformNode(
+                Operation(
+                    OperationKind.DEAL_PRIMARY_ATTACK_DAMAGE,
+                    amount=ValueExpr(
+                        "multiply",
+                        ValueType.INT,
+                        (
+                            Literal("thirty", ValueType.STRING),
+                            Literal(2, ValueType.INT),
+                        ),
+                    ),
+                )
+            ),
+            "Broken expression.",
+        )
+
+        self.assertIn(
+            "literal_type_mismatch",
+            {issue.code for issue in validate_effect(invalid_literal)},
+        )
+        self.assertIn(
+            "invalid_target_cardinality",
+            {issue.code for issue in validate_effect(invalid_target)},
+        )
+        self.assertIn(
+            "invalid_usage_count",
+            {issue.code for issue in validate_effect(invalid_usage)},
+        )
+        self.assertIn(
+            "invalid_argument_type",
+            {issue.code for issue in validate_effect(invalid_expression)},
+        )
+
+    def test_validator_rejects_incompatible_conditional_bindings(self) -> None:
+        effect = SemanticEffect(
+            EffectSource(1, "A", "attack", "Broken branches"),
+            ActivationSpec(TriggerKind.ATTACK_RESOLUTION),
+            SequenceNode(
+                (
+                    ConditionalNode(
+                        predicate=Predicate(
+                            "acting_player_not_first_turn",
+                            (),
+                        ),
+                        then_effect=PerformNode(
+                            Operation(OperationKind.DRAW_CARDS),
+                            bind=Binding("result", ValueType.INT),
+                        ),
+                        else_effect=PerformNode(
+                            Operation(OperationKind.DRAW_CARDS),
+                            bind=Binding("result", ValueType.BOOL),
+                        ),
+                    ),
+                    PerformNode(
+                        Operation(
+                            OperationKind.DRAW_CARDS,
+                            amount=VarRef("result", ValueType.INT),
+                        )
+                    ),
+                )
+            ),
+            "Broken branches.",
+        )
+
+        self.assertIn(
+            "branch_binding_type_mismatch",
+            {issue.code for issue in validate_effect(effect)},
+        )
+
+    def test_validator_rejects_open_enums_and_duplicate_parameters(self) -> None:
+        effect = SemanticEffect(
+            EffectSource(1, "A", "attack", "Broken vocabulary"),
+            ActivationSpec("immediate"),  # type: ignore[arg-type]
+            SampleRandomNode(
+                "coin_flips",
+                Binding("result", ValueType.STRUCTURED_RESULT),
+                (
+                    ("count", Literal(1, ValueType.INT)),
+                    ("count", Literal(2, ValueType.INT)),
+                ),
+            ),
+            "Broken vocabulary.",
+        )
+        invalid_operation = SemanticEffect(
+            EffectSource(2, "B", "attack", "Broken operation"),
+            ActivationSpec(TriggerKind.ATTACK_RESOLUTION),
+            PerformNode(
+                Operation("draw_cards"),  # type: ignore[arg-type]
+            ),
+            "Broken operation.",
+        )
+
+        self.assertIn(
+            "invalid_enum_member",
+            {issue.code for issue in validate_effect(effect)},
+        )
+        self.assertIn(
+            "duplicate_parameter",
+            {issue.code for issue in validate_effect(effect)},
+        )
+        self.assertIn(
+            "invalid_enum_member",
+            {issue.code for issue in validate_effect(invalid_operation)},
+        )
 
 
 if __name__ == "__main__":

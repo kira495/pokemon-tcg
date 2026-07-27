@@ -188,7 +188,8 @@ def main() -> None:
         "definition links: "
         f"{sum(len(items) for items in definition_links.components_by_card.values())} "
         f"components, {definition_links.effect_count} effects, "
-        f"fingerprint {definition_links.link_fingerprint}"
+        f"topology {definition_links.link_fingerprint}, "
+        f"content {definition_links.definition_fingerprint}"
     )
     print(
         f"query vocabulary: {len(query_tokens)} emitted tokens, "

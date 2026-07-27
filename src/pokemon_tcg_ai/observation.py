@@ -22,6 +22,7 @@ from .events import (
     TurnStartEvent,
     parse_events,
 )
+from .frozen_json import freeze_json
 from .links import (
     DefinitionLinkIndex,
     LinkIssue,
@@ -56,6 +57,9 @@ class ObservationIssue:
     raw_value: Any = None
     severity: ObservationIssueSeverity = ObservationIssueSeverity.WARNING
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw_value", freeze_json(self.raw_value))
+
 
 @dataclass(frozen=True, kw_only=True)
 class DerivedFact:
@@ -65,6 +69,9 @@ class DerivedFact:
     value: Any
     source: str
     evidence: EvidenceKind = EvidenceKind.DERIVED
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "value", freeze_json(self.value))
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -77,6 +84,9 @@ class ParsedObservation:
     raw: Mapping[str, Any]
     derived_facts: tuple[DerivedFact, ...] = ()
     issues: tuple[ObservationIssue, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     @property
     def redacted_events(self) -> tuple[ObservedEvent, ...]:

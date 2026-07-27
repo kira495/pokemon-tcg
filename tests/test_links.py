@@ -39,8 +39,8 @@ from pokemon_tcg_ai.events import (
     MoveAttachedEvent,
     PlayEvent,
 )
-from pokemon_tcg_ai.effect_ir import EffectSource
-from pokemon_tcg_ai.effect_schema import load_raw_effect_records
+from pokemon_tcg_ai.effect_ir import EffectSource, NoOpNode
+from pokemon_tcg_ai.effect_audit import load_raw_effect_records
 from pokemon_tcg_ai.links import (
     DefinitionLinkIndexError,
     LinkEvidence,
@@ -213,6 +213,39 @@ class DefinitionLinkTest(unittest.TestCase):
         self.assertEqual(
             self.index.link_fingerprint,
             build_definition_link_index(self.cards).link_fingerprint,
+        )
+        self.assertEqual(len(self.index.definition_fingerprint), 64)
+        self.assertEqual(
+            self.index.definition_fingerprint,
+            build_definition_link_index(self.cards).definition_fingerprint,
+        )
+
+    def test_definition_fingerprint_changes_with_effect_semantics(self) -> None:
+        card = self.cards[21]
+        attack = card.attacks[0]
+        effect = attack.semantic_effects[0]
+        changed_effect = replace(
+            effect,
+            body=NoOpNode("deliberately changed semantics"),
+        )
+        changed_attack = replace(
+            attack,
+            semantic_effects=(changed_effect,),
+        )
+        changed_cards = dict(self.cards)
+        changed_cards[card.card_id] = replace(
+            card,
+            attacks=(changed_attack, *card.attacks[1:]),
+        )
+
+        changed_index = build_definition_link_index(changed_cards)
+        self.assertEqual(
+            changed_index.link_fingerprint,
+            self.index.link_fingerprint,
+        )
+        self.assertNotEqual(
+            changed_index.definition_fingerprint,
+            self.index.definition_fingerprint,
         )
 
     def test_component_identity_does_not_depend_on_display_name(self) -> None:
@@ -926,6 +959,10 @@ class DefinitionLinkTest(unittest.TestCase):
         self.assertEqual(
             parsed.definition_links.link_fingerprint,
             "ab62d668b7fb6729c400687293df4802390dea1d5d75208a319057171f9e318e",
+        )
+        self.assertEqual(
+            parsed.definition_links.definition_fingerprint,
+            self.index.definition_fingerprint,
         )
 
 

@@ -4,7 +4,8 @@ import re
 import unittest
 from pathlib import Path
 
-from pokemon_tcg_ai.effect_schema import compile_effect, load_raw_effect_records
+from pokemon_tcg_ai.effect_audit import load_raw_effect_records
+from pokemon_tcg_ai.effect_schema import compile_effect
 
 from tests.effect_ast_audit import ERROR
 from tests.effect_ast_deep_audit import (

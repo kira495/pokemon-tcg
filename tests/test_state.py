@@ -130,6 +130,48 @@ class SnapshotRepresentationTest(unittest.TestCase):
         self.assertEqual(snapshot.turn_player_source, TurnPlayerSource.SETUP)
         self.assertEqual(snapshot.issues, ())
 
+    def test_invalid_required_state_remains_unknown_instead_of_zero(self) -> None:
+        active = _pokemon(100, 500, 0)
+        active.pop("hp")
+        active.pop("maxHp")
+        player_zero = _player(0, active=[active], hand=None)
+        player_zero.pop("benchMax")
+        player_zero.pop("handCount")
+        player_zero.pop("deckCount")
+        observation = _observation(
+            players=[player_zero, _player(1, hand=None)]
+        )
+        observation["current"].pop("yourIndex")
+        observation["current"].pop("turn")
+
+        snapshot = parse_snapshot(observation)
+        assert snapshot is not None
+        assert snapshot.player(0).active is not None
+        self.assertIsNone(snapshot.decision_player_index)
+        self.assertIsNone(snapshot.view_player_index)
+        self.assertIsNone(snapshot.turn)
+        self.assertIsNone(snapshot.player(0).active.hp)
+        self.assertIsNone(snapshot.player(0).active.max_hp)
+        self.assertIsNone(snapshot.player(0).active.damage)
+        self.assertIsNone(snapshot.player(0).bench_max)
+        self.assertIsNone(snapshot.player(0).hand_count)
+        self.assertIsNone(snapshot.player(0).deck_count)
+        self.assertIsNone(snapshot.us)
+        self.assertIsNone(snapshot.opponent)
+        self.assertIsNone(snapshot.decision_player)
+
+    def test_retained_snapshot_payload_is_deeply_immutable(self) -> None:
+        observation = _observation()
+        snapshot = parse_snapshot(observation)
+        assert snapshot is not None
+
+        observation["current"]["players"][0]["bench"].append(
+            _pokemon(99, 99, 0)
+        )
+        self.assertEqual(snapshot.raw["players"][0]["bench"], [])
+        with self.assertRaises(TypeError):
+            snapshot.raw["turn"] = 99
+
     def test_all_position_bearing_arrays_retain_hidden_slots(self) -> None:
         known_bench = _pokemon(20, 200, 0)
         obs = _observation(

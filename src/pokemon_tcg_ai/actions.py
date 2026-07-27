@@ -27,6 +27,7 @@ from .cabt_protocol import (
     decode_wire_enum,
     wire_value,
 )
+from .frozen_json import freeze_json
 from .models import decode_player_index, PlayerIndex, WirePlayerIndex
 
 
@@ -47,11 +48,15 @@ class ProtocolIssue:
     path: IssuePath
     raw_value: Any = None
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw_value", freeze_json(self.raw_value))
+
 
 class PromptState(str, Enum):
     """Whether a parsed CABT selection is an actionable legal prompt."""
 
     ACTIVE = "active"
+    INVALID = "invalid"
     GAME_FINISHED = "game_finished"
 
 
@@ -63,6 +68,9 @@ class ActionOption:
     option_type: WireOptionType
     raw: Any
     issues: tuple[ProtocolIssue, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     @property
     def index(self) -> int:
@@ -234,6 +242,12 @@ class SelectionPrompt:
     protocol_schema_version: int = CABT_PROTOCOL_SCHEMA_VERSION
     protocol_fingerprint: str = CABT_PROTOCOL_FINGERPRINT
     protocol_advisory_fingerprint: str = CABT_ADVISORY_FINGERPRINT
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "context_card", freeze_json(self.context_card))
+        object.__setattr__(self, "effect", freeze_json(self.effect))
+        object.__setattr__(self, "deck", freeze_json(self.deck))
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     @property
     def raw_type(self) -> int | None:
@@ -658,6 +672,7 @@ def parse_selection_prompt(obs: Mapping[str, Any]) -> SelectionPrompt | None:
             options=(),
             raw=select,
             issues=(issue,),
+            state=PromptState.INVALID,
         )
 
     raw = dict(select)
@@ -761,6 +776,19 @@ def parse_selection_prompt(obs: Mapping[str, Any]) -> SelectionPrompt | None:
             raw_value={"minCount": min_count, "maxCount": max_count},
         )
 
+    context_card = _optional_mapping(raw, "contextCard", issues)
+    effect = _optional_mapping(raw, "effect", issues)
+    deck = _optional_deck(raw, issues)
+    advisory_issue_codes = {
+        "internal_or_unobserved_area_on_wire",
+        "option_type_mismatch",
+        "context_select_type_mismatch",
+    }
+    state = (
+        PromptState.INVALID
+        if any(issue.code not in advisory_issue_codes for issue in issues)
+        else PromptState.ACTIVE
+    )
     return SelectionPrompt(
         select_type=select_type,
         context=context,
@@ -768,12 +796,13 @@ def parse_selection_prompt(obs: Mapping[str, Any]) -> SelectionPrompt | None:
         max_count=max_count,
         remain_damage_counter=remain_damage_counter,
         remain_energy_cost=remain_energy_cost,
-        context_card=_optional_mapping(raw, "contextCard", issues),
-        effect=_optional_mapping(raw, "effect", issues),
-        deck=_optional_deck(raw, issues),
+        context_card=context_card,
+        effect=effect,
+        deck=deck,
         options=options,
         raw=raw,
         issues=tuple(issues),
+        state=state,
     )
 
 
@@ -798,6 +827,15 @@ def validate_selection_indices(
             issues,
             code="selection_on_finished_prompt",
             message="a finished-game prompt cannot accept a selection",
+            path=("selection",),
+            raw_value=selected_indices,
+        )
+        return tuple(issues)
+    if prompt.state == PromptState.INVALID:
+        _issue(
+            issues,
+            code="selection_on_invalid_prompt",
+            message="an invalid prompt cannot accept a selection",
             path=("selection",),
             raw_value=selected_indices,
         )

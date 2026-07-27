@@ -66,8 +66,8 @@ from pokemon_tcg_ai.effect_schema import (
     CompilationStatus,
     RawEffectRecord,
     compile_effect,
-    load_raw_effect_records,
 )
+from pokemon_tcg_ai.effect_audit import load_raw_effect_records
 
 
 ROOT = Path(__file__).resolve().parents[1]

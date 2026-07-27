@@ -668,7 +668,9 @@ def load_card_db_with_audit(
                     path=("cards", card_id, "energy_kind"),
                 )
             )
-        base["energy_kind_value"] = identity_energy_kind
+            # A non-strict audit must not manufacture a structurally invalid
+            # CardDefinition merely to mirror a known-bad identity fixture.
+            # Strict loading still rejects the mismatch below.
 
         csv_owner_group = base["owner_group"]
         expected_owner_groups = frozenset(

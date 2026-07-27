@@ -34,6 +34,9 @@ remain narrow and tested.
 - **Unknown wire values survive parsing.** A known numeric value becomes an
   enum; a future integer remains an integer instead of being coerced into a
   wrong member.
+- **Missing or malformed state is not invented.** Critical snapshot values
+  remain `None` and carry diagnostics; the parser never substitutes player 0,
+  turn 0, zero cards, zero HP, or `False` merely to satisfy a field type.
 - **Hidden slots retain their positions.** A hidden card is represented by
   `None` inside the tuple, not removed from it.
 - **Observed and derived facts remain distinguishable.**
@@ -43,7 +46,9 @@ remain narrow and tested.
   meaning, activation, choices, operations, rules, and timing. CABT still
   executes the rules.
 - **Raw input is retained near typed data.** Most runtime structures carry the
-  original payload for debugging and forward compatibility.
+  recursively frozen original payload for debugging and forward
+  compatibility. Nested mappings, sequences, and sets cannot mutate through
+  an otherwise frozen dataclass.
 
 All public schema dataclasses are frozen. A parsed observation is therefore a
 value object: create a new value rather than mutating one in place.
@@ -483,6 +488,14 @@ truly unavailable data. The current corpus contains 35 free-retreat Pokémon.
 including Trainer and Energy cards. Engine owner flags cover only the Pokémon
 subset and are reconciled against that subset during strict loading.
 
+`card_kind`, `pokemon_stage_value`, `trainer_kind_value`, `energy_kind_value`,
+and `energy_type_value` are canonicalized once in `__post_init__`. `None`
+means “derive from the printed labels”; after construction the derived
+properties read only those canonical fields. Contradictory cross-family
+classifications (for example a Trainer with a Pokémon stage or a non-Energy
+with a Basic/Special Energy kind) are rejected instead of allowing two
+classification sources to disagree.
+
 Derived properties provide the common query surface:
 
 - `kind`, `pokemon_stage`, `stage_level`, `trainer_kind`, `energy_type`
@@ -592,6 +605,7 @@ classDiagram
     }
     class SpecialConditions {
         BadStatus bad_status
+        bool bad_status_known
         bool poisoned
         bool burned
     }
@@ -638,11 +652,13 @@ One visible runtime card in a zone or attachment array.
 CABT's legal status product is not a free-form set:
 
 - `bad_status`: at most one of `ASLEEP`, `PARALYZED`, or `CONFUSED`
-- `poisoned`: independent boolean
-- `burned`: independent boolean
+- `bad_status_known`: whether CABT supplied a valid mutually-exclusive status
+- `poisoned`: independent `bool | None`
+- `burned`: independent `bool | None`
 
 `all` returns the compatibility `frozenset[StatusCondition]`. Parsing reports a
 snapshot issue if CABT ever exposes multiple mutually exclusive bad statuses.
+Unknown flags are not silently interpreted as absent conditions.
 
 ### `PokemonInPlay`
 
@@ -660,6 +676,12 @@ card can therefore contribute multiple entries to `energies`.
 
 Derived properties expose damage, effective energy counts/indices, visible
 attachments, statuses, and Active/Bench predicates.
+
+State-derived quantities such as `hp`, `max_hp`, damage, card counts, bench
+capacity, turn number, player indices, and turn-usage flags are nullable when
+CABT omits or malforms their source values. Convenience accessors (`us`,
+`opponent`, `decision_player`, damage, and available bench slots) propagate
+that unknown state rather than selecting a player or manufacturing zero.
 
 ### `PlayerSnapshot`
 
@@ -797,7 +819,7 @@ members from preserved future integers.
 
 ### `SelectionPrompt`
 
-`PromptState` has two values: `ACTIVE` and `GAME_FINISHED`.
+`PromptState` has three values: `ACTIVE`, `INVALID`, and `GAME_FINISHED`.
 
 | Field | Meaning |
 | --- | --- |
@@ -809,14 +831,15 @@ members from preserved future integers.
 | `effect` | Card whose effect is currently resolving. |
 | `deck` | Exposed deck/search candidates, preserving positions. |
 | `options` | Position-stable typed legal choices. |
-| `state` | `ACTIVE` or `GAME_FINISHED`. CABT's final wire-0 select sentinel is preserved but explicitly non-actionable. |
+| `state` | `ACTIVE`, `INVALID`, or `GAME_FINISHED`. CABT's final wire-0 select sentinel is preserved but explicitly non-actionable; malformed prompt contracts are `INVALID`. |
 | `protocol_schema_version`, `protocol_fingerprint`, `protocol_advisory_fingerprint` | Wire and local-advisory provenance. |
 | `issues`, `raw` | Diagnostics and original prompt. |
 
-`is_actionable` is true only for `ACTIVE`. `validate_selection()` checks a
+`is_actionable` is true only for a structurally valid `ACTIVE` prompt.
+`validate_selection()` checks a
 proposed list of choice indices against bounds, uniqueness, and prompt
-cardinality, and rejects every selection attempt against a `GAME_FINISHED`
-prompt.
+cardinality, and rejects every selection attempt against an `INVALID` or
+`GAME_FINISHED` prompt.
 
 ## Runtime event schema
 
@@ -963,6 +986,7 @@ classDiagram
         mapping attacks_by_id
         str catalog_fingerprint
         str link_fingerprint
+        str definition_fingerprint
         int effect_count
     }
     class ComponentCandidate {
@@ -982,6 +1006,7 @@ classDiagram
     class ObservationLinks {
         str catalog_fingerprint
         str link_fingerprint
+        str definition_fingerprint
         DefinitionLink prompt_context
         DefinitionLink prompt_effect
         tuple options
@@ -1060,8 +1085,9 @@ Contains links for:
 - every legal option
 - every event
 
-It also carries the CABT identity `catalog_fingerprint` and deterministic
-`link_fingerprint`, making trace-to-definition compatibility inspectable.
+It also carries the CABT identity `catalog_fingerprint`, deterministic
+topology `link_fingerprint`, and full-content `definition_fingerprint`, making
+trace-to-definition compatibility inspectable.
 
 ### `DefinitionLinkIndex`
 
@@ -1073,7 +1099,8 @@ Immutable indexes:
 | `components_by_card` | Every `ComponentCandidate` grouped by owner. |
 | `attacks_by_id` | Exact attack lookup, including copied-attack cases. |
 | `catalog_fingerprint` | CABT attack-identity mapping. |
-| `link_fingerprint` | Hash of canonical component/effect identities. |
+| `link_fingerprint` | Hash of canonical component/effect identity topology. |
+| `definition_fingerprint` | Hash of the complete canonical static definitions, including printed fields, attack/skill content, Effect IR semantics, and schema/compiler versions. |
 | `effect_count` | Number of validated embedded semantic effects. |
 
 `build_definition_link_index()` rejects:
@@ -1117,6 +1144,7 @@ classDiagram
         EffectNode body
         str raw_text
         str schema_version
+        str compiler_version
         EffectQuality quality
     }
     class ActivationSpec {
@@ -1331,21 +1359,29 @@ All concrete nodes carry a fixed `NodeKind` discriminator.
 | `activation` | Trigger, prerequisites, costs, and usage. |
 | `body` | Root `EffectNode`. |
 | `raw_text` | Canonical source text retained verbatim. |
-| `schema_version` | Currently `effect-ir.v1`. |
+| `schema_version` | Currently `effect-ir.v2`. |
+| `compiler_version` | Exact grammar/compiler release that produced the IR. |
 | `quality` | Compact `CompilationStatus` plus `has_opaque_fragments`, excluded from semantic equality and canonical semantic hashes. |
 
 The IR is serializable with `to_data()` and canonicalized with
 `canonical_json()`, `canonical_body_json()`, and
 `canonical_semantics_json()`. Canonical forms support goldens, collision
-checks, and regression tests.
+checks, and regression tests. The checked
+`catalogs/effect_semantics_v1.json` manifest stores activation, body, and
+combined hashes for every compiled effect. The
+`snapshot_effect_semantics.py --check` workflow reports exact added, removed,
+and changed effect identities together with their affected card IDs.
 
-`validate_effect()` checks binding scope/type compatibility and structural
-invariants. An exact parser match is not accepted as healthy if schema
-validation fails.
+`validate_effect()` checks binding scope/type compatibility, literal runtime
+types, the closed and partly argument-typed `ValueExpr`/`Predicate` operator
+signatures, query owner/zone/history vocabularies, positive usage limits,
+target and choice cardinality, unique named parameters/options, non-empty
+effect sequences, source spans, and branch binding consistency. An exact
+parser match is not accepted as healthy if schema validation fails.
 
 ## Effect compilation and audit records
 
-Source: `effect_schema.py`
+Sources: `effect_schema.py`, `effect_audit.py`
 
 ### `RawEffectRecord`
 
@@ -1390,7 +1426,14 @@ exact clause grammar. The grammar is split by concern:
 | `conditions.py` | Structured predicates and condition subjects. |
 | `relational.py` | Cross-clause bindings, event payloads, random/failure, and temporal relationships. |
 | `reviewed.py` | Explicitly reviewed card-specific structures where general grammar is insufficient. |
-| `parser.py` | Full-clause orchestration and recursion. |
+| `registry.py` | Validated precedence manifests and deterministic registry fingerprints. |
+| `parser.py` | Full-clause orchestration and recursion through the explicit 92-stage registry. |
+
+`reviewed.py` exposes its 44 independent reviewed template parsers through a
+second ordered, fingerprinted registry. Both registries reject empty or
+duplicate names. Their order is part of the tested parser contract; there is
+no anonymous first-match tuple or legacy regex fallback competing with the
+exact grammar.
 
 `source_semantic_families()` in `effect_source.py` is a high-recall,
 multi-label lexical detector used for auditing. It is not evidence that a
@@ -1417,7 +1460,12 @@ meaning remains visible in opaque fragments and coverage counts.
 
 ### Corpus audit
 
-`audit_effect_corpus()` compiles every effect row and reports:
+Corpus loading and reporting live in `effect_audit.py`; the runtime compiler
+in `effect_schema.py` has no audit or file-reporting implementation. Legacy
+audit imports from `effect_schema` are lazy compatibility exports only.
+
+`audit_effect_corpus()` consumes the effects compiled once during strict card
+database construction and reports:
 
 - exact/partial/opaque/schema-error counts;
 - unresolved fragments by type and field;
@@ -1458,7 +1506,8 @@ identity. This is deliberately not a second card schema.
 
 - `load_deck()` reads one card ID per non-empty line.
 - `validate_deck()` checks 60 cards, definition coverage, four-copy limits, and
-  Basic Energy exemptions.
+  Basic Energy exemptions derived from `CardDefinition.is_basic_energy`
+  (never a hardcoded card-ID list).
 - `summarize_deck()` joins IDs back to `CardDefinition`.
 
 ## Structures that do not exist yet

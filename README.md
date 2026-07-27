@@ -45,12 +45,16 @@ PYTHONPATH=src .venv/bin/python scripts/validate_deck.py \
 numeric enums in CABT observation JSON. `actions.py` parses each `select`
 payload into a lossless `SelectionPrompt` with typed legal options. It does not
 infer strategic action intent from a `(type, context, option type)` triple.
+Malformed prompt contracts are retained as explicitly non-actionable
+`PromptState.INVALID` values.
 
 `state.py` upgrades CABT `current` into fixed-player, index-stable snapshots:
 hidden array slots remain present, attachments retain their physical locations,
 effective energy units stay distinct from energy cards, known dense energy
 indices are converted to canonical energy identities, and future indices remain
-lossless integers. Active special conditions use CABT's legal product shape:
+lossless integers. Missing or malformed critical fields remain nullable
+rather than being replaced by player 0, zero, or `False`. Active special
+conditions use CABT's legal product shape:
 one of Asleep/Paralyzed/Confused plus independent Poisoned and Burned flags.
 `events.py` represents every one of
 CABT's 24 log types, including explicit redacted variants. `observation.py`
@@ -111,7 +115,9 @@ candidate set because CABT exposes a card ID and serial but no skill ID or
 SkillType. Link results distinguish `exact`, `ambiguous`, `card_only`,
 `unresolved`, and `not_applicable`; ambiguity is never converted into a name
 guess. Each observation also carries the definition-link fingerprint used for
-resolution, so recorded and live traces can prove they used the same mapping.
+resolution plus a full definition-content fingerprint, so recorded and live
+traces can prove they used both the same topology and the same printed/effect
+semantics.
 
 The card layer also builds one immutable `CardDefinitionIndex` for exact name,
 trait, printed owner-group, and evolution lookups. Effect IR query operands
@@ -149,6 +155,27 @@ PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
 ```
 
 Docker is not part of the `labs` runtime.
+
+## Effect semantic freeze
+
+The checked
+`src/pokemon_tcg_ai/catalogs/effect_semantics_v1.json` manifest records
+activation, body, and combined semantic hashes for all 1,481 compiled effects.
+It intentionally excludes display names, raw text, and provenance so
+non-semantic metadata edits do not create card-level drift.
+
+Check the working compiler against the manifest with:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/snapshot_effect_semantics.py --check
+```
+
+On drift, the command reports added, removed, and changed effect IDs plus the
+exact union of affected card IDs. After reviewing that list, regenerate with:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/snapshot_effect_semantics.py
+```
 
 ## Development notes
 

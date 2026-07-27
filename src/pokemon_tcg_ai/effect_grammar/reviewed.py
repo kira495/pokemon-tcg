@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, Callable
 
 from ..effect_ir import (
     Binding,
@@ -60,18 +60,16 @@ from .shared import (
     _quantity_for_each,
     _pokemon_descriptor_traits,
 )
+from .registry import (
+    callable_registry_fingerprint,
+    callable_registry_manifest,
+)
 
-def parse_reviewed_card_templates(
+def _parse_reviewed_00_reveal_opponent_deck_bench_basics(
     text: str,
     source: SourceLocation,
     parse_clause: Any,
 ) -> ExactParse | None:
-    """Reviewed whole-clause templates for corpus one-offs.
-
-    Each rule is a hand-checked translation of a unique card text into typed
-    IR; the English is matched exactly so nothing silently drifts.
-    """
-
     if re.fullmatch(
         r"Reveal the top (?P<count>\d+) cards of your opponent's deck\. You may "
         r"choose any number of Basic Pokemon you find there and put those "
@@ -115,6 +113,14 @@ def parse_reviewed_card_templates(
                 _perform(OperationKind.SHUFFLE_ZONE, target="opponent_deck"),
             ),
         )
+    return None
+
+
+def _parse_reviewed_01_repeated_choice_damage_volley(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Choose 1 of your opponent's Pokemon 6 times\. \(You can choose the "
         r"same Pokemon more than once\.\) For each time you chose a Pokemon, do "
@@ -154,6 +160,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_02_tera_expanded_bench(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each player who has any Tera Pokemon in play can have up to 8 Pokemon "
         r"on their Bench\.\s*If a player no longer has any Tera Pokemon in "
@@ -195,6 +209,14 @@ def parse_reviewed_card_templates(
                 shrink_bench("this_card_leaves_play"),
             ),
         )
+    return None
+
+
+def _parse_reviewed_03_boomerang_energy_reattach(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If this card is discarded by an effect of an attack used by the "
         r"Pokemon this card is attached to, attach this card from your discard "
@@ -224,6 +246,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT),
             ),
         )
+    return None
+
+
+def _parse_reviewed_04_setup_active_placement(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If this Pokemon is in your hand when you are setting up to play, you "
         r"may put it face down in the Active Spot\.",
@@ -253,6 +283,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_05_grant_tool_attack(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"The Mega Zygarde \{ex\} this card is attached to can use the attack "
         r"on this card\. \(You still need the necessary Energy to use this "
@@ -276,6 +314,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT),
             ),
         )
+    return None
+
+
+def _parse_reviewed_06_attach_discard_energy_up_to_opponent_energy(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Choose Basic \{L\} Energy cards from your discard pile up to the "
         r"amount of Energy attached to all of your opponent's Pokemon and "
@@ -304,6 +350,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_07_look_top_reorder_or_bottom(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Look at the top 3 cards of your deck and put them back in any order, "
         r"or shuffle them and put them on the bottom of your deck\.",
@@ -350,6 +404,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_08_confusion_persists_through_evolution(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Confused Pokemon \(both yours and your opponent's\) don't recover "
         r"from that Special Condition when they evolve or devolve\.",
@@ -374,6 +436,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
         )
+    return None
+
+
+def _parse_reviewed_09_eevee_flexible_evolution(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"This Pokemon can evolve into any Pokemon \{ex\} that evolves from "
         r"Eevee if you play it from your hand onto this Pokemon\. \(This "
@@ -401,6 +471,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
         )
+    return None
+
+
+def _parse_reviewed_10_energized_pokemon_status_immunity(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each Pokemon that has any Energy attached \(both yours and your "
         r"opponent's\) recovers from all Special Conditions and can't be "
@@ -443,6 +521,14 @@ def parse_reviewed_card_templates(
                 )
             ),
         )
+    return None
+
+
+def _parse_reviewed_11_coin_gated_damage_prevention(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If this Pokemon has any \{D\} Energy attached and is damaged by an "
         r"attack, flip a coin\. If heads, prevent that damage\.",
@@ -493,6 +579,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
         )
+    return None
+
+
+def _parse_reviewed_12_grass_rapid_evolution(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each player's \{G\} Pokemon can evolve into \{G\} Pokemon during the "
         r"turn they play those Pokemon, except during their first turn\.",
@@ -520,6 +614,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
         )
+    return None
+
+
+def _parse_reviewed_13_both_active_retreat_cost_increase(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"As long as the Pokemon this card is attached to is in the Active "
         r"Spot, the Retreat Cost of both Active Pokemon is \{C\} more\.",
@@ -542,6 +644,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_14_both_players_discard_to_hand_size(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each player discards cards from their hand until they have 5 cards "
         r"in their hand\. Your opponent discards first\. \(If a player has 5 or "
@@ -565,6 +675,14 @@ def parse_reviewed_card_templates(
             "both_players_discard_to_hand_size",
             _sequence(discard_to_five("opponent"), discard_to_five("self")),
         )
+    return None
+
+
+def _parse_reviewed_15_coin_flip_asymmetric_refresh(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each player shuffles their hand into their deck\. Then, flip a "
         r"coin\. If heads, you draw 5 cards, and your opponent draws 3 cards\. "
@@ -615,6 +733,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_16_both_players_bottom_hand_flip_draw(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each player shuffles their hand and puts it on the bottom of their "
         r"deck\. If either player put any cards on the bottom of their deck in "
@@ -677,6 +803,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_17_heavy_baton_energy_salvage(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If the Pokemon this card is attached to has a Retreat Cost of "
         r"exactly 4, is in the Active Spot, and is Knocked Out by damage from "
@@ -722,6 +856,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT),
             ),
         )
+    return None
+
+
+def _parse_reviewed_18_water_energy_salvage(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"When 1 of your \{W\} Pokemon is Knocked Out by damage from an attack "
         r"from your opponent's Pokemon, you may put all Basic \{W\} Energy "
@@ -759,6 +901,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
         )
+    return None
+
+
+def _parse_reviewed_19_knockout_lowest_hp_pokemon(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Choose a Pokemon in play \(yours or your opponent's\) that has the "
         r"least HP remaining, except for this Pokemon, and it is Knocked "
@@ -796,6 +946,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_20_opponent_chooses_prizes_or_draw(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Ask your opponent if each player may take a Prize card\. If yes, "
         r"each player takes a Prize card\. If no, you draw 4 cards\.",
@@ -837,6 +995,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_21_dual_mill_scaled_damage(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Discard the top card of each player's deck\. This attack does 140 "
         r"more damage for each Energy card discarded in this way\.",
@@ -902,6 +1068,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_22_opponent_hand_refresh_same_size(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Your opponent counts the cards in their hand, shuffles those cards, "
         r"and puts them on the bottom of their deck\. If they do, they draw "
@@ -939,6 +1113,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_23_each_player_costed_psychic_draw(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Once during each player's turn, that player may discard an Energy "
         r"card from their hand in order to draw cards until they have as many "
@@ -994,6 +1176,14 @@ def parse_reviewed_card_templates(
                 occurrence="once_per_player_turn",
             ),
         )
+    return None
+
+
+def _parse_reviewed_24_mill_and_invoke_card(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Discard the top card of your deck, and if that card is a "
         r"(?P<kind>Supporter card|Pokemon that doesn't have a Rule Box), "
@@ -1076,6 +1266,14 @@ def parse_reviewed_card_templates(
                 ConditionalNode(condition, invoke),
             ),
         )
+    return None
+
+
+def _parse_reviewed_25_recycle_prize_cards(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Count your Prize cards, shuffle them, and put them on the bottom of "
         r"your deck\. Then, take that many cards from the top of your deck and "
@@ -1104,6 +1302,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_26_use_pre_evolution_attacks(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each of your evolved Pokemon can use any attack from its previous "
         r"Evolutions\. \(You still need the necessary Energy to use each "
@@ -1129,6 +1335,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.SOURCE),
             ),
         )
+    return None
+
+
+def _parse_reviewed_27_rotom_double_tools(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Each of your Pokemon that has \"Rotom\" in its name may have up to 2 "
         r"Pokemon Tool cards attached\. If this Ability goes away, discard "
@@ -1171,6 +1385,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_28_shuffle_unchosen_bench_into_deck(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If you do, shuffle all of your opponent's Benched Pokemon that you "
         r"didn't choose, and all cards attached to those Pokemon, into their "
@@ -1217,6 +1439,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_29_tera_attack_cost_reduction(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"When the Tera Pokemon this card is attached to uses an attack, that "
         r"attack costs 1 Energy less\. \(The Energy can be of any type\.\)",
@@ -1238,6 +1468,14 @@ def parse_reviewed_card_templates(
                 Lifetime(TemporalWindow.WHILE_SOURCE_IN_PLAY, LifetimeAnchor.ATTACHMENT),
             ),
         )
+    return None
+
+
+def _parse_reviewed_30_survival_brace(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If the Pokemon this card is attached to has full HP and would be "
         r"Knocked Out by damage from an attack from your opponent's Pokemon, "
@@ -1290,6 +1528,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_31_bother_bot_prize_swap(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Turn 1 of your opponent's face-down Prize cards face up and choose a "
         r"random card from your opponent's hand\. Your opponent reveals that "
@@ -1330,6 +1576,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_32_compound_clause(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     glued = re.fullmatch(
         r"(?P<first>This attack does .+?\. \(Don't apply Weakness and "
         r"Resistance for Benched Pokemon\.\))\s*(?P<rest>[A-Z].+)",
@@ -1342,6 +1596,14 @@ def parse_reviewed_card_templates(
             return ExactParse(
                 "compound_clause", _sequence(first.body, rest.body)
             )
+    return None
+
+
+def _parse_reviewed_33_reveal_hand_cards_scaled_damage(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     match = re.fullmatch(
         r"Reveal any number of (?P<names>.+?) from your hand, and this attack "
         r"does (?P<amount>\d+) damage for each card you revealed in this way\.",
@@ -1380,6 +1642,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_34_type_resist_berry(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     match = re.fullmatch(
         r"If the Pokemon this card is attached to is damaged by an attack from "
         r"your opponent's (?P<sym>\{[A-Z]\}) Pokemon, it takes (?P<amount>\d+) "
@@ -1438,6 +1708,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_35_copy_attack_from_opponent_deck(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Reveal the top 10 cards of your opponent's deck\. You may choose an "
         r"attack from a Pokemon you find there and use it as this attack\. "
@@ -1477,6 +1755,14 @@ def parse_reviewed_card_templates(
                 _perform(OperationKind.SHUFFLE_ZONE, target="opponent_deck"),
             ),
         )
+    return None
+
+
+def _parse_reviewed_36_discard_attached_tools(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Choose up to 2 Pokemon Tools attached to Pokemon \(yours or your "
         r"opponent's\) and discard them\.",
@@ -1508,6 +1794,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_37_bonus_prize_on_knockout(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"When your opponent's Active Pokemon is Knocked Out, flip a coin\. If "
         r"heads, take 1 more Prize card\. The effect of (?P<name>.+?) doesn't "
@@ -1550,6 +1844,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_38_amplified_poison_checkup(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"As long as this Pokemon is in the Active Spot, put 5 more damage "
         r"counters on your opponent's Poisoned Pokemon during Pokemon "
@@ -1578,6 +1880,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_39_rare_candy_skip_evolution(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"If you have a Stage 2 card in your hand that evolves from that "
         r"Pokemon, put that card onto the Basic Pokemon to evolve it, skipping "
@@ -1621,6 +1931,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_40_ogerpon_mask_swap(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Choose a Pokemon \{ex\} in your discard pile that has [“\"]Ogerpon[”\"] "
         r"in its name, and switch it with 1 of your Pokemon \{ex\} in play that "
@@ -1670,6 +1988,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_41_search_one_of_each_kind(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Search your deck for a Pokemon, a Supporter card, and a Basic Energy "
         r"card, reveal them, and put them into your hand\.",
@@ -1706,6 +2032,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_42_pre_draw_optional_discard(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Before drawing cards, you may discard any number of cards from your "
         r"hand\. \(If you can't draw any cards in this way, you can't use this "
@@ -1726,6 +2060,14 @@ def parse_reviewed_card_templates(
                 ),
             ),
         )
+    return None
+
+
+def _parse_reviewed_43_grand_tree_double_evolution(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
     if re.fullmatch(
         r"Once during each player's turn, that player may search their deck "
         r"for a Stage 1 Pokemon that evolves from 1 of their Basic Pokemon and "
@@ -1876,4 +2218,82 @@ def parse_reviewed_card_templates(
         )
     return None
 
-__all__ = ("parse_reviewed_card_templates",)
+
+ReviewedTemplateParser = Callable[
+    [str, SourceLocation, Any],
+    ExactParse | None,
+]
+REVIEWED_TEMPLATE_REGISTRY: tuple[ReviewedTemplateParser, ...] = (
+    _parse_reviewed_00_reveal_opponent_deck_bench_basics,
+    _parse_reviewed_01_repeated_choice_damage_volley,
+    _parse_reviewed_02_tera_expanded_bench,
+    _parse_reviewed_03_boomerang_energy_reattach,
+    _parse_reviewed_04_setup_active_placement,
+    _parse_reviewed_05_grant_tool_attack,
+    _parse_reviewed_06_attach_discard_energy_up_to_opponent_energy,
+    _parse_reviewed_07_look_top_reorder_or_bottom,
+    _parse_reviewed_08_confusion_persists_through_evolution,
+    _parse_reviewed_09_eevee_flexible_evolution,
+    _parse_reviewed_10_energized_pokemon_status_immunity,
+    _parse_reviewed_11_coin_gated_damage_prevention,
+    _parse_reviewed_12_grass_rapid_evolution,
+    _parse_reviewed_13_both_active_retreat_cost_increase,
+    _parse_reviewed_14_both_players_discard_to_hand_size,
+    _parse_reviewed_15_coin_flip_asymmetric_refresh,
+    _parse_reviewed_16_both_players_bottom_hand_flip_draw,
+    _parse_reviewed_17_heavy_baton_energy_salvage,
+    _parse_reviewed_18_water_energy_salvage,
+    _parse_reviewed_19_knockout_lowest_hp_pokemon,
+    _parse_reviewed_20_opponent_chooses_prizes_or_draw,
+    _parse_reviewed_21_dual_mill_scaled_damage,
+    _parse_reviewed_22_opponent_hand_refresh_same_size,
+    _parse_reviewed_23_each_player_costed_psychic_draw,
+    _parse_reviewed_24_mill_and_invoke_card,
+    _parse_reviewed_25_recycle_prize_cards,
+    _parse_reviewed_26_use_pre_evolution_attacks,
+    _parse_reviewed_27_rotom_double_tools,
+    _parse_reviewed_28_shuffle_unchosen_bench_into_deck,
+    _parse_reviewed_29_tera_attack_cost_reduction,
+    _parse_reviewed_30_survival_brace,
+    _parse_reviewed_31_bother_bot_prize_swap,
+    _parse_reviewed_32_compound_clause,
+    _parse_reviewed_33_reveal_hand_cards_scaled_damage,
+    _parse_reviewed_34_type_resist_berry,
+    _parse_reviewed_35_copy_attack_from_opponent_deck,
+    _parse_reviewed_36_discard_attached_tools,
+    _parse_reviewed_37_bonus_prize_on_knockout,
+    _parse_reviewed_38_amplified_poison_checkup,
+    _parse_reviewed_39_rare_candy_skip_evolution,
+    _parse_reviewed_40_ogerpon_mask_swap,
+    _parse_reviewed_41_search_one_of_each_kind,
+    _parse_reviewed_42_pre_draw_optional_discard,
+    _parse_reviewed_43_grand_tree_double_evolution,
+)
+REVIEWED_TEMPLATE_REGISTRY_MANIFEST = callable_registry_manifest(
+    REVIEWED_TEMPLATE_REGISTRY
+)
+REVIEWED_TEMPLATE_REGISTRY_FINGERPRINT = callable_registry_fingerprint(
+    REVIEWED_TEMPLATE_REGISTRY
+)
+
+
+def parse_reviewed_card_templates(
+    text: str,
+    source: SourceLocation,
+    parse_clause: Any,
+) -> ExactParse | None:
+    """Run reviewed one-off templates in explicit precedence order."""
+
+    for parser in REVIEWED_TEMPLATE_REGISTRY:
+        parsed = parser(text, source, parse_clause)
+        if parsed is not None:
+            return parsed
+    return None
+
+
+__all__ = (
+    "REVIEWED_TEMPLATE_REGISTRY",
+    "REVIEWED_TEMPLATE_REGISTRY_FINGERPRINT",
+    "REVIEWED_TEMPLATE_REGISTRY_MANIFEST",
+    "parse_reviewed_card_templates",
+)

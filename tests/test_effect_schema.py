@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import pokemon_tcg_ai.card_db as card_db_module
 import pokemon_tcg_ai.effect_schema as effect_schema_module
+from pokemon_tcg_ai.effect_audit import audit_effect_corpus
 from pokemon_tcg_ai.effect_ir import (
     EffectQuality,
     InstallRuleNode,
@@ -24,7 +25,6 @@ from pokemon_tcg_ai.effect_ir import (
 from pokemon_tcg_ai.effect_schema import (
     CompilationStatus,
     RawEffectRecord,
-    audit_effect_corpus,
     compile_effect,
 )
 from pokemon_tcg_ai.effect_source import source_semantic_families

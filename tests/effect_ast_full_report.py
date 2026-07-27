@@ -17,8 +17,8 @@ from typing import Any, Sequence
 from pokemon_tcg_ai.effect_schema import (
     CompilationStatus,
     compile_effect,
-    load_raw_effect_records,
 )
+from pokemon_tcg_ai.effect_audit import load_raw_effect_records
 
 from tests.effect_ast_audit import (
     ERROR,

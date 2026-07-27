@@ -137,6 +137,7 @@ flowchart TD
     EI["effect_ir.py"]
     CI["cabt_identity.py"]
     ES["effect_schema.py"]
+    EA["effect_audit.py"]
     EG["effect_grammar/"]
     M["models.py"]
     CDB["card_db.py"]
@@ -154,6 +155,8 @@ flowchart TD
     EI --> ES
     EG --> ES
     ES --> CDB
+    ES --> EA
+    CDB --> EA
     CI --> CDB
     M --> CDB
     M --> S
@@ -167,11 +170,11 @@ flowchart TD
     M --> D
 ```
 
-There is a deliberate circular conceptual relationship between definitions and
-Effect IR—definitions contain semantic effects, while the compiler needs
-definition identity—but imports remain workable because `card_db` is the
-construction layer and `effect_schema.load_raw_effect_records()` imports it
-locally only for corpus audits.
+`effect_schema` is the runtime compiler and has no corpus I/O/reporting
+implementation. `card_db` constructs definitions and embeds each compiled
+effect once. `effect_audit` is a downstream adapter: it loads printed rows,
+consumes the retained production compilation results, and writes reports.
+This direction removes the former compiler/audit responsibility cycle.
 
 ## Authority boundaries
 
@@ -338,11 +341,13 @@ flowchart TD
 The five views are complementary:
 
 - `GameSnapshot` is the latest materialized public/private state visible to
-  this player.
+  this player. Missing or malformed critical values remain nullable and
+  diagnosed; they are never replaced with player 0, zero, or `False`.
 - `SelectionPrompt` preserves CABT's exact selection payload and explicitly
-  distinguishes `ACTIVE` from `GAME_FINISHED`. Search consumes
-  `ParsedObservation.actionable_prompt`, so the terminal wire-0 sentinel is
-  never mistaken for a legal decision surface.
+  distinguishes `ACTIVE`, structurally `INVALID`, and `GAME_FINISHED`. Search
+  consumes `ParsedObservation.actionable_prompt`, so the terminal wire-0
+  sentinel is never mistaken for a legal decision surface, and malformed
+  prompts are not actionable either.
 - `events` describe the delta/history CABT exposed in this observation.
 - `search_begin_input` is engine-owned continuation state.
 - `ObservationLinks` joins runtime identities to static meaning.
@@ -449,10 +454,12 @@ Independent fingerprints travel through the system:
 | Advisory fingerprint | Local validation/classification tables, independently versioned from the wire. |
 | CABT identity fingerprint | Compact attack ownership/order and sparse static identity sets. |
 | Source catalog fingerprint | Native `AllCard`/`AllAttack` version used to generate that mapping. |
-| Definition-link fingerprint | Canonical component identities and embedded Effect IR IDs. |
+| Definition-link fingerprint | Canonical component/effect identity topology. |
+| Definition-content fingerprint | Complete static definition and Effect IR semantics, including schema/compiler versions. |
+| Effect-semantics manifest fingerprint | Per-effect activation/body semantics used to report exact grammar-drift card IDs. |
 
 A recorded trace can therefore prove which wire protocol, attack identity
-mapping, and definition links were used.
+mapping, definition topology, and exact definition content were used.
 
 ## Composed class relationships
 
@@ -552,7 +559,7 @@ When search is implemented, its representation input should be:
 ```text
 ParsedObservation
 ├── GameSnapshot                 current materialized state
-├── SelectionPrompt              raw-preserved prompt; actionable while active
+├── SelectionPrompt              raw-preserved prompt; actionable only when valid and active
 ├── tuple[ObservedEvent]         visible/redacted event evidence
 ├── ObservationLinks             definitions and semantic effects
 ├── derived_facts                explicitly labeled conservative inference

@@ -18,6 +18,7 @@ from pokemon_tcg_ai.actions import (
     NoOption,
     NumberOption,
     PlayOption,
+    PromptState,
     RetreatOption,
     SelectionPrompt,
     SkillOption,
@@ -138,6 +139,49 @@ class SelectionPromptFixtureTest(unittest.TestCase):
         self.assertEqual(deck_prompt.options[0].area, AreaType.DECK)
         self.assertEqual(prize_prompt.options[0].area, AreaType.PRIZE)
         self.assertFalse(hasattr(deck_prompt.options[0], "kind"))
+
+    def test_malformed_prompt_is_preserved_but_never_actionable(self) -> None:
+        prompt = parse_selection_prompt({"select": ["not", "an", "object"]})
+        assert prompt is not None
+
+        self.assertEqual(prompt.state, PromptState.INVALID)
+        self.assertFalse(prompt.is_actionable)
+        self.assertEqual(
+            {issue.code for issue in prompt.validate_selection([])},
+            {"selection_on_invalid_prompt"},
+        )
+
+        nested = _prompt(
+            select_type=int(SelectType.YES_NO),
+            context=int(SelectContext.IS_FIRST),
+            options=[{"type": int(OptionType.YES)}],
+        )
+        nested["select"]["contextCard"] = ["not", "an", "object"]
+        prompt = parse_selection_prompt(nested)
+        assert prompt is not None
+        self.assertEqual(prompt.state, PromptState.INVALID)
+        self.assertIn(
+            "invalid_object_field",
+            {issue.code for issue in prompt.issues},
+        )
+
+    def test_retained_prompt_payload_is_deeply_immutable(self) -> None:
+        raw = _prompt(
+            select_type=int(SelectType.YES_NO),
+            context=int(SelectContext.ACTIVATE),
+            options=[{"type": int(OptionType.YES)}],
+        )
+        raw["select"]["contextCard"] = {"id": 1, "nested": [1, 2]}
+        prompt = parse_selection_prompt(raw)
+        assert prompt is not None
+        assert prompt.context_card is not None
+
+        raw["select"]["contextCard"]["id"] = 999
+        raw["select"]["contextCard"]["nested"].append(3)
+        self.assertEqual(prompt.context_card["id"], 1)
+        self.assertEqual(prompt.context_card["nested"], [1, 2])
+        with self.assertRaises(TypeError):
+            prompt.context_card["id"] = 2
 
 
 class TypedActionOptionTest(unittest.TestCase):

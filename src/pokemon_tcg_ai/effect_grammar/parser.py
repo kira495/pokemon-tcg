@@ -106,6 +106,11 @@ from .relational import (
     _parse_temporal_replacement_structures,
 )
 from .reviewed import parse_reviewed_card_templates
+from .registry import (
+    ClauseParserSpec,
+    parser_registry_fingerprint,
+    validate_parser_registry,
+)
 
 
 def _parse_activation_declaration(text: str, source: SourceLocation) -> ExactParse | None:
@@ -6075,102 +6080,8 @@ def _parse_and_compound(text: str, source: SourceLocation) -> ExactParse | None:
 def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
     """Parse one complete clause or tightly coupled multi-sentence template."""
 
-    parsers = (
-        _parse_bound_pipeline_structures,
-        _parse_event_payload_structures,
-        _parse_nested_random_and_failure_structures,
-        _parse_temporal_replacement_structures,
-        _parse_explicit_reference_structures,
-        lambda value: _parse_actor_sensitive_structures(value, source),
-        lambda value: _parse_optional_sequence(value, source),
-        lambda value: _parse_triggered_body(value, source),
-        _parse_corpus_control_rules,
-        _parse_choose_and_reorder,
-        lambda value: _parse_activation_declaration(value, source),
-        lambda value: _parse_coin(value, source),
-        lambda value: _parse_cost_or_combined_discard(value, source),
-        lambda value: _parse_delayed_effect(value, source),
-        _parse_mill_scaled_damage,
-        _parse_discard_scaled_damage,
-        _parse_conditional_damage,
-        lambda value: _parse_generic_conditional(value, source),
-        _parse_prevention_and_reduction,
-        _parse_attack_modifier_rule,
-        _parse_restriction_rules,
-        _parse_damage_taken_modifier,
-        _parse_damage,
-        _parse_status,
-        _parse_draw,
-        _parse_heal,
-        _parse_search_attach,
-        _parse_search_to_discard,
-        _parse_search_evolution,
-        _parse_attach_each,
-        _parse_attach,
-        _parse_move_energy,
-        _parse_damage_counters,
-        _parse_card_movement,
-        _parse_look_and_reorder,
-        _parse_copy_attack,
-        _parse_prize,
-        _parse_basic_state_rules,
-        _parse_opponent_discard,
-        _parse_random_hand_shuffle,
-        lambda value: _parse_before_damage_optional(value, source),
-        _parse_before_damage_discard,
-        _parse_misc_card_rules,
-        lambda value: _parse_misc_operations(value, source),
-        _parse_energy_provision_and_properties,
-        _parse_discard,
-        _parse_switch,
-        _parse_search,
-        _parse_simple_rules,
-        lambda value: _parse_damage_response_trigger(value, source),
-        lambda value: _parse_once_per_turn_conditional(value, source),
-        _parse_choose_pokemon,
-        lambda value: _parse_for_each_heads(value, source),
-        _parse_make_status,
-        lambda value: _parse_ability_cost(value, source),
-        _parse_usage_limit,
-        _parse_reveal_hand_ops,
-        _parse_look_top_ops,
-        _parse_place_counters_scaled,
-        _parse_evolve_grant,
-        _parse_attack_cost_rules,
-        _parse_base_damage_override,
-        _parse_prize_penalty,
-        _parse_misc_new_rules,
-        lambda value: _parse_for_each_pokemon(value, source),
-        _parse_discard_with_attachments,
-        _parse_heal_and_recover,
-        _parse_counters_equal_to_damage,
-        _parse_named_attack_next_turn_bonus,
-        _parse_self_card_ops,
-        _parse_hand_deck_ops,
-        _parse_energy_shuffle_ops,
-        _parse_random_choice_ops,
-        _parse_attack_meta_ops,
-        _parse_post_reveal_ops,
-        _parse_decl_notes,
-        _parse_global_rules_extra,
-        lambda value: _parse_whenever_trigger(value, source),
-        lambda value: _parse_when_once_trigger(value, source),
-        lambda value: _parse_each_player_turn(value, source),
-        lambda value: _parse_choice_bullets(value, source),
-        _parse_choose_and_attach_each,
-        _parse_choose_and_place_counters,
-        _parse_devolve,
-        lambda value: _parse_optional_cost_boost(value, source),
-        lambda value: _parse_search_and_swap(value, source),
-        lambda value: _parse_discard_hand_combined(value, source),
-        _parse_source_cleanup_ops,
-        lambda value: parse_reviewed_card_templates(value, source, parse_exact_clause),
-        lambda value: _parse_cost_gate_pairs(value, source),
-        lambda value: _parse_and_compound(value, source),
-        lambda value: _parse_or_compound(value, source),
-    )
-    for parser in parsers:
-        parsed = parser(text)
+    for parser_spec in CLAUSE_PARSER_REGISTRY:
+        parsed = parser_spec.parse(text, source, parse_exact_clause)
         if parsed is not None:
             return parsed
     if re.fullmatch(
@@ -6262,4 +6173,243 @@ def parse_exact_clause(text: str, source: SourceLocation) -> ExactParse | None:
     return None
 
 
-__all__ = ["ExactParse", "parse_exact_clause"]
+CLAUSE_PARSER_REGISTRY: tuple[ClauseParserSpec, ...] = (
+    ClauseParserSpec("bound_pipeline_structures", _parse_bound_pipeline_structures),
+    ClauseParserSpec("event_payload_structures", _parse_event_payload_structures),
+    ClauseParserSpec(
+        "nested_random_and_failure_structures",
+        _parse_nested_random_and_failure_structures,
+    ),
+    ClauseParserSpec(
+        "temporal_replacement_structures",
+        _parse_temporal_replacement_structures,
+    ),
+    ClauseParserSpec(
+        "explicit_reference_structures",
+        _parse_explicit_reference_structures,
+    ),
+    ClauseParserSpec(
+        "actor_sensitive_structures",
+        _parse_actor_sensitive_structures,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "optional_sequence",
+        _parse_optional_sequence,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "triggered_body",
+        _parse_triggered_body,
+        pass_source=True,
+    ),
+    ClauseParserSpec("corpus_control_rules", _parse_corpus_control_rules),
+    ClauseParserSpec("choose_and_reorder", _parse_choose_and_reorder),
+    ClauseParserSpec(
+        "activation_declaration",
+        _parse_activation_declaration,
+        pass_source=True,
+    ),
+    ClauseParserSpec("coin", _parse_coin, pass_source=True),
+    ClauseParserSpec(
+        "cost_or_combined_discard",
+        _parse_cost_or_combined_discard,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "delayed_effect",
+        _parse_delayed_effect,
+        pass_source=True,
+    ),
+    ClauseParserSpec("mill_scaled_damage", _parse_mill_scaled_damage),
+    ClauseParserSpec("discard_scaled_damage", _parse_discard_scaled_damage),
+    ClauseParserSpec("conditional_damage", _parse_conditional_damage),
+    ClauseParserSpec(
+        "generic_conditional",
+        _parse_generic_conditional,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "prevention_and_reduction",
+        _parse_prevention_and_reduction,
+    ),
+    ClauseParserSpec("attack_modifier_rule", _parse_attack_modifier_rule),
+    ClauseParserSpec("restriction_rules", _parse_restriction_rules),
+    ClauseParserSpec(
+        "damage_taken_modifier",
+        _parse_damage_taken_modifier,
+    ),
+    ClauseParserSpec("damage", _parse_damage),
+    ClauseParserSpec("status", _parse_status),
+    ClauseParserSpec("draw", _parse_draw),
+    ClauseParserSpec("heal", _parse_heal),
+    ClauseParserSpec("search_attach", _parse_search_attach),
+    ClauseParserSpec("search_to_discard", _parse_search_to_discard),
+    ClauseParserSpec("search_evolution", _parse_search_evolution),
+    ClauseParserSpec("attach_each", _parse_attach_each),
+    ClauseParserSpec("attach", _parse_attach),
+    ClauseParserSpec("move_energy", _parse_move_energy),
+    ClauseParserSpec("damage_counters", _parse_damage_counters),
+    ClauseParserSpec("card_movement", _parse_card_movement),
+    ClauseParserSpec("look_and_reorder", _parse_look_and_reorder),
+    ClauseParserSpec("copy_attack", _parse_copy_attack),
+    ClauseParserSpec("prize", _parse_prize),
+    ClauseParserSpec("basic_state_rules", _parse_basic_state_rules),
+    ClauseParserSpec("opponent_discard", _parse_opponent_discard),
+    ClauseParserSpec("random_hand_shuffle", _parse_random_hand_shuffle),
+    ClauseParserSpec(
+        "before_damage_optional",
+        _parse_before_damage_optional,
+        pass_source=True,
+    ),
+    ClauseParserSpec("before_damage_discard", _parse_before_damage_discard),
+    ClauseParserSpec("misc_card_rules", _parse_misc_card_rules),
+    ClauseParserSpec(
+        "misc_operations",
+        _parse_misc_operations,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "energy_provision_and_properties",
+        _parse_energy_provision_and_properties,
+    ),
+    ClauseParserSpec("discard", _parse_discard),
+    ClauseParserSpec("switch", _parse_switch),
+    ClauseParserSpec("search", _parse_search),
+    ClauseParserSpec("simple_rules", _parse_simple_rules),
+    ClauseParserSpec(
+        "damage_response_trigger",
+        _parse_damage_response_trigger,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "once_per_turn_conditional",
+        _parse_once_per_turn_conditional,
+        pass_source=True,
+    ),
+    ClauseParserSpec("choose_pokemon", _parse_choose_pokemon),
+    ClauseParserSpec(
+        "for_each_heads",
+        _parse_for_each_heads,
+        pass_source=True,
+    ),
+    ClauseParserSpec("make_status", _parse_make_status),
+    ClauseParserSpec(
+        "ability_cost",
+        _parse_ability_cost,
+        pass_source=True,
+    ),
+    ClauseParserSpec("usage_limit", _parse_usage_limit),
+    ClauseParserSpec("reveal_hand_ops", _parse_reveal_hand_ops),
+    ClauseParserSpec("look_top_ops", _parse_look_top_ops),
+    ClauseParserSpec("place_counters_scaled", _parse_place_counters_scaled),
+    ClauseParserSpec("evolve_grant", _parse_evolve_grant),
+    ClauseParserSpec("attack_cost_rules", _parse_attack_cost_rules),
+    ClauseParserSpec("base_damage_override", _parse_base_damage_override),
+    ClauseParserSpec("prize_penalty", _parse_prize_penalty),
+    ClauseParserSpec("misc_new_rules", _parse_misc_new_rules),
+    ClauseParserSpec(
+        "for_each_pokemon",
+        _parse_for_each_pokemon,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "discard_with_attachments",
+        _parse_discard_with_attachments,
+    ),
+    ClauseParserSpec("heal_and_recover", _parse_heal_and_recover),
+    ClauseParserSpec(
+        "counters_equal_to_damage",
+        _parse_counters_equal_to_damage,
+    ),
+    ClauseParserSpec(
+        "named_attack_next_turn_bonus",
+        _parse_named_attack_next_turn_bonus,
+    ),
+    ClauseParserSpec("self_card_ops", _parse_self_card_ops),
+    ClauseParserSpec("hand_deck_ops", _parse_hand_deck_ops),
+    ClauseParserSpec("energy_shuffle_ops", _parse_energy_shuffle_ops),
+    ClauseParserSpec("random_choice_ops", _parse_random_choice_ops),
+    ClauseParserSpec("attack_meta_ops", _parse_attack_meta_ops),
+    ClauseParserSpec("post_reveal_ops", _parse_post_reveal_ops),
+    ClauseParserSpec("declaration_notes", _parse_decl_notes),
+    ClauseParserSpec("global_rules_extra", _parse_global_rules_extra),
+    ClauseParserSpec(
+        "whenever_trigger",
+        _parse_whenever_trigger,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "when_once_trigger",
+        _parse_when_once_trigger,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "each_player_turn",
+        _parse_each_player_turn,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "choice_bullets",
+        _parse_choice_bullets,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "choose_and_attach_each",
+        _parse_choose_and_attach_each,
+    ),
+    ClauseParserSpec(
+        "choose_and_place_counters",
+        _parse_choose_and_place_counters,
+    ),
+    ClauseParserSpec("devolve", _parse_devolve),
+    ClauseParserSpec(
+        "optional_cost_boost",
+        _parse_optional_cost_boost,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "search_and_swap",
+        _parse_search_and_swap,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "discard_hand_combined",
+        _parse_discard_hand_combined,
+        pass_source=True,
+    ),
+    ClauseParserSpec("source_cleanup_ops", _parse_source_cleanup_ops),
+    ClauseParserSpec(
+        "reviewed_card_templates",
+        parse_reviewed_card_templates,
+        pass_source=True,
+        pass_recursive_parser=True,
+    ),
+    ClauseParserSpec(
+        "cost_gate_pairs",
+        _parse_cost_gate_pairs,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "and_compound",
+        _parse_and_compound,
+        pass_source=True,
+    ),
+    ClauseParserSpec(
+        "or_compound",
+        _parse_or_compound,
+        pass_source=True,
+    ),
+)
+validate_parser_registry(CLAUSE_PARSER_REGISTRY)
+CLAUSE_PARSER_REGISTRY_FINGERPRINT = parser_registry_fingerprint(
+    CLAUSE_PARSER_REGISTRY
+)
+
+
+__all__ = [
+    "CLAUSE_PARSER_REGISTRY",
+    "CLAUSE_PARSER_REGISTRY_FINGERPRINT",
+    "ExactParse",
+    "parse_exact_clause",
+]

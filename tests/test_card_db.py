@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import tempfile
@@ -28,6 +29,7 @@ from pokemon_tcg_ai.models import (
     EnergyKind,
     EnergyType,
     OwnerGroup,
+    PokemonStage,
     PrintedDamageKind,
 )
 from pokemon_tcg_ai.effect_ir import opaque_fragment_count
@@ -125,6 +127,53 @@ class CardDatabaseMergeTest(unittest.TestCase):
             "duplicate compiled effect identity",
         ):
             card_db_module._semantic_effect(**kwargs)
+
+    def test_unknown_printed_attack_energy_token_is_rejected(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError,
+            "unknown printed attack energy token",
+        ):
+            card_db_module._cost_types("{NOT_AN_ENERGY}")
+
+    def test_missing_printed_attack_row_is_a_strict_merge_error(
+        self,
+    ) -> None:
+        with CARD_DATA.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.DictReader(handle)
+            fieldnames = reader.fieldnames
+            assert fieldnames is not None
+            rows = list(reader)
+        changed = False
+        for row in rows:
+            if (
+                row["Card ID"] == "24"
+                and row["Move Name"] == "Wicked Impact"
+            ):
+                row["Move Name"] = "n/a"
+                row["Effect Explanation"] = "n/a"
+                row["Cost"] = "n/a"
+                row["Damage"] = "n/a"
+                changed = True
+                break
+        self.assertTrue(changed, "expected card 24 attack fixture was absent")
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "missing-attack.csv"
+            with path.open(
+                "w",
+                newline="",
+                encoding="utf-8-sig",
+            ) as handle:
+                writer = csv.DictWriter(handle, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(rows)
+            _, audit = load_card_db_with_audit(path, strict=False)
+            self.assertIn(
+                "attack_count_mismatch",
+                {issue.code for issue in audit.issues},
+            )
+            with self.assertRaises(CardDatabaseMergeError):
+                load_card_db_with_audit(path)
 
     def test_attack_ownership_and_order_follow_cabt_identity(self) -> None:
         for card_id, card in self.cards.items():
@@ -236,6 +285,57 @@ class CardDatabaseMergeTest(unittest.TestCase):
             card_db_module._traits("", "Future"),
             frozenset({CardTrait.FUTURE}),
         )
+
+    def test_card_definition_rejects_contradictory_classification(self) -> None:
+        with self.assertRaisesRegex(ValueError, "card_kind conflicts"):
+            CardDefinition(
+                card_id=999999,
+                name="Impossible Trainer",
+                stage_label="Basic Pokémon",
+                rule="",
+                category="",
+                previous_stage="",
+                hp=10,
+                card_type="G",
+                weakness="",
+                resistance="",
+                retreat=0,
+                card_kind=CardKind.TRAINER,
+            )
+        with self.assertRaisesRegex(
+            ValueError,
+            "pokemon_stage_value conflicts",
+        ):
+            CardDefinition(
+                card_id=999997,
+                name="Impossible Stage",
+                stage_label="Basic Pokémon",
+                rule="",
+                category="",
+                previous_stage="",
+                hp=10,
+                card_type="G",
+                weakness="",
+                resistance="",
+                retreat=0,
+                pokemon_stage_value=PokemonStage.STAGE_2,
+            )
+
+        definition = CardDefinition(
+            card_id=999998,
+            name="Canonicalized Pokémon",
+            stage_label="Basic Pokémon",
+            rule="",
+            category="",
+            previous_stage="",
+            hp=10,
+            card_type="G",
+            weakness="",
+            resistance="",
+            retreat=0,
+        )
+        self.assertEqual(definition.kind, CardKind.POKEMON)
+        self.assertTrue(definition.is_basic_pokemon)
 
     def test_trait_identity_mismatch_is_per_card_and_strict(self) -> None:
         def csv_only(document) -> None:
@@ -416,8 +516,8 @@ class CardDatabaseMergeTest(unittest.TestCase):
             document["energy_kind_card_ids"]["special"].sort()
 
         for label, mutate, card_id, expected_kind in (
-            ("csv_only", remove_basic_energy, 1, EnergyKind.NOT_ENERGY),
-            ("engine_only", add_nonenergy_card, 24, EnergyKind.SPECIAL),
+            ("csv_only", remove_basic_energy, 1, EnergyKind.BASIC),
+            ("engine_only", add_nonenergy_card, 24, EnergyKind.NOT_ENERGY),
         ):
             with self.subTest(label=label):
                 path = self._identity_variant(mutate)

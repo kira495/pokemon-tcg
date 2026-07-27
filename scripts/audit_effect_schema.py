@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pokemon_tcg_ai.effect_schema import audit_effect_corpus, write_audit_report
+from pokemon_tcg_ai.effect_audit import audit_effect_corpus, write_audit_report
 
 
 def run_unit_tests() -> dict:
@@ -42,7 +42,7 @@ def run_unit_tests() -> dict:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Compile the full card-effect corpus into effect-ir.v1 and report "
+            "Compile the full card-effect corpus into effect-ir.v2 and report "
             "all opaque effects, validation failures, duplicates, collisions, "
             "warnings, and optional unit-test failures."
         )

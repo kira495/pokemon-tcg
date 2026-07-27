@@ -16,6 +16,7 @@ from .cabt_protocol import (
     decode_wire_enum,
     wire_value,
 )
+from .frozen_json import freeze_json
 from .models import (
     CardReference,
     decode_player_index,
@@ -52,6 +53,9 @@ class EventIssue:
     path: IssuePath
     raw_value: Any = None
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw_value", freeze_json(self.raw_value))
+
 
 @dataclass(frozen=True, kw_only=True)
 class RuntimeEvent:
@@ -61,6 +65,9 @@ class RuntimeEvent:
     issues: tuple[EventIssue, ...] = ()
     evidence: EvidenceKind = EvidenceKind.OBSERVED
     visibility: EventVisibility = EventVisibility.VISIBLE
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw", freeze_json(self.raw))
 
     @property
     def raw_type(self) -> int | None:

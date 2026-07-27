@@ -47,6 +47,8 @@ from .events import (
     ObservedEvent,
     PlayEvent,
 )
+from .effect_ir import canonical_json
+from .frozen_json import freeze_json
 from .models import (
     CardDefinition,
     CardDefinitionIndex,
@@ -107,6 +109,9 @@ class LinkIssue:
     message: str
     path: LinkPath
     raw_value: Any = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "raw_value", freeze_json(self.raw_value))
 
 
 @dataclass(frozen=True)
@@ -246,6 +251,7 @@ class EnergyUnitSelection:
 class ObservationLinks:
     catalog_fingerprint: str | None
     link_fingerprint: str | None
+    definition_fingerprint: str | None
     prompt_context: DefinitionLink | None
     prompt_effect: DefinitionLink | None
     options: tuple[OptionDefinitionLink, ...]
@@ -286,6 +292,7 @@ class DefinitionLinkIndex:
     attacks_by_id: Mapping[int, ComponentCandidate]
     catalog_fingerprint: str
     link_fingerprint: str
+    definition_fingerprint: str
     effect_count: int
 
     @property
@@ -330,13 +337,7 @@ def _effect_source_matches(
     effect: Any,
     reference: ComponentReference,
 ) -> bool:
-    source = effect.source
-    return (
-        source.card_id == reference.card_id
-        and source.component_kind == reference.kind.value
-        and source.component_index == reference.component_index
-        and source.attack_id == reference.attack_id
-    )
+    return effect.source.component_reference == reference
 
 
 def build_definition_link_index(
@@ -608,6 +609,9 @@ def build_definition_link_index(
         sort_keys=True,
         separators=(",", ":"),
     )
+    definition_canonical = canonical_json(
+        tuple(cards[card_id] for card_id in sorted(cards))
+    )
     return DefinitionLinkIndex(
         definition_index=definition_index,
         components_by_card=MappingProxyType(
@@ -620,6 +624,9 @@ def build_definition_link_index(
         catalog_fingerprint=catalog_fingerprint,
         link_fingerprint=hashlib.sha256(
             canonical.encode("utf-8")
+        ).hexdigest(),
+        definition_fingerprint=hashlib.sha256(
+            definition_canonical.encode("utf-8")
         ).hexdigest(),
         effect_count=effect_count,
     )
@@ -1018,9 +1025,12 @@ def _resolve_option(
     path = ("select", "option", option.choice_index)
     role = LinkRole.OPTION_SUBJECT
     if isinstance(option, AttackOption):
+        decision_player = (
+            snapshot.decision_player if snapshot is not None else None
+        )
         runtime_card = (
-            _reference(snapshot.decision_player.active)
-            if snapshot is not None
+            _reference(decision_player.active)
+            if decision_player is not None
             else None
         )
         return _resolve_attack(
@@ -1683,6 +1693,11 @@ def resolve_observation_links(
         ),
         link_fingerprint=(
             definition_index.link_fingerprint
+            if definition_index is not None
+            else None
+        ),
+        definition_fingerprint=(
+            definition_index.definition_fingerprint
             if definition_index is not None
             else None
         ),
