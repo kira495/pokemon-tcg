@@ -650,14 +650,6 @@ class CardDefinition:
             skill.kind == ComponentKind.ABILITY for skill in self.skills
         )
 
-    @property
-    def all_effect_text(self) -> str:
-        parts = [self.name, self.stage_label, self.rule, self.category]
-        parts.extend(attack.effect for attack in self.attacks)
-        parts.extend(skill.text for skill in self.skills)
-        parts.extend(effect.raw_text for effect in self.semantic_effects)
-        return " ".join(part for part in parts if part and part != "n/a").lower()
-
 
 @dataclass(frozen=True)
 class EvolutionLink:

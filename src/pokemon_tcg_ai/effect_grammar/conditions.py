@@ -53,7 +53,7 @@ from .shared import (
     _slug,
     _count_expr,
     _entity,
-    _ENERGY_TYPES,
+    ENERGY_TYPES,
     _card_filter,
     _source_zone,
     _target_phrase,
@@ -149,7 +149,7 @@ def _attachment_filter_slug(raw: str) -> str | None:
         return "basic_energy"
     match = re.fullmatch(r"(basic )?\{([a-z])\} energy", value)
     if match:
-        energy_type = _ENERGY_TYPES.get(match.group(2).upper(), match.group(2))
+        energy_type = ENERGY_TYPES.get(match.group(2).upper(), match.group(2))
         return f"{energy_type}_energy"
     if value in {"pokemon tool", "a pokemon tool"}:
         return "pokemon_tool"
@@ -292,7 +292,7 @@ def _parse_condition_generic(condition: str) -> Predicate | None:
         if described in trait_map:
             traits = trait_map[described]
         elif type_match:
-            energy_type = _ENERGY_TYPES.get(
+            energy_type = ENERGY_TYPES.get(
                 type_match.group(1).upper(), type_match.group(1)
             )
             traits = (f"pokemon_type:{energy_type}",)
@@ -339,7 +339,7 @@ def _parse_condition_generic(condition: str) -> Predicate | None:
     if match:
         subject = _condition_subject(match.group("subj"))
         if subject is not None:
-            energy_type = _ENERGY_TYPES.get(match.group("sym").upper(), match.group("sym"))
+            energy_type = ENERGY_TYPES.get(match.group("sym").upper(), match.group("sym"))
             trait = f"{match.group('which')}:{energy_type}"
             return _subject_predicate(
                 subject,

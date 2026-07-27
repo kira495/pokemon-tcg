@@ -133,7 +133,8 @@ The source is currently extracted at `simulator/ptcg_engine/`. Build it and
 install the native library into this repo's virtual environment:
 
 ```bash
-patch -p1 < simulator/patches/cabt_identity_export_flags.patch
+git apply --check simulator/patches/cabt_identity_export_flags.patch
+git apply simulator/patches/cabt_identity_export_flags.patch
 scripts/build_local_simulator.sh
 ```
 
@@ -148,6 +149,13 @@ PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
 ```
 
 Docker is not part of the `labs` runtime.
+
+## Development notes
+
+Any grammar or compiler change that alters compiled Effect IR must land in a
+dedicated commit. Its commit message or body must list every affected card ID
+from the full-corpus semantic diff; do not hide parse changes inside an
+unrelated representation, cleanup, or infrastructure commit.
 
 ## Reference corpus
 

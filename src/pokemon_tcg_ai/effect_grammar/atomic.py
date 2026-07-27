@@ -53,7 +53,6 @@ from .shared import (
     _slug,
     _count_expr,
     _entity,
-    _ENERGY_TYPES,
     _card_filter,
     _combination_filter,
     _source_zone,

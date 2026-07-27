@@ -7,6 +7,8 @@ from pokemon_tcg_ai.card_db import (
     build_semantic_effect_catalog,
     load_card_db,
 )
+from pokemon_tcg_ai.effect_grammar.conditions import _parse_condition
+from pokemon_tcg_ai.effect_ir import Literal
 from pokemon_tcg_ai.models import (
     CardKind,
     EnergyKind,
@@ -46,6 +48,20 @@ class QueryVocabularyTest(unittest.TestCase):
         self.assertNotIn("pokemon_type:N", self.tokens)
         self.assertIn("energy_type:fire", self.tokens)
         self.assertIn("pokemon_type:dragon", self.tokens)
+
+    def test_weakness_and_resistance_namespaces_are_grammar_emittable(
+        self,
+    ) -> None:
+        for namespace in ("weakness", "resistance"):
+            with self.subTest(namespace=namespace):
+                predicate = _parse_condition(
+                    f"this Pokemon has {{F}} {namespace}"
+                )
+                self.assertIsNotNone(predicate)
+                token = predicate.args[1]
+                self.assertIsInstance(token, Literal)
+                self.assertEqual(token.value, f"{namespace}:fighting")
+                self.assertIn(token.value, QUERY_VOCABULARY)
 
     def test_static_resolvers_execute_and_warranted_domains_are_nonempty(
         self,

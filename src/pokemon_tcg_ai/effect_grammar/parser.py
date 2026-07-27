@@ -60,7 +60,7 @@ from .shared import (
     _slug,
     _count_expr,
     _entity,
-    _ENERGY_TYPES,
+    ENERGY_TYPES,
     _card_filter,
     _combination_filter,
     _source_zone,
@@ -738,10 +738,10 @@ def _parse_energy_provision_and_properties(text: str) -> ExactParse | None:
         re.I,
     )
     if combo:
-        first_type = _ENERGY_TYPES.get(
+        first_type = ENERGY_TYPES.get(
             combo.group("first").strip("{}").upper(), combo.group("first")
         )
-        second_type = _ENERGY_TYPES.get(
+        second_type = ENERGY_TYPES.get(
             combo.group("second").strip("{}").upper(), combo.group("second")
         )
         return ExactParse(
@@ -3500,7 +3500,7 @@ def _parse_misc_new_rules(text: str) -> ExactParse | None:
     )
     if match:
         traits, constraints = _pokemon_descriptor_traits(match.group("desc").strip())
-        energy_type = _ENERGY_TYPES.get(
+        energy_type = ENERGY_TYPES.get(
             match.group("sym").strip("{}").upper(), match.group("sym").strip("{}")
         )
         return ExactParse(
@@ -4572,7 +4572,7 @@ def _parse_global_rules_extra(text: str) -> ExactParse | None:
     )
     if match:
         units = re.findall(r"\{([A-Z])\}", match.group("units"), re.I)
-        energy_type = _ENERGY_TYPES.get(
+        energy_type = ENERGY_TYPES.get(
             match.group("sym").strip("{}").upper(), match.group("sym").strip("{}")
         )
         return ExactParse(
@@ -5026,7 +5026,7 @@ def _parse_devolve(text: str) -> ExactParse | None:
         traits: list[str] = ["stage:evolution"]
         symbol = re.search(r"\{([a-z])\}", target_raw)
         if symbol:
-            energy_type = _ENERGY_TYPES.get(symbol.group(1).upper(), symbol.group(1))
+            energy_type = ENERGY_TYPES.get(symbol.group(1).upper(), symbol.group(1))
             traits.append(f"pokemon_type:{energy_type}")
         chosen = Binding("devolved_pokemon", ValueType.POKEMON)
         target = VarRef(chosen.name, chosen.value_type)

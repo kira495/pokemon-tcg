@@ -2,6 +2,6 @@
 
 from .conditions import _parse_condition
 from .parser import parse_exact_clause
-from .shared import ExactParse
+from .shared import ENERGY_TYPES, ExactParse
 
-__all__ = ("ExactParse", "parse_exact_clause")
+__all__ = ("ENERGY_TYPES", "ExactParse", "parse_exact_clause")

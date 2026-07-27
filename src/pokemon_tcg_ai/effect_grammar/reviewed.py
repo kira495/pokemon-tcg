@@ -53,7 +53,7 @@ from .shared import (
     _slug,
     _count_expr,
     _entity,
-    _ENERGY_TYPES,
+    ENERGY_TYPES,
     _card_filter,
     _source_zone,
     _target_phrase,
@@ -1389,7 +1389,7 @@ def parse_reviewed_card_templates(
         re.I,
     )
     if match:
-        energy_type = _ENERGY_TYPES.get(
+        energy_type = ENERGY_TYPES.get(
             match.group("sym").strip("{}").upper(), match.group("sym").strip("{}")
         )
         berry_event = EventPattern(

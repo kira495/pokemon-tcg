@@ -55,14 +55,14 @@ def _card_trait(trait: CardTrait) -> StaticQueryResolver:
 
 def _pokemon_type(energy_type: EnergyType) -> StaticQueryResolver:
     return lambda card: (
-        card.card_kind == CardKind.POKEMON
+        card.kind == CardKind.POKEMON
         and card.energy_type == energy_type
     )
 
 
 def _energy_type(energy_type: EnergyType) -> StaticQueryResolver:
     return lambda card: (
-        card.card_kind == CardKind.ENERGY
+        card.kind == CardKind.ENERGY
         and card.energy_type == energy_type
     )
 

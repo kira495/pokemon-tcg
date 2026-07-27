@@ -491,7 +491,6 @@ Derived properties provide the common query surface:
 - `is_trainer`, `is_item`, `is_supporter`, `is_stadium`, `is_tool`
 - `is_ex`, `is_mega_ex`, `is_tera`, `is_ace_spec`
 - `can_be_pokemon_in_play`, `prize_worth`, `has_ability`
-- `all_effect_text` for broad text inspection, not semantic reasoning
 
 ### Definition diagnostics and audits
 

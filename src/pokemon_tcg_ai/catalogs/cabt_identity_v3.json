@@ -4088,7 +4088,7 @@
   "source": {
     "api_header_sha256": "370aad6e08cbb079fb8687e2a2ec8f5415b7a0a9b2c32101e41a0fb74c16655b",
     "api_type_header_sha256": "d270162140ce1e518a9f2ea6a4a73ed10e9585b8a212eb9a3eca0ba1c220d655",
-    "identity_export_patch_sha256": "a9d52ad03dfdb7ee1a712c01e83d9752875edf89e26c774253d007ae4d33885a",
+    "identity_export_patch_sha256": "5ebf01031f57102d20efc2f7b351032f89fc3a930be0479e1a292ce6254c65c0",
     "library_sha256": "42f08fe721b8069bb99aed8878dc6e9426476bf730917ec4072ea01c0b92ef01",
     "platform": "darwin/arm64"
   },

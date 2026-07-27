@@ -1,8 +1,8 @@
+diff --git a/simulator/ptcg_engine/Api.h b/simulator/ptcg_engine/Api.h
+index 0dd1585..3961cc3 100644
 --- a/simulator/ptcg_engine/Api.h
 +++ b/simulator/ptcg_engine/Api.h
-@@ -243,6 +243,21 @@ inline void ApiAllCard(JsonBuilder& j){
- 			j.appendCommaKeyValue("megaEx", card.pokemonType == PokemonType::MegaEx);
- 			j.appendCommaKeyValue("tera", card.tera);
+@@ -245,2 +245,17 @@ inline void ApiAllCard(JsonBuilder& j){
  			j.appendCommaKeyValue("aceSpec", card.aceSpec);
 +			j.appendCommaKeyValue("ancient", card.ancient);
 +			j.appendCommaKeyValue("future", card.future);
@@ -20,5 +20,3 @@
 +			j.appendCommaKeyValue("larry", card.larry);
 +			j.appendCommaKeyValue("teamRocket", card.teamRocket);
  			if (card.evolvesFrom == u8"") {
- 				j.appendCommaKeyValueOrNull("evolvesFrom", u8"");
- 			} else {

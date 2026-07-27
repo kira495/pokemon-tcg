@@ -77,8 +77,7 @@ from .effect_ir import (
     walk_nodes,
 )
 from .effect_source import source_semantic_families
-from .effect_grammar import parse_exact_clause
-from .effect_grammar.shared import _ENERGY_TYPES
+from .effect_grammar import ENERGY_TYPES, parse_exact_clause
 
 
 PARSER_VERSION = "effect-source-parser.v4"
@@ -209,7 +208,7 @@ def _activation_for(record: RawEffectRecord) -> ActivationSpec:
                 traits = (
                     "category:energy",
                     "energy_class:basic",
-                    f"energy_type:{_ENERGY_TYPES[energy_symbol]}",
+                    f"energy_type:{ENERGY_TYPES[energy_symbol]}",
                 )
             else:
                 traits = ("category:any_card",)

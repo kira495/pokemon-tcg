@@ -356,23 +356,35 @@ class CardDatabaseMergeTest(unittest.TestCase):
         def remove_team_rocket_pokemon(document) -> None:
             document["owner_group_card_ids"]["team_rocket"].remove(24)
 
-        path = self._identity_variant(remove_team_rocket_pokemon)
-        _, audit = load_card_db_with_audit(
-            CARD_DATA,
-            cabt_identity_path=path,
-            strict=False,
-        )
-        issue = next(
-            issue
-            for issue in audit.issues
-            if issue.code == "owner_group_identity_mismatch"
-        )
-        self.assertEqual(issue.path, ("cards", 24, "owner_group"))
-        with self.assertRaises(CardDatabaseMergeError):
-            load_card_db_with_audit(
-                CARD_DATA,
-                cabt_identity_path=path,
-            )
+        def add_nonprefixed_pokemon(document) -> None:
+            document["owner_group_card_ids"]["team_rocket"].append(35)
+            document["owner_group_card_ids"]["team_rocket"].sort()
+
+        for label, mutate, card_id in (
+            ("csv_only", remove_team_rocket_pokemon, 24),
+            ("engine_only", add_nonprefixed_pokemon, 35),
+        ):
+            with self.subTest(label=label):
+                path = self._identity_variant(mutate)
+                _, audit = load_card_db_with_audit(
+                    CARD_DATA,
+                    cabt_identity_path=path,
+                    strict=False,
+                )
+                issue = next(
+                    issue
+                    for issue in audit.issues
+                    if issue.code == "owner_group_identity_mismatch"
+                )
+                self.assertEqual(
+                    issue.path,
+                    ("cards", card_id, "owner_group"),
+                )
+                with self.assertRaises(CardDatabaseMergeError):
+                    load_card_db_with_audit(
+                        CARD_DATA,
+                        cabt_identity_path=path,
+                    )
 
     def test_energy_kinds_are_typed_and_corpus_pinned(self) -> None:
         counts = Counter(card.energy_kind for card in self.cards.values())
@@ -399,24 +411,36 @@ class CardDatabaseMergeTest(unittest.TestCase):
         def remove_basic_energy(document) -> None:
             document["energy_kind_card_ids"]["basic"].remove(1)
 
-        path = self._identity_variant(remove_basic_energy)
-        cards, audit = load_card_db_with_audit(
-            CARD_DATA,
-            cabt_identity_path=path,
-            strict=False,
-        )
-        issue = next(
-            issue
-            for issue in audit.issues
-            if issue.code == "energy_kind_identity_mismatch"
-        )
-        self.assertEqual(issue.path, ("cards", 1, "energy_kind"))
-        self.assertEqual(cards[1].energy_kind, EnergyKind.NOT_ENERGY)
-        with self.assertRaises(CardDatabaseMergeError):
-            load_card_db_with_audit(
-                CARD_DATA,
-                cabt_identity_path=path,
-            )
+        def add_nonenergy_card(document) -> None:
+            document["energy_kind_card_ids"]["special"].append(24)
+            document["energy_kind_card_ids"]["special"].sort()
+
+        for label, mutate, card_id, expected_kind in (
+            ("csv_only", remove_basic_energy, 1, EnergyKind.NOT_ENERGY),
+            ("engine_only", add_nonenergy_card, 24, EnergyKind.SPECIAL),
+        ):
+            with self.subTest(label=label):
+                path = self._identity_variant(mutate)
+                cards, audit = load_card_db_with_audit(
+                    CARD_DATA,
+                    cabt_identity_path=path,
+                    strict=False,
+                )
+                issue = next(
+                    issue
+                    for issue in audit.issues
+                    if issue.code == "energy_kind_identity_mismatch"
+                )
+                self.assertEqual(
+                    issue.path,
+                    ("cards", card_id, "energy_kind"),
+                )
+                self.assertEqual(cards[card_id].energy_kind, expected_kind)
+                with self.assertRaises(CardDatabaseMergeError):
+                    load_card_db_with_audit(
+                        CARD_DATA,
+                        cabt_identity_path=path,
+                    )
 
     def test_named_special_energy_has_canonical_effective_type(
         self,
@@ -493,6 +517,7 @@ class CardDatabaseMergeTest(unittest.TestCase):
             "parse_damage",
         ):
             self.assertFalse(hasattr(card_db_module, name), name)
+        self.assertFalse(hasattr(CardDefinition, "all_effect_text"))
 
 
 if __name__ == "__main__":

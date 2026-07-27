@@ -133,7 +133,7 @@ def _entity(
 ) -> EntityQuery:
     return EntityQuery(kind, owner, zones, traits, constraints)
 
-_ENERGY_TYPES = {
+ENERGY_TYPES = {
     "G": "grass",
     "R": "fire",
     "W": "water",
@@ -154,7 +154,7 @@ def _card_filter(raw: str) -> EntityQuery:
     traits: list[str] = []
     constraints: list[Predicate] = []
 
-    for symbol, energy_type in _ENERGY_TYPES.items():
+    for symbol, energy_type in ENERGY_TYPES.items():
         if f"{{{symbol.lower()}}}" in lower:
             traits.append(f"energy_type:{energy_type}")
     if "basic energy" in lower:
@@ -481,7 +481,7 @@ def _target_phrase(raw: str) -> Any:
                 traits.append("rule_box:v")
         elif rulebox == "{v}":
             traits.append("rule_box:v")
-        for symbol, energy_type in _ENERGY_TYPES.items():
+        for symbol, energy_type in ENERGY_TYPES.items():
             if f"{{{symbol.lower()}}}" in description:
                 traits.append(f"pokemon_type:{energy_type}")
         post = (generic.groupdict().get("post") or "").strip()
@@ -566,7 +566,7 @@ def _quantity_for_each(raw: str) -> ValueExpr | None:
         return ValueExpr("attached_energy_count", ValueType.INT, (target or _str(_slug(lower)),))
     if lower.startswith("{") and " energy attached to " in lower:
         symbol, rest = lower.split(" energy attached to ", 1)
-        energy_type = _ENERGY_TYPES.get(symbol.strip("{}").upper(), symbol.strip("{}"))
+        energy_type = ENERGY_TYPES.get(symbol.strip("{}").upper(), symbol.strip("{}"))
         return ValueExpr(
             "attached_energy_count",
             ValueType.INT,
@@ -637,7 +637,7 @@ def _pokemon_descriptor_traits(description: str) -> tuple[list[str], list[Predic
         traits.append("rule_box:ex")
     if "{v}" in lower and "rule_box:v" not in traits:
         traits.append("rule_box:v")
-    for symbol, energy_type in _ENERGY_TYPES.items():
+    for symbol, energy_type in ENERGY_TYPES.items():
         if f"{{{symbol.lower()}}}" in lower:
             traits.append(f"pokemon_type:{energy_type}")
     owner_group = re.search(r"\b([a-z]+)'s\b", lower)
@@ -654,4 +654,4 @@ def _pokemon_descriptor_traits(description: str) -> tuple[list[str], list[Predic
         constraints.append(Predicate("name_or_group", (_str(_slug(leftover)),)))
     return list(dict.fromkeys(traits)), constraints
 
-__all__ = ('ExactParse', '_int', '_bool', '_str', '_perform', '_sequence', '_slug', '_count_expr', '_entity', '_ENERGY_TYPES', '_card_filter', '_combination_filter', '_source_zone', '_target_phrase', '_quantity_for_each', '_pokemon_descriptor_traits')
+__all__ = ('ENERGY_TYPES', 'ExactParse', '_int', '_bool', '_str', '_perform', '_sequence', '_slug', '_count_expr', '_entity', '_card_filter', '_combination_filter', '_source_zone', '_target_phrase', '_quantity_for_each', '_pokemon_descriptor_traits')

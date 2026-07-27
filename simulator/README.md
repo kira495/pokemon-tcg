@@ -17,8 +17,14 @@ Project-owned files:
 Apply the exporter patch once after extracting a fresh engine:
 
 ```bash
-patch -p1 < simulator/patches/cabt_identity_export_flags.patch
+git apply --check simulator/patches/cabt_identity_export_flags.patch
+git apply simulator/patches/cabt_identity_export_flags.patch
 ```
+
+The vendored `Api.h` baseline used here already contained undocumented
+`megaEx`, `tera`, and `aceSpec` `AllCard` export lines before Job E. This patch
+does not introduce or claim provenance for those pre-existing edits; its
+context deliberately targets that exact mixed-line-ending baseline.
 
 By default the build script uses `.venv/bin/python` and `clang++`. Override
 those paths when needed:

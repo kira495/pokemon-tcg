@@ -143,6 +143,12 @@ class CabtIdentityTest(unittest.TestCase):
                     "arven"
                 ].append(document["owner_group_card_ids"]["cynthia"][0]),
             ),
+            (
+                "both basic and special",
+                lambda document: document["energy_kind_card_ids"][
+                    "special"
+                ].append(document["energy_kind_card_ids"]["basic"][0]),
+            ),
         ]
         for message, mutate in cases:
             with self.subTest(message=message):
@@ -151,6 +157,8 @@ class CabtIdentityTest(unittest.TestCase):
                 )
                 mutate(document)
                 for values in document["owner_group_card_ids"].values():
+                    values.sort()
+                for values in document["energy_kind_card_ids"].values():
                     values.sort()
                 with tempfile.TemporaryDirectory() as directory:
                     path = Path(directory) / "invalid.json"
