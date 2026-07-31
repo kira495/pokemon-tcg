@@ -281,7 +281,8 @@ Source: `cabt_identity.py`
 
 The checked-in JSON stores CABT's card-to-attack-ID relationship plus sparse
 card-ID sets for rules-critical traits, owner-group Pokémon, and Basic/Special
-Energy. It does not duplicate card content. `snapshot_cabt_identity.py`
+Energy. It does not duplicate card content.
+`scripts/maintenance/snapshot_cabt_identity.py`
 derives it from the native `AllCard` and `AllAttack` payloads.
 
 | Class | Fields | Role |
@@ -1131,7 +1132,7 @@ the first mismatch.
 
 ## Effect IR schema
 
-Sources: `effect_ir.py`, `effect_schema.py`, `effect_grammar/`
+Sources: `effects/ir.py`, `effects/schema.py`, `effects/grammar/`
 
 Effect IR is the canonical non-executable meaning representation for printed
 card effects.
@@ -1369,7 +1370,7 @@ The IR is serializable with `to_data()` and canonicalized with
 checks, and regression tests. The checked
 `catalogs/effect_semantics_v1.json` manifest stores activation, body, and
 combined hashes for every compiled effect. The
-`snapshot_effect_semantics.py --check` workflow reports exact added, removed,
+`scripts/maintenance/snapshot_effect_semantics.py --check` reports exact added, removed,
 and changed effect identities together with their affected card IDs.
 
 `validate_effect()` checks binding scope/type compatibility, literal runtime
@@ -1381,7 +1382,7 @@ parser match is not accepted as healthy if schema validation fails.
 
 ## Effect compilation and audit records
 
-Sources: `effect_schema.py`, `effect_audit.py`
+Sources: `effects/schema.py`, `effects/audit.py`
 
 ### `RawEffectRecord`
 
@@ -1416,7 +1417,7 @@ retained results rather than compiling the corpus a second time.
 
 ### Grammar internals
 
-`ExactParse` (`effect_grammar.ExactParse(rule, body)`) is the internal success value from the
+`ExactParse` (`effects.grammar.ExactParse(rule, body)`) is the internal success value from the
 exact clause grammar. The grammar is split by concern:
 
 | Module | Responsibility |
@@ -1435,7 +1436,7 @@ duplicate names. Their order is part of the tested parser contract; there is
 no anonymous first-match tuple or legacy regex fallback competing with the
 exact grammar.
 
-`source_semantic_families()` in `effect_source.py` is a high-recall,
+`source_semantic_families()` in `effects/source.py` is a high-recall,
 multi-label lexical detector used for auditing. It is not evidence that a
 clause parsed exactly.
 
@@ -1460,9 +1461,9 @@ meaning remains visible in opaque fragments and coverage counts.
 
 ### Corpus audit
 
-Corpus loading and reporting live in `effect_audit.py`; the runtime compiler
-in `effect_schema.py` has no audit or file-reporting implementation. Legacy
-audit imports from `effect_schema` are lazy compatibility exports only.
+Corpus loading and reporting live in `effects/audit.py`; the runtime compiler
+in `effects/schema.py` has no audit or file-reporting implementation. Legacy
+audit imports from `effects.schema` are lazy compatibility exports only.
 
 `audit_effect_corpus()` consumes the effects compiled once during strict card
 database construction and reports:
@@ -1510,21 +1511,156 @@ identity. This is deliberately not a second card schema.
   (never a hardcoded card-ID list).
 - `summarize_deck()` joins IDs back to `CardDefinition`.
 
-## Structures that do not exist yet
+## Policy consumer contract
 
-To avoid confusing plans with implementation:
+Sources: `policies/base.py`, `policies/registry.py`
 
-- There is no `MoveDefinition`; attacks and skills remain components of
-  `CardDefinition`.
-- There is no second executable effect engine.
-- There is no `PublicKnowledgeState` or belief-state schema yet.
-- There is no heuristic score/action-ranking schema yet.
-- There is no search tree/node schema yet.
-- `search_begin_input` is an opaque CABT token, not a serialized Python search
-  state.
+Policies sit above the representation. They do not extend the observed game
+schema and do not execute card effects. One fresh `Policy` instance owns the
+deck, definition mapping, seed, seat, and random generator for one seat in one
+match. Its `decide()` method consumes an actionable `ParsedObservation` and
+returns a `Decision`.
 
-Those systems should consume this representation rather than changing the
-meaning of its observed/static fields.
+| Structure | Fields | Meaning |
+| --- | --- | --- |
+| `RankedOption` | `choice_index`, `score`, `reason` | Inspectable ranking for one CABT list position. |
+| `Decision` | `selected_indices`, `ranked_options`, `diagnostics` | Selected CABT positions plus optional explanation and frozen JSON diagnostics. |
+| `ActionView` | `option`, `links`, `subject`, `target`, `subject_definition`, `target_definition`, `subject_effect_ids`, `target_effect_ids` | A legal option joined to runtime cards, static definitions, and semantic effect identities. |
+| `PolicyRegistration` | `key`, `policy_type`, `status`, `fidelity`, `source`, `default_deck`, `strategic_role` | Reviewed registry metadata and provenance for a runnable policy. |
+
+`build_action_views()` requires prompt/link positional agreement and raises
+`PolicyError` when the consumer contract is broken. `legal_fallback()` is an
+explicit deterministic baseline that obeys prompt selection counts; callers
+must not silently use it to repair an invalid policy decision.
+
+`POLICY_REGISTRY` is the trust boundary for retained agents. It contains four
+project-native baselines (`first`, `random`, `strategic`, and
+`strategic_search`) and twelve explicitly reviewed notebook policy ports.
+The four Kiyotah strategies are ordinary canonical ports, not a second teacher
+runtime. Registry membership documents provenance and a valid default deck
+where one exists; it does not establish competitive strength.
+
+## Static mechanic roles and deck profiles
+
+Sources: `heuristics/contracts.py`, `heuristics/roles.py`,
+`heuristics/role_manifest.py`, `heuristics/deck_profile.py`
+
+The Phase 1 strategic schema is static and immutable. It interprets
+definitions but does not execute Effect IR, establish runtime legality, choose
+a preferred line, or infer hidden-zone contents.
+
+| Structure | Important fields | Meaning |
+| --- | --- | --- |
+| `MechanicRoleEvidence` | `role`, `source_component`, `effect_ids`, `semantic_status`, `confidence`, `polarity`, `parameters`, `unresolved_parameters`, `ontology_version` | Inspectable structural support for one mechanic interpretation. |
+| `DeckEvolutionGraph` | `edges`, `paths_by_target` | Compatible in-deck definition edges and complete included paths. |
+| `AttackBlueprint` | source identity, copies, paths, printed cost/damage, roles, setup requirements, self-costs, Prize worth, confidence, unknown-semantics flag | A possible attack construction target, not a readiness claim. |
+| `CapabilitySource` | role/component/card, copies, activation windows, usage scopes, costs, targets, confidence, polarity, unknown flag | One deck resource that may supply a mechanic role. |
+| `DeckProfile` | fingerprints, card counts, definitions, evolution graph, attacks, capabilities, Energy, access summaries, liabilities, unknowns, diagnostics | Exact-deck static conditioning shared by later heuristics, search, and learning. |
+
+`RolePolarity` separates beneficial and opponent-pressure capabilities from
+self-costs, symmetric effects, and unknown meaning. This prevents a
+self-restriction from being mislabeled as an opponent-facing lock.
+
+`DeckProfile.component_semantics_complete(reference)` is deliberately
+one-sided: `False` forbids later code from pruning the component on the
+assumption that no useful mechanic exists. Partial, opaque, schema-error,
+unassessed, and exact-but-unclassified semantic components all remain in
+`unknown_capabilities`.
+
+The profile fingerprint is derived from the order-independent `(card_id,
+count)` multiset, the full definition-content fingerprint, mechanic-ontology
+version, and profile schema version. A renamed archetype or deck label is not
+an input.
+
+`heuristics/role_manifest.py` binds the mechanic-ontology version to
+corpus-wide role counts and a deterministic per-component evidence
+fingerprint. The checked catalog makes extractor drift explicit instead of
+silently changing later planner inputs.
+
+## Runtime strategic and heuristic structures
+
+Sources: `heuristics/knowledge.py`, `heuristics/plans.py`,
+`heuristics/oracles.py`, `heuristics/strategic_state.py`,
+`heuristics/candidates.py`, `heuristics/planners/`, `heuristics/evaluator.py`,
+`heuristics/intent.py`, `heuristics/redaction.py`, `heuristics/baseline.py`
+
+| Structure | Meaning |
+| --- | --- |
+| `PublicKnowledgeState` | Per-observer visible event/snapshot evidence (public plus that observer's legitimate private identities), exact known locations, shuffle epochs, redacted movements, contradictions, and a deterministic update fingerprint. It contains no posterior probabilities, and instances from different player perspectives must never be shared or merged. |
+| `ResourceLedger` / `ResourceCount` | Typed card, mechanic-role, evolution, Energy, board-presence, capacity, action-window, and printed Prize-target counts with visible/known/possible distinctions and evidence. Physical Energy cards and effective units use different query bases; observed but untyped effective units remain possible rather than becoming false zeroes. Exact board occupancy does not depend on visible identity, while printed Prize worth is not treated as an exact live award. |
+| `AttackState`, `PrizeRoute`, `Plan`, `Requirement`, `Obligation` | Inspectable strategic hypotheses, resource deadlines, alternatives, status, confidence, and failure consequences. |
+| `OracleResult` | A conservative fact labeled `proven_true`, `proven_false`, or `unknown`, including evidence and assumptions. |
+| `StrategicState` | Pure per-decision composition of observation, fixed root/actor perspectives, controlled and sampled-opponent profiles, knowledge, ledger, both-player plans/obligations, oracles, belief summary, and uncertainty. |
+| `CandidateSelection` | One complete ordered legal CABT selection tuple tied to one prompt fingerprint, stable entity/component references, role tags, and semantic confidence. |
+| `PlannerAnnotation` / `HeuristicAssessment` | Mechanic-general role annotations and transparent normalized score components, obligation/plan impact, hard classification, confidence, and reasons. |
+| `ResolutionIntent` | Short-lived semantic continuity across dependent real prompts; it stores stable references and branch-consensus advice, never a future raw choice index. |
+| `HeuristicBaselineResult` | Generated/retained candidates, annotations, assessments, legal baseline/fallback selections, intent resolution, and reports. |
+
+`redact_observation_for_opponent()` constructs the non-root observer view used
+for the opponent ledger. It preserves public board state and anonymous
+hand/deck/Prize occupancy, but removes the root selection prompt, derived
+facts, definition links, raw payloads, looked-at identities, root hidden-zone
+identities, and raw diagnostic values. Hidden-destination identity events are
+downgraded to redacted event variants. `resource_ledgers[i]` therefore means
+player `i`'s own observer evidence, not two player summaries computed from the
+root's private view.
+
+## Belief and bounded-search structures
+
+Sources: `search/belief.py`, `search/posterior.py`, `search/worlds.py`,
+`search/native.py`, `search/boundaries.py`, `search/rollout.py`,
+`search/aggregate.py`, `search/trace.py`, `search/engine.py`,
+`search/pipeline.py`
+
+| Structure | Meaning |
+| --- | --- |
+| `HiddenZoneBelief` / `HiddenWorld` | Joint without-replacement hidden-zone constraints and sampled allocations under an explicit exchangeability assumption. |
+| `OpponentPrior`, `DeckHypothesis`, `BeliefState` | Versioned complete-list mixture, hard evidence conditioning, rejected hypotheses, posterior weights/ESS, own/opponent hidden constraints, and unsupported evidence. |
+| `DeterminizedWorld` / `WorldBatch` | Exact native hidden arrays with posterior weights, common evaluation group, evidence/sampler fingerprints, and redacted summaries. |
+| `NativeSearchNode` / `NativeSearchArena` | Typed CABT `SearchBegin`/`SearchStep` boundary with strict shape, root-token, parent, generation, release, and arena-lifecycle validation. |
+| `BoundaryTracker` / `ContinuationDecision` | Semantic horizon detection and actor-visible prompt-by-prompt rollout policy. |
+| `CandidateEstimate`, `PairedDeltaEstimate`, `OverrideDecision` | Common-world weighted results, paired coverage/ESS/uncertainty, and conservative override outcome. |
+| `SearchTrace` / `SearchResult` | Frozen operational evidence (including a content-bound root strategic-state fingerprint and executed-successor tactical oracle facts) and the selected root tuple; no live native node or hidden card identities escape. |
+| `SearchPipelineResult` | End-to-end public-knowledge, belief-summary, common-world, heuristic-fallback, and bounded-search composition. |
+
+`search_begin_input` remains an opaque CABT root token. It is validated and
+passed only to native `SearchBegin`; it is never treated as a Python search
+state or reusable descendant token.
+
+## Shared-learning structures
+
+Sources: `learning/contracts.py`, `learning/encoding.py`,
+`learning/dataset.py`, `learning/trace_dataset.py`, `learning/prior.py`,
+`learning/value.py`, `learning/artifacts.py`, `learning/splits.py`,
+`learning/metrics.py`, `learning/gates.py`, `learning/advisors.py`,
+`learning/self_play.py`
+
+| Structure | Meaning |
+| --- | --- |
+| `SparseFeatures`, `PolicyExample`, `ValueExample`, `LearningDataset` | Versioned structural features with explicit missingness, grouped examples, and frozen dataset provenance. Deck fingerprints are split metadata, not behavioral inputs. |
+| `SparseLinearPolicyPrior` | Deterministic shared candidate scorer with candidate-context interactions distilled from complete search rankings. |
+| `SparseLinearLeafValue` / `IsotonicCalibration` | Shared nonterminal utility model with disjoint-group terminal calibration; exact terminal utility always takes precedence. |
+| Model artifact contracts | Content-addressed weights, model/feature versions, training configuration, and training-dataset fingerprint with strict compatibility checks. |
+| Held-out split and gate contracts | Leakage-aware deck/card/mechanic partitions, artifact provenance, seat-balanced paired metrics, legality/fallback/oracle checks, and a promotion report. |
+| Self-play contracts | Diverse policy/deck population, deterministic seat-balanced jobs, replay-linked results, and resumable pending-job calculation. |
+| `TraceDatasetConfig`, `TraceCompatibility`, `TraceDatasetShard` | Complete common-world search evidence, evaluator/representation/gate compatibility, authenticated source-trace identities, and merge-safe frozen dataset shards. |
+| `SharedCandidatePriorAdvisor`, `SharedLeafValueAdvisor` | Optional online adapters that use the exact frozen structural feature vocabulary used during training. |
+
+There is still no second executable effect engine or `MoveDefinition`.
+Learned artifacts are optional advisors, and no artifact is promoted until
+real held-out evidence passes the generalization gate.
+
+`search_trace_to_shard()` requires both a `SearchTrace` and the exact root
+`StrategicState`. It recomputes the prompt, deck-profile, public-knowledge, and
+strategic-state fingerprints; rejects incomplete, failed, or low-coverage
+traces; and forbids teacher targets, raw card/deck identity, fingerprints,
+outcomes, and sampled hidden-world information from serving features. Only
+shards with the same complete compatibility fingerprint may be merged. The
+current bridge emits policy examples only because traces do not authenticate
+the complete nonterminal leaf feature vector. The candidate-prior advisor runs
+the same serving-context validator; the leaf advisor uses the frozen leaf
+encoder and never substitutes a sampled opponent profile for the root's
+aggregate opponent-belief encoding.
 
 ## Module-to-schema index
 
@@ -1535,16 +1671,41 @@ meaning of its observed/static fields.
 | `models.py` | Shared vocabulary, static definitions, runtime instances/snapshots |
 | `card_db.py` | Canonical definition construction, audit, and evolution graph |
 | `query_vocabulary.py` | Static/runtime query-token registry and corpus token collector |
-| `effect_ir.py` | Canonical semantic value, activation, rule, and node schema |
-| `effect_schema.py` | Compiler input/result and exhaustive corpus audit |
-| `effect_grammar/` | Exact source-to-IR parser internals |
-| `effect_source.py` | High-recall lexical family evidence |
+| `effects/ir.py` | Canonical semantic value, activation, rule, and node schema |
+| `effects/schema.py` | Compiler input/result |
+| `effects/grammar/` | Exact source-to-IR parser internals |
+| `effects/source.py` | High-recall lexical family evidence |
+| `effects/audit.py` | Exhaustive corpus loading and reporting |
+| `effects/semantics_manifest.py` | Frozen corpus semantic hashes and drift reports |
 | `actions.py` | Legal prompt and option variants |
 | `state.py` | Snapshot parser and positional resolution helpers |
 | `events.py` | All observed/redacted event variants |
 | `links.py` | Definition-link index and runtime link results |
 | `observation.py` | Composed observation, derived facts, unified diagnostics |
 | `decks.py` | Card-ID deck lists and validation |
+| `heuristics/contracts.py` | Phase 1 mechanic evidence, deck-profile, attack, capability, Energy, access, and diagnostic contracts |
+| `heuristics/roles.py` | Versioned structural mechanic-role extraction |
+| `heuristics/role_manifest.py` | Checked corpus role counts and per-component evidence fingerprint |
+| `heuristics/deck_profile.py` | Validated exact-deck static analysis and fingerprints |
+| `heuristics/knowledge.py` | Observer-scoped visible evidence and typed runtime resource ledger |
+| `heuristics/redaction.py` | Conservative opponent-observer view and root-private identity scrubbing |
+| `heuristics/plans.py` | Attack readiness, Prize routes, plans, requirements, and obligations |
+| `heuristics/oracles.py` | Explicit proof-status tactical facts |
+| `heuristics/strategic_state.py` | Pure per-decision strategic composition |
+| `heuristics/candidates.py` | Complete/bounded legal candidate tuples, retention, and recall reports |
+| `heuristics/planners/` | Mechanic-general attack, Energy, information, tutor/discard, board, recovery, Tool, Stadium, and disruption annotations |
+| `heuristics/evaluator.py` | Transparent candidate and root-perspective leaf evaluation |
+| `heuristics/intent.py` | Stable dependent-prompt continuity |
+| `heuristics/baseline.py` | Reusable deterministic heuristic pipeline |
+| `search/belief.py` | Hidden multiset constraints and joint sampling primitives |
+| `search/posterior.py` | Validated-list priors and hard evidence conditioning |
+| `search/worlds.py` | Exact weighted `SearchBegin` world materialization |
+| `search/native.py` | Typed CABT native wrapper and arena lifecycle |
+| `search/engine.py` | World-major bounded search and safe override |
+| `search/pipeline.py` | End-to-end baseline/belief/world/search composition |
+| `learning/` | Structural datasets, authenticated trace bridge, shared models/advisors, artifacts, splits, metrics, gates, and self-play contracts |
+| `policies/base.py` | Policy lifecycle, action views, decisions, and explicit fallback |
+| `policies/registry.py` | Reviewed runnable-policy provenance and default decks |
 
 ## Main construction and parsing entry points
 
@@ -1564,6 +1725,15 @@ meaning of its observed/static fields.
 | `build_definition_link_index()` | Definition mapping | Strict immutable `DefinitionLinkIndex`. |
 | `resolve_observation_links()` | Snapshot, prompt, events, link index | `ObservationLinks`. |
 | `parse_observation()` | Complete raw observation and definition index | Composed `ParsedObservation`. |
+| `build_action_views()` | Parsed observation and definitions | Legal options joined to runtime/static/effect context. |
+| `Policy.decide()` | Actionable `ParsedObservation` | Inspectable `Decision` containing CABT list positions. |
+| `build_deck_profile()` | Validated deck plus definitions | Immutable exact-deck structural profile. |
+| `redact_observation_for_opponent()` | Root-observer `ParsedObservation` and root seat | Conservative opponent-observer view. |
+| `build_strategic_state()` | Observation, controlled profile, observer knowledge, and optional belief/profile inputs | Fingerprinted observer-scoped strategic view. |
+| `run_heuristic_baseline()` | Strategic inputs and legal prompt | Candidates, assessments, selected baseline, and intent. |
+| `run_search_pipeline()` | Baseline inputs, opponent prior, native arena, and budgets | Belief/world/search result with validated fallback. |
+| `search_trace_to_shard()` | Search trace plus its exact root strategic state | Authenticated distillation dataset shard. |
+| `merge_trace_shards()` | Compatibility-identical shards | One deduplicated frozen training shard. |
 
 ## Schema-change checklist
 
@@ -1581,3 +1751,5 @@ When adding or changing representation:
 8. Add recorded-fixture coverage and a live smoke path where applicable.
 9. Update this file and [architecture.md](architecture.md) if relationships
    change.
+10. For strategic/search/learning changes, update the owning version tuple and
+    prove observer scoping plus offline/online feature parity.

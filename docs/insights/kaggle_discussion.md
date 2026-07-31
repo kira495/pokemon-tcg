@@ -7,6 +7,12 @@ deck notes, and the paper *Summarizing Strategy Card Game AI Competition*.
 It is meant to guide engineering decisions: what to try, how to test it, and
 what is unlikely to be worth more time.
 
+This is a research-evidence snapshot, not the live implementation inventory.
+The heuristic, bounded-search, and learning-contract phases proposed here now
+have initial implementations; use
+[the current future path](../strategic_agent_future_path.md) for present project
+status and next work.
+
 ## How to read the evidence
 
 Leaderboard ranks below are snapshots from the supplied page captures, not
@@ -587,7 +593,7 @@ search, good evaluation, explicit randomness control, and seat balancing.
 | 11 | Turn-order strategy | Improvement in second-seat WR without first-seat collapse | Aggregate result remains worse |
 | 12 | Live challenger upload | Clears local gate twice and protects champion lane | Expected gain is smaller than live uncertainty |
 
-## Immediate next actions
+## Snapshot-era immediate next actions
 
 1. Build or audit the seat-balanced evaluation harness.
 2. Populate it with the strongest available public agents from

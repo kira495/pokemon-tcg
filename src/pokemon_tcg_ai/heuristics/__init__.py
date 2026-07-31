@@ -1,0 +1,137 @@
+"""Deterministic strategic facts shared by policies, search, and learning."""
+
+from .contracts import (
+    DECK_PROFILE_SCHEMA_VERSION,
+    HEURISTIC_CONTRACTS_VERSION,
+    AttackBlueprint,
+    CapabilityAccess,
+    CapabilitySource,
+    DeckEvolutionEdge,
+    DeckEvolutionGraph,
+    DeckProfile,
+    DeckProfileDiagnostic,
+    DiagnosticSeverity,
+    EnergySupplyEntry,
+    MechanicRole,
+    MechanicRoleEvidence,
+    PrizeLiability,
+    RolePolarity,
+    SemanticSupport,
+)
+from .deck_profile import DeckProfileBuildError, build_deck_profile
+from .facts import (
+    AttackerRoute,
+    BoardPokemon,
+    BoardPosition,
+    BoardSurvivalFacts,
+    EnergyCostStatus,
+    EvolutionPath,
+    LegalBenchCandidate,
+    attacker_routes,
+    board_pokemon,
+    board_survival_facts,
+    energy_cost_status,
+    evolution_paths,
+    legal_bench_candidates,
+)
+from .roles import (
+    MECHANIC_ONTOLOGY_VERSION,
+    extract_card_roles,
+    extract_effect_roles,
+)
+from .baseline import (
+    HEURISTIC_BASELINE_VERSION,
+    HeuristicBaselineConfig,
+    HeuristicBaselineResult,
+    run_heuristic_baseline,
+)
+from .candidates import (
+    CandidateGenerationConfig,
+    CandidateGenerationResult,
+    CandidateSelection,
+    generate_candidates,
+    measure_candidate_recall,
+    retain_role_diverse,
+)
+from .evaluator import (
+    HeuristicAssessment,
+    LeafEvaluation,
+    assess_candidate,
+    evaluate_leaf,
+)
+from .intent import (
+    ResolutionIntent,
+    create_resolution_intent,
+    resolve_resolution_intent,
+)
+from .knowledge import (
+    PublicKnowledgeState,
+    ResourceLedger,
+    build_resource_ledger,
+)
+from .redaction import (
+    OBSERVER_REDACTION_VERSION,
+    redact_observation_for_opponent,
+)
+from .strategic_state import StrategicState, build_strategic_state
+
+
+__all__ = [
+    "AttackerRoute",
+    "AttackBlueprint",
+    "BoardPokemon",
+    "BoardPosition",
+    "BoardSurvivalFacts",
+    "CapabilityAccess",
+    "CapabilitySource",
+    "CandidateGenerationConfig",
+    "CandidateGenerationResult",
+    "CandidateSelection",
+    "DECK_PROFILE_SCHEMA_VERSION",
+    "DeckEvolutionEdge",
+    "DeckEvolutionGraph",
+    "DeckProfile",
+    "DeckProfileBuildError",
+    "DeckProfileDiagnostic",
+    "DiagnosticSeverity",
+    "EnergyCostStatus",
+    "EnergySupplyEntry",
+    "EvolutionPath",
+    "HEURISTIC_CONTRACTS_VERSION",
+    "HEURISTIC_BASELINE_VERSION",
+    "HeuristicAssessment",
+    "HeuristicBaselineConfig",
+    "HeuristicBaselineResult",
+    "LegalBenchCandidate",
+    "MECHANIC_ONTOLOGY_VERSION",
+    "MechanicRole",
+    "MechanicRoleEvidence",
+    "OBSERVER_REDACTION_VERSION",
+    "PrizeLiability",
+    "PublicKnowledgeState",
+    "ResolutionIntent",
+    "ResourceLedger",
+    "RolePolarity",
+    "SemanticSupport",
+    "StrategicState",
+    "assess_candidate",
+    "attacker_routes",
+    "board_pokemon",
+    "board_survival_facts",
+    "build_deck_profile",
+    "build_resource_ledger",
+    "build_strategic_state",
+    "create_resolution_intent",
+    "energy_cost_status",
+    "evolution_paths",
+    "extract_card_roles",
+    "extract_effect_roles",
+    "evaluate_leaf",
+    "generate_candidates",
+    "legal_bench_candidates",
+    "measure_candidate_recall",
+    "redact_observation_for_opponent",
+    "resolve_resolution_intent",
+    "retain_role_diverse",
+    "run_heuristic_baseline",
+]

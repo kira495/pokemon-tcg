@@ -1,0 +1,424 @@
+"""Pure per-decision strategic-state composition."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from ..models import CardDefinitionIndex, PlayerIndex
+from ..observation import ParsedObservation
+from .contracts import DeckProfile
+from .facts import BoardSurvivalFacts, board_survival_facts
+from .knowledge import (
+    PublicKnowledgeState,
+    ResourceLedger,
+    build_resource_ledger,
+)
+from .oracles import (
+    OracleResult,
+    concrete_deck_out_oracle,
+    immediate_no_board_loss_oracle,
+    printed_attack_readiness_oracle,
+    terminal_result_oracle,
+)
+from .plans import (
+    AttackState,
+    Obligation,
+    Plan,
+    PrizeRoute,
+    build_attack_states,
+    build_obligations,
+    build_plans,
+    build_prize_routes,
+)
+from .redaction import redact_observation_for_opponent
+
+
+STRATEGIC_STATE_VERSION = "strategic-state.v5"
+
+
+@dataclass(frozen=True, kw_only=True)
+class StrategicUncertainty:
+    code: str
+    detail: str
+    confidence: float
+
+
+@dataclass(frozen=True, kw_only=True)
+class StrategicState:
+    observation: ParsedObservation
+    root_player: PlayerIndex
+    decision_player: PlayerIndex
+    controlled_deck_profile: DeckProfile
+    actor_deck_profile: DeckProfile | None
+    opponent_deck_profile: DeckProfile | None
+    public_knowledge: PublicKnowledgeState
+    belief_summary: Any
+    # Observer-scoped ledgers: slot i is player i's own evidence perspective.
+    # The root slot is built over the full root observation plus the root's
+    # exact DeckProfile.  The opponent slot is built over an opponent-
+    # perspective redaction of the same observation (root-private hand/deck/
+    # Prize identities hidden, root exact-deck residual withheld), so a
+    # simulated opponent actor may consult its slot without reading
+    # root-private identities.  Full actor-perspective reasoning still
+    # rebuilds the state from that actor's own observation and knowledge
+    # (see search.engine's continuation path).
+    resource_ledgers: tuple[ResourceLedger, ResourceLedger]
+    attack_states: tuple[AttackState, ...]
+    prize_routes: tuple[PrizeRoute, ...]
+    survival_states: tuple[
+        BoardSurvivalFacts | None,
+        BoardSurvivalFacts | None,
+    ]
+    plans: tuple[Plan, ...]
+    obligations: tuple[Obligation, ...]
+    oracles: tuple[OracleResult, ...]
+    uncertainty: tuple[StrategicUncertainty, ...]
+    fingerprint: str
+    version: str = STRATEGIC_STATE_VERSION
+
+    @property
+    def resource_ledger(self) -> ResourceLedger:
+        """The decision actor's own observer-scoped ledger.
+
+        When the decision player is the root this is the full root-observer
+        evidence; when the decision player is the opponent this is the
+        redacted opponent-perspective ledger, which never proves a
+        root-private hand/deck/Prize identity.
+        """
+        return self.resource_ledgers[int(self.decision_player)]
+
+
+def _jsonable(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return {
+            str(key): _jsonable(item)
+            for key, item in sorted(
+                value.items(),
+                key=lambda pair: str(pair[0]),
+            )
+        }
+    if isinstance(value, (tuple, list)):
+        return [_jsonable(item) for item in value]
+    if isinstance(value, (set, frozenset)):
+        return sorted((_jsonable(item) for item in value), key=repr)
+    if hasattr(value, "value"):
+        return _jsonable(value.value)
+    return value
+
+
+def _belief_summary_fingerprint_payload(
+    belief_summary: Any,
+) -> dict[str, Any] | None:
+    """Commit exactly the belief-summary fields exposed to learning."""
+
+    if belief_summary is None:
+        return None
+    diagnostics = getattr(belief_summary, "diagnostics", None)
+    return {
+        "confidence": getattr(belief_summary, "confidence", None),
+        "hypothesis_count": getattr(
+            belief_summary,
+            "hypothesis_count",
+            None,
+        ),
+        "effective_hypothesis_count": getattr(
+            belief_summary,
+            "effective_hypothesis_count",
+            None,
+        ),
+        "unknown_component_weight": getattr(
+            belief_summary,
+            "unknown_component_weight",
+            None,
+        ),
+        "diagnostic_count": (
+            None if diagnostics is None else len(tuple(diagnostics))
+        ),
+    }
+
+
+def _fingerprint(
+    parsed: ParsedObservation,
+    *,
+    root_player: PlayerIndex,
+    decision_player: PlayerIndex,
+    deck_profile: DeckProfile,
+    actor_deck_profile: DeckProfile | None,
+    opponent_deck_profile: DeckProfile | None,
+    public_knowledge: PublicKnowledgeState,
+    belief_summary: Any,
+    ledger: ResourceLedger,
+    opponent_ledger: ResourceLedger,
+    plans: tuple[Plan, ...],
+    obligations: tuple[Obligation, ...],
+    uncertainty: tuple[StrategicUncertainty, ...],
+) -> str:
+    payload = {
+        "version": STRATEGIC_STATE_VERSION,
+        "observation": _jsonable(parsed.raw),
+        "root_player": int(root_player),
+        "decision_player": int(decision_player),
+        "deck_profile": deck_profile.profile_fingerprint,
+        "actor_deck_profile": (
+            actor_deck_profile.profile_fingerprint
+            if actor_deck_profile is not None
+            else None
+        ),
+        "opponent_deck_profile": (
+            opponent_deck_profile.profile_fingerprint
+            if opponent_deck_profile is not None
+            else None
+        ),
+        "knowledge": public_knowledge.update_fingerprint,
+        "belief_summary": _belief_summary_fingerprint_payload(
+            belief_summary
+        ),
+        "ledger": ledger.fingerprint,
+        "opponent_ledger": opponent_ledger.fingerprint,
+        "plans": [
+            {
+                "plan_id": plan.plan_id,
+                "actor": int(plan.actor),
+                "kind": plan.kind.value,
+            }
+            for plan in plans
+        ],
+        "obligations": [
+            obligation.plan_id for obligation in obligations
+        ],
+        "uncertainty_codes": [
+            item.code for item in uncertainty
+        ],
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+    ).hexdigest()
+
+
+def build_strategic_state(
+    parsed: ParsedObservation,
+    *,
+    definitions: CardDefinitionIndex,
+    controlled_deck_profile: DeckProfile,
+    root_player: PlayerIndex,
+    public_knowledge: PublicKnowledgeState | None = None,
+    actor_deck_profile: DeckProfile | None = None,
+    opponent_deck_profile: DeckProfile | None = None,
+    belief_summary: Any = None,
+) -> StrategicState:
+    """Build one immutable strategic view without mutating canonical state."""
+
+    snapshot = parsed.snapshot
+    if snapshot is None:
+        raise ValueError("StrategicState requires a parsed snapshot")
+    decision_player = snapshot.decision_player_index
+    if decision_player is None:
+        raise ValueError(
+            "StrategicState requires a known decision_player_index"
+        )
+    if public_knowledge is None:
+        public_knowledge = PublicKnowledgeState.empty(
+            f"observation:{controlled_deck_profile.deck_fingerprint[:16]}"
+        )
+    updated_knowledge = public_knowledge.update(parsed)
+    deck_profiles = {root_player: controlled_deck_profile}
+    opponent = PlayerIndex(1 - int(root_player))
+    if opponent_deck_profile is not None:
+        deck_profiles[opponent] = opponent_deck_profile
+    if actor_deck_profile is not None:
+        existing = deck_profiles.get(decision_player)
+        if (
+            existing is not None
+            and existing.profile_fingerprint
+            != actor_deck_profile.profile_fingerprint
+        ):
+            raise ValueError(
+                "actor_deck_profile conflicts with the fixed player profile"
+            )
+        deck_profiles[decision_player] = actor_deck_profile
+    actor_deck_profile = deck_profiles.get(decision_player)
+    opponent_deck_profile = deck_profiles.get(opponent)
+    ledger = build_resource_ledger(
+        parsed,
+        definitions=definitions.cards,
+        controlled_profile=controlled_deck_profile,
+        controlled_player=root_player,
+        deck_profiles=deck_profiles,
+    )
+    # The opponent slot must not inherit root-observer evidence: it is built
+    # over an opponent-perspective redaction of the observation, and the
+    # root's exact DeckProfile is withheld so the exact-deck residual never
+    # reappears as opponent-readable possible-copy evidence.  The opponent's
+    # own sampled/static profile stays legitimate self-knowledge.
+    opponent_view = redact_observation_for_opponent(
+        parsed,
+        root_player=root_player,
+    )
+    opponent_ledger = build_resource_ledger(
+        opponent_view,
+        definitions=definitions.cards,
+        controlled_player=opponent,
+        deck_profiles=(
+            {opponent: deck_profiles[opponent]}
+            if opponent in deck_profiles
+            else {}
+        ),
+    )
+    observer_ledgers = {root_player: ledger, opponent: opponent_ledger}
+    attack_states = tuple(
+        state
+        for player in (
+            PlayerIndex.PLAYER_0,
+            PlayerIndex.PLAYER_1,
+        )
+        for state in build_attack_states(
+            parsed,
+            definitions,
+            deck_profile=deck_profiles.get(player),
+            player_index=player,
+        )
+    )
+    prize_routes = build_prize_routes(
+        parsed,
+        attack_states=attack_states,
+        ledger=ledger,
+    )
+    plans = tuple(
+        plan
+        for player in (
+            PlayerIndex.PLAYER_0,
+            PlayerIndex.PLAYER_1,
+        )
+        for plan in build_plans(
+            parsed,
+            attack_states=attack_states,
+            prize_routes=prize_routes,
+            ledger=ledger,
+            actor=player,
+        )
+    )
+    obligations = build_obligations(plans, ledger)
+    survival_states = (
+        board_survival_facts(
+            parsed,
+            player_index=PlayerIndex.PLAYER_0,
+        ),
+        board_survival_facts(
+            parsed,
+            player_index=PlayerIndex.PLAYER_1,
+        ),
+    )
+    oracles = (
+        terminal_result_oracle(parsed, root_player=root_player),
+        immediate_no_board_loss_oracle(
+            parsed,
+            player=decision_player,
+        ),
+        *(
+            concrete_deck_out_oracle(
+                parsed,
+                player=player,
+                required_draws=1,
+            )
+            for player in (
+                PlayerIndex.PLAYER_0,
+                PlayerIndex.PLAYER_1,
+            )
+        ),
+        *(
+            printed_attack_readiness_oracle(state)
+            for state in attack_states
+            if state.actor == decision_player
+        ),
+    )
+
+    uncertainty: list[StrategicUncertainty] = []
+    for issue in parsed.issues:
+        uncertainty.append(
+            StrategicUncertainty(
+                code=f"{issue.layer}:{issue.code}",
+                detail=issue.message,
+                confidence=0.5,
+            )
+        )
+    for contradiction in updated_knowledge.contradictions:
+        uncertainty.append(
+            StrategicUncertainty(
+                code="public_knowledge_contradiction",
+                detail=contradiction,
+                confidence=0.0,
+            )
+        )
+    if actor_deck_profile is None:
+        uncertainty.append(
+            StrategicUncertainty(
+                code="actor_deck_profile_unknown",
+                detail=(
+                    "decision actor has no exact sampled/static DeckProfile"
+                ),
+                confidence=0.5,
+            )
+        )
+    if controlled_deck_profile.has_unknown_capabilities:
+        uncertainty.append(
+            StrategicUncertainty(
+                code="controlled_profile_unknown_semantics",
+                detail=(
+                    f"{len(controlled_deck_profile.unknown_capabilities)} "
+                    "components have unknown mechanic roles"
+                ),
+                confidence=0.5,
+            )
+        )
+
+    fingerprint = _fingerprint(
+        parsed,
+        root_player=root_player,
+        decision_player=decision_player,
+        deck_profile=controlled_deck_profile,
+        actor_deck_profile=actor_deck_profile,
+        opponent_deck_profile=opponent_deck_profile,
+        public_knowledge=updated_knowledge,
+        belief_summary=belief_summary,
+        ledger=ledger,
+        opponent_ledger=opponent_ledger,
+        plans=plans,
+        obligations=obligations,
+        uncertainty=tuple(uncertainty),
+    )
+    return StrategicState(
+        observation=parsed,
+        root_player=root_player,
+        decision_player=decision_player,
+        controlled_deck_profile=controlled_deck_profile,
+        actor_deck_profile=actor_deck_profile,
+        opponent_deck_profile=opponent_deck_profile,
+        public_knowledge=updated_knowledge,
+        belief_summary=belief_summary,
+        resource_ledgers=(
+            observer_ledgers[PlayerIndex.PLAYER_0],
+            observer_ledgers[PlayerIndex.PLAYER_1],
+        ),
+        attack_states=attack_states,
+        prize_routes=prize_routes,
+        survival_states=survival_states,
+        plans=plans,
+        obligations=obligations,
+        oracles=oracles,
+        uncertainty=tuple(uncertainty),
+        fingerprint=fingerprint,
+    )
+
+
+__all__ = [
+    "STRATEGIC_STATE_VERSION",
+    "StrategicState",
+    "StrategicUncertainty",
+    "build_strategic_state",
+]

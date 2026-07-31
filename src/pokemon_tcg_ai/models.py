@@ -17,7 +17,7 @@ from typing import Any, Mapping
 
 from .cabt_protocol import AreaType, GameResult
 from .component_identity import ComponentKind, ComponentReference
-from .effect_ir import SemanticEffect
+from .effects.ir import SemanticEffect
 from .frozen_json import freeze_json
 
 

@@ -6,9 +6,9 @@ field-by-field reference is in [schema.md](schema.md).
 
 ## System goal
 
-The repository is building a trustworthy representation substrate for
-heuristics, search, and learning. It is not building a second Pokémon rules
-engine.
+The repository contains a trustworthy representation substrate plus initial
+heuristic, bounded-search, and shared-learning consumer layers. It is not
+building a second Pokémon rules engine.
 
 CABT remains responsible for:
 
@@ -26,6 +26,24 @@ The Python representation is responsible for:
 - connecting runtime identities to definitions and effects;
 - surfacing uncertainty, provenance, and invariant failures before search uses
   the data.
+
+The small Python policy layer is responsible for:
+
+- consuming only actionable `ParsedObservation` values;
+- joining legal options to runtime cards, definitions, and Effect IR IDs;
+- ranking or selecting CABT choice positions without claiming legality; and
+- preserving decision reasons and diagnostics for inspection.
+
+The shared consumer stack is responsible for:
+
+- compiling any validated controlled deck into structural capabilities;
+- deriving strategic facts, plans, obligations, and transparent scores;
+- maintaining public evidence and sampling only evidence-consistent hidden
+  worlds;
+- asking CABT to execute simulated branches through a lifecycle-safe wrapper;
+- overriding the legal heuristic baseline only behind paired evidence gates;
+- training optional structural priors/value advisors without replacing CABT
+  legality, terminal decoding, or deterministic fallback.
 
 ## System context
 
@@ -49,11 +67,12 @@ flowchart LR
         Observation["ParsedObservation"]
     end
 
-    subgraph Consumers["Current and future consumers"]
+    subgraph Consumers["Consumer layers"]
         Validation["Audits, fixtures, smoke tests"]
-        Heuristics["Heuristic evaluators"]
+        Policies["Reviewed policies + baselines"]
+        Heuristics["Shared heuristic core"]
         Search["Search"]
-        Learning["Learning / policy"]
+        Learning["Learning"]
     end
 
     Engine -->|"observation JSON + legal options"| Protocol
@@ -71,15 +90,17 @@ flowchart LR
     Linker --> Observation
     Decks --> Validation
     Observation --> Validation
-    Observation -.-> Heuristics
-    Observation -.-> Search
-    Observation -.-> Learning
+    Observation --> Policies
+    Policies -->|"selected choice indices"| Engine
+    Observation --> Heuristics
+    Heuristics --> Search
+    Search --> Learning
+    Heuristics --> Learning
     Search -->|"selected choice indices"| Engine
 ```
 
-Dashed consumer edges are architectural intent. The current branch contains
-the representation and validation foundation, not the full search/learning
-stack.
+These consumer edges exist today. The learned advisors remain optional and no
+artifact is considered promoted until its held-out, seat-balanced gate passes.
 
 ## The two construction pipelines
 
@@ -134,11 +155,11 @@ and link fingerprints.
 ```mermaid
 flowchart TD
     CP["cabt_protocol.py"]
-    EI["effect_ir.py"]
+    EI["effects/ir.py"]
     CI["cabt_identity.py"]
-    ES["effect_schema.py"]
-    EA["effect_audit.py"]
-    EG["effect_grammar/"]
+    ES["effects/schema.py"]
+    EA["effects/audit.py"]
+    EG["effects/grammar/"]
     M["models.py"]
     CDB["card_db.py"]
     A["actions.py"]
@@ -147,6 +168,14 @@ flowchart TD
     L["links.py"]
     O["observation.py"]
     D["decks.py"]
+    PB["policies/base.py"]
+    PR["policies/registry.py"]
+    PP["policy implementations"]
+    H["heuristics/"]
+    RDX["heuristics/redaction.py"]
+    SR["search/"]
+    LN["learning/"]
+    SP["strategic policy adapters"]
 
     CP --> A
     CP --> EV
@@ -168,13 +197,37 @@ flowchart TD
     EV --> O
     L --> O
     M --> D
+    A --> PB
+    M --> PB
+    L --> PB
+    O --> PB
+    PB --> PP
+    PR --> PP
+    O --> H
+    D --> H
+    RDX --> H
+    H --> SR
+    O --> SR
+    SR --> LN
+    H --> LN
+    H --> SP
+    SR --> SP
+    LN -.->|optional advisors| SP
+    PB --> SP
 ```
 
-`effect_schema` is the runtime compiler and has no corpus I/O/reporting
+`effects.schema` is the runtime compiler and has no corpus I/O/reporting
 implementation. `card_db` constructs definitions and embeds each compiled
-effect once. `effect_audit` is a downstream adapter: it loads printed rows,
+effect once. `effects.audit` is a downstream adapter: it loads printed rows,
 consumes the retained production compilation results, and writes reports.
 This direction removes the former compiler/audit responsibility cycle.
+
+The consumer side follows the same one-way rule. `heuristics` may import the
+canonical representation; `search` may import representation and heuristics;
+`learning` consumes frozen structures and traces from both. Representation
+never imports those packages. `heuristics/redaction.py` is the explicit seam
+that derives an opponent-observer view without changing the root
+`ParsedObservation`.
 
 ## Authority boundaries
 
@@ -191,7 +244,11 @@ This direction removes the former compiler/audit responsibility cycle.
 | What happened in this observation delta? | CABT logs | `ObservedEvent` |
 | Which definition produced a runtime action/event? | Validated identity evidence | `DefinitionLink` |
 | What is hidden? | CABT redaction/absence | `None`, redacted event types, unresolved links |
-| What should the agent do? | Future heuristic/search/learning layers | Not represented here |
+| Which legal option did a retained policy choose, and why? | Policy consumer | `Decision`, `RankedOption` |
+| Is that choice legal? | CABT prompt, checked through representation | `SelectionPrompt.validate_selection()` |
+| What is the current reusable baseline move? | Shared planners and transparent evaluator | `HeuristicBaselineResult` |
+| Does bounded CABT search justify changing it? | Common-world paired search and override gate | `SearchResult` |
+| May a learned artifact influence ranking/value? | Compatible optional advisor plus held-out promotion evidence | Learning artifact and gate contracts |
 
 This table is the quickest way to decide where new data belongs.
 
@@ -554,7 +611,10 @@ static catalog fail-fast.
 
 ## Data made available to search
 
-When search is implemented, its representation input should be:
+The consumer-layer contracts and native-search lifecycle are specified in
+[heuristic_search_design.md](heuristic_search_design.md).
+
+Search consumes the following representation input:
 
 ```text
 ParsedObservation
@@ -579,6 +639,35 @@ Search should not:
 Heuristics may derive compact features and reason codes from these values, but
 those outputs belong above the representation boundary.
 
+`run_search_pipeline()` is the integration seam. It updates
+`PublicKnowledgeState`, conditions an `OpponentPrior`, builds the heuristic
+baseline with only a redacted `BeliefSummary`, samples one common
+`WorldBatch`, and calls `SearchEngine`. Concrete particles never flow back
+into root heuristic features. `StrategicSearchPolicy` is the runnable adapter:
+it preserves public knowledge and resolution intent across real decisions,
+validates the selected CABT tuple, and falls back to the complete heuristic
+policy if the pipeline itself fails. Inside a simulated rollout, the search
+engine keeps a separate knowledge accumulator for each observing player and
+never merges them; an opponent-view private identity therefore cannot leak
+into a later root continuation.
+
+`StrategicState.resource_ledgers` applies the same boundary before a rollout:
+the root slot uses the real root observation and exact controlled profile,
+while the opponent slot is built from `redact_observation_for_opponent()`.
+That redaction preserves public board state and anonymous hidden-zone
+occupancy, but removes the root prompt, derived facts, definition links, raw
+payloads, looked-at identities, root hidden-zone identities, and diagnostic
+raw values. Identity-bearing hidden-zone events are downgraded to redacted
+forms. The root's exact profile is never supplied to the opponent slot.
+
+Training data cannot bypass this perspective boundary. The trace-to-dataset
+bridge requires the exact root `StrategicState`, recomputes its prompt,
+profile, public-knowledge, and state fingerprints, accepts only complete
+common-world evidence, and validates the frozen serving feature vocabulary.
+Shards with incompatible representation/evaluator/gate versions cannot be
+merged. Optional learned advisors use those same online encoders and never
+receive a sampled opponent profile as root-observable belief.
+
 ## Validation architecture
 
 ```mermaid
@@ -586,7 +675,7 @@ flowchart LR
     Unit["Unit + adversarial tests"]
     Fixtures["Recorded Linux fixtures"]
     Domain["validate_domain.py"]
-    EffectAudit["audit_effect_schema.py"]
+    EffectAudit["validation/audit_effects.py"]
     Smoke["Live CABT smoke match"]
 
     Unit --> Gate["Representation confidence"]
@@ -600,7 +689,7 @@ Each catches a different failure class:
 
 | Check | Primary protection |
 | --- | --- |
-| Unit/adversarial tests | Local parser, schema, binding, and corpus invariants, including free-retreat normalization. |
+| Unit/adversarial tests | Parser, schema, binding, heuristic, perspective-redaction, search, learning, and corpus invariants, including free-retreat normalization. |
 | Recorded fixtures | Historical platform compatibility and index preservation. |
 | Domain validation | Identity/CSV coverage, component/effect counts, and deck references. |
 | Effect audit | Semantic coverage, opaque fragments, duplicate/conflicting parses. |
@@ -637,7 +726,18 @@ Each catches a different failure class:
 4. Keep unmatched source spans opaque until complete.
 5. Add goldens and corpus-wide metamorphic/adversarial checks.
 
-### Adding heuristics or search
+### Adding a reviewed policy
+
+Keep legality and policy failure separate:
+
+1. Implement the `Policy` contract against `ParsedObservation`.
+2. Use `ActionView` when runtime/definition/effect context is needed.
+3. Return only CABT list positions in `Decision.selected_indices`.
+4. Record scores, reasons, and diagnostics instead of mutating observations.
+5. Add an explicit `PolicyRegistration`; notebook presence alone is not trust.
+6. Test selection counts and registry/deck consistency under `tests/policies/`.
+
+### Adding shared heuristics, search, or learning
 
 Keep new structures in a consumer layer. They may reference:
 
@@ -647,6 +747,9 @@ Keep new structures in a consumer layer. They may reference:
 - snapshot/event facts with explicit visibility/evidence.
 
 They should not be added to `models.py` merely because they mention cards.
+Training conversion must additionally authenticate its source trace/state and
+keep teacher targets, card IDs, deck labels, fingerprints, and sampled hidden
+worlds out of serving features.
 
 ## Architecture invariants
 
@@ -661,4 +764,11 @@ The short list worth memorizing:
 7. Ambiguous component links never cross card boundaries.
 8. Effect IR describes semantics but does not execute them.
 9. Derived facts never masquerade as observed events.
-10. Search consumes `ParsedObservation`; representation does not choose moves.
+10. Consumers receive `ParsedObservation`; representation does not choose
+    moves or repair invalid policy output.
+11. Policy rankings are inspectable advice, never a replacement for CABT
+    legality.
+12. Knowledge, ledgers, rollout policies, and learned features are
+    observer-scoped; private evidence is never merged across perspectives.
+13. Search training examples authenticate the exact root strategic state and
+    share the same feature vocabulary as online advisors.

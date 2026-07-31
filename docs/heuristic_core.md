@@ -2,9 +2,20 @@
 
 ## Purpose
 
-The final agent will combine heuristics, search, and reinforcement learning.
-This document defines the deck-independent game concepts that should be made
-reliable in the heuristic layer.
+The shared agent combines a mechanic-general heuristic baseline with optional
+bounded search and learned advisors. This document defines the
+deck-independent concepts that the initial implementation exposes and the
+quality targets it should continue approaching.
+
+The concrete contracts, package boundaries, deck-conditioning design, native
+search lifecycle, and implementation phases are specified in
+[heuristic_search_design.md](heuristic_search_design.md).
+
+The `policies/` package still preserves reviewed notebook strategies as
+regression opponents. Separately, `StrategicHeuristicPolicy` adapts the shared
+mechanic-level baseline to the ordinary policy contract.
+`StrategicSearchPolicy` is the runnable bounded-search adapter composed through
+`search.run_search_pipeline()`.
 
 The goal is not to accumulate rules for individual cards. The goal is to build
 mechanic-level evaluators that cards can reuse:
@@ -388,7 +399,12 @@ The following signals are valuable, but normally should not become hard rules:
 Use them as policy features, search priors, action-ordering signals, or leaf
 evaluation components.
 
-## Recommended implementation order
+## Implemented dependency order and remaining quality work
+
+Every item below now has a first-pass implementation. The order records the
+dependency path that produced the current baseline; it is no longer a pending
+checklist. Scenario coverage, exact live tactical proof, candidate recall,
+calibration, and held-out match evidence remain quality targets.
 
 1. Card and effect semantic ontology.
 2. Exact damage, immunity, knockout, and lethal oracle.

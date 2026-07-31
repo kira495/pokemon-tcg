@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-07-28T09:30:18.534936+00:00",
+  "design": "Each deck-specific promoted policy plays the reviewed generic policy on both seats using the promoted policy's default deck.",
+  "failed_match_count": 0,
+  "match_count": 8,
+  "passed_match_count": 8,
+  "policy_count": 4,
+  "rows": [
+    {
+      "decision_trace_fingerprint": "31179343d494349af54e24c459d6b2de2b27b89a244983a8507de83b909f06f7",
+      "match": "outputs/teacher_gate/paired_808/teacher_abomasnow/policy_vs_reference/match.json",
+      "policy": "teacher_abomasnow",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "12d510ee274f24b480f719b167d628f4cfe77810dd2a2f846a55fe4c46864a64",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 55,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "e80ad55fdd825cd612e668a00ad7af1f920b6fc236fe450d1eeb0d517dfc6b87",
+      "match": "outputs/teacher_gate/paired_808/teacher_abomasnow/reference_vs_policy/match.json",
+      "policy": "teacher_abomasnow",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "d746bf6dd72cb76b40d32c81cb33cd16c9aaf486cf69682c18c217062ad4ada6",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 28,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "66c73dcfe70a9ecdd94179e9ea7026e1a96681b2050d63c5b58e165446ddef1f",
+      "match": "outputs/teacher_gate/paired_808/teacher_dragapult/policy_vs_reference/match.json",
+      "policy": "teacher_dragapult",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "e50cbb526eeeca893ac1307e9b3496bba04f66a939342e86f5d2fe306ea2835d",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 161,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "acf10862ddcbea75c7b844bcf8c5d31dee031c7eecac6baa39ad9885bc5e0133",
+      "match": "outputs/teacher_gate/paired_808/teacher_dragapult/reference_vs_policy/match.json",
+      "policy": "teacher_dragapult",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "e6c288202a8d62eceb56a044bea0f812ded0757632b0885b9fc453c0e6bd9cac",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 24,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "ce11c45a7c00c82668716463f1b46369ed740155cca1a8c472eb77dac1ab013e",
+      "match": "outputs/teacher_gate/paired_808/teacher_iono/policy_vs_reference/match.json",
+      "policy": "teacher_iono",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "7793d85974ec502a530e36744fbe662c5aa563f57e18c35077a5d2f982c4b4aa",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 256,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "ce1ec2f5291ff5ea7ca3dd84c6965b140721ef43ec186d46d31024c50b02e841",
+      "match": "outputs/teacher_gate/paired_808/teacher_iono/reference_vs_policy/match.json",
+      "policy": "teacher_iono",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "2c9cae859c90e6d6bbf6c2d2dcbcb368803f3b4dd819322357e0f7d482bdae83",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 376,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "8898652512ff82f752363a87634f99988f516aa6efed6965b58c72d8729ddd8d",
+      "match": "outputs/teacher_gate/paired_808/teacher_lucario/policy_vs_reference/match.json",
+      "policy": "teacher_lucario",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "395e04c00e545436342efda216f4728e4b9120991ece48f8b7a13d99583abcb0",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 79,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "d4a256966bb49fe64339412b53f613205f41602c37f85621908402984d60f553",
+      "match": "outputs/teacher_gate/paired_808/teacher_lucario/reference_vs_policy/match.json",
+      "policy": "teacher_lucario",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "805cf37f2665fd018a455db7f264b7f1274591fd1ff09fb556a987e867749067",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 144,
+      "swapped": true
+    }
+  ],
+  "schema_version": 1,
+  "seed": 808
+}

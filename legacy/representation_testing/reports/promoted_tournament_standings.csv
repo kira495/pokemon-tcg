@@ -1,0 +1,9 @@
+rank,participant,match_points,series_wins,series_draws,series_losses,game_wins,game_draws,game_losses,invalid_games,games,game_score_rate
+1,crustle,18,6,0,1,34,0,8,0,42,0.8095238095238095
+2,library_out,14,4,2,1,29,0,13,0,42,0.6904761904761905
+3,dragapult,12,3,3,1,22,0,20,0,42,0.5238095238095238
+4,archaludon,10,3,1,3,22,0,20,0,42,0.5238095238095238
+5,lucario,10,3,1,3,19,0,23,0,42,0.4523809523809524
+6,garchomp,9,3,0,4,17,0,25,0,42,0.40476190476190477
+7,alakazam,6,2,0,5,15,0,27,0,42,0.35714285714285715
+8,generic,1,0,1,6,10,0,32,0,42,0.23809523809523808

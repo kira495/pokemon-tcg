@@ -1,0 +1,3988 @@
+{
+  "completed_match_count": 168,
+  "created_at": "2026-07-27T20:42:46.023067+00:00",
+  "design": "Complete round robin; every policy/deck pairing plays every seed twice with seats swapped.",
+  "expected_match_count": 168,
+  "failed_match_count": 0,
+  "games": [
+    {
+      "decision_trace_fingerprint": "20638630834e98ee45a80fa87e67445b0a939f9e7192d13f09c36bc96ba27d43",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__archaludon/seed_101/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "archaludon",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "e115f5badeb4801dd543822b1c4fef11ac38c7c9c4e286974b992afd486ef9bf",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 167
+    },
+    {
+      "decision_trace_fingerprint": "defe82aaee12ace44e2a5f826cc9f55d022bb25c852f3df9e1375098055484d2",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__archaludon/seed_101/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "archaludon",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "9d27b56422692e4defc22b369dc2c3fc9aefe8ab92e07ef2836b073d8f0f23c4",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 114
+    },
+    {
+      "decision_trace_fingerprint": "be33755b17ca0f4a2c05647024a40f095e4bda9af380657a573abf574f9d0212",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__archaludon/seed_202/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "archaludon",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "4b7f211db6c2dae7e7e2f82c85f87a5175d1615f87af734c9e03572b4f536af2",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 47
+    },
+    {
+      "decision_trace_fingerprint": "0dc8046cf50980076b60911b744d20709414a1c27a189cf83d8c84959f770843",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__archaludon/seed_202/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "archaludon",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "32fe685c45e95cfd73baf2b16960dd660a69dd27546d0e506cdd8e096ca56c4f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 137
+    },
+    {
+      "decision_trace_fingerprint": "ff2a30277dbea96d5525df6b006627223d3f63725adbbe56542e1bcdc4e34dae",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__archaludon/seed_303/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "archaludon",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "be9e8ea3fa95c0fb08ba358cd9c39a842fbe7799dec9382a85265086f9402095",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 134
+    },
+    {
+      "decision_trace_fingerprint": "87d9841e4500ac8eace2ed5a16ea572e765f4d97313c650ec76870be450ede80",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__archaludon/seed_303/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "archaludon",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "9eef5d2c189a474dee599e98a0593db0c41f3f42d8cc02225259b1f03f80a8bb",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 136
+    },
+    {
+      "decision_trace_fingerprint": "955fa8cd8d5a0e71bf72c25b55648cff5f8b5b8554c09f897e0130681afb168f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__crustle/seed_101/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "9382236c973f1b5a8600baac5a5629a22e8e9e9ed40a6ab1ec610de946d4a950",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 93
+    },
+    {
+      "decision_trace_fingerprint": "0ad7204cfa08e38aad21a2640a6bdaed0ab10afbf9830e3e3a9bb4f07b6d3d88",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__crustle/seed_101/alakazam_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "61e209a97548d8a4d005033bb66a3695591d4aca31f20120d4daa5818cfbdce0",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 103
+    },
+    {
+      "decision_trace_fingerprint": "3f4d8778a43fff902acc27023ab770785e75ac2c72742023a3c87ad6140b897e",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__crustle/seed_202/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "b7cbf5d1f7289e3e0a9dd4494ba9aa9cacd8d0f16cbae92755aa66766025d615",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 61
+    },
+    {
+      "decision_trace_fingerprint": "879f374fb5eb6c46ac9b5de58dc99635a75a586b33fb4b40ef55428c6515d19a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__crustle/seed_202/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "4dbc52a750abc5776825a37eeb4e2e4b52c5eb82ac9dc01a28afa175ca5144b4",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 61
+    },
+    {
+      "decision_trace_fingerprint": "080b0050a5156d5ae7304122c8b450e88b7ed8cc03e19a9cc1f3e1959f3ea066",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__crustle/seed_303/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "19c637b58aede7bc958e55c67f9422df373a3c178b0246ac2bdc700f83acfa78",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 119
+    },
+    {
+      "decision_trace_fingerprint": "39c036db888a681ea2d1f92e6535d8114ff3b7ec1f4192d5c82a084243e9f787",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__crustle/seed_303/alakazam_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "e8f9f0877fde464b7543bc77a947e8ee23f869552d34ec0393fa7e1632a0f3bb",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 79
+    },
+    {
+      "decision_trace_fingerprint": "eb27f8b66231a44918c47a96ec62e18a5d318342e087c6097e11236624f9bb41",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__dragapult/seed_101/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "17348f49bf748cbbefa52c118b8f609b85b9ab0811b4687ce2af9063ce720a18",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 211
+    },
+    {
+      "decision_trace_fingerprint": "f925297980d4502c3e24200267c429355f6b847e5b29168ea82658f381421887",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__dragapult/seed_101/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "75518f32f881f28c0b350da3d2d90f36bc7b625958cae655e9c4ac0de175f682",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 164
+    },
+    {
+      "decision_trace_fingerprint": "ecc87578622cab857a2f04bbd101a188331cf9cb3643f6ca92406e7aeb240b78",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__dragapult/seed_202/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "512531570c1dc40677f0b01af2aaf481ec77c09371ebfec56e1f168a6d0fdc4e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 51
+    },
+    {
+      "decision_trace_fingerprint": "595feeec13aaac34864a42dd41f3ab27d574768e52aa183aeef1ee3b3340adb8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__dragapult/seed_202/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "d8a9fbba75f8bbf0b44ee00b844c9660d49fdcb441c0c0f73571d22f5253474d",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 196
+    },
+    {
+      "decision_trace_fingerprint": "7167ebfcf6e8c04f2888bef7f404bc7ac585e9554c5da496a9bbd5d90d28d734",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__dragapult/seed_303/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "d8f9ef37b5b06cc7f00a2bf0fa20f0660569cd89a99db90086bf8d1da737d11f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 86
+    },
+    {
+      "decision_trace_fingerprint": "3be1469b013fd777b9c22b571deb7df1b26c1c7a567565581109e50467da060e",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__dragapult/seed_303/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "75f02ef17aac3e8c48e9b97f0cae8e627bbef807e4db120682a0b10425368b36",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 136
+    },
+    {
+      "decision_trace_fingerprint": "9739937d459bd7f52d4ba68908d5a562f70025a2badb6fb0a6f53e641f871af9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__garchomp/seed_101/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "ca4108994b8516eab2b28d2c64cbc53dc4eb7cb867394e5460ab50db66e49c95",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 148
+    },
+    {
+      "decision_trace_fingerprint": "840f1ce374b903f45fd50d7a33a3022ef6ecc941c00bd4b51b27c807e8a083b8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__garchomp/seed_101/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "b6339959b3b5989b88ddc9b781995266aca4ad54f84ab9f4ac0feebe2a26f984",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 166
+    },
+    {
+      "decision_trace_fingerprint": "679e388d223c56f1fecb37333516f6f53ceda81dff3e1cd1739f05d9e000a248",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__garchomp/seed_202/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "e5c6b55273c5a808cf3b4de06095b426ebfa6df8760c1428a2e3fb498798243c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 164
+    },
+    {
+      "decision_trace_fingerprint": "9e10fc499e1f6b6cab36b7be963edd0f0fe09fb62907a102236962d14d9f06d6",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__garchomp/seed_202/alakazam_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "4378a2c6e715b3d34138d90e8a34e521fe13058df430f16d78545bef58685f40",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 175
+    },
+    {
+      "decision_trace_fingerprint": "f58871c6dadcead62997fb940e62345e0690d91798cbe37683b76d2a953235de",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__garchomp/seed_303/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "a2eb884fac127f56e0f85428fc94c3ced0566fccd87cb277ef6aa5b2a521d0bd",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 193
+    },
+    {
+      "decision_trace_fingerprint": "f3ca77f7bca1370d478b69c09edd7d5e2cbd04fbf8a197cdb8d69395316cb4ac",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__garchomp/seed_303/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "71f268779b0d4e0d8354389cca20fe9799cb72f4a74dff588e540cb0c3c167c5",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 180
+    },
+    {
+      "decision_trace_fingerprint": "57ee25ea442466dfd1a7f07b1169664d5898ce58037a7984435aecf0bdff7114",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__generic/seed_101/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "5173cb7e741f5936ab1849fe659dd9873076960d53a218836be9d0cb5acb0264",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 121
+    },
+    {
+      "decision_trace_fingerprint": "ee15065efabeafa9a9546729dd87ff95a94dab59c9d23583064e2eb42e1791bb",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__generic/seed_101/alakazam_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "b2c5abfa3c7f3791c66d4de1dd3ca5a06a158f0d596d1652b687260deea9736c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 180
+    },
+    {
+      "decision_trace_fingerprint": "3af41e64f93a8228dc3f56965d19b41e25c7bb9d739eaf97fa3cd2d647b859a8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__generic/seed_202/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "b2dc92f8d56b38475140c7bfeadce5cc6efbba3f56c7704d9ebf341870226d6f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 45
+    },
+    {
+      "decision_trace_fingerprint": "5d70b36623701b73de2488139a8e8bd3f84f4b1a21704416aaaf2f9c1411f3fb",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__generic/seed_202/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "f319db42fff165cce1c3735e87b64b44cee577533880f8733206f3a31f0c1779",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 163
+    },
+    {
+      "decision_trace_fingerprint": "f6a0811bee314de8fda992b1ceca0489307c70839d8788f44ff33438e3b876da",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__generic/seed_303/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "1e1028e17c88119e0542be528399598675d5c1adb0f3de7f709ea36eb514e0e1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 100
+    },
+    {
+      "decision_trace_fingerprint": "55c52dbd2ac080cea61496af9c8480b5aea54483622a222f2425b50c4792460d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__generic/seed_303/alakazam_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "cb4e5f42ebe8b1e7311c753985a48597389deeff231babd34c73b35d2d542290",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 159
+    },
+    {
+      "decision_trace_fingerprint": "990af8bc3cf8049dae4fb7ce6a600ff34d488b1536ec85743f6aa2b4cd47e2ef",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__library_out/seed_101/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "83a55df29cd51983fbe169bbfde9d1595278db4da87b650f54547b029f855d59",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 137
+    },
+    {
+      "decision_trace_fingerprint": "46e9265862ec5ed7527f12cda2e4be2d270d9a2c5bb3e880d02fba6e272f3412",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__library_out/seed_101/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "1d00871fd6006dbbd35bcefd6ed96f63fd8f63c09c246ac464b243ff197ca35a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 124
+    },
+    {
+      "decision_trace_fingerprint": "8067cb8722f4f7141a7f932477755cae9e8855405c820809225303a6cb0ca426",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__library_out/seed_202/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "615c096a509cd029ddec36060d0f77570d4e75f5cfc0c6edd8d6ca5b16b0c700",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 149
+    },
+    {
+      "decision_trace_fingerprint": "61282e31fc2a88870955b04101e41c6a2d68d6aa0d45098d39c634e364d14384",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__library_out/seed_202/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "348dd468ec3eda7acf3461dc3008beae7436dc94ac66f92e6cad6cd65cf357b3",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 155
+    },
+    {
+      "decision_trace_fingerprint": "01a4df23d2de90589b31fec47a675c2378f919fd2b84428011ad0e73ed3a097b",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__library_out/seed_303/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "116546879b7734e00bfe210b98ee60b3333e1075da4998ebd3a572570013849e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 181
+    },
+    {
+      "decision_trace_fingerprint": "d56725f0604220c14c0082b5a4e536701a6961bba0834c07fdb084a9b202dfce",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__library_out/seed_303/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "60eaa17cf9ff433b7dd801ec2791d4b995a99f9150e7c458fdb7f2a3e65127fd",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 149
+    },
+    {
+      "decision_trace_fingerprint": "3d924c45609b0964d354c2a236dd25042feb806f310877915ed62098da254957",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__lucario/seed_101/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "e65d54f0365724766f99036d74e4d15e543c5d57ac4da96b6fc3d2bcaf910a2e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 38
+    },
+    {
+      "decision_trace_fingerprint": "86233244e26c862f28a5d6849bec805f9249b49f79662cfcf3b8f25104c997e8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__lucario/seed_101/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "9d42c974180e6a153c87f7df0ff334e1eb9372ccc5acad3bfe5dcf4a17ca6ca3",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 162
+    },
+    {
+      "decision_trace_fingerprint": "d01d280aa5b661b3b4d368047fb56270ea4525ccff48034b76b33588159d33bd",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__lucario/seed_202/alakazam_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "08084c23a4102811756f8db8030d838aff001e9cd9930842d4fbc44c3fe5796a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 151
+    },
+    {
+      "decision_trace_fingerprint": "518ca918b71ed10e82890c9a99c825112eeaf0f110bbf2be9d323489da242b1f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__lucario/seed_202/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "8fe4c34520a45b052ce51e093f1b81dee7cf7b1a1cf1503beed1db215779037a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 178
+    },
+    {
+      "decision_trace_fingerprint": "5c01679618cafb039cf50f15014478bcbdf601a206694e48bca0529931221b9d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__lucario/seed_303/alakazam_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "a818a3f31c0f7fbb5a19a7a86a1b3b7839b38e58b8afd8b885c01b02ac7059b5",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 156
+    },
+    {
+      "decision_trace_fingerprint": "b15e803049b7ab1d0d8cb555a89cbf87f4d6f7a171b8dcd5766294c38db8dac1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/alakazam__vs__lucario/seed_303/alakazam_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "alakazam",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "c83a5a372007e727c3ca4ef3fbb964a911fab7695cb4bb31b3a5bcfc6e10b06a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 170
+    },
+    {
+      "decision_trace_fingerprint": "02093ca89c44236c41cf23460954b4af900a5ad425f63e3233c1512ecff11ade",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__crustle/seed_101/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "735010e0ac5b2d9a84a92eb8f2b4ea6841cef0af1f1b8ebc789f1933b674221f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 122
+    },
+    {
+      "decision_trace_fingerprint": "05825d1b6e8f1277c1239f7e805b3f53b159a6235e7cc597ea676a99d233cccb",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__crustle/seed_101/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "48a3192936166368913bf62c164e981d26cd1c5cc17ca38b9a357e5544a29575",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 120
+    },
+    {
+      "decision_trace_fingerprint": "6c48670c514bf3df2c7690ff3e803beb2522fe9c2f08818518e9e707d555284f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__crustle/seed_202/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "eed6c16a22278b6256235e565ee559a71d594a22c04622db0afef081870729aa",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 55
+    },
+    {
+      "decision_trace_fingerprint": "96c76f2e1f914b5ce1b5e34350f69a4b7eef6bcbd62ea8d13532cff991bc3088",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__crustle/seed_202/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "e7f9b9d343af6bf51fe7cb2423118d24c2d8c8cd9ad88ffd1a41b935b6913253",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 102
+    },
+    {
+      "decision_trace_fingerprint": "c6b98bfe3ff34443eae4b2908277c04455e32568dbe112eeb0d49af6480a0f61",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__crustle/seed_303/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "ea82e3c2ffcd9b1bce513d3e5576eb4dc4b3f35502f03b1a329bdb149b50c433",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 115
+    },
+    {
+      "decision_trace_fingerprint": "72f921e7a67db07b8245de46461faf13ab19b284a31fab67e8fba8dd29d0a3e1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__crustle/seed_303/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "crustle",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "038fb5533c886a3bf266100119695eb016de9ab2bf341c69f49a8013b238f19e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 94
+    },
+    {
+      "decision_trace_fingerprint": "6c184db5cf0f6cf7a10fd3d761d3589782c7d6d48ab949cb611f7fb533613df7",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__dragapult/seed_101/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "a8b342b01154537f8955009e77148a8781a73a36779a4c82741dfdafca2bac4e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 75
+    },
+    {
+      "decision_trace_fingerprint": "02d7d7b346c716e1a5810f54351828292d8ef5526d474fb64a6c67d6187b0bda",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__dragapult/seed_101/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "abf1e212f56daea0d43ceecac0ef446527c94d8f859394c5e371d23c5f3afdcd",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 207
+    },
+    {
+      "decision_trace_fingerprint": "019e219498d1b44275b0e0c96a7dcd39640ae42434ae39e701bf4254fb4f55e2",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__dragapult/seed_202/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "3252308bf71cd620e2a1d3fec11eaa6770c7bccc6be8be4bbb31aefea289f50c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 45
+    },
+    {
+      "decision_trace_fingerprint": "3c268430d16037e8f103b799c4c45c544994eb81d5478d0724db26e99e5a1a62",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__dragapult/seed_202/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "077ecfe62e912e36b3ba6b82910f2dcba6eee455d2ab8f90abf6d6598b3652ae",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 119
+    },
+    {
+      "decision_trace_fingerprint": "f9d9a8b3ec9e3cd91af096db216120a938f11ac312213307dafc093784570e1f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__dragapult/seed_303/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "5451e2ac47777c286360c61d3f2fd2936a91eb5d0bf45109491a2e5220289349",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 58
+    },
+    {
+      "decision_trace_fingerprint": "24dfc2d9e1f201d8ead4b944ba3fe1d034f5348d0346489d6614d0b05156d474",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__dragapult/seed_303/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "e8dd5e123b364f8d856c088115869cbe72d983f59159fa09b3557227fd106897",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 188
+    },
+    {
+      "decision_trace_fingerprint": "1f8c41c36e3a5506b81a9c55ed9645af01845f2e51a75acec6b6407c612b4b18",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__garchomp/seed_101/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "a2efbeda5e05e0c178b1f62d221c7d39dc4c45b91e5fd1a0a856fe159361f471",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 137
+    },
+    {
+      "decision_trace_fingerprint": "e8e079fa50aca4f7b6870fbadb2ba8918b50dc1143f4fce67c5f7115a9b8b7cb",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__garchomp/seed_101/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "eb282471acf8915e82d71373ea3ed5ec12bcee55c6d0e8512bd91d2386b0744e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 183
+    },
+    {
+      "decision_trace_fingerprint": "d92cbc92e5e41e7913065d4f822514e3ed0921677833510159776d903e289f10",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__garchomp/seed_202/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "8ca2606552d316db24a9bcd8c679c6fb30c661a134c03a75383119d0f8724c10",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 177
+    },
+    {
+      "decision_trace_fingerprint": "f94d4b885e89396d997b0d76456344f80a3f0643c31e25503bd076fc23c012c1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__garchomp/seed_202/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "3b6ddad6d35109e2359a1ebe5e60d1548c7b1b449510ae2228fdc3ebd15379f1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 122
+    },
+    {
+      "decision_trace_fingerprint": "42b35652bd3ad4eafa700b1e0815287736f854a215c8e80fb8e52ae0a49e934a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__garchomp/seed_303/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "1cc067e93e4b9b532890f7b0f8d293ab42cfa4c21ebf01208c5e6d705c6432fb",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 166
+    },
+    {
+      "decision_trace_fingerprint": "03e3ebdf55e677bba206ea96b6b3a4694f143b260d0f470e977ecac5bb148861",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__garchomp/seed_303/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "4af6b0ae9ad6b3dddfa2793ce32858e932db806b5bd8c15b60ace35b418643fc",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 147
+    },
+    {
+      "decision_trace_fingerprint": "83afcdb4e8dd29afb588dacb5e2eeb6d5a30580ad8c016382836c866e26bf9f2",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__generic/seed_101/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "44d918542073c7b429fa5c68b98657ea6247154aa274eeadb0de623c052e3434",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 169
+    },
+    {
+      "decision_trace_fingerprint": "7c4b1345ed018a7943d552fac8faae6ccb878a2f81be9c2877211fcf7891dc68",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__generic/seed_101/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "583c6f8934c83b77100f12e35e17868380a38cd8a54130327332186d20cf6657",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 159
+    },
+    {
+      "decision_trace_fingerprint": "f43cd04789719662ace95bdb7c4e747809f516a9414e1a4d780e6f59449a2a94",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__generic/seed_202/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "8a37eeffc07046c06c40b82a26f8ebc7d81022e24fdc76f135a95e68de493bde",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 153
+    },
+    {
+      "decision_trace_fingerprint": "a60928eba10cf3d539dfe539be6815304784e765152c41e6517ff9105c4038da",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__generic/seed_202/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "472241430324bb6784aa8735231b44fec7e0d8dedc273d7192cb3579b609ec1e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 89
+    },
+    {
+      "decision_trace_fingerprint": "5f9d20a9478b9dfa0a0b63211150696dd390540018ac229dd135575c28aff863",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__generic/seed_303/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "a30c8ae1253fd5c96724f5a91a50edebe200f4d65c98fc37ced8aebda5f03be6",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 129
+    },
+    {
+      "decision_trace_fingerprint": "b3273a560a44f6c0c17128a1053286c08b44bb4dc6e3d43f9f27670feb32641a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__generic/seed_303/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "d0f65e25914b8e086d2225607025c913e9881aca3c0781dde6aaad629c6247c9",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 178
+    },
+    {
+      "decision_trace_fingerprint": "95e475572dc48087d3728f9bcf31ab7777b0905dbe1c7522507d880500e95fde",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__library_out/seed_101/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "b81645af2349ba7b67dfef66875089b03d8f083081673560a65d63b2e9b02812",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 141
+    },
+    {
+      "decision_trace_fingerprint": "ed9b8759b8f265715be25bea8ee9cb8169e36a1012ca4cf8b376314fc006e65a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__library_out/seed_101/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "bb2966f94982f7280c0f96c3a574da94a6a09dedac4846c3eec855295f87bce3",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 123
+    },
+    {
+      "decision_trace_fingerprint": "afc7c6b1436e3f4154fb917f2a9337abb5dfed6b0ce52b0a9592564d7ba9862d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__library_out/seed_202/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "e4e7edeeaabf70f2e021d0ee89268c2ceade2e7d572b8791b910e5ff9752c94a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 135
+    },
+    {
+      "decision_trace_fingerprint": "701a6a85abafb11f8940713e0aadfce9f6629538d27eff4ee94dd870ce5df6d3",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__library_out/seed_202/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "36fa7b1694a5fc16154377c6feb8a39be764d420a2034f85ed85fb231d7dc3f0",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 149
+    },
+    {
+      "decision_trace_fingerprint": "c4aa3be37cedf0fd7dca4ef0222234ee3877fd85f4dd3d37e7eba20e41a485f5",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__library_out/seed_303/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "3bba219becf377fae68e0d4ee1ed21a537328102fee5676a43a2ee2f4cad62e7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 124
+    },
+    {
+      "decision_trace_fingerprint": "70274e81f1ee2a7cb484938923d6b832dfdc49964c8cf9abd491a58d920f77a3",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__library_out/seed_303/archaludon_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "3f6dc197e98c72921e138eebefd638d8850706af365792ca6cd8c611bfbe900c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 90
+    },
+    {
+      "decision_trace_fingerprint": "3889c80b26a41c96d1098547eb424475f5fb6383afe721a6e0c510f1df9559b0",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__lucario/seed_101/archaludon_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "f68ea42464d0fc3109141f6fbb237311c29d05bfb7b2cb6cdac0fe94895751bc",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 86
+    },
+    {
+      "decision_trace_fingerprint": "f8211d730eedad946075c20c94ad705d555841d6371cf036d474b4c29a8e192f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__lucario/seed_101/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "e0acf8da0ceb783bb718171e63dacd30389e8ac8cf7dec97f4d2e340bec06d41",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 143
+    },
+    {
+      "decision_trace_fingerprint": "ce1806c7a8386910f38ab5f04083cfd1777ae7714b54c256d1dd9f5e7aaa806b",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__lucario/seed_202/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "8990a9108ebbb93a8166d6ab2cbf9b4f2bb74cafe3efd110d5672c090502cec0",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 166
+    },
+    {
+      "decision_trace_fingerprint": "c46d0e43f5ea40ff7b2302f6fed3ab83f4943d75855e638a4f1de1fe86015f45",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__lucario/seed_202/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "ac0104e308b3521302bd45e7dfb865a426cd1e0a6796f079e786a78060eccf5f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 149
+    },
+    {
+      "decision_trace_fingerprint": "d7d95f7202cc96cd866d087f67741d6d1132b7839ea9d627b42d7d6778cc2a4d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__lucario/seed_303/archaludon_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "300043186c347fdee837f9c4e4885e0c78157d96f1796b1d004a279229665c2f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 150
+    },
+    {
+      "decision_trace_fingerprint": "9f3e00109c2471e1a1e318e32a5f693e54552543136f30f00bb67140d2b04517",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/archaludon__vs__lucario/seed_303/archaludon_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "archaludon",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "abe4183eca025cc354bd801477c7451801744db4919f304fe8866aa59d4b1427",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 197
+    },
+    {
+      "decision_trace_fingerprint": "51eb003c84a07a24acc0c1e7c2adbef42dc09a4396d46c88c8108b086b7c4c47",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__dragapult/seed_101/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "4fdaf4a78be068a59cc2d64d02f581de89cad83596ecd34c53a0d13e0f5c9082",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 156
+    },
+    {
+      "decision_trace_fingerprint": "875c297acb616e386ee09bb6af16ff21da7bb63c73d5cb28331fbdd25c2c3603",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__dragapult/seed_101/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "a624aa0b1da256b3c2343c93a5d72db2e82a04e1f3f03d1e61d6d90e587899e4",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 148
+    },
+    {
+      "decision_trace_fingerprint": "acdf4927724de492fcfe0453596ec1749ac115864f38a120095ea2881533f971",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__dragapult/seed_202/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "51752dab78c5292c71adcdedad43b7f275a30903f8d035e41ea736ea9663b546",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 175
+    },
+    {
+      "decision_trace_fingerprint": "31fcdd7e0f99d1d6e2546dafdd8ca92af7c03193887890b6eff7fbd756737b2c",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__dragapult/seed_202/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "793bcaf3c4d67cc75192711beccf8fc80656047336b9476bfa40b73aa40d19f5",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 128
+    },
+    {
+      "decision_trace_fingerprint": "9beec5e004ce2e4237178b8dccdb62ad2a80f95f10f2433f4ea96e3803749c70",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__dragapult/seed_303/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "f280b0cb52bcfbbe88bf924b0d55ebd95cbd2ca3108fac5921cd46295330ec96",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 153
+    },
+    {
+      "decision_trace_fingerprint": "3b65da3af268bef424557085c538090b24ec8c57e16e4587b456e7847db03388",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__dragapult/seed_303/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "dragapult",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "d99fd45d841150c9449d33a1328aa19f58671f67007f35dc88e7ba023af1a500",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 166
+    },
+    {
+      "decision_trace_fingerprint": "df035ddf1bb98cfa1df2297163cddb4962450107c51fb431f12c8498240ab008",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__garchomp/seed_101/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "1ef338a666ec3acaa27c7f4bdb0dafbfe582207201a769e95b74bdda8c5585f0",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 119
+    },
+    {
+      "decision_trace_fingerprint": "414a6aae633f57313dfc6b1f99fb912347945a277e206172787e1277086b2c4e",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__garchomp/seed_101/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "a73e3061412f2991cf1dd39442c5b390487f5a7071e64a23cf37c8ac1165c274",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 141
+    },
+    {
+      "decision_trace_fingerprint": "d8c7e30e38cc81bbf9f36e99fc8b6de4165a6d63f2c02bfa142dba6c09950cb9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__garchomp/seed_202/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "503adfe535c861102d4526e05170ed6139152344c2acf2788917be8f08cc70e0",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 112
+    },
+    {
+      "decision_trace_fingerprint": "391d6d26f2e0f8ca9f3b719bac284e4b32f0da2992019c5078b2b02260053953",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__garchomp/seed_202/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "496ec4ff78e16feb260d6973a6cbdba3f98c04b4a656233ff16f5f9cc9ae05b4",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 144
+    },
+    {
+      "decision_trace_fingerprint": "6c155173e29f58c461c04acccff143d6e32c6ae3741a070c9cb30f98e39285b9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__garchomp/seed_303/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "0d3a5f5a8f7a3ea80c992a836d6980c0dcb692c404a81cfb0cfc7c0b57616df1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 135
+    },
+    {
+      "decision_trace_fingerprint": "b7485676b1a4b8518f4f6a25abc77c336c31ccb050e4fb42b35fe85468dccb52",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__garchomp/seed_303/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "fc719f8f5838948c42033ddd9b4c3074433faccb5d826ff2ff8dec4a5da52660",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 131
+    },
+    {
+      "decision_trace_fingerprint": "39537bf433f9b212b5752f3d9221fffdc6155bf9883399ce0468b6c2278539ba",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__generic/seed_101/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "1f2ea8128dee6f03c2cdff5f0d38c87114d232f38ecb330ce5fbaa5b12b0b58b",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 171
+    },
+    {
+      "decision_trace_fingerprint": "d1ecf2e3efe1c35fbf6b1a12a8de409c99cf1318b3a4a62b002867ac1236bb74",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__generic/seed_101/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "f6bc9b3f8f69d0f0cc5c52da81205d545f592f2f423526748c976daef656499b",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 146
+    },
+    {
+      "decision_trace_fingerprint": "7ab6ca2547c36e49d128736f70a910e6f407764f8d3c8641e1b426335b1df9f9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__generic/seed_202/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "221cf28f0c84adb05abad7857cdd574501ac9a67e454d936f069d7c623e3f6fb",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 71
+    },
+    {
+      "decision_trace_fingerprint": "783b0e4cb2dffe6d5b291a838af6b889c662011d613b32b64dc3167a9b8f9b8f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__generic/seed_202/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "0e725f8211c39d57bd9535e9d69754a6326a6ca58f51d6e3bba5d15933f62461",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 130
+    },
+    {
+      "decision_trace_fingerprint": "75296401b7829ec1c4f8f2b4a3f4c23578eb4d7e5e8189d380c93021c802efd5",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__generic/seed_303/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "29fb2bc14a8df3722ed8a7dea5749527c1c8b2a5efbcd1de4effa1cfbe852bfb",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 117
+    },
+    {
+      "decision_trace_fingerprint": "ccc3138e3c057fc5f374a57ebdac9d08bc5a3c972d7ab64517e133c0fc596c88",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__generic/seed_303/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "c67c32e9c6caab142950c565d248f21b79eb43af434506372b2bee71602d04cf",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 121
+    },
+    {
+      "decision_trace_fingerprint": "ed204eabcc768e995e924ffff3a7f7dccb5697b320b329666f11dd97af2e6f9f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__library_out/seed_101/crustle_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "4fb3a1ea024fe06c2d49e276d3517bd78b873281da23b112eef170abcb461d64",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 109
+    },
+    {
+      "decision_trace_fingerprint": "a7d320cd77528578e656b5d08c7e27a569c428d0270d1c7408628afcc1092306",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__library_out/seed_101/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "b023ed6227f474da24c6866b7144db4839b0e8b5ed9930ad5d946969fc2b1f20",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 119
+    },
+    {
+      "decision_trace_fingerprint": "2df5b9ea390998e9bd64233d4ce6f9d5d835215ec2852c41a3eb339bee9b1b8d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__library_out/seed_202/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "f19cd3e4589cfdc2cc7317606ee9774051efd12bee039fb39d199a5bcde3ae37",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 120
+    },
+    {
+      "decision_trace_fingerprint": "008f51998fc038063446e5857ac253456f851e2a1894426f299e2a159fb77a44",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__library_out/seed_202/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "92629f3107cc1138e7226439f3ac95aeccad9f8e0ac6263593aab3adbaa2bc84",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 112
+    },
+    {
+      "decision_trace_fingerprint": "37c097a9bb211625ff788c097c370dd6cae873665b838f3d528ed1ad19b134bc",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__library_out/seed_303/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "131fe757c872978513bf1dfbe054b903068ada5253df91c25928de33573696ce",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 134
+    },
+    {
+      "decision_trace_fingerprint": "80fde71382e3d279d1217db01b139a012f77e9b163894de17a1514696c7859d8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__library_out/seed_303/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "338ecc344a981192f97f4c74902153bf543600d4fe680af0887f4be835deb062",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 129
+    },
+    {
+      "decision_trace_fingerprint": "6ad8119d1a03ec6233faa354948f4da5002cb2c5f54e9e7d3891ca4720443922",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__lucario/seed_101/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "9c6e40ee74c018e21d97c189807f13f4f2dcc5c72c24341eb5a6f94e757896a5",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 133
+    },
+    {
+      "decision_trace_fingerprint": "eae72012aca80966f65578361413b16343e71ceab7b28506526363cafa05dec8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__lucario/seed_101/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "6840c1175c4b3eaa3fcd6cc92c1e613d0c9c21fc37f592621488c3e106a1987e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 105
+    },
+    {
+      "decision_trace_fingerprint": "f2cb69a63037daa29f6e1d8c36f8d9041a35741e8e78771e9ca611d8b2b3db2a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__lucario/seed_202/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "2a5fd4052671911d97f74705c38cac9efe462742595ab6eefb596aa296f5bcde",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 124
+    },
+    {
+      "decision_trace_fingerprint": "d27b092ceba6dd6ddc930b8d9b7d3e29eb399f367d7c6511e90f32ee4b80020d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__lucario/seed_202/crustle_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "800a93b270745722f4b19a4f1d9ac7f2be66728a1e23dcd6f4941d985838828b",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 106
+    },
+    {
+      "decision_trace_fingerprint": "3e6d4091b1f677bcfeb0661beafa6f872154799b67e8440972d8940306d5b20f",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__lucario/seed_303/crustle_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "26a97835e9b7caf8ccf2f34039a10631aac08833e2dffe52e167a9d5d0111ce1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 122
+    },
+    {
+      "decision_trace_fingerprint": "ddb1497c71f48b1f3d14d03990538a9e5e298b35f6696809ffcf3d3111b699e1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/crustle__vs__lucario/seed_303/crustle_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "crustle",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "dcbc24055335b9d88b1570b3f9a55a93a7542eb27892455d1818c885cfd05965",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 107
+    },
+    {
+      "decision_trace_fingerprint": "e587b2aa33227be1a93a2c49af3623eb91945a04cd806c19b2be95f043f3e04a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__garchomp/seed_101/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "d279d7979f3f488093648377e81c032f70ee7769f8e11b15e5994232d881dbd3",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 181
+    },
+    {
+      "decision_trace_fingerprint": "cb9eaa2128053faa1b9630ae81920984409ae71bf59f2baa99e194916326c8fc",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__garchomp/seed_101/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "82b245bf61eed58e487be0050c055b4f999a062ef9f5fe66c8a432d69f5460e1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 223
+    },
+    {
+      "decision_trace_fingerprint": "b7f08b288321df57a60d904182099556cece1ddc0b683070ae4165bed65503a2",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__garchomp/seed_202/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "1dd4648b5fa7a98464a78f75ca12296f2aec6b0b3a791a2da4276e1de57d83e9",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 164
+    },
+    {
+      "decision_trace_fingerprint": "e071dcaa4529bc0cd5f6d5a2d179fd19464a39eb87c2794f8bca240c31837d72",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__garchomp/seed_202/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "eaa72d07553c25126e3333ee9a3842149c9880807d7e933776daca4c721a9025",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 161
+    },
+    {
+      "decision_trace_fingerprint": "e0e1a5cc102ca922c4a76a2a5abf9d26434b1ca2e20de0c8276ef1fd97ece73a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__garchomp/seed_303/dragapult_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "8a00b75b3dfe9e9f3e334b1e38b5e07091a8373053336bb3ea46ee3db2ca0c8e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 152
+    },
+    {
+      "decision_trace_fingerprint": "e45b336e470e92da1f35c778e81876e5e8d62237e82b7c68f5330b6e04277cc2",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__garchomp/seed_303/dragapult_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "garchomp",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "829aa48b61243c4b58a0da3790db5fb2dcb5c1a265d6afdc5c6f4fef0496c4c2",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 208
+    },
+    {
+      "decision_trace_fingerprint": "70374b2d35b066755b65b13a0a5535c431c93c7e3908ea0d665d684d5b652d8e",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__generic/seed_101/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "215b0b554cef722e3e6a30b6e5d29a8e2c5f2a77fe14a302442fbd2251047a5e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 180
+    },
+    {
+      "decision_trace_fingerprint": "7bcfa694681031798853c696e1ffa7b2e1e1c93724134300b1f0e7fe8b53bbc6",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__generic/seed_101/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "291b966b36fa702c801b890fcbd092a66b9b07df8152447e57639f5ac2312330",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 115
+    },
+    {
+      "decision_trace_fingerprint": "7a9a7ea45bd4a66ff89d0c3c7c9f00989a3ec8596f92e0c71fe10d0ccf19b2e7",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__generic/seed_202/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "3387fb8a8821f50a97d8dfae9858061737099271d12d2f6f2e61dc6f08111976",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 114
+    },
+    {
+      "decision_trace_fingerprint": "d10e878c70f67a36f2dd4ae78b7a2472e4a031d0b2535f4fa6c52a3da29323fc",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__generic/seed_202/dragapult_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "f4e47fdb827730d9598fd617e9d289c48501e5ffcee7eda872d1693492d27464",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 183
+    },
+    {
+      "decision_trace_fingerprint": "1e657c27e0d57924d104ea69b19b83f41a00a427c33aa6f37d0897dcec1b66a3",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__generic/seed_303/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "5558b71425a3efda18bc8b18e6380255d5a317a5f8a3dff074d5693945b59921",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 176
+    },
+    {
+      "decision_trace_fingerprint": "d7e9838ef6c5f3e46a9c93715d4185edeeba9db78cee12ada132145bba9f45a1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__generic/seed_303/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "43a7b08e2db6b195056f834928b4dbb66503f80f81627a372aab2f394a4f83c8",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 179
+    },
+    {
+      "decision_trace_fingerprint": "f29a42ebe3ff4018ee7301e66fa0a245b44f2ffecfb8ae9c80b537f89dea92cf",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__library_out/seed_101/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "6bb1beeb8a7cc21658bc0b829c0c371d2f86a5feb2a171d37c903dadffb31a3b",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 221
+    },
+    {
+      "decision_trace_fingerprint": "92485e97e20d32aee4217bb796bdad3054895e050bf30d539153aa03c8de79b7",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__library_out/seed_101/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "7ab6eb0900183c86212f0e81b08663f2e262f1c85b86809027e1394a38ba09b6",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 169
+    },
+    {
+      "decision_trace_fingerprint": "b65cbd09547c79e713a5604bc049db721d672f7433e4c9c1493480c0679677d1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__library_out/seed_202/dragapult_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "772e3e2b57670b99e524dfe1a3e0134a8568f7293e4de5ce5a9d29714bd356c1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 238
+    },
+    {
+      "decision_trace_fingerprint": "0fec3285a3c3eddd1cc6ba74e1d683249073b5052cf1f2afe1cbc7e636dbffa8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__library_out/seed_202/dragapult_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "fbc96aaa8e00f314ca1707a54c0c5434c39bb411acac1a211bf6662c9b2c8871",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 252
+    },
+    {
+      "decision_trace_fingerprint": "5e814f1e1fa920c9beb26dd7fe61f6a468ff1649a2dc558b903cfaab3927352c",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__library_out/seed_303/dragapult_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "424e7f9953544f14124e23eed9738b06cabc0d73382cd03a638ce11765b5f728",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 185
+    },
+    {
+      "decision_trace_fingerprint": "72aaae58313105ad0d2c414aa6dd4f5a2cf36774670187b65e275c2176cd28a4",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__library_out/seed_303/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "805fa746031bcddc0ef8544cc1b47e6078cd9cba6db8e95053004705e6b67255",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 176
+    },
+    {
+      "decision_trace_fingerprint": "64a491d22aeca8420d599c3549ef0e9aaf75529bbac38d116d4019f06e83f5b9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__lucario/seed_101/dragapult_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "98ad9e4379e8dd95bfb92465669ce9ef78ef12c7f04fb690c6ebc1e7bc9d84cd",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 142
+    },
+    {
+      "decision_trace_fingerprint": "9f5172039935cc3bf59dab542848cd59deb48baa06c19a41adca0f1d94e55b79",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__lucario/seed_101/dragapult_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "941ab05702448cb05d007cbb8eba0d2e9efb1b822bbd5bb05b49f05f50236f63",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 176
+    },
+    {
+      "decision_trace_fingerprint": "812910648f21abb85dedccf3af55505912115228d969455e9b12630390fd55e5",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__lucario/seed_202/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "e4dcabfe36ca7efae89e06f9196d06416ab604f9b417cd3bfeca4696f3cd461e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 135
+    },
+    {
+      "decision_trace_fingerprint": "61886394321105efa4fb76169716f906c305a2368a7bb40f8a4b215659d3113c",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__lucario/seed_202/dragapult_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "53db06b544564241600e590e87ba2a9e384c98c78e43cff4c0a3bb4022232e77",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 43
+    },
+    {
+      "decision_trace_fingerprint": "1f1219109d32f840bac024d84abc380da2911106ddcc7b37b80535807e22017b",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__lucario/seed_303/dragapult_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "3e6689d41addb0b85b687f888defb993c35b6fb682a29d82ad66302f68553f4a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 44
+    },
+    {
+      "decision_trace_fingerprint": "26eaaf52daeeb4824ee5be4742fe41a07f0e532d197d20eb7e1f66573dcd6c6e",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/dragapult__vs__lucario/seed_303/dragapult_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "dragapult",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "479c077c3d892631e89876a77f0cfaae7793b13cbb35ca9c7001cb5f90a6a343",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 182
+    },
+    {
+      "decision_trace_fingerprint": "ad47d028f40f204dc8dda4fb458656c521f709c9bf4cefacd399b0feff4149e7",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__generic/seed_101/garchomp_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "358025ffd8b75434ea9ef6028638cc9a494f91a8759e9bf4ad23eac6921ac53c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 162
+    },
+    {
+      "decision_trace_fingerprint": "1e4be14793398df3b04c4c447878c4c7aabd901e84e8d54e911b308b09561f4b",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__generic/seed_101/garchomp_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "cfb4370e2dc91dce5b5a82e818150ce99d1dbd53297b56796c280dcbf8fda81f",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 141
+    },
+    {
+      "decision_trace_fingerprint": "7f91bb8f91b851ebe3ce160d328b8ec466165f5755fa5cca03b55f46402308e4",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__generic/seed_202/garchomp_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "29e85bfbc8461777718edd5fd9d93fa73975047bae8466476375a6c8732fccab",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 150
+    },
+    {
+      "decision_trace_fingerprint": "b940ebaa078dc7cdf135028143ed57dd8654fb6ea2f1dabe5b8586c16901f2d4",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__generic/seed_202/garchomp_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "668b32c8543862e26ffebbd0e6d3535006f64c80c2d4e28258966b5b59b17e94",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 178
+    },
+    {
+      "decision_trace_fingerprint": "7528d743a559b19baa5553ecad1b6d8c0495f92150a53ca3fa5e0bddd47d4f96",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__generic/seed_303/garchomp_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "3afcde72b63a98316b758525ac116d65c2e41114b18d02cedddf00f8168a12ae",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 187
+    },
+    {
+      "decision_trace_fingerprint": "cc0270f03be3511284feb635fc202e9033704330e41fe79877fd79d5be5ab587",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__generic/seed_303/garchomp_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "generic",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "d959f2d498bc4a3a76fb1509e284b99cb3cc2f7ad691436a63f1813230d525e6",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 153
+    },
+    {
+      "decision_trace_fingerprint": "1d712d65301501a67169f46d9a84bfe21f738bfd4af07fc50edcb125464e4fe9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__library_out/seed_101/garchomp_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "6e91a34a4a41b43acf3de4cd6b68c4e0ff7bc10cb955bf82200eb9ee3a3ce385",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 129
+    },
+    {
+      "decision_trace_fingerprint": "2f798c5458773eaa6e05775ea2a6042d7f1860f9eca530ede9457f0c673dc5d8",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__library_out/seed_101/garchomp_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "6c5927e59f00978e22664377dd1cce36f430910ff1e1eee186a2a175ca55b3ef",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 143
+    },
+    {
+      "decision_trace_fingerprint": "5c06d8ba19ad7bc814cdcb0a4ed9263050b962150345427477002f0dc5f3a11d",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__library_out/seed_202/garchomp_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "02d3518302660844a1426055439b9316d97fb2bce241f589c601b0697eb3bbae",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 135
+    },
+    {
+      "decision_trace_fingerprint": "e25010cef1d626e059b4bf6b7e63362cd34b47b21982e8b1165313ef8632b5b1",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__library_out/seed_202/garchomp_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "675365fb0ce12da60b2c9bb6562fcb6d318bc5661dff8c148d9a402800017d66",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 124
+    },
+    {
+      "decision_trace_fingerprint": "d49423770a5dd29c6284ba7adef0ca990d270496b9be30283a27cee8f8d248b3",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__library_out/seed_303/garchomp_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "952e29d5a1f1fb3e7596b9b7982fc9f2b9a7d700b828e1ff3a78c182db4414ad",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 154
+    },
+    {
+      "decision_trace_fingerprint": "4fbeb5448bf3dfbd4df3192c9b90b35603461d666a6f4662b011a11bd4cb91d3",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__library_out/seed_303/garchomp_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "d7c547c1fed2efa20840c10baa78e1c9a82debd921d4af8795fae0c0cbab6528",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 140
+    },
+    {
+      "decision_trace_fingerprint": "05378941e9c49b0fab45a3ea35611eea5e7a257197373940b67d49118c173a16",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__lucario/seed_101/garchomp_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "ce7db51ce34f0f52a7c0a43f2131cd024b459a3e774bfa05738860fe1384a4c2",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 155
+    },
+    {
+      "decision_trace_fingerprint": "707929f07bdfc675edeabfbac2d5aa67390596fc866d1c2334aad1e527942477",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__lucario/seed_101/garchomp_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "7e88e510cad1387e426f0e5ae462e31f0f42c719b473841bb2cbc2d515f72317",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 198
+    },
+    {
+      "decision_trace_fingerprint": "43b22ecb3e29798e3853b6652919d1dd52c6b39d676ff8601a4a1ebc39f883eb",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__lucario/seed_202/garchomp_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "f92095f4a65fafbe26c222186e7845be33a57539d2f3269d7482001e273155aa",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 131
+    },
+    {
+      "decision_trace_fingerprint": "28185d2e801630873134260771a1f881962c792f0a1af28dae69410e12a11017",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__lucario/seed_202/garchomp_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "28682a5395bbd67f4ef61fbd960837f1328831b9677ecb4f3a8319e558d84cc1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 149
+    },
+    {
+      "decision_trace_fingerprint": "a5e615f5b3767df4f8495639b96a3f81c8f091758e54a549c4176208a8bc0925",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__lucario/seed_303/garchomp_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "4efe225e86b86ca52a5a3f56f5ea9693e42f3b9f5c1467bcec597d3fd1aa35ad",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 204
+    },
+    {
+      "decision_trace_fingerprint": "0cb7fb3d7929941e2e15c165027e297c2c716b6c66721d20509ddb6bcec3de4c",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/garchomp__vs__lucario/seed_303/garchomp_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "garchomp",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "c3cf860c674a05208aa4d590b7afb5f886a9389c7f77d9775e100db374b0b7f4",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 152
+    },
+    {
+      "decision_trace_fingerprint": "76662dd57162e4186a7785ca01754306e0c1c9ea57ae4ba9307a16e7cb89f44c",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__library_out/seed_101/generic_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "2f2af9c5f9770ff8a0ccdf47a8a6073b1f056e58bc0064c55d615f644e171a26",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 186
+    },
+    {
+      "decision_trace_fingerprint": "91008df065c6af9f6d0a564946ca73761eb3a6e2ddefaafce05b16eb7dee5a10",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__library_out/seed_101/generic_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "8b2be7b4df78f9de6cd2f727747918d0e6dbc3aacf80f0537545a22dff3be35c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 103
+    },
+    {
+      "decision_trace_fingerprint": "76365077894e7ecdd1c8a62e4005c6473276e85f761377005573fe1705d5d00a",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__library_out/seed_202/generic_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "af0737a117451e043151d3473310929620f2fde456e69c3764074f833abc3c00",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 162
+    },
+    {
+      "decision_trace_fingerprint": "f2d3e3cbd69f611f1a947e6999b0f7d09446aa8522ce0dc756ce6d79a89f2188",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__library_out/seed_202/generic_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "generic",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "c5a605f7a54eb529eeb2e7c16002834a868ac96ce0c37210363e6727a3804300",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 114
+    },
+    {
+      "decision_trace_fingerprint": "2d5e9d32b3129158e8b02ca4817c3b3af7cbdcaf582ca7a9bf3ecd95c99df890",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__library_out/seed_303/generic_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "generic",
+      "participant_a_seat": 0,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "257924158e476e227f2da5a08282c0cc7dea1a89dcdf16cc6af22e46224171c3",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 199
+    },
+    {
+      "decision_trace_fingerprint": "c4cdf1a1a030c0fbbe5b500cf2b1b560d6874e631532f59e2f2dad2872a73777",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__library_out/seed_303/generic_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "generic",
+      "participant_a_seat": 1,
+      "participant_b": "library_out",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "7eedcd7987ec894103135e6b591863b1b0e9a36da7a5d8bfae8764a64304c470",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 166
+    },
+    {
+      "decision_trace_fingerprint": "b942fd23844c069552bc9ddbb3c959b1e5df841dd2977c1eee6d513f5b4c42be",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__lucario/seed_101/generic_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "ef4db53f4874cb914d4a13ef4203476d1733df6640eed1d48bd9048668e1bb37",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 153
+    },
+    {
+      "decision_trace_fingerprint": "b0a8ef09fae30001a3658238f190ca2c211188a719a9dee3628f862f686a38a5",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__lucario/seed_101/generic_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "generic",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "78b4de38e56d843fcbefbf178275ed8ad9a63d45dfa03f2edd3c21bad6f4d17c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 156
+    },
+    {
+      "decision_trace_fingerprint": "73e8238e6ef5a5313ff84dd9a8844d208f7b2bff645fa423d8e810d703166d0b",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__lucario/seed_202/generic_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "64b60b734e84faa6018b9eb73ecfb0612b53573dbbb665de54888c8ef0cd7c1d",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 199
+    },
+    {
+      "decision_trace_fingerprint": "a504e8209599a52ed151c7274ec0f8029f78fc91303e9cfbc1dbe8c611129dbd",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__lucario/seed_202/generic_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "8bac378d476245f8f35a600eb78eecf2591f83b195ea64947e8a4fe4dd63f69d",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 90
+    },
+    {
+      "decision_trace_fingerprint": "c2e853c5253669604e500d3a136e2fb64a31ecc19854acf76243d747953136ff",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__lucario/seed_303/generic_seat0/match.json",
+      "outcome": "b_win",
+      "participant_a": "generic",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "310083814efe795a08d7adf5009aaded42b426659a803c25808d1728cd9022f6",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 192
+    },
+    {
+      "decision_trace_fingerprint": "b5db0fc2f7330c13559ce5a2b31fdc0084c0aa645a841ae9a348bfacc8b00ae4",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/generic__vs__lucario/seed_303/generic_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "generic",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "6cec29a038ec52bae427724bbda010b318a171821210d4468e28ce4bee19767c",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 164
+    },
+    {
+      "decision_trace_fingerprint": "2ebd64dbc1dfe18f7b72868a75845d4717695b15391ab1c04d0a691779f0549e",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/library_out__vs__lucario/seed_101/library_out_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "library_out",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "1d26fd0fb34948eaa9a2c47fcf80aa40a9798ca76f0bc9257da03380467585b7",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 158
+    },
+    {
+      "decision_trace_fingerprint": "56d81eab5cae784f32dcd5fe98723035ef30816587d7587620b1e5ea7ae89aba",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/library_out__vs__lucario/seed_101/library_out_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "library_out",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 101,
+      "semantic_replay_fingerprint": "11a4c50663bc7725794b21f873ae9f7dc8cbad0399679f9c1d319532a6817579",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 114
+    },
+    {
+      "decision_trace_fingerprint": "590eabfc8e83d9668b5f497b000848c1ca6b3c27a49e095367522ec7006773f0",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/library_out__vs__lucario/seed_202/library_out_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "library_out",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "853c420db2e79ba87160b6117ffc007c81253e527bef8eab4f187419d5a0ebff",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 167
+    },
+    {
+      "decision_trace_fingerprint": "b6f2514e11295e78fad26bbc4d1338986e60b22f90bb08b8f1ab7a204d13c9c9",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/library_out__vs__lucario/seed_202/library_out_seat1/match.json",
+      "outcome": "b_win",
+      "participant_a": "library_out",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 202,
+      "semantic_replay_fingerprint": "be35d87832b5fab063b723a1d220b1f1e102fb7942aecd58e7e2592c56177d44",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 60
+    },
+    {
+      "decision_trace_fingerprint": "0f2664dcbf22a82528c61887567200617e0f3a34a61229e00c853b7ee99d747b",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/library_out__vs__lucario/seed_303/library_out_seat0/match.json",
+      "outcome": "a_win",
+      "participant_a": "library_out",
+      "participant_a_seat": 0,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        1,
+        -1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "fd06a3ae6223409f57b79f30e73b0bdacd6ac7131bd61e63f4a9fc5ebcf832cd",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 123
+    },
+    {
+      "decision_trace_fingerprint": "b7b84514b5cf97514e13f467bcb5b50aaf3ad476c81e99a32985e7a9a27db4fa",
+      "match": "outputs/tournament/promoted_round_robin_s3/matches/library_out__vs__lucario/seed_303/library_out_seat1/match.json",
+      "outcome": "a_win",
+      "participant_a": "library_out",
+      "participant_a_seat": 1,
+      "participant_b": "lucario",
+      "problems": [],
+      "resumed": true,
+      "rewards": [
+        -1,
+        1
+      ],
+      "seed": 303,
+      "semantic_replay_fingerprint": "55ddc857e03098096c5090cfdfe787369ca858b8d2df91d5246943fbbb978ac9",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 106
+    }
+  ],
+  "generic_deck": "configs/decks/dragapult_ex.csv",
+  "matchups": [
+    {
+      "a_wins": 1,
+      "b_wins": 5,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "archaludon",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "crustle",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 2,
+      "b_wins": 4,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "dragapult",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 2,
+      "b_wins": 4,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "garchomp",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 4,
+      "b_wins": 2,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "generic",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 6,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "library_out",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 1,
+      "b_wins": 5,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "alakazam",
+      "participant_b": "lucario",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 1,
+      "b_wins": 5,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "archaludon",
+      "participant_b": "crustle",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 3,
+      "b_wins": 3,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "archaludon",
+      "participant_b": "dragapult",
+      "series_result": "draw"
+    },
+    {
+      "a_wins": 2,
+      "b_wins": 4,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "archaludon",
+      "participant_b": "garchomp",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "archaludon",
+      "participant_b": "generic",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 1,
+      "b_wins": 5,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "archaludon",
+      "participant_b": "library_out",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "archaludon",
+      "participant_b": "lucario",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 6,
+      "b_wins": 0,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "crustle",
+      "participant_b": "dragapult",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 6,
+      "b_wins": 0,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "crustle",
+      "participant_b": "garchomp",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 6,
+      "b_wins": 0,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "crustle",
+      "participant_b": "generic",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "crustle",
+      "participant_b": "library_out",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "crustle",
+      "participant_b": "lucario",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 4,
+      "b_wins": 2,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "dragapult",
+      "participant_b": "garchomp",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "dragapult",
+      "participant_b": "generic",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 3,
+      "b_wins": 3,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "dragapult",
+      "participant_b": "library_out",
+      "series_result": "draw"
+    },
+    {
+      "a_wins": 3,
+      "b_wins": 3,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "dragapult",
+      "participant_b": "lucario",
+      "series_result": "draw"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "garchomp",
+      "participant_b": "generic",
+      "series_result": "a_win"
+    },
+    {
+      "a_wins": 0,
+      "b_wins": 6,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "garchomp",
+      "participant_b": "library_out",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 2,
+      "b_wins": 4,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "garchomp",
+      "participant_b": "lucario",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 3,
+      "b_wins": 3,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "generic",
+      "participant_b": "library_out",
+      "series_result": "draw"
+    },
+    {
+      "a_wins": 2,
+      "b_wins": 4,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "generic",
+      "participant_b": "lucario",
+      "series_result": "b_win"
+    },
+    {
+      "a_wins": 5,
+      "b_wins": 1,
+      "draws": 0,
+      "game_count": 6,
+      "invalid": 0,
+      "participant_a": "library_out",
+      "participant_b": "lucario",
+      "series_result": "a_win"
+    }
+  ],
+  "participants": {
+    "alakazam": {
+      "deck": "configs/decks/policies/alakazam_hand.csv",
+      "policy": "alakazam_hand_notebook",
+      "provenance": "notebook_splits/ryotasueyoshi-rule-based-not-psychic-alakazam-best-5th"
+    },
+    "archaludon": {
+      "deck": "configs/decks/policies/archaludon_judge.csv",
+      "policy": "archaludon_judge_notebook",
+      "provenance": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie"
+    },
+    "crustle": {
+      "deck": "configs/decks/policies/crustle_wall.csv",
+      "policy": "crustle_wall_notebook",
+      "provenance": "notebook_splits/biohack44-beating-the-day-2-new"
+    },
+    "dragapult": {
+      "deck": "configs/decks/dragapult_ex.csv",
+      "policy": "dragapult_tempo_notebook",
+      "provenance": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent"
+    },
+    "garchomp": {
+      "deck": "configs/decks/policies/cynthia_garchomp.csv",
+      "policy": "cynthia_garchomp_notebook",
+      "provenance": "notebook_splits/masamikobayashi-a-sample-cynthia-garchomp-ex-deck"
+    },
+    "generic": {
+      "deck": "configs/decks/dragapult_ex.csv",
+      "policy": "generic_notebook",
+      "provenance": "notebook_splits/maximim-ptcg-generic-heuristic-baseline-agent"
+    },
+    "library_out": {
+      "deck": "configs/decks/policies/library_out_control.csv",
+      "policy": "library_out_control_notebook",
+      "provenance": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk"
+    },
+    "lucario": {
+      "deck": "configs/decks/mega_lucario_ex.csv",
+      "policy": "lucario_notebook",
+      "provenance": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit"
+    }
+  },
+  "schema_version": 1,
+  "seat_results": {
+    "draws": 0,
+    "invalid": 0,
+    "seat_0": 90,
+    "seat_1": 78
+  },
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "standings": [
+    {
+      "game_draws": 0,
+      "game_losses": 8,
+      "game_score_rate": 0.8095238095238095,
+      "game_wins": 34,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 18,
+      "participant": "crustle",
+      "rank": 1,
+      "series_draws": 0,
+      "series_losses": 1,
+      "series_wins": 6
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 13,
+      "game_score_rate": 0.6904761904761905,
+      "game_wins": 29,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 14,
+      "participant": "library_out",
+      "rank": 2,
+      "series_draws": 2,
+      "series_losses": 1,
+      "series_wins": 4
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 20,
+      "game_score_rate": 0.5238095238095238,
+      "game_wins": 22,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 12,
+      "participant": "dragapult",
+      "rank": 3,
+      "series_draws": 3,
+      "series_losses": 1,
+      "series_wins": 3
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 20,
+      "game_score_rate": 0.5238095238095238,
+      "game_wins": 22,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 10,
+      "participant": "archaludon",
+      "rank": 4,
+      "series_draws": 1,
+      "series_losses": 3,
+      "series_wins": 3
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 23,
+      "game_score_rate": 0.4523809523809524,
+      "game_wins": 19,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 10,
+      "participant": "lucario",
+      "rank": 5,
+      "series_draws": 1,
+      "series_losses": 3,
+      "series_wins": 3
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 25,
+      "game_score_rate": 0.40476190476190477,
+      "game_wins": 17,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 9,
+      "participant": "garchomp",
+      "rank": 6,
+      "series_draws": 0,
+      "series_losses": 4,
+      "series_wins": 3
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 27,
+      "game_score_rate": 0.35714285714285715,
+      "game_wins": 15,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 6,
+      "participant": "alakazam",
+      "rank": 7,
+      "series_draws": 0,
+      "series_losses": 5,
+      "series_wins": 2
+    },
+    {
+      "game_draws": 0,
+      "game_losses": 32,
+      "game_score_rate": 0.23809523809523808,
+      "game_wins": 10,
+      "games": 42,
+      "invalid_games": 0,
+      "match_points": 1,
+      "participant": "generic",
+      "rank": 8,
+      "series_draws": 1,
+      "series_losses": 6,
+      "series_wins": 0
+    }
+  ]
+}

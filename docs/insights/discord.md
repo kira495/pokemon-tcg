@@ -2,6 +2,11 @@
 
 ## Scope and reliability
 
+- This is a July 2026 evidence snapshot, not a current implementation
+  inventory. References to "our current approaches" mean the approaches being
+  compared when the report was generated. See
+  [the current future path](../strategic_agent_future_path.md) for live project
+  priorities.
 - Analyzed **819 unique text messages** from **3 files scanned**; duplicate JSON/JSONL copies were removed.
 - Participants represented: **87**.
 - This is an evidence miner, not proof of causality. Leaderboard results are self-reported and the corpus may be incomplete.
@@ -257,7 +262,7 @@ Notable messages from these participants:
 - **[msg 352] Joey Kerper** (self report, Saturday, 20 June 2026 at 11:19 AM): “yeah definitely. I found there also becomes weird moments where you get “innovation locked”. Particularly during the second/third day, the lower leaderboard and upper leaderboard were using 2 different meta decks. I could beat one but not the other so (since you could only matchmake people close to you on the leaderboard) it was RNG of who i was facing to g…”
 - **[msg 348] Joey Kerper** (self report, Saturday, 20 June 2026 at 11:00 AM): “RL was a dead end for me. Couldn’t get any meaningful improvements in my testing”
 
-## Comparison with our current approaches
+## Comparison with our snapshot-era approaches
 
 ### lexicographic action keys
 
@@ -285,7 +290,7 @@ Run every candidate against a fixed panel of popular archetypes, hard counters, 
 
 Evidence: msg 367, msg 548, msg 776, msg 352, msg 543, msg 510.
 
-### P0 — Turn the current priority tuples into features, not the final decision rule
+### P0 — Turn the snapshot-era priority tuples into features, not the final decision rule
 
 Enumerate candidate turn plans, apply hard constraints, then score plans with state-conditioned features. This preserves the useful rules while allowing interactions that a lexicographic key cannot express.
 

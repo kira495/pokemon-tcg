@@ -9,10 +9,10 @@ redistributing the supplied source.
 
 Project-owned files:
 
-- `scripts/build_local_simulator.sh` compiles the C++20 engine and installs the
-  resulting native library into the selected Python environment.
+- `scripts/development/build_simulator.sh` compiles the C++20 engine and
+  installs the resulting native library into the selected Python environment.
 - `simulator/build/` contains ignored build output.
-- `scripts/smoke_simulator.py` runs a complete CABT match without Docker.
+- `scripts/development/smoke_simulator.py` runs a complete CABT match without Docker.
 
 Apply the exporter patch once after extracting a fresh engine:
 
@@ -31,5 +31,5 @@ those paths when needed:
 
 ```bash
 PYTHON_BIN=/path/to/python CXX=/path/to/clang++ \
-  scripts/build_local_simulator.sh
+  scripts/development/build_simulator.sh
 ```

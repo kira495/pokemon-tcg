@@ -9,7 +9,7 @@ from enum import Enum
 from types import MappingProxyType
 from typing import Any
 
-from .effect_ir import SemanticEffect
+from .effects.ir import SemanticEffect
 from .models import (
     CardDefinition,
     CardKind,

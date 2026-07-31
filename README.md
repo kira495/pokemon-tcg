@@ -1,42 +1,92 @@
 # Pokémon TCG AI Labs
 
-`labs` is a clean foundation for rebuilding Pokémon TCG agents from the ground
-up. It keeps the stable game-data contracts and a native local simulator, but
-does not carry forward the previous policy, training, or evaluation stack.
+`labs` is the current foundation for building Pokémon TCG agents. It keeps the
+stable game-data contracts and a native local simulator. A reviewed policy
+package exercises those contracts, but the previous
+monolithic training, tournament, evaluation, and submission stack is not part
+of the active architecture. The replacement learning package provides model
+and evaluation contracts, but no learned artifact has been promoted yet.
 
-## What remains
+## Active workspace
 
-- `src/pokemon_tcg_ai/` — card, deck, effect, state, and legal-action schemas
-- `configs/decks/` — small deck fixtures
-- `scripts/` — validation, corpus-processing, and simulator utilities
+- `src/pokemon_tcg_ai/` — canonical representation plus reviewed policy
+  consumers
+- `configs/decks/` — validated fixtures plus the tournament-list reservoir used
+  by the default opponent prior
+- `scripts/` — repeatable development, validation, and maintenance commands
+- `tests/` — routine, scenario, and checked corpus-audit suites
 - `simulator/` — local build wrapper around the supplied CABT engine source
-- `insights/` — general and Discord-derived research findings
+- `docs/insights/` — general and Discord-derived research findings
 - `docs/study_notes.md` — game-agent machine-learning study notes
-- `legacy/` and `notebook_splits/` — the original and normalized notebook corpus
+- `legacy/research/` — historical corpus-generation programs and evidence
+- `notebook_splits/` — the normalized notebook corpus
 
-There is intentionally no project policy, feature-ranking layer, tournament
-runner, promotion gate, copied opponent registry, or submission bundle.
+Within `src/pokemon_tcg_ai/`, representation modules remain shallow while the
+larger concerns have explicit packages:
+
+- `effects/` — semantic IR, compiler, grammar, source evidence, audits, and the
+  frozen semantic manifest;
+- `heuristics/` — versioned mechanic roles, immutable exact-deck profiles,
+  observer-scoped knowledge/redaction, strategic facts, mechanic-general
+  planners, and an explainable baseline;
+- `policies/` — the strict policy contract, deterministic baselines, reviewed
+  notebook strategy ports, and their registry;
+- `search/` — opponent posteriors, determinized worlds, a lifecycle-safe CABT
+  wrapper, semantic horizons, and paired bounded search;
+- `learning/` — frozen structural datasets, shared policy-prior/value models,
+  authenticated search-trace distillation, online advisor adapters, artifact
+  checks, held-out gates, and self-play manifests; and
+- `catalogs/` — checked identity, mechanic-role, and semantic snapshots.
+
+Policies consume `ParsedObservation` and return CABT choice positions. The
+reviewed notebook ports remain regression/reference agents; the project-native
+`strategic` policy is the reusable deck-conditioned heuristic baseline, while
+`strategic_search` runs the belief-conditioned bounded-search pipeline and
+retains that heuristic choice on any search fault.
 
 ## Documentation map
 
 - [`docs/architecture.md`](docs/architecture.md) — high-level data flow,
-  subsystem boundaries, authority, identity linking, and future search
-  integration.
+  subsystem boundaries, authority, identity linking, and the
+  heuristic/search/learning consumer boundary.
 - [`docs/schema.md`](docs/schema.md) — detailed reference for the wire enums,
   static definitions, runtime snapshots, legal options, events, Effect IR,
-  links, diagnostics, and relevant dataclasses.
-- [`docs/heuristic_core.md`](docs/heuristic_core.md) — planned strategic
-  concepts above the representation layer.
+  links, diagnostics, policy contracts, and relevant dataclasses.
+- [`docs/heuristic_core.md`](docs/heuristic_core.md) — shared strategic
+  concepts and the remaining quality targets beyond the initial baseline.
+- [`docs/heuristic_search_design.md`](docs/heuristic_search_design.md) —
+  implementation design for deck profiling, plans and obligations, heuristic
+  assessment, belief sampling, bounded native search, and shared learning.
+- [`docs/strategic_agent_future_path.md`](docs/strategic_agent_future_path.md)
+  — recommended benchmark, search, supervised-learning, and RL path after the
+  seven implementation phases.
+- [`docs/chatgpt_heuristics_search_brief.md`](docs/chatgpt_heuristics_search_brief.md)
+  — dated pre-implementation brainstorming snapshot with a current-status
+  addendum.
+- [`docs/insights/`](docs/insights/) and
+  [`docs/study_notes.md`](docs/study_notes.md) — historical research evidence
+  and general game-agent learning notes; these are not runtime inventories.
+- [`scripts/README.md`](scripts/README.md),
+  [`tests/README.md`](tests/README.md), and
+  [`simulator/README.md`](simulator/README.md) — command, suite, and local
+  engine guides.
 
 ## Validate the schemas
 
 The card database is local data and is expected at `data/EN_Card_Data.csv`.
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m unittest
-PYTHONPATH=src .venv/bin/python scripts/validate_domain.py
-PYTHONPATH=src .venv/bin/python scripts/validate_deck.py \
+PYTHONPATH=src .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python scripts/validation/validate_domain.py
+PYTHONPATH=src .venv/bin/python scripts/validation/validate_deck.py \
   configs/decks/fire_test.csv
+```
+
+The default pytest command runs unit, Effect IR, heuristic, policy, search,
+learning, and checked audit suites. Audits can also be run directly:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m pytest -q tests/audits
 ```
 
 ## CABT protocol contract
@@ -67,7 +117,7 @@ from a live match and fails if the installed engine disagrees with any
 representation invariant:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
+PYTHONPATH=src .venv/bin/python scripts/development/smoke_simulator.py
 ```
 
 ## Canonical card definitions
@@ -87,9 +137,12 @@ The checked mapping at
 to the source library and headers. Regenerate it from the native engine with:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/snapshot_cabt_identity.py
+PYTHONPATH=src .venv/bin/python scripts/maintenance/snapshot_cabt_identity.py
 PYTHONPATH=src .venv/bin/python -m pytest -q \
-  tests/test_cabt_identity.py tests/test_card_db.py tests/test_vocabulary.py
+  tests/unit/test_cabt_identity.py \
+  tests/unit/test_card_db.py \
+  tests/unit/test_vocabulary.py \
+  tests/audits/test_cabt_identity_snapshot.py
 ```
 
 The full `AllCard`/`AllAttack` payload is used only while regenerating the
@@ -125,8 +178,80 @@ are covered by the token-level `QUERY_VOCABULARY`: static entries resolve
 against definitions, while status/source entries are explicitly runtime-only.
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_links.py
-PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
+PYTHONPATH=src .venv/bin/python -m pytest -q tests/unit/test_links.py
+PYTHONPATH=src .venv/bin/python scripts/development/smoke_simulator.py
+```
+
+## Mechanic roles and exact-deck profiles
+
+Phase 1 of the shared heuristic design is implemented in `heuristics/`.
+`roles.py` deterministically derives a versioned mechanic ontology from
+printed attack data and Effect IR. Evidence retains its exact component,
+effect IDs, semantic support, polarity, parameters, and unresolved fields.
+Partial, opaque, schema-error, unassessed, and strategically unclassified
+effects remain explicit `unknown_effect` evidence; they are never silently
+treated as irrelevant.
+
+The checked `src/pokemon_tcg_ai/catalogs/mechanic_roles_v3.json` manifest
+records corpus role counts and a per-component evidence fingerprint. Any
+intentional extraction change must bump the ontology version and refresh that
+snapshot.
+
+`build_deck_profile()` accepts any validated 60-card list plus a definition
+mapping/index. It produces an immutable, inspectable `DeckProfile` containing
+the card multiset, in-deck evolution paths, attack blueprints, capability
+sources, Energy supply, search/recovery access, Prize liabilities, and
+component diagnostics. Its cache identity includes the order-independent deck
+multiset, full definition content, mechanic-ontology version, and profile
+schema version. No archetype or named-deck dispatch is used.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m pytest -q \
+  tests/unit/test_heuristic_roles.py \
+  tests/unit/test_deck_profile.py
+```
+
+## Strategic baseline, bounded search, and shared learning
+
+Phases 2–7 of the shared design now have a runnable first implementation.
+`StrategicState` composes typed resource ledgers, attack readiness, Prize
+routes, plans, obligations, tactical oracles, observer-scoped persistent
+visible evidence, an opponent-perspective redaction boundary, and explicit
+uncertainty. Complete legal candidate tuples are annotated by mechanic-general
+attack, Energy, information/draw, promotion, discard/tutor, gust, evolution,
+movement, recovery, Tool, Stadium, and disruption planners. The
+`StrategicHeuristicPolicy` converts the resulting deterministic explanation
+into the ordinary `Decision` contract. `StrategicSearchPolicy` uses the same
+baseline and persistent intent/knowledge state, then advises it with bounded
+search over a broad validated tournament-list prior.
+
+The search layer hard-conditions validated opponent-list mixtures on public
+evidence, samples common weighted hidden worlds, and materializes exact
+`SearchBegin` arrays through a typed native arena. `run_search_pipeline()`
+connects that belief state to the validated heuristic baseline and a
+world-major bounded search; the registered `strategic_search` policy is its
+runtime adapter. Search can override only on paired coverage,
+effective sample size, confidence, practical margin, and terminal-loss gates;
+timeouts, malformed native output, unsupported evidence, and cleanup faults
+retain the legal heuristic baseline.
+
+Phase 7 supplies deterministic search-trace datasets, sparse shared
+candidate-prior and calibrated leaf-value training, content-addressed model
+artifacts, held-out deck/card/mechanic splits, seat-balanced metrics, strict
+promotion gates, and diverse self-play manifests. The trace bridge accepts
+only complete common-world search evidence tied to the exact authenticated
+`StrategicState`; it recomputes profile, knowledge, prompt, and state
+fingerprints and rejects teacher-only or identity-leaking serving features.
+It currently emits policy-distillation examples only; value examples remain a
+separate authenticated dataset path because search traces do not serialize the
+full leaf feature vector. The optional advisor adapters use the same frozen
+online encoders as their training paths.
+No learned artifact is promoted merely because this infrastructure exists:
+the empirical held-out-improvement gate still requires real recorded games.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m pytest -q \
+  tests/heuristics tests/search tests/learning tests/policies/test_strategic.py
 ```
 
 ## Build and run the simulator on macOS
@@ -141,7 +266,7 @@ install the native library into this repo's virtual environment:
 ```bash
 git apply --check simulator/patches/cabt_identity_export_flags.patch
 git apply simulator/patches/cabt_identity_export_flags.patch
-scripts/build_local_simulator.sh
+scripts/development/build_simulator.sh
 ```
 
 The small tracked patch extends `AllCard` with existing CardMaster identity
@@ -151,7 +276,7 @@ output remain ignored and are not redistributed.
 Then run a real local smoke match:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/smoke_simulator.py
+PYTHONPATH=src .venv/bin/python scripts/development/smoke_simulator.py
 ```
 
 Docker is not part of the `labs` runtime.
@@ -167,14 +292,14 @@ non-semantic metadata edits do not create card-level drift.
 Check the working compiler against the manifest with:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/snapshot_effect_semantics.py --check
+PYTHONPATH=src .venv/bin/python scripts/maintenance/snapshot_effect_semantics.py --check
 ```
 
 On drift, the command reports added, removed, and changed effect IDs plus the
 exact union of affected card IDs. After reviewing that list, regenerate with:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/snapshot_effect_semantics.py
+PYTHONPATH=src .venv/bin/python scripts/maintenance/snapshot_effect_semantics.py
 ```
 
 ## Development notes

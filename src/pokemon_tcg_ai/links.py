@@ -47,7 +47,7 @@ from .events import (
     ObservedEvent,
     PlayEvent,
 )
-from .effect_ir import canonical_json
+from .effects.ir import canonical_json
 from .frozen_json import freeze_json
 from .models import (
     CardDefinition,

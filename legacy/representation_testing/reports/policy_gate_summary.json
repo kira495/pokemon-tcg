@@ -1,0 +1,250 @@
+{
+  "created_at": "2026-07-27T20:26:02.867169+00:00",
+  "design": "Each deck-specific promoted policy plays the reviewed generic policy on both seats using the promoted policy's default deck.",
+  "failed_match_count": 0,
+  "match_count": 14,
+  "passed_match_count": 14,
+  "policy_count": 7,
+  "rows": [
+    {
+      "decision_trace_fingerprint": "54263d748162f2956524f48760aaeb29e99c40a7d27388a0dd5d4f61b3357040",
+      "match": "outputs/policy_gate/reviewed_9001/lucario/policy_vs_reference/match.json",
+      "policy": "lucario",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "0b990f5360af9afe7395a2b5a8ab5fd251f88420d6bf8c7bc41ad114f23f3bec",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 135,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "dbefc4047c79451f032bb173d655881fad215c0af929838d1a65c9ffdbfcfddb",
+      "match": "outputs/policy_gate/reviewed_9001/lucario/reference_vs_policy/match.json",
+      "policy": "lucario",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "c941179ae4df2fc1dd64487623e58b019a77c3bd0a1855cf7cd7fbd59021992a",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 136,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "d56a65bd73f9620a23507680a758dbee6627e642633c85b716c9f88de5fb549d",
+      "match": "outputs/policy_gate/reviewed_9001/dragapult/policy_vs_reference/match.json",
+      "policy": "dragapult",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "526e202584f6a0195fafdc019d5e6480ac2c629305e730b50e09bc1ced499ffb",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 157,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "02880a825446cf7e0fa47845f4e58c8031999cc46d0e51e0c221e124d6b94cdc",
+      "match": "outputs/policy_gate/reviewed_9001/dragapult/reference_vs_policy/match.json",
+      "policy": "dragapult",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "77301d606ba56649166c5c4c89409ac661e7ba0c07a935548298387623c901fe",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 210,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "a925dbfe000a4499871cfba2313d09002b4573320c0409d6837c1b84a8efdb93",
+      "match": "outputs/policy_gate/reviewed_9001/archaludon/policy_vs_reference/match.json",
+      "policy": "archaludon",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "51bcdabe871ff7b50020aff1457c39de3a7b2d49a99e145697b99504df468e23",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 132,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "c39d997756a8385b7a5fb259f0c0060aab782d91645e8c7c4aecdf6cd3dc135a",
+      "match": "outputs/policy_gate/reviewed_9001/archaludon/reference_vs_policy/match.json",
+      "policy": "archaludon",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "df48cd4b175c334a940d642827fbb30532e6f658dd3d32f66457c2b92014c6a3",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 41,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "fda1a4ad6675a270afcaa83af7d69862f6962949c2f944422b063c83eed9bb93",
+      "match": "outputs/policy_gate/reviewed_9001/alakazam/policy_vs_reference/match.json",
+      "policy": "alakazam",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "52575754359f46c910c728d803910ca759037f15abc294b484dd29e7be3d8421",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 169,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "f0172bfee92a3d0abe525ca87958e647753d128608bb77fe003ca1229df75e5c",
+      "match": "outputs/policy_gate/reviewed_9001/alakazam/reference_vs_policy/match.json",
+      "policy": "alakazam",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "1173e9805af0b9e7b22de5a7693cfb88671c37c52e9fc486628bbeccd9e99a2e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 160,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "4241fdfa89edadda2e678f1d4f5d31de7a3bc0058b2b8a12e643e4ad59882843",
+      "match": "outputs/policy_gate/reviewed_9001/crustle/policy_vs_reference/match.json",
+      "policy": "crustle",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "83df9e0dba2f59f70a497e16b0a5b76da527980214353d23f28cbd0a7fa6d73d",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 65,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "a22993c66094a81070c8431b3fb581d618e7ed94499f9ca659d3bef0090f823a",
+      "match": "outputs/policy_gate/reviewed_9001/crustle/reference_vs_policy/match.json",
+      "policy": "crustle",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "fff86ff908eae4230ef17990ed8b417480e112f0a1360dd48a80dddd94a1707e",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 57,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "8bcbd957748b689ae2fe187028d89551f0a9dcb264601c14e390911aa02f8939",
+      "match": "outputs/policy_gate/reviewed_9001/garchomp/policy_vs_reference/match.json",
+      "policy": "garchomp",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "87d1820c28e7bf7838c3d81b05cf9386dbdcaa82101cbe2bbd8b4fd78b7aa0db",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 197,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "15660dc4b8f01ecbd0780be805d72d0a2758b7f5a49c9b3fa1c886a20109dcbc",
+      "match": "outputs/policy_gate/reviewed_9001/garchomp/reference_vs_policy/match.json",
+      "policy": "garchomp",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "ff188585ed90eac399b6aa3417113345a30090502f033b324bea7c340df91164",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 195,
+      "swapped": true
+    },
+    {
+      "decision_trace_fingerprint": "6baf0a70b6f34e8ecfc58d4096a85330009b31c4a5923bef7ac6d582a92f2e8a",
+      "match": "outputs/policy_gate/reviewed_9001/library_out/policy_vs_reference/match.json",
+      "policy": "library_out",
+      "problems": [],
+      "rewards": [
+        1,
+        -1
+      ],
+      "semantic_replay_fingerprint": "40a8a9021fd2239c2d54f0bd14ada64bab350ed7a1f90b365d35ebc7b47d927b",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 130,
+      "swapped": false
+    },
+    {
+      "decision_trace_fingerprint": "8b91c1958d269e216ed39a2e85462a543cd656bc136aa3994a9cd3f14b2e2c80",
+      "match": "outputs/policy_gate/reviewed_9001/library_out/reference_vs_policy/match.json",
+      "policy": "library_out",
+      "problems": [],
+      "rewards": [
+        -1,
+        1
+      ],
+      "semantic_replay_fingerprint": "6585079df0e06a39131d5b8479857002282cf5e282cbf4cc5ace1a55636b4db1",
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "steps": 122,
+      "swapped": true
+    }
+  ],
+  "schema_version": 1,
+  "seed": 9001
+}

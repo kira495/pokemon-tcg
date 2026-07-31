@@ -17,7 +17,7 @@ from .cabt_identity import (
     CabtIdentity,
     load_cabt_identity,
 )
-from .effect_schema import CompilationResult, RawEffectRecord, compile_effect
+from .effects.schema import CompilationResult, RawEffectRecord, compile_effect
 from .models import (
     AttackDefinition,
     CardDefinition,
