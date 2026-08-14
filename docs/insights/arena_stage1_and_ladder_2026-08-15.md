@@ -1,12 +1,13 @@
 # Evaluation snapshot: Stage-1 arena round-robin + final-week ladder mining
 
-Date: 2026-08-15.  Sources: `outputs/arena/stage1-nonstrategic/` (local,
-10,080 matches, manifest `82df6835…`) and `outputs/replays/ladder/`
-(9,219 Kaggle episodes / 1.51M recorded decisions, 2026-08-12 → 13, from
-the official daily episode datasets).  Reproduce with
-`scripts/arena/run_tournament.py --preset non_strategic_v1
---games-per-pairing 96 --seed 20260815` and
-`scripts/replays/{download,ingest,analyze}_replays.py`.
+Date: 2026-08-15.  Sources: a local round-robin (10,080 matches, manifest
+`82df6835…`) and Kaggle ladder mining (9,219 episodes / 1.51M recorded
+decisions, 2026-08-12 → 13, from the official daily episode datasets).
+The reports themselves are committed in
+[`docs/evaluation/2026-08-15/`](../evaluation/2026-08-15/README.md), whose
+README carries the exact reproduction commands and the participant/deck
+table — **read the deck-sharing caveat there before quoting any local
+matchup cell as archetype evidence**.
 
 Statistical honesty: CABT exposes no simulator seed, so local seat-swapped
 pairs are matched labels, not common random numbers; all intervals are
@@ -73,6 +74,13 @@ Reading:
   player* (coin winner), a different variable — the arena result records
   don't yet capture `firstPlayer`, worth adding before seat/turn-order
   analysis of local games.
+- **A clean pilot-skill control fell out of the deck assignment.**
+  `first`, `random`, and `lucario` all play the same Mega Lucario list
+  (fingerprint `fed6cd8c5627`), so their spread — 0.292, 0.206, 0.651 —
+  is pure decision quality on identical material.  Conversely, cells
+  between deck-sharing policies (four share Lucario, three share
+  Dragapult) are mirror-deck games and carry no archetype signal; see the
+  evidence README for the full table.
 - Port quality: zero fallbacks / invalid selections / callback errors
   anywhere; heaviest policy ~0.2 ms per decision (crustle p95 13.9 ms).
   Throughput at 6 workers: 7.7 matches/s (~0.73 s/match mean).

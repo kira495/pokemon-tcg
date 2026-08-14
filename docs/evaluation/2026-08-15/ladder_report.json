@@ -1,0 +1,1398 @@
+{
+  "archetype_frequency": [
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 3896,
+      "share": 0.2113027443323571,
+      "win_rate": 0.41555441478439425,
+      "win_rate_ci95": [
+        0.4001702114925754,
+        0.431104980858711
+      ],
+      "wins": 1619
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 3403,
+      "share": 0.18456448638680986,
+      "win_rate": 0.5656773435204232,
+      "win_rate_ci95": [
+        0.548958929037364,
+        0.582247646144662
+      ],
+      "wins": 1925
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 2549,
+      "share": 0.13824709838377264,
+      "win_rate": 0.4656728128677913,
+      "win_rate_ci95": [
+        0.44637443090564843,
+        0.48507450439923216
+      ],
+      "wins": 1187
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 2174,
+      "share": 0.11790866688360993,
+      "win_rate": 0.5584176632934683,
+      "win_rate_ci95": [
+        0.5374588776213094,
+        0.5791703650497995
+      ],
+      "wins": 1214
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 2109,
+      "share": 0.11438333875691507,
+      "win_rate": 0.5049786628733998,
+      "win_rate_ci95": [
+        0.4836507916224169,
+        0.5262884302308505
+      ],
+      "wins": 1065
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 1672,
+      "share": 0.09068228658205879,
+      "win_rate": 0.5400717703349283,
+      "win_rate_ci95": [
+        0.5161179829013348,
+        0.5638418482000495
+      ],
+      "wins": 903
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 1211,
+      "share": 0.0656795747911921,
+      "win_rate": 0.43022295623451695,
+      "win_rate_ci95": [
+        0.4026015499198813,
+        0.45828564752228007
+      ],
+      "wins": 521
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 927,
+      "share": 0.05027660266840221,
+      "win_rate": 0.5415318230852212,
+      "win_rate_ci95": [
+        0.5093506203956049,
+        0.5733702331615125
+      ],
+      "wins": 502
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 184,
+      "share": 0.009979390389413168,
+      "win_rate": 0.5597826086956522,
+      "win_rate_ci95": [
+        0.4875597425336642,
+        0.6295603018810267
+      ],
+      "wins": 103
+    },
+    {
+      "archetype": "N's Zoroark",
+      "games": 105,
+      "share": 0.0056947608200455585,
+      "win_rate": 0.5904761904761905,
+      "win_rate_ci95": [
+        0.4948448240745816,
+        0.6797210096239605
+      ],
+      "wins": 62
+    },
+    {
+      "archetype": "Crustle Wall",
+      "games": 72,
+      "share": 0.0039049788480312398,
+      "win_rate": 0.5555555555555556,
+      "win_rate_ci95": [
+        0.440873908658052,
+        0.6646092943867861
+      ],
+      "wins": 40
+    },
+    {
+      "archetype": "Team Rocket Mewtwo",
+      "games": 59,
+      "share": 0.003199913222692266,
+      "win_rate": 0.559322033898305,
+      "win_rate_ci95": [
+        0.43289354829158677,
+        0.678497882323879
+      ],
+      "wins": 33
+    },
+    {
+      "archetype": "Mega Gardevoir",
+      "games": 53,
+      "share": 0.002874498318689663,
+      "win_rate": 0.5094339622641509,
+      "win_rate_ci95": [
+        0.3788352911467995,
+        0.6387575015215675
+      ],
+      "wins": 27
+    },
+    {
+      "archetype": "Chandelure",
+      "games": 11,
+      "share": 0.0005965939906714394,
+      "win_rate": 0.36363636363636365,
+      "win_rate_ci95": [
+        0.15166471095367576,
+        0.6461988254921511
+      ],
+      "wins": 4
+    },
+    {
+      "archetype": "Comfey",
+      "games": 8,
+      "share": 0.00043388653867013776,
+      "win_rate": 0.125,
+      "win_rate_ci95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "wins": 1
+    },
+    {
+      "archetype": "Archaludon",
+      "games": 3,
+      "share": 0.00016270745200130165,
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.06149194472039615,
+        0.7923403991979523
+      ],
+      "wins": 1
+    },
+    {
+      "archetype": "Hop Trevenant",
+      "games": 1,
+      "share": 5.423581733376722e-05,
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "wins": 0
+    },
+    {
+      "archetype": "Mega Starmie",
+      "games": 1,
+      "share": 5.423581733376722e-05,
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "wins": 0
+    }
+  ],
+  "archetypes_by_band": {
+    "unknown": [
+      {
+        "archetype": "Marnie Grimmsnarl",
+        "games": 3896,
+        "share": 0.2113027443323571
+      },
+      {
+        "archetype": "Dragapult",
+        "games": 3403,
+        "share": 0.18456448638680986
+      },
+      {
+        "archetype": "Alakazam",
+        "games": 2549,
+        "share": 0.13824709838377264
+      },
+      {
+        "archetype": "Festival Lead",
+        "games": 2174,
+        "share": 0.11790866688360993
+      },
+      {
+        "archetype": "Mega Froslass",
+        "games": 2109,
+        "share": 0.11438333875691507
+      },
+      {
+        "archetype": "Mega Kangaskhan",
+        "games": 1672,
+        "share": 0.09068228658205879
+      },
+      {
+        "archetype": "Other / Unknown",
+        "games": 1211,
+        "share": 0.0656795747911921
+      },
+      {
+        "archetype": "Mega Lucario",
+        "games": 927,
+        "share": 0.05027660266840221
+      },
+      {
+        "archetype": "Cynthia Garchomp",
+        "games": 184,
+        "share": 0.009979390389413168
+      },
+      {
+        "archetype": "N's Zoroark",
+        "games": 105,
+        "share": 0.0056947608200455585
+      }
+    ]
+  },
+  "date_range": [
+    "2026-08-12",
+    "2026-08-13"
+  ],
+  "decisions": {
+    "by_select_type": [
+      {
+        "count": 807364,
+        "first_option_rate": 0.23921180533191969,
+        "mean_options": 9.047647653350905,
+        "select_type": "0"
+      },
+      {
+        "count": 600227,
+        "first_option_rate": 0.5245515446656015,
+        "mean_options": 4.174232415402839,
+        "select_type": "1"
+      },
+      {
+        "count": 36436,
+        "first_option_rate": 0.9717038094192557,
+        "mean_options": 2.0,
+        "select_type": "9"
+      },
+      {
+        "count": 28897,
+        "first_option_rate": 0.0061598089767103854,
+        "mean_options": 2.7762743537391423,
+        "select_type": "8"
+      },
+      {
+        "count": 24317,
+        "first_option_rate": 0.8548751901961591,
+        "mean_options": 1.8226754945100136,
+        "select_type": "4"
+      },
+      {
+        "count": 5638,
+        "first_option_rate": 0.9717985101099681,
+        "mean_options": 2.054984036892515,
+        "select_type": "7"
+      },
+      {
+        "count": 3749,
+        "first_option_rate": 0.8765004001066952,
+        "mean_options": 2.016004267804748,
+        "select_type": "5"
+      },
+      {
+        "count": 2956,
+        "first_option_rate": 0.8589309878213802,
+        "mean_options": 1.2134641407307172,
+        "select_type": "6"
+      },
+      {
+        "count": 983,
+        "first_option_rate": 0.6856561546286877,
+        "mean_options": 2.968463886063072,
+        "select_type": "2"
+      }
+    ],
+    "in_range_rate": 1.0,
+    "total_decisions": 1510567
+  },
+  "episode_count": 9219,
+  "first_player": {
+    "by_band": {
+      "unknown": {
+        "games": 9207,
+        "win_rate": 0.5290539806668839,
+        "win_rate_ci95": [
+          0.518848105847858,
+          0.5392356210724074
+        ],
+        "wins": 4871
+      }
+    },
+    "overall": {
+      "games": 9207,
+      "win_rate": 0.5290539806668839,
+      "win_rate_ci95": [
+        0.518848105847858,
+        0.5392356210724074
+      ],
+      "wins": 4871
+    }
+  },
+  "game_length": {
+    "by_top_archetype": {
+      "Alakazam": 162.0,
+      "Crustle Wall": 143.5,
+      "Cynthia Garchomp": 152.0,
+      "Dragapult": 194.0,
+      "Festival Lead": 149.0,
+      "Marnie Grimmsnarl": 177.0,
+      "Mega Froslass": 164.0,
+      "Mega Kangaskhan": 146.0,
+      "Mega Lucario": 148.0,
+      "N's Zoroark": 158.0,
+      "Other / Unknown": 150.0,
+      "Team Rocket Mewtwo": 157.0
+    },
+    "step_count_p50": 165.0,
+    "step_count_p95": 244.10000000000036
+  },
+  "matchups": [
+    {
+      "archetype": "Dragapult",
+      "games": 675,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.6103703703703703,
+      "win_rate_ci95": [
+        0.5730556458397441,
+        0.646435957190583
+      ],
+      "wins": 412
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 675,
+      "opponent": "Dragapult",
+      "win_rate": 0.3896296296296296,
+      "win_rate_ci95": [
+        0.35356404280941695,
+        0.42694435416025583
+      ],
+      "wins": 263
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 550,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.4763636363636364,
+      "win_rate_ci95": [
+        0.4349324059746865,
+        0.5181227516233701
+      ],
+      "wins": 262
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 550,
+      "opponent": "Alakazam",
+      "win_rate": 0.5236363636363637,
+      "win_rate_ci95": [
+        0.48187724837663004,
+        0.5650675940253136
+      ],
+      "wins": 288
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 462,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.3722943722943723,
+      "win_rate_ci95": [
+        0.32943627937970643,
+        0.4172586577804077
+      ],
+      "wins": 172
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 462,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.6277056277056277,
+      "win_rate_ci95": [
+        0.5827413422195922,
+        0.6705637206202935
+      ],
+      "wins": 290
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 448,
+      "opponent": "Dragapult",
+      "win_rate": 0.32142857142857145,
+      "win_rate_ci95": [
+        0.27985790633308116,
+        0.36603558821786175
+      ],
+      "wins": 144
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 448,
+      "opponent": "Alakazam",
+      "win_rate": 0.6785714285714286,
+      "win_rate_ci95": [
+        0.6339644117821382,
+        0.7201420936669188
+      ],
+      "wins": 304
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 426,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.6971830985915493,
+      "win_rate_ci95": [
+        0.6519483978735454,
+        0.7388933800715647
+      ],
+      "wins": 297
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 426,
+      "opponent": "Festival Lead",
+      "win_rate": 0.3028169014084507,
+      "win_rate_ci95": [
+        0.2611066199284351,
+        0.3480516021264545
+      ],
+      "wins": 129
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 394,
+      "opponent": "Festival Lead",
+      "win_rate": 0.5355329949238579,
+      "win_rate_ci95": [
+        0.4861810749537545,
+        0.5841987192562288
+      ],
+      "wins": 211
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 394,
+      "opponent": "Dragapult",
+      "win_rate": 0.46446700507614214,
+      "win_rate_ci95": [
+        0.4158012807437712,
+        0.5138189250462455
+      ],
+      "wins": 183
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 372,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.40860215053763443,
+      "win_rate_ci95": [
+        0.35982988450448616,
+        0.459242763272668
+      ],
+      "wins": 152
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 372,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.5913978494623656,
+      "win_rate_ci95": [
+        0.5407572367273321,
+        0.640170115495514
+      ],
+      "wins": 220
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 352,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.5880681818181818,
+      "win_rate_ci95": [
+        0.5359703067122715,
+        0.6382645904958172
+      ],
+      "wins": 207
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 352,
+      "opponent": "Dragapult",
+      "win_rate": 0.4119318181818182,
+      "win_rate_ci95": [
+        0.3617354095041828,
+        0.46402969328772836
+      ],
+      "wins": 145
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 320,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.446875,
+      "win_rate_ci95": [
+        0.39335299654846256,
+        0.5016573578273641
+      ],
+      "wins": 143
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 320,
+      "opponent": "Alakazam",
+      "win_rate": 0.553125,
+      "win_rate_ci95": [
+        0.49834264217263585,
+        0.6066470034515373
+      ],
+      "wins": 177
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 317,
+      "opponent": "Festival Lead",
+      "win_rate": 0.583596214511041,
+      "win_rate_ci95": [
+        0.5286453453215207,
+        0.6365452762234949
+      ],
+      "wins": 185
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 317,
+      "opponent": "Alakazam",
+      "win_rate": 0.416403785488959,
+      "win_rate_ci95": [
+        0.3634547237765051,
+        0.47135465467847926
+      ],
+      "wins": 132
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 316,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.43670886075949367,
+      "win_rate_ci95": [
+        0.3831082446304936,
+        0.491829794523385
+      ],
+      "wins": 138
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 316,
+      "opponent": "Dragapult",
+      "win_rate": 0.5632911392405063,
+      "win_rate_ci95": [
+        0.5081702054766151,
+        0.6168917553695064
+      ],
+      "wins": 178
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 257,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.6731517509727627,
+      "win_rate_ci95": [
+        0.6136214187391071,
+        0.727582009590052
+      ],
+      "wins": 173
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 257,
+      "opponent": "Festival Lead",
+      "win_rate": 0.32684824902723736,
+      "win_rate_ci95": [
+        0.272417990409948,
+        0.3863785812608929
+      ],
+      "wins": 84
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 251,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.24701195219123506,
+      "win_rate_ci95": [
+        0.1977383099109855,
+        0.3039126357879366
+      ],
+      "wins": 62
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 251,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.7529880478087649,
+      "win_rate_ci95": [
+        0.6960873642120633,
+        0.8022616900890145
+      ],
+      "wins": 189
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 214,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.6728971962616822,
+      "win_rate_ci95": [
+        0.6074728345644849,
+        0.7322237521211084
+      ],
+      "wins": 144
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 214,
+      "opponent": "Dragapult",
+      "win_rate": 0.32710280373831774,
+      "win_rate_ci95": [
+        0.26777624787889165,
+        0.39252716543551514
+      ],
+      "wins": 70
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 204,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.5588235294117647,
+      "win_rate_ci95": [
+        0.4902241814647085,
+        0.6252484491460347
+      ],
+      "wins": 114
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 204,
+      "opponent": "Dragapult",
+      "win_rate": 0.4411764705882353,
+      "win_rate_ci95": [
+        0.3747515508539653,
+        0.5097758185352915
+      ],
+      "wins": 90
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 199,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.49246231155778897,
+      "win_rate_ci95": [
+        0.42380460687754923,
+        0.5614055172388825
+      ],
+      "wins": 98
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 199,
+      "opponent": "Alakazam",
+      "win_rate": 0.507537688442211,
+      "win_rate_ci95": [
+        0.4385944827611175,
+        0.5761953931224508
+      ],
+      "wins": 101
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 193,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.5181347150259067,
+      "win_rate_ci95": [
+        0.4479769290759859,
+        0.5875846850369049
+      ],
+      "wins": 100
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 193,
+      "opponent": "Festival Lead",
+      "win_rate": 0.48186528497409326,
+      "win_rate_ci95": [
+        0.4124153149630952,
+        0.5520230709240141
+      ],
+      "wins": 93
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 186,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.5268817204301075,
+      "win_rate_ci95": [
+        0.4553135049087951,
+        0.5973620279390905
+      ],
+      "wins": 98
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 186,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.4731182795698925,
+      "win_rate_ci95": [
+        0.40263797206090934,
+        0.5446864950912049
+      ],
+      "wins": 88
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 170,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.6,
+      "win_rate_ci95": [
+        0.5249323138174853,
+        0.6706481894217835
+      ],
+      "wins": 102
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 170,
+      "opponent": "Alakazam",
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.3293518105782164,
+        0.4750676861825147
+      ],
+      "wins": 68
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 168,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.43452380952380953,
+      "win_rate_ci95": [
+        0.3618594290378337,
+        0.5101155870556014
+      ],
+      "wins": 73
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 168,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.5654761904761905,
+      "win_rate_ci95": [
+        0.4898844129443985,
+        0.6381405709621663
+      ],
+      "wins": 95
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 156,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.6089743589743589,
+      "win_rate_ci95": [
+        0.5306606636400572,
+        0.6820501077133266
+      ],
+      "wins": 95
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 156,
+      "opponent": "Festival Lead",
+      "win_rate": 0.391025641025641,
+      "win_rate_ci95": [
+        0.31794989228667325,
+        0.46933933635994274
+      ],
+      "wins": 61
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 152,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.7763157894736842,
+      "win_rate_ci95": [
+        0.7037261206996386,
+        0.8352832073421859
+      ],
+      "wins": 118
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 152,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.2236842105263158,
+      "win_rate_ci95": [
+        0.16471679265781417,
+        0.2962738793003613
+      ],
+      "wins": 34
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 128,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.453125,
+      "win_rate_ci95": [
+        0.36950795637281275,
+        0.5394736332778287
+      ],
+      "wins": 58
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 128,
+      "opponent": "Alakazam",
+      "win_rate": 0.546875,
+      "win_rate_ci95": [
+        0.4605263667221713,
+        0.6304920436271872
+      ],
+      "wins": 70
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 120,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.525,
+      "win_rate_ci95": [
+        0.43626995305824834,
+        0.6121790886208165
+      ],
+      "wins": 63
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 120,
+      "opponent": "Festival Lead",
+      "win_rate": 0.475,
+      "win_rate_ci95": [
+        0.3878209113791835,
+        0.5637300469417518
+      ],
+      "wins": 57
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 113,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.672566371681416,
+      "win_rate_ci95": [
+        0.5816138187959526,
+        0.7521718116954444
+      ],
+      "wins": 76
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 113,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.3274336283185841,
+      "win_rate_ci95": [
+        0.24782818830455555,
+        0.41838618120404736
+      ],
+      "wins": 37
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 102,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.24509803921568626,
+      "win_rate_ci95": [
+        0.17188155492783064,
+        0.3368175826370329
+      ],
+      "wins": 25
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 102,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.7549019607843137,
+      "win_rate_ci95": [
+        0.663182417362967,
+        0.8281184450721693
+      ],
+      "wins": 77
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 76,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.5657894736842105,
+      "win_rate_ci95": [
+        0.4538575306835998,
+        0.6713906818078296
+      ],
+      "wins": 43
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 76,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.4342105263157895,
+      "win_rate_ci95": [
+        0.32860931819217054,
+        0.5461424693164003
+      ],
+      "wins": 33
+    },
+    {
+      "archetype": "Mega Lucario",
+      "games": 58,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.7931034482758621,
+      "win_rate_ci95": [
+        0.6723078207851659,
+        0.8774851603050945
+      ],
+      "wins": 46
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 58,
+      "opponent": "Mega Lucario",
+      "win_rate": 0.20689655172413793,
+      "win_rate_ci95": [
+        0.12251483969490558,
+        0.3276921792148341
+      ],
+      "wins": 12
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 36,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.6944444444444444,
+      "win_rate_ci95": [
+        0.5314372714948966,
+        0.8199554840517008
+      ],
+      "wins": 25
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 36,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.3055555555555556,
+      "win_rate_ci95": [
+        0.1800445159482992,
+        0.4685627285051034
+      ],
+      "wins": 11
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 31,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.3225806451612903,
+      "win_rate_ci95": [
+        0.18569426566359176,
+        0.49858990691914357
+      ],
+      "wins": 10
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 31,
+      "opponent": "Alakazam",
+      "win_rate": 0.6774193548387096,
+      "win_rate_ci95": [
+        0.5014100930808565,
+        0.8143057343364082
+      ],
+      "wins": 21
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 28,
+      "opponent": "Dragapult",
+      "win_rate": 0.5357142857142857,
+      "win_rate_ci95": [
+        0.358126892344679,
+        0.7046843001720462
+      ],
+      "wins": 15
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 28,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.4642857142857143,
+      "win_rate_ci95": [
+        0.2953156998279538,
+        0.6418731076553209
+      ],
+      "wins": 13
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 27,
+      "opponent": "N's Zoroark",
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.18643261498715644,
+        0.5217523949267991
+      ],
+      "wins": 9
+    },
+    {
+      "archetype": "N's Zoroark",
+      "games": 27,
+      "opponent": "Dragapult",
+      "win_rate": 0.6666666666666666,
+      "win_rate_ci95": [
+        0.47824760507320074,
+        0.8135673850128435
+      ],
+      "wins": 18
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 26,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.46153846153846156,
+      "win_rate_ci95": [
+        0.2875585353039122,
+        0.6454206125314121
+      ],
+      "wins": 12
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 26,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.5384615384615384,
+      "win_rate_ci95": [
+        0.35457938746858797,
+        0.7124414646960878
+      ],
+      "wins": 14
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 22,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.8636363636363636,
+      "win_rate_ci95": [
+        0.6666501283342828,
+        0.9525099628594474
+      ],
+      "wins": 19
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 22,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.13636363636363635,
+      "win_rate_ci95": [
+        0.04749003714055253,
+        0.33334987166571717
+      ],
+      "wins": 3
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 18,
+      "opponent": "Festival Lead",
+      "win_rate": 0.1111111111111111,
+      "win_rate_ci95": [
+        0.03101952264561239,
+        0.32799765130178804
+      ],
+      "wins": 2
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 18,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.8888888888888888,
+      "win_rate_ci95": [
+        0.672002348698212,
+        0.9689804773543876
+      ],
+      "wins": 16
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 17,
+      "opponent": "N's Zoroark",
+      "win_rate": 0.35294117647058826,
+      "win_rate_ci95": [
+        0.1730972039724375,
+        0.5869963651478132
+      ],
+      "wins": 6
+    },
+    {
+      "archetype": "N's Zoroark",
+      "games": 17,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.6470588235294118,
+      "win_rate_ci95": [
+        0.41300363485218694,
+        0.8269027960275627
+      ],
+      "wins": 11
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 15,
+      "opponent": "N's Zoroark",
+      "win_rate": 0.4666666666666667,
+      "win_rate_ci95": [
+        0.24809535365737387,
+        0.698830199745016
+      ],
+      "wins": 7
+    },
+    {
+      "archetype": "Crustle Wall",
+      "games": 15,
+      "opponent": "Festival Lead",
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.1517632443971473,
+        0.5828645226148023
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "Festival Lead",
+      "games": 15,
+      "opponent": "Crustle Wall",
+      "win_rate": 0.6666666666666666,
+      "win_rate_ci95": [
+        0.41713547738519774,
+        0.8482367556028526
+      ],
+      "wins": 10
+    },
+    {
+      "archetype": "N's Zoroark",
+      "games": 15,
+      "opponent": "Alakazam",
+      "win_rate": 0.5333333333333333,
+      "win_rate_ci95": [
+        0.30116980025498397,
+        0.7519046463426261
+      ],
+      "wins": 8
+    },
+    {
+      "archetype": "Crustle Wall",
+      "games": 14,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.8571428571428571,
+      "win_rate_ci95": [
+        0.6005862050302965,
+        0.9599060787285351
+      ],
+      "wins": 12
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 14,
+      "opponent": "Crustle Wall",
+      "win_rate": 0.14285714285714285,
+      "win_rate_ci95": [
+        0.040093921271464966,
+        0.39941379496970353
+      ],
+      "wins": 2
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 13,
+      "opponent": "N's Zoroark",
+      "win_rate": 0.38461538461538464,
+      "win_rate_ci95": [
+        0.17709707797762572,
+        0.6447710848733431
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "N's Zoroark",
+      "games": 13,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.6153846153846154,
+      "win_rate_ci95": [
+        0.35522891512665694,
+        0.8229029220223743
+      ],
+      "wins": 8
+    },
+    {
+      "archetype": "Cynthia Garchomp",
+      "games": 12,
+      "opponent": "Other / Unknown",
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.08894166839405476,
+        0.5323053349335656
+      ],
+      "wins": 3
+    },
+    {
+      "archetype": "Mega Froslass",
+      "games": 12,
+      "opponent": "N's Zoroark",
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.04696514218385378,
+        0.4480308622529734
+      ],
+      "wins": 2
+    },
+    {
+      "archetype": "N's Zoroark",
+      "games": 12,
+      "opponent": "Mega Froslass",
+      "win_rate": 0.8333333333333334,
+      "win_rate_ci95": [
+        0.5519691377470267,
+        0.9530348578161462
+      ],
+      "wins": 10
+    },
+    {
+      "archetype": "Other / Unknown",
+      "games": 12,
+      "opponent": "Cynthia Garchomp",
+      "win_rate": 0.75,
+      "win_rate_ci95": [
+        0.4676946650664343,
+        0.9110583316059452
+      ],
+      "wins": 9
+    },
+    {
+      "archetype": "Crustle Wall",
+      "games": 11,
+      "opponent": "Dragapult",
+      "win_rate": 0.7272727272727273,
+      "win_rate_ci95": [
+        0.43435469882387084,
+        0.902539407099751
+      ],
+      "wins": 8
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 11,
+      "opponent": "Crustle Wall",
+      "win_rate": 0.2727272727272727,
+      "win_rate_ci95": [
+        0.09746059290024889,
+        0.5656453011761291
+      ],
+      "wins": 3
+    },
+    {
+      "archetype": "Marnie Grimmsnarl",
+      "games": 11,
+      "opponent": "Team Rocket Mewtwo",
+      "win_rate": 0.6363636363636364,
+      "win_rate_ci95": [
+        0.35380117450784887,
+        0.8483352890463243
+      ],
+      "wins": 7
+    },
+    {
+      "archetype": "Team Rocket Mewtwo",
+      "games": 11,
+      "opponent": "Marnie Grimmsnarl",
+      "win_rate": 0.36363636363636365,
+      "win_rate_ci95": [
+        0.15166471095367576,
+        0.6461988254921511
+      ],
+      "wins": 4
+    },
+    {
+      "archetype": "Alakazam",
+      "games": 10,
+      "opponent": "Crustle Wall",
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "Crustle Wall",
+      "games": 10,
+      "opponent": "Alakazam",
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "Crustle Wall",
+      "games": 10,
+      "opponent": "Mega Kangaskhan",
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "Dragapult",
+      "games": 10,
+      "opponent": "Team Rocket Mewtwo",
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "Mega Kangaskhan",
+      "games": 10,
+      "opponent": "Crustle Wall",
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "wins": 5
+    },
+    {
+      "archetype": "Team Rocket Mewtwo",
+      "games": 10,
+      "opponent": "Dragapult",
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "wins": 5
+    }
+  ],
+  "report_version": "replay-ladder-report.v1"
+}

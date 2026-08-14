@@ -1,0 +1,34 @@
+{
+  "benchmarks": [
+    {
+      "games": 8,
+      "legal_completions": 8,
+      "match_seconds_max": 1.0509698590003609,
+      "match_seconds_p50": 0.8169574680000551,
+      "matches_per_second": 2.4902270735006984,
+      "pair": [
+        "dragapult",
+        "crustle"
+      ],
+      "projected_stage1_hours": 1.1243954536498675,
+      "step_count_p50": 150.0,
+      "wall_seconds": 3.212558438999622,
+      "workers": 7
+    },
+    {
+      "games": 8,
+      "legal_completions": 8,
+      "match_seconds_max": 0.8327681450000455,
+      "match_seconds_p50": 0.47693381550016056,
+      "matches_per_second": 2.592246351768621,
+      "pair": [
+        "lucario",
+        "abomasnow"
+      ],
+      "projected_stage1_hours": 1.0801442532997043,
+      "step_count_p50": 109.5,
+      "wall_seconds": 3.0861264379991553,
+      "workers": 7
+    }
+  ]
+}
