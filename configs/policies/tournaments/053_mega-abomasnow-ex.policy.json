@@ -1,0 +1,333 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1046,
+        "attack_name": "Hammer-lanche",
+        "card_id": 723,
+        "card_name": "Mega Abomasnow ex",
+        "quality": 0.7771,
+        "score": 0.7511,
+        "tier": "primary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "W": 42
+      },
+      "schedule": [
+        {
+          "energy_type": "W",
+          "target_card_id": 723,
+          "turn": 1
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 723,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 42
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1206,
+          "card_name": "Larry’s Skill",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [],
+      "recovery": [],
+      "tutor": [
+        {
+          "card_id": 1206,
+          "card_name": "Larry’s Skill",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.3631,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.8,
+      "prize_liabilities": [
+        {
+          "card_id": 723,
+          "card_name": "Mega Abomasnow ex",
+          "copies": 4,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 722,
+          "card_name": "Snover",
+          "copies": 2,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 3 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 18 prizes across at most three card names; guard the bench.",
+      "Only 0 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 77.8% with only 2 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 2,
+      "mulligan_rate": 0.7785,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          723
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n04"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n05"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 722,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Snover",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n02",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Abomasnow ex",
+        "target_card_id": 723,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Abomasnow ex",
+        "target_card_id": 723,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 723,
+        "id": "n04",
+        "kind": "evolve",
+        "note": "Evolve Snover into Mega Abomasnow ex",
+        "target_card_id": 722,
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1046,
+        "card_id": 723,
+        "component": "card:723:attack-id:1046",
+        "id": "n05",
+        "kind": "attack",
+        "note": "Attack with Mega Abomasnow ex - Hammer-lanche",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1046,
+        "attacker_card_id": 723,
+        "display_name": "Mega Abomasnow ex - Hammer-lanche",
+        "metrics": {
+          "damage_with_weakness": 600,
+          "energy_cost_total": 2,
+          "expected_damage": 300,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.3631,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.7771,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n04",
+          "n02",
+          "n03",
+          "n05"
+        ],
+        "path_id": "primary:723:1046",
+        "role": "primary-line"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "722": 550,
+      "723": 1000
+    },
+    "attack_priority": {
+      "1044": 450,
+      "1045": 450,
+      "1046": 1011,
+      "1047": 761
+    },
+    "attacker_ids": [
+      722,
+      723
+    ],
+    "card_priority": {
+      "1206": 800,
+      "1231": 800,
+      "3": 680,
+      "666": 700,
+      "722": 800,
+      "723": 1033
+    },
+    "energy_card_ids": [
+      3
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "722": 900,
+      "723": 1033
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1206": 900,
+      "1231": 900
+    },
+    "preferred_active": {
+      "722": 550,
+      "723": 950
+    },
+    "preferred_bench": {
+      "666": 500,
+      "722": 950,
+      "723": 750
+    },
+    "setup_ids": [
+      666,
+      722,
+      723
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Mega Abomasnow",
+    "archetype_slug": "mega-abomasnow-ex",
+    "deck_file": "configs/decks/tournaments/053_mega-abomasnow-ex.csv",
+    "deck_fingerprint": "dc817e709104c880f962f2d536bb886e86b328807327731b3fa8022b765548bd",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:mega-abomasnow-ex:a80eef564044929b"
+  },
+  "schema_version": "deck-policy.v1"
+}

@@ -1,0 +1,731 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 117,
+        "attack_name": "Spill the Tea",
+        "card_id": 94,
+        "card_name": "Sinistcha",
+        "quality": 0.7354,
+        "score": 0.8302,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 15,
+        "attack_name": "Re-Brew",
+        "card_id": 29,
+        "card_name": "Sinistcha ex",
+        "quality": 0.5361,
+        "score": 0.6139,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 120,
+        "attack_name": "Myriad Leaf Shower",
+        "card_id": 96,
+        "card_name": "Teal Mask Ogerpon ex",
+        "quality": 0.2063,
+        "score": 0.5156,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.75,
+      "by_type": {
+        "G": 18
+      },
+      "schedule": [
+        {
+          "energy_type": "G",
+          "target_card_id": 94,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 18
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1094,
+          "card_name": "Bug Catching Set",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1127,
+          "card_name": "Tera Orb",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1208,
+          "card_name": "Iris’s Fighting Spirit",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1088,
+          "card_name": "Prime Catcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1204,
+          "card_name": "Lisia’s Appeal",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 29,
+          "card_name": "Sinistcha ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1094,
+          "card_name": "Bug Catching Set",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1127,
+          "card_name": "Tera Orb",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.4048,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.3846,
+      "prize_liabilities": [
+        {
+          "card_id": 29,
+          "card_name": "Sinistcha ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 28,
+          "card_name": "Poltchageist",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 94,
+          "card_name": "Sinistcha",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 14 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 39.9% with only 7 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 7,
+      "mulligan_rate": 0.3991,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          94
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          94
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          1088,
+          1182,
+          1204
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n16"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 28,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Poltchageist",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Teal Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Sinistcha ex",
+        "target_card_id": 29,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Sinistcha",
+        "target_card_id": 94,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "component": "card:96:ability:0",
+        "id": "n06",
+        "kind": "use_ability",
+        "note": "Use Teal Mask Ogerpon ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 29,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Poltchageist into Sinistcha ex",
+        "target_card_id": 28,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 94,
+        "id": "n08",
+        "kind": "evolve",
+        "note": "Evolve Poltchageist into Sinistcha",
+        "target_card_id": 28,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1088,
+        "component": "card:1088:play_effect:0",
+        "id": "n11",
+        "kind": "use_trainer_engine",
+        "note": "Play Prime Catcher (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n12",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1204,
+        "component": "card:1204:play_effect:0",
+        "id": "n13",
+        "kind": "use_trainer_engine",
+        "note": "Play Lisia’s Appeal (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 15,
+        "card_id": 29,
+        "component": "card:29:attack-id:15",
+        "id": "n14",
+        "kind": "attack",
+        "note": "Attack with Sinistcha ex - Re-Brew",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 117,
+        "card_id": 94,
+        "component": "card:94:attack-id:117",
+        "id": "n15",
+        "kind": "attack",
+        "note": "Attack with Sinistcha - Spill the Tea",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 120,
+        "card_id": 96,
+        "component": "card:96:attack-id:120",
+        "id": "n16",
+        "kind": "attack",
+        "note": "Attack with Teal Mask Ogerpon ex - Myriad Leaf Shower",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 117,
+        "attacker_card_id": 94,
+        "display_name": "Sinistcha - Spill the Tea",
+        "metrics": {
+          "damage_with_weakness": 420,
+          "energy_cost_total": 1,
+          "expected_damage": 210,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.4048,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.7354,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n08",
+          "n04",
+          "n15"
+        ],
+        "path_id": "primary:94:117",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 15,
+        "attacker_card_id": 29,
+        "display_name": "Sinistcha ex - Re-Brew",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 1,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.1032,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5361,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n01",
+          "n07",
+          "n03",
+          "n14"
+        ],
+        "path_id": "secondary:29:15",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 120,
+        "attacker_card_id": 96,
+        "display_name": "Teal Mask Ogerpon ex - Myriad Leaf Shower",
+        "metrics": {
+          "damage_with_weakness": 60,
+          "energy_cost_total": 3,
+          "expected_damage": 30,
+          "hits_to_ko_meta": {
+            "p25": 7,
+            "p50": 11,
+            "p75": 11,
+            "p90": 12
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8182,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2063,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n05",
+          "n09",
+          "n10",
+          "n16"
+        ],
+        "path_id": "secondary:96:120",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 3,
+          "total_copies": 6
+        },
+        "node_ids": [
+          "n12",
+          "n11",
+          "n13"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 1
+        },
+        "node_ids": [
+          "n02",
+          "n06"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "28": 550,
+      "29": 650,
+      "94": 950,
+      "96": 650
+    },
+    "attack_priority": {
+      "116": 725,
+      "117": 975,
+      "120": 484,
+      "14": 450,
+      "15": 698,
+      "16": 448
+    },
+    "attacker_ids": [
+      28,
+      29,
+      94,
+      96
+    ],
+    "card_priority": {
+      "1": 680,
+      "1086": 810,
+      "1088": 760,
+      "1094": 800,
+      "1097": 690,
+      "1122": 800,
+      "1127": 800,
+      "1152": 800,
+      "1182": 760,
+      "1204": 760,
+      "1208": 820,
+      "1227": 820,
+      "28": 800,
+      "29": 961,
+      "94": 1021,
+      "96": 862
+    },
+    "energy_card_ids": [
+      1
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "28": 800,
+      "29": 1061,
+      "94": 1021,
+      "96": 862
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 870,
+      "1088": 800,
+      "1094": 900,
+      "1097": 760,
+      "1122": 900,
+      "1127": 900,
+      "1152": 900,
+      "1182": 840,
+      "1204": 800,
+      "1208": 940,
+      "1227": 940
+    },
+    "preferred_active": {
+      "28": 550,
+      "29": 841,
+      "94": 931,
+      "96": 693
+    },
+    "preferred_bench": {
+      "28": 950,
+      "29": 750,
+      "94": 750,
+      "96": 750
+    },
+    "setup_ids": [
+      28,
+      29,
+      94,
+      96
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Sinistcha Ogerpon",
+    "archetype_slug": "sinistcha-ogerpon",
+    "deck_file": "configs/decks/tournaments/116_sinistcha-ogerpon.csv",
+    "deck_fingerprint": "719db2d788c059e40e47e4258b9d6bff878d94078f1eac7106ee9591a846e09d",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:mixed-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:sinistcha-teal-mask-ogerpon-ex:e5b9dbc041bffeea"
+  },
+  "schema_version": "deck-policy.v1"
+}

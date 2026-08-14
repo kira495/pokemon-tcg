@@ -1,0 +1,625 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1072,
+        "attack_name": "Powerful Hand",
+        "card_id": 743,
+        "card_name": "Alakazam",
+        "quality": 0.4611,
+        "score": 0.6555,
+        "tier": "primary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "F": 3,
+        "P": 3
+      },
+      "schedule": [
+        {
+          "energy_type": "P",
+          "target_card_id": 743,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 6
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 100,
+          "card_name": "Goldeen",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 90,
+          "card_name": "Thwackey",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 240,
+          "card_name": "Seaking",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 742,
+          "card_name": "Kadabra",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 743,
+          "card_name": "Alakazam",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 20,
+          "card_name": "Rock Fighting Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1184,
+          "card_name": "Lana’s Aid",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 90,
+          "card_name": "Thwackey",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0317,
+      "two_shot_rate_primary": 0.5
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0,
+      "prize_liabilities": [
+        {
+          "card_id": 89,
+          "card_name": "Grookey",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 90,
+          "card_name": "Thwackey",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 100,
+          "card_name": "Goldeen",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 240,
+          "card_name": "Seaking",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 741,
+          "card_name": "Abra",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 742,
+          "card_name": "Kadabra",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 743,
+          "card_name": "Alakazam",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 9 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 25.9% with only 10 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 10,
+      "mulligan_rate": 0.2586,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          743
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          743
+        ],
+        "kind": "spread-accumulation"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n04"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n11"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 89,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Grookey",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 741,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Abra",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Alakazam",
+        "target_card_id": 743,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 90,
+        "id": "n04",
+        "kind": "evolve",
+        "note": "Evolve Grookey into Thwackey",
+        "target_card_id": 89,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 742,
+        "id": "n05",
+        "kind": "evolve",
+        "note": "Evolve Abra into Kadabra",
+        "target_card_id": 741,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 90,
+        "component": "card:90:ability:0",
+        "id": "n06",
+        "kind": "use_ability",
+        "note": "Use Thwackey ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 742,
+        "component": "card:742:ability:0",
+        "id": "n07",
+        "kind": "use_ability",
+        "note": "Use Kadabra ability (draw)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n08",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 743,
+        "id": "n09",
+        "kind": "evolve",
+        "note": "Evolve Kadabra into Alakazam",
+        "target_card_id": 742,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 743,
+        "component": "card:743:ability:0",
+        "id": "n10",
+        "kind": "use_ability",
+        "note": "Use Alakazam ability (draw)",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1072,
+        "card_id": 743,
+        "component": "card:743:attack-id:1072",
+        "id": "n11",
+        "kind": "attack",
+        "note": "Attack with Alakazam - Powerful Hand",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1072,
+        "attacker_card_id": 743,
+        "display_name": "Alakazam - Powerful Hand",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 1,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0317,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.4611,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n02",
+          "n05",
+          "n09",
+          "n03",
+          "n11"
+        ],
+        "path_id": "primary:743:1072",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n08"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n01",
+          "n04",
+          "n06",
+          "n02",
+          "n05",
+          "n07",
+          "n09",
+          "n10"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "741": 500,
+      "742": 550,
+      "743": 950,
+      "89": 100
+    },
+    "attack_priority": {
+      "1070": 450,
+      "1071": 450,
+      "1072": 742,
+      "109": 500,
+      "110": 500
+    },
+    "attacker_ids": [
+      89,
+      741,
+      742,
+      743
+    ],
+    "card_priority": {
+      "100": 400,
+      "1079": 810,
+      "1086": 810,
+      "1097": 690,
+      "1121": 800,
+      "1123": 640,
+      "1152": 800,
+      "1158": 650,
+      "1174": 640,
+      "1175": 650,
+      "1182": 760,
+      "1184": 690,
+      "1191": 640,
+      "1227": 820,
+      "1231": 800,
+      "1245": 660,
+      "20": 700,
+      "240": 700,
+      "343": 400,
+      "5": 700,
+      "741": 750,
+      "742": 800,
+      "743": 938,
+      "89": 600,
+      "90": 700
+    },
+    "energy_card_ids": [
+      5,
+      20
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "741": 750,
+      "742": 800,
+      "743": 938
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1079": 870,
+      "1086": 910,
+      "1097": 760,
+      "1121": 900,
+      "1123": 640,
+      "1152": 900,
+      "1158": 600,
+      "1174": 640,
+      "1175": 600,
+      "1182": 840,
+      "1184": 760,
+      "1191": 600,
+      "1227": 940,
+      "1231": 860,
+      "1245": 700
+    },
+    "preferred_active": {
+      "100": 300,
+      "343": 300,
+      "741": 500,
+      "743": 807
+    },
+    "preferred_bench": {
+      "100": 300,
+      "240": 600,
+      "343": 300,
+      "741": 950,
+      "742": 800,
+      "743": 750,
+      "89": 450,
+      "90": 600
+    },
+    "setup_ids": [
+      90,
+      240,
+      741,
+      742,
+      743
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Seaking Festival Lead",
+    "archetype_slug": "seaking-pre",
+    "deck_file": "configs/decks/tournaments/129_seaking-pre.csv",
+    "deck_fingerprint": "08c34b5dbd7d064ce90c035bd9c5fedd7c8268d8c1d721219548b5e93014875a",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:spread-pressure",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:seaking-alakazam:a285bc2fca97393e"
+  },
+  "schema_version": "deck-policy.v1"
+}

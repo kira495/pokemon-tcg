@@ -1,0 +1,1526 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 282,
+        "attack_name": "Topaz Bolt",
+        "card_id": 210,
+        "card_name": "Pikachu ex",
+        "quality": 0.5333,
+        "score": 0.6125,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.5694,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 89,
+        "attack_name": "Prism Edge",
+        "card_id": 75,
+        "card_name": "Iron Leaves ex",
+        "quality": 0.4597,
+        "score": 0.509,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 210,
+        "attack_name": "Fulgurite",
+        "card_id": 161,
+        "card_name": "Galvantula ex",
+        "quality": 0.4486,
+        "score": 0.5035,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 136,
+        "attack_name": "Torrential Pump",
+        "card_id": 108,
+        "card_name": "Wellspring Mask Ogerpon ex",
+        "quality": 0.4257,
+        "score": 0.492,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 1092,
+        "attack_name": "Rapid-Fire Combo",
+        "card_id": 756,
+        "card_name": "Mega Kangaskhan ex",
+        "quality": 0.525,
+        "score": 0.4917,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 41,
+        "attack_name": "Blood Moon",
+        "card_id": 44,
+        "card_name": "Bloodmoon Ursaluna ex",
+        "quality": 0.4875,
+        "score": 0.4854,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "G": 4,
+        "L": 4,
+        "M": 2,
+        "P": 2,
+        "W": 2
+      },
+      "schedule": [
+        {
+          "energy_type": "G",
+          "target_card_id": 210,
+          "turn": 1
+        },
+        {
+          "energy_type": "L",
+          "target_card_id": 210,
+          "turn": 1
+        },
+        {
+          "energy_type": "M",
+          "target_card_id": 210,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 14
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 161,
+          "card_name": "Galvantula ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 160,
+          "card_name": "Joltik",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1126,
+          "card_name": "Precious Trolley",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1257,
+          "card_name": "Team Rocket's Factory",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 44,
+          "card_name": "Bloodmoon Ursaluna ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 75,
+          "card_name": "Iron Leaves ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 160,
+          "card_name": "Joltik",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1116,
+          "card_name": "Energy Switch",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1139,
+          "card_name": "Energy Recycler",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.75,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.381,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.8889,
+      "prize_liabilities": [
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 849,
+          "card_name": "Mega Lopunny ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 44,
+          "card_name": "Bloodmoon Ursaluna ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 75,
+          "card_name": "Iron Leaves ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 161,
+          "card_name": "Galvantula ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 210,
+          "card_name": "Pikachu ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 272,
+          "card_name": "Lillie’s Clefairy ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 126,
+          "card_name": "Galvantula",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 160,
+          "card_name": "Joltik",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 848,
+          "card_name": "Buneary",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 1 draw-supporter copies; dead hands recover slowly.",
+      "A chosen attack carries unknown effect semantics; its printed damage understates or misstates its real value.",
+      "Mulligan rate 11.8% with only 15 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 15,
+      "mulligan_rate": 0.1175,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          184,
+          210
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          184,
+          210
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          108,
+          161,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n43"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n39"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n40"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n41"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n43"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n43"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n40"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n41"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n41"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n40"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n39"
+      },
+      {
+        "from": "n22",
+        "relation": "requires",
+        "to": "n39"
+      },
+      {
+        "from": "n26",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n27",
+        "relation": "requires",
+        "to": "n43"
+      },
+      {
+        "from": "n28",
+        "relation": "requires",
+        "to": "n43"
+      },
+      {
+        "from": "n29",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n30",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n31",
+        "relation": "requires",
+        "to": "n39"
+      },
+      {
+        "from": "n32",
+        "relation": "requires",
+        "to": "n41"
+      },
+      {
+        "from": "n33",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n34",
+        "relation": "requires",
+        "to": "n40"
+      },
+      {
+        "from": "n42",
+        "relation": "requires",
+        "to": "n43"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 44,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Bloodmoon Ursaluna ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 75,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Iron Leaves ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 108,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Wellspring Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 160,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Joltik",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 210,
+        "id": "n07",
+        "kind": "play_basic",
+        "note": "Bench Pikachu ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "id": "n08",
+        "kind": "play_basic",
+        "note": "Bench Mega Kangaskhan ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Galvantula ex",
+        "target_card_id": 161,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Galvantula ex",
+        "target_card_id": 161,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Pikachu ex",
+        "target_card_id": 210,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Pikachu ex",
+        "target_card_id": 210,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n21",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n22",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 44,
+        "component": "card:44:ability:0",
+        "id": "n23",
+        "kind": "use_ability",
+        "note": "Use Bloodmoon Ursaluna ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 75,
+        "component": "card:75:ability:0",
+        "id": "n24",
+        "kind": "use_ability",
+        "note": "Use Iron Leaves ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n25",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 161,
+        "id": "n26",
+        "kind": "evolve",
+        "note": "Evolve Joltik into Galvantula ex",
+        "target_card_id": 160,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n27",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n28",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n29",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n30",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n31",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n32",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n33",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Galvantula ex",
+        "target_card_id": 161,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n34",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Pikachu ex",
+        "target_card_id": 210,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n35",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 89,
+        "card_id": 75,
+        "component": "card:75:attack-id:89",
+        "id": "n36",
+        "kind": "attack",
+        "note": "Attack with Iron Leaves ex - Prism Edge",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 136,
+        "card_id": 108,
+        "component": "card:108:attack-id:136",
+        "id": "n37",
+        "kind": "attack",
+        "note": "Attack with Wellspring Mask Ogerpon ex - Torrential Pump",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 210,
+        "card_id": 161,
+        "component": "card:161:attack-id:210",
+        "id": "n38",
+        "kind": "attack",
+        "note": "Attack with Galvantula ex - Fulgurite",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n39",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 282,
+        "card_id": 210,
+        "component": "card:210:attack-id:282",
+        "id": "n40",
+        "kind": "attack",
+        "note": "Attack with Pikachu ex - Topaz Bolt",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1092,
+        "card_id": 756,
+        "component": "card:756:attack-id:1092",
+        "id": "n41",
+        "kind": "attack",
+        "note": "Attack with Mega Kangaskhan ex - Rapid-Fire Combo",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 5,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n42",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 41,
+        "card_id": 44,
+        "component": "card:44:attack-id:41",
+        "id": "n43",
+        "kind": "attack",
+        "note": "Attack with Bloodmoon Ursaluna ex - Blood Moon",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 282,
+        "attacker_card_id": 210,
+        "display_name": "Pikachu ex - Topaz Bolt",
+        "metrics": {
+          "damage_with_weakness": 600,
+          "energy_cost_total": 3,
+          "expected_damage": 300,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1746,
+          "one_shot_rate": 0.381,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -1.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5333,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n07",
+          "n16",
+          "n20",
+          "n34",
+          "n40"
+        ],
+        "path_id": "primary:210:282",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n06",
+          "n21",
+          "n22",
+          "n31",
+          "n39"
+        ],
+        "path_id": "primary:184:243",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 89,
+        "attacker_card_id": 75,
+        "display_name": "Iron Leaves ex - Prism Edge",
+        "metrics": {
+          "damage_with_weakness": 360,
+          "energy_cost_total": 3,
+          "expected_damage": 180,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.2063,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4597,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n11",
+          "n12",
+          "n29",
+          "n36"
+        ],
+        "path_id": "secondary:75:89",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 210,
+        "attacker_card_id": 161,
+        "display_name": "Galvantula ex - Fulgurite",
+        "metrics": {
+          "damage_with_weakness": 360,
+          "energy_cost_total": 3,
+          "expected_damage": 180,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1746,
+          "one_shot_rate": 0.1746,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4486,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n05",
+          "n26",
+          "n14",
+          "n15",
+          "n33",
+          "n38"
+        ],
+        "path_id": "secondary:161:210",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 136,
+        "attacker_card_id": 108,
+        "display_name": "Wellspring Mask Ogerpon ex - Torrential Pump",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4257,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n03",
+          "n19",
+          "n13",
+          "n30",
+          "n37"
+        ],
+        "path_id": "fallback:108:136",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 1092,
+        "attacker_card_id": 756,
+        "display_name": "Mega Kangaskhan ex - Rapid-Fire Combo",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n08",
+          "n17",
+          "n18",
+          "n32",
+          "n41"
+        ],
+        "path_id": "fallback:756:1092",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 41,
+        "attacker_card_id": 44,
+        "display_name": "Bloodmoon Ursaluna ex - Blood Moon",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 5,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.25,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4875,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n09",
+          "n10",
+          "n27",
+          "n28",
+          "n42",
+          "n43"
+        ],
+        "path_id": "fallback:44:41",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n35"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n01",
+          "n23",
+          "n02",
+          "n24",
+          "n04",
+          "n25"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "108": 500,
+      "160": 400,
+      "161": 650,
+      "184": 1050,
+      "210": 1050,
+      "44": 500,
+      "75": 650,
+      "756": 500
+    },
+    "attack_priority": {
+      "1092": 612,
+      "135": 350,
+      "136": 563,
+      "208": 450,
+      "209": 392,
+      "210": 642,
+      "243": 730,
+      "282": 803,
+      "41": 594,
+      "89": 649
+    },
+    "attacker_ids": [
+      44,
+      75,
+      108,
+      160,
+      161,
+      184,
+      210,
+      756
+    ],
+    "card_priority": {
+      "1": 680,
+      "1071": 700,
+      "108": 928,
+      "1097": 690,
+      "1116": 780,
+      "1121": 800,
+      "1122": 800,
+      "1126": 810,
+      "1134": 800,
+      "1139": 690,
+      "1178": 650,
+      "1182": 760,
+      "1198": 800,
+      "1210": 800,
+      "1219": 800,
+      "1227": 820,
+      "1257": 800,
+      "126": 400,
+      "140": 700,
+      "160": 800,
+      "161": 935,
+      "184": 934,
+      "210": 960,
+      "272": 400,
+      "3": 680,
+      "4": 680,
+      "44": 946,
+      "5": 680,
+      "75": 938,
+      "756": 958,
+      "8": 680,
+      "848": 400,
+      "849": 400
+    },
+    "energy_card_ids": [
+      1,
+      3,
+      4,
+      5,
+      8
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "108": 1028,
+      "1227": 870,
+      "160": 900,
+      "161": 1035,
+      "184": 1034,
+      "210": 1060,
+      "44": 1046,
+      "75": 1038,
+      "756": 1058
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1097": 720,
+      "1116": 840,
+      "1121": 900,
+      "1122": 900,
+      "1126": 870,
+      "1134": 900,
+      "1139": 720,
+      "1178": 600,
+      "1182": 840,
+      "1198": 900,
+      "1210": 860,
+      "1219": 900,
+      "1227": 900,
+      "1257": 820
+    },
+    "preferred_active": {
+      "108": 792,
+      "126": 300,
+      "160": 550,
+      "161": 802,
+      "184": 801,
+      "210": 840,
+      "272": 150,
+      "44": 819,
+      "75": 807,
+      "756": 836,
+      "848": 300,
+      "849": 150
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "108": 750,
+      "126": 300,
+      "140": 600,
+      "160": 850,
+      "161": 750,
+      "184": 750,
+      "210": 750,
+      "272": 300,
+      "44": 750,
+      "75": 750,
+      "756": 750,
+      "848": 300,
+      "849": 300
+    },
+    "setup_ids": [
+      44,
+      75,
+      140,
+      160,
+      161,
+      184,
+      210,
+      756,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Joltik Box",
+    "archetype_slug": "joltik-box",
+    "deck_file": "configs/decks/tournaments/055_joltik-box.csv",
+    "deck_fingerprint": "d29f45a164340b983f03091a15e11829df9f985381dc5450153074cacfeb795d",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:latias-ex-pikachu-ex:2d3a922feea5c8f4"
+  },
+  "schema_version": "deck-policy.v1"
+}

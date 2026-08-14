@@ -1,0 +1,1143 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 453,
+        "attack_name": "Smolder-sault",
+        "card_id": 326,
+        "card_name": "Blaziken ex",
+        "quality": 0.5111,
+        "score": 0.6305,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1302,
+        "attack_name": "Ryuno Glide",
+        "card_id": 904,
+        "card_name": "Mega Dragonite ex",
+        "quality": 0.6125,
+        "score": 0.5646,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1092,
+        "attack_name": "Rapid-Fire Combo",
+        "card_id": 756,
+        "card_name": "Mega Kangaskhan ex",
+        "quality": 0.525,
+        "score": 0.4917,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1143,
+        "attack_name": "Fighting Wings",
+        "card_id": 791,
+        "card_name": "Moltres",
+        "quality": 0.2375,
+        "score": 0.4854,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "D": 1,
+        "L": 3,
+        "R": 3,
+        "W": 2
+      },
+      "schedule": [
+        {
+          "energy_type": "R",
+          "target_card_id": 326,
+          "turn": 1
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 326,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 9
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 122,
+          "card_name": "Tatsugiri",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 410,
+          "card_name": "Torchic",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 903,
+          "card_name": "Dragonair",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1187,
+          "card_name": "Morty’s Conviction",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 326,
+          "card_name": "Blaziken ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 122,
+          "card_name": "Tatsugiri",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 903,
+          "card_name": "Dragonair",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.246,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.5,
+      "prize_liabilities": [
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 904,
+          "card_name": "Mega Dragonite ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 326,
+          "card_name": "Blaziken ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 122,
+          "card_name": "Tatsugiri",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 410,
+          "card_name": "Torchic",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 411,
+          "card_name": "Combusken",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 791,
+          "card_name": "Moltres",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 902,
+          "card_name": "Dratini",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 903,
+          "card_name": "Dragonair",
+          "copies": 2,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 11 prizes across at most three card names; guard the bench.",
+      "Energy supply is tight (9 cards against a 3-cost ranked attack); every attachment matters.",
+      "A chosen attack carries unknown effect semantics; its printed damage understates or misstates its real value.",
+      "Mulligan rate 16.3% with only 13 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 13,
+      "mulligan_rate": 0.1628,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          326
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          235,
+          1080,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n23",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n23",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n24",
+        "relation": "requires",
+        "to": "n27"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 122,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Tatsugiri",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 410,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Torchic",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Mega Kangaskhan ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 791,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Moltres",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 902,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Dratini",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Blaziken ex",
+        "target_card_id": 326,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Blaziken ex",
+        "target_card_id": 326,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Moltres",
+        "target_card_id": 791,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Mega Dragonite ex",
+        "target_card_id": 904,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Mega Dragonite ex",
+        "target_card_id": 904,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 122,
+        "component": "card:122:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Tatsugiri ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 1143,
+        "card_id": 791,
+        "component": "card:791:attack-id:1143",
+        "id": "n14",
+        "kind": "attack",
+        "note": "Attack with Moltres - Fighting Wings",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 411,
+        "id": "n15",
+        "kind": "evolve",
+        "note": "Evolve Torchic into Combusken",
+        "target_card_id": 410,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 903,
+        "id": "n16",
+        "kind": "evolve",
+        "note": "Evolve Dratini into Dragonair",
+        "target_card_id": 902,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Dragonite ex",
+        "target_card_id": 904,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 903,
+        "component": "card:903:ability:0",
+        "id": "n19",
+        "kind": "use_ability",
+        "note": "Use Dragonair ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1080,
+        "component": "card:1080:play_effect:0",
+        "id": "n20",
+        "kind": "use_trainer_engine",
+        "note": "Play Unfair Stamp (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n21",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1092,
+        "card_id": 756,
+        "component": "card:756:attack-id:1092",
+        "id": "n22",
+        "kind": "attack",
+        "note": "Attack with Mega Kangaskhan ex - Rapid-Fire Combo",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 326,
+        "id": "n23",
+        "kind": "evolve",
+        "note": "Evolve Combusken into Blaziken ex",
+        "target_card_id": 411,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 904,
+        "id": "n24",
+        "kind": "evolve",
+        "note": "Evolve Dragonair into Mega Dragonite ex",
+        "target_card_id": 903,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 326,
+        "component": "card:326:ability:0",
+        "id": "n25",
+        "kind": "use_ability",
+        "note": "Use Blaziken ex ability (energy_acceleration)",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 453,
+        "card_id": 326,
+        "component": "card:326:attack-id:453",
+        "id": "n26",
+        "kind": "attack",
+        "note": "Attack with Blaziken ex - Smolder-sault",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1302,
+        "card_id": 904,
+        "component": "card:904:attack-id:1302",
+        "id": "n27",
+        "kind": "attack",
+        "note": "Attack with Mega Dragonite ex - Ryuno Glide",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 453,
+        "attacker_card_id": 326,
+        "display_name": "Blaziken ex - Smolder-sault",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.246,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5111,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n15",
+          "n23",
+          "n06",
+          "n07",
+          "n26"
+        ],
+        "path_id": "primary:326:453",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1302,
+        "attacker_card_id": 904,
+        "display_name": "Mega Dragonite ex - Ryuno Glide",
+        "metrics": {
+          "damage_with_weakness": 660,
+          "energy_cost_total": 3,
+          "expected_damage": 330,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 1,
+            "p75": 1,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.75,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.6125,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n05",
+          "n16",
+          "n24",
+          "n11",
+          "n12",
+          "n18",
+          "n27"
+        ],
+        "path_id": "secondary:904:1302",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1092,
+        "attacker_card_id": 756,
+        "display_name": "Mega Kangaskhan ex - Rapid-Fire Combo",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n08",
+          "n09",
+          "n17",
+          "n22"
+        ],
+        "path_id": "secondary:756:1092",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1143,
+        "attacker_card_id": 791,
+        "display_name": "Moltres - Fighting Wings",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 1,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.875,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n04",
+          "n10",
+          "n14"
+        ],
+        "path_id": "fallback:791:1143",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 3
+        },
+        "node_ids": [
+          "n21",
+          "n20"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n02",
+          "n15",
+          "n23",
+          "n25",
+          "n05",
+          "n16",
+          "n19",
+          "n01",
+          "n13"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "235": 100,
+      "326": 1000,
+      "410": 500,
+      "411": 550,
+      "756": 650,
+      "791": 500,
+      "902": 350,
+      "903": 400,
+      "904": 650
+    },
+    "attack_priority": {
+      "1092": 691,
+      "1143": 469,
+      "1300": 450,
+      "1301": 450,
+      "1302": 748,
+      "323": 500,
+      "453": 784,
+      "575": 450,
+      "576": 450,
+      "577": 450,
+      "578": 450
+    },
+    "attacker_ids": [
+      235,
+      326,
+      410,
+      411,
+      756,
+      791,
+      902,
+      903,
+      904
+    ],
+    "card_priority": {
+      "1071": 700,
+      "1079": 810,
+      "1080": 800,
+      "1086": 810,
+      "1097": 690,
+      "1119": 800,
+      "112": 400,
+      "1121": 800,
+      "1152": 800,
+      "1182": 760,
+      "1187": 820,
+      "1198": 800,
+      "122": 700,
+      "1225": 800,
+      "1227": 820,
+      "1264": 660,
+      "140": 700,
+      "2": 700,
+      "235": 600,
+      "3": 700,
+      "326": 953,
+      "343": 400,
+      "4": 700,
+      "410": 750,
+      "411": 800,
+      "7": 700,
+      "756": 958,
+      "791": 871,
+      "902": 750,
+      "903": 800,
+      "904": 984
+    },
+    "energy_card_ids": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "326": 953,
+      "410": 750,
+      "411": 900,
+      "756": 1058,
+      "791": 971,
+      "902": 850,
+      "903": 900,
+      "904": 1084
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1079": 910,
+      "1080": 820,
+      "1086": 910,
+      "1097": 760,
+      "1119": 860,
+      "1121": 900,
+      "1152": 900,
+      "1182": 840,
+      "1187": 940,
+      "1198": 900,
+      "1225": 860,
+      "1227": 940,
+      "1264": 700
+    },
+    "preferred_active": {
+      "112": 300,
+      "235": 750,
+      "326": 830,
+      "343": 300,
+      "410": 500,
+      "756": 836,
+      "791": 707,
+      "902": 500,
+      "904": 876
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "112": 300,
+      "122": 600,
+      "140": 600,
+      "235": 450,
+      "326": 750,
+      "343": 300,
+      "410": 950,
+      "411": 800,
+      "756": 750,
+      "791": 750,
+      "902": 850,
+      "903": 750,
+      "904": 750
+    },
+    "setup_ids": [
+      122,
+      140,
+      326,
+      410,
+      411,
+      756,
+      902,
+      903,
+      904,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Mega Dragonite",
+    "archetype_slug": "mega-dragonite-ex",
+    "deck_file": "configs/decks/tournaments/056_mega-dragonite-ex.csv",
+    "deck_fingerprint": "7576cbf6910c60f99b063db0392ed6a34005dba2d1f3b76e100ff6366f1eb558",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:mixed-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:blaziken-ex-mega-dragonite-ex:db57b1035591944c"
+  },
+  "schema_version": "deck-policy.v1"
+}

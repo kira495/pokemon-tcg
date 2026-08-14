@@ -1,0 +1,839 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 48,
+        "attack_name": "Giant Wave",
+        "card_id": 49,
+        "card_name": "Feraligatr",
+        "quality": 0.3764,
+        "score": 0.6132,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 583,
+        "attack_name": "Dark Frost",
+        "card_id": 414,
+        "card_name": "Team Rocket's Articuno",
+        "quality": 0.2625,
+        "score": 0.4604,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 148,
+        "attack_name": "Demolish",
+        "card_id": 117,
+        "card_name": "Cornerstone Mask Ogerpon ex",
+        "quality": 0.2368,
+        "score": 0.3976,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.75,
+      "by_type": {
+        "A": 1,
+        "D": 4,
+        "W": 4
+      },
+      "schedule": [
+        {
+          "energy_type": "W",
+          "target_card_id": 49,
+          "turn": 1
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 49,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 9
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 47,
+          "card_name": "Totodile",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1249,
+          "card_name": "Grand Tree",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1267,
+          "card_name": "Lumiose City",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 16,
+          "card_name": "Prism Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1184,
+          "card_name": "Lana’s Aid",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.75,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0754,
+      "two_shot_rate_primary": 0.5
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0526,
+      "prize_liabilities": [
+        {
+          "card_id": 117,
+          "card_name": "Cornerstone Mask Ogerpon ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 47,
+          "card_name": "Totodile",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 48,
+          "card_name": "Croconaw",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 49,
+          "card_name": "Feraligatr",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 57,
+          "card_name": "Relicanth",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 414,
+          "card_name": "Team Rocket's Articuno",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 858,
+          "card_name": "Psyduck",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 970,
+          "card_name": "Fezandipiti",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (9 cards against a 3-cost ranked attack); every attachment matters.",
+      "Mulligan rate 16.3% with only 13 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 13,
+      "mulligan_rate": 0.1628,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          49
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n17"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 47,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Totodile",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 117,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Cornerstone Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 414,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Team Rocket's Articuno",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Feraligatr",
+        "target_card_id": 49,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Team Rocket's Articuno",
+        "target_card_id": 414,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 16,
+        "energy_type": "A",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Prism Energy to Cornerstone Mask Ogerpon ex",
+        "target_card_id": 117,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 48,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Totodile into Croconaw",
+        "target_card_id": 47,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Feraligatr",
+        "target_card_id": 49,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Cornerstone Mask Ogerpon ex",
+        "target_card_id": 117,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Cornerstone Mask Ogerpon ex",
+        "target_card_id": 117,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Team Rocket's Articuno",
+        "target_card_id": 414,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Team Rocket's Articuno",
+        "target_card_id": 414,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n13",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 148,
+        "card_id": 117,
+        "component": "card:117:attack-id:148",
+        "id": "n14",
+        "kind": "attack",
+        "note": "Attack with Cornerstone Mask Ogerpon ex - Demolish",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 583,
+        "card_id": 414,
+        "component": "card:414:attack-id:583",
+        "id": "n15",
+        "kind": "attack",
+        "note": "Attack with Team Rocket's Articuno - Dark Frost",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 49,
+        "id": "n16",
+        "kind": "evolve",
+        "note": "Evolve Croconaw into Feraligatr",
+        "target_card_id": 48,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 48,
+        "card_id": 49,
+        "component": "card:49:attack-id:48",
+        "id": "n17",
+        "kind": "attack",
+        "note": "Attack with Feraligatr - Giant Wave",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 48,
+        "attacker_card_id": 49,
+        "display_name": "Feraligatr - Giant Wave",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 2,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0754,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3764,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n01",
+          "n07",
+          "n16",
+          "n04",
+          "n08",
+          "n17"
+        ],
+        "path_id": "primary:49:48",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 583,
+        "attacker_card_id": 414,
+        "display_name": "Team Rocket's Articuno - Dark Frost",
+        "metrics": {
+          "damage_with_weakness": 120,
+          "energy_cost_total": 3,
+          "expected_damage": 60,
+          "hits_to_ko_meta": {
+            "p25": 4,
+            "p50": 6,
+            "p75": 6,
+            "p90": 6
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.6667,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2625,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n05",
+          "n11",
+          "n12",
+          "n15"
+        ],
+        "path_id": "secondary:414:583",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 148,
+        "attacker_card_id": 117,
+        "display_name": "Cornerstone Mask Ogerpon ex - Demolish",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.0694,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2368,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n06",
+          "n09",
+          "n10",
+          "n14"
+        ],
+        "path_id": "secondary:117:148",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 3
+        },
+        "node_ids": [
+          "n13"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "117": 650,
+      "414": 650,
+      "47": 500,
+      "48": 550,
+      "49": 1000,
+      "970": 100
+    },
+    "attack_priority": {
+      "1395": 500,
+      "148": 504,
+      "46": 450,
+      "47": 450,
+      "48": 670,
+      "583": 521
+    },
+    "attacker_ids": [
+      47,
+      48,
+      49,
+      117,
+      414,
+      970
+    ],
+    "card_priority": {
+      "1086": 810,
+      "1097": 690,
+      "112": 400,
+      "1122": 800,
+      "1152": 800,
+      "117": 871,
+      "1174": 640,
+      "1182": 760,
+      "1184": 690,
+      "1194": 800,
+      "1198": 800,
+      "1225": 800,
+      "1227": 820,
+      "1231": 800,
+      "1249": 810,
+      "1267": 810,
+      "16": 700,
+      "3": 700,
+      "343": 400,
+      "414": 879,
+      "47": 750,
+      "48": 800,
+      "49": 913,
+      "57": 400,
+      "7": 700,
+      "858": 400,
+      "970": 600
+    },
+    "energy_card_ids": [
+      3,
+      7,
+      16
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "117": 971,
+      "1227": 870,
+      "414": 979,
+      "47": 750,
+      "48": 800,
+      "49": 913
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1097": 720,
+      "1122": 900,
+      "1152": 900,
+      "1174": 640,
+      "1182": 840,
+      "1184": 760,
+      "1194": 900,
+      "1198": 900,
+      "1225": 860,
+      "1227": 940,
+      "1231": 860,
+      "1249": 870,
+      "1267": 910
+    },
+    "preferred_active": {
+      "112": 300,
+      "117": 707,
+      "343": 300,
+      "414": 718,
+      "47": 500,
+      "49": 769,
+      "57": 300,
+      "858": 300
+    },
+    "preferred_bench": {
+      "112": 300,
+      "117": 750,
+      "343": 300,
+      "414": 750,
+      "47": 950,
+      "48": 800,
+      "49": 750,
+      "57": 300,
+      "858": 300,
+      "970": 450
+    },
+    "setup_ids": [
+      47,
+      48,
+      49,
+      117,
+      414
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Feraligatr",
+    "archetype_slug": "feraligatr-tef",
+    "deck_file": "configs/decks/tournaments/086_feraligatr-tef.csv",
+    "deck_fingerprint": "adcb23ef497de7ede900e619ff46d0963d0a56ea65c353e7461d3968e9f31778",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:feraligatr:421dff030034437c"
+  },
+  "schema_version": "deck-policy.v1"
+}

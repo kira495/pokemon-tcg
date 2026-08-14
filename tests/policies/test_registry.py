@@ -35,6 +35,7 @@ class PolicyRegistryTest(unittest.TestCase):
                 "library_out",
                 "lucario",
                 "abomasnow",
+                "profiled",
                 "random",
                 "strategic",
                 "strategic_search",

@@ -1,0 +1,956 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 978,
+        "attack_name": "Wild Press",
+        "card_id": 674,
+        "card_name": "Hariyama",
+        "quality": 0.5042,
+        "score": 0.6479,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1525,
+        "attack_name": "Gaia Wave",
+        "card_id": 1056,
+        "card_name": "Mega Zygarde ex",
+        "quality": 0.4222,
+        "score": 0.5069,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 175,
+        "attack_name": "Mad Bite",
+        "card_id": 135,
+        "card_name": "Bloodmoon Ursaluna",
+        "quality": 0.3375,
+        "score": 0.4979,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "F": 12
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 674,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 674,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 674,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 12
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 675,
+          "card_name": "Lunatone",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1051,
+          "card_name": "Binacle",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 135,
+          "card_name": "Bloodmoon Ursaluna",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1052,
+          "card_name": "Barbaracle",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 674,
+          "card_name": "Hariyama",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1238,
+          "card_name": "Tarragon",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.4583,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.2222,
+      "prize_liabilities": [
+        {
+          "card_id": 1056,
+          "card_name": "Mega Zygarde ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 135,
+          "card_name": "Bloodmoon Ursaluna",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 673,
+          "card_name": "Makuhita",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 674,
+          "card_name": "Hariyama",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 675,
+          "card_name": "Lunatone",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 676,
+          "card_name": "Solrock",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1051,
+          "card_name": "Binacle",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1052,
+          "card_name": "Barbaracle",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 10 prizes across at most three card names; guard the bench.",
+      "Only 5 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 16.3% with only 13 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 13,
+      "mulligan_rate": 0.1628,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          674
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          674,
+          1080,
+          1182,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n26"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 135,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Bloodmoon Ursaluna",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 673,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Makuhita",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 675,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Lunatone",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1051,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Binacle",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1056,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Mega Zygarde ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Bloodmoon Ursaluna",
+        "target_card_id": 135,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Bloodmoon Ursaluna",
+        "target_card_id": 135,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Hariyama",
+        "target_card_id": 674,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Hariyama",
+        "target_card_id": 674,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Zygarde ex",
+        "target_card_id": 1056,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Zygarde ex",
+        "target_card_id": 1056,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 135,
+        "component": "card:135:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Bloodmoon Ursaluna ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 675,
+        "component": "card:675:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Lunatone ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 674,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Makuhita into Hariyama",
+        "target_card_id": 673,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1052,
+        "id": "n15",
+        "kind": "evolve",
+        "note": "Evolve Binacle into Barbaracle",
+        "target_card_id": 1051,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Bloodmoon Ursaluna",
+        "target_card_id": 135,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Hariyama",
+        "target_card_id": 674,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Zygarde ex",
+        "target_card_id": 1056,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 674,
+        "component": "card:674:ability:0",
+        "id": "n19",
+        "kind": "use_ability",
+        "note": "Use Hariyama ability (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1052,
+        "component": "card:1052:ability:0",
+        "id": "n20",
+        "kind": "use_ability",
+        "note": "Use Barbaracle ability (energy_acceleration)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1080,
+        "component": "card:1080:play_effect:0",
+        "id": "n21",
+        "kind": "use_trainer_engine",
+        "note": "Play Unfair Stamp (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n22",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n23",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 175,
+        "card_id": 135,
+        "component": "card:135:attack-id:175",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Bloodmoon Ursaluna - Mad Bite",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 978,
+        "card_id": 674,
+        "component": "card:674:attack-id:978",
+        "id": "n25",
+        "kind": "attack",
+        "note": "Attack with Hariyama - Wild Press",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1525,
+        "card_id": 1056,
+        "component": "card:1056:attack-id:1525",
+        "id": "n26",
+        "kind": "attack",
+        "note": "Attack with Mega Zygarde ex - Gaia Wave",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 978,
+        "attacker_card_id": 674,
+        "display_name": "Hariyama - Wild Press",
+        "metrics": {
+          "damage_with_weakness": 420,
+          "energy_cost_total": 3,
+          "expected_damage": 210,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.4583,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.5042,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n14",
+          "n08",
+          "n09",
+          "n17",
+          "n25"
+        ],
+        "path_id": "primary:674:978",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1525,
+        "attacker_card_id": 1056,
+        "display_name": "Mega Zygarde ex - Gaia Wave",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.2778,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4222,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n05",
+          "n10",
+          "n11",
+          "n18",
+          "n26"
+        ],
+        "path_id": "secondary:1056:1525",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 175,
+        "attacker_card_id": 135,
+        "display_name": "Bloodmoon Ursaluna - Mad Bite",
+        "metrics": {
+          "damage_with_weakness": 200,
+          "energy_cost_total": 3,
+          "expected_damage": 100,
+          "hits_to_ko_meta": {
+            "p25": 3,
+            "p50": 4,
+            "p75": 4,
+            "p90": 4
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n07",
+          "n16",
+          "n24"
+        ],
+        "path_id": "secondary:135:175",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 4,
+          "total_copies": 5
+        },
+        "node_ids": [
+          "n02",
+          "n14",
+          "n19",
+          "n21",
+          "n22",
+          "n23"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n04",
+          "n15",
+          "n20",
+          "n03",
+          "n13",
+          "n01",
+          "n12"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "1056": 650,
+      "135": 650,
+      "673": 550,
+      "674": 1050,
+      "676": 100
+    },
+    "attack_priority": {
+      "1525": 624,
+      "1526": 374,
+      "1556": 600,
+      "175": 569,
+      "976": 450,
+      "977": 450,
+      "978": 779,
+      "980": 500
+    },
+    "attacker_ids": [
+      135,
+      673,
+      674,
+      676,
+      1056
+    ],
+    "card_priority": {
+      "1051": 400,
+      "1052": 700,
+      "1056": 927,
+      "1080": 800,
+      "1097": 690,
+      "1121": 800,
+      "1122": 800,
+      "1142": 800,
+      "1152": 800,
+      "1174": 640,
+      "1180": 790,
+      "1182": 760,
+      "1213": 820,
+      "1219": 800,
+      "1227": 820,
+      "1238": 690,
+      "135": 901,
+      "6": 680,
+      "673": 800,
+      "674": 951,
+      "675": 700,
+      "676": 600
+    },
+    "energy_card_ids": [
+      6
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1056": 1027,
+      "1227": 870,
+      "135": 1001,
+      "673": 800,
+      "674": 1051
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1080": 820,
+      "1097": 720,
+      "1121": 900,
+      "1122": 900,
+      "1142": 900,
+      "1152": 900,
+      "1174": 640,
+      "1180": 850,
+      "1182": 800,
+      "1213": 900,
+      "1219": 860,
+      "1227": 940,
+      "1238": 760
+    },
+    "preferred_active": {
+      "1051": 300,
+      "1056": 790,
+      "135": 752,
+      "673": 550,
+      "674": 827
+    },
+    "preferred_bench": {
+      "1051": 300,
+      "1052": 500,
+      "1056": 750,
+      "135": 750,
+      "673": 950,
+      "674": 750,
+      "675": 600,
+      "676": 450
+    },
+    "setup_ids": [
+      135,
+      673,
+      674,
+      675,
+      1052,
+      1056
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Zygarde Barbaracle",
+    "archetype_slug": "zygarde-barbaracle",
+    "deck_file": "configs/decks/tournaments/054_zygarde-barbaracle.csv",
+    "deck_fingerprint": "b0b27a4d7d8deef917dd25b5fcabf49437284540f745e704affd7628d69b6a2e",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:hariyama:0f9fdd587edb3d62"
+  },
+  "schema_version": "deck-policy.v1"
+}

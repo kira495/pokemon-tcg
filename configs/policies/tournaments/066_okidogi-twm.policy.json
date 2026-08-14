@@ -1,0 +1,901 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 175,
+        "attack_name": "Mad Bite",
+        "card_id": 135,
+        "card_name": "Bloodmoon Ursaluna",
+        "quality": 0.3375,
+        "score": 0.4979,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1143,
+        "attack_name": "Fighting Wings",
+        "card_id": 791,
+        "card_name": "Moltres",
+        "quality": 0.2375,
+        "score": 0.4854,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 148,
+        "attack_name": "Demolish",
+        "card_id": 117,
+        "card_name": "Cornerstone Mask Ogerpon ex",
+        "quality": 0.2368,
+        "score": 0.3976,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "A": 5,
+        "D": 1,
+        "F": 8,
+        "R": 1
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 135,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 135,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 135,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 15
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1197,
+          "card_name": "Xerosic’s Machinations",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 675,
+          "card_name": "Lunatone",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1051,
+          "card_name": "Binacle",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 12,
+          "card_name": "Legacy Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 16,
+          "card_name": "Prism Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 135,
+          "card_name": "Bloodmoon Ursaluna",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1052,
+          "card_name": "Barbaracle",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1238,
+          "card_name": "Tarragon",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0,
+      "two_shot_rate_primary": 0.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0667,
+      "prize_liabilities": [
+        {
+          "card_id": 117,
+          "card_name": "Cornerstone Mask Ogerpon ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 116,
+          "card_name": "Okidogi",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 135,
+          "card_name": "Bloodmoon Ursaluna",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 675,
+          "card_name": "Lunatone",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 676,
+          "card_name": "Solrock",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 791,
+          "card_name": "Moltres",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1051,
+          "card_name": "Binacle",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1052,
+          "card_name": "Barbaracle",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 4-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 13.9% with only 14 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 14,
+      "mulligan_rate": 0.1386,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          135,
+          791
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n21"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 117,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Cornerstone Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 135,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Bloodmoon Ursaluna",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 675,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Lunatone",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 791,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Moltres",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1051,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Binacle",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Cornerstone Mask Ogerpon ex",
+        "target_card_id": 117,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Cornerstone Mask Ogerpon ex",
+        "target_card_id": 117,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Bloodmoon Ursaluna",
+        "target_card_id": 135,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Bloodmoon Ursaluna",
+        "target_card_id": 135,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 16,
+        "energy_type": "A",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Prism Energy to Moltres",
+        "target_card_id": 791,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 135,
+        "component": "card:135:ability:0",
+        "id": "n11",
+        "kind": "use_ability",
+        "note": "Use Bloodmoon Ursaluna ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 675,
+        "component": "card:675:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Lunatone ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 1143,
+        "card_id": 791,
+        "component": "card:791:attack-id:1143",
+        "id": "n13",
+        "kind": "attack",
+        "note": "Attack with Moltres - Fighting Wings",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1052,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Binacle into Barbaracle",
+        "target_card_id": 1051,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Cornerstone Mask Ogerpon ex",
+        "target_card_id": 117,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Bloodmoon Ursaluna",
+        "target_card_id": 135,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1052,
+        "component": "card:1052:ability:0",
+        "id": "n17",
+        "kind": "use_ability",
+        "note": "Use Barbaracle ability (energy_acceleration)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n18",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1197,
+        "component": "card:1197:play_effect:0",
+        "id": "n19",
+        "kind": "use_trainer_engine",
+        "note": "Play Xerosic’s Machinations (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 148,
+        "card_id": 117,
+        "component": "card:117:attack-id:148",
+        "id": "n20",
+        "kind": "attack",
+        "note": "Attack with Cornerstone Mask Ogerpon ex - Demolish",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 175,
+        "card_id": 135,
+        "component": "card:135:attack-id:175",
+        "id": "n21",
+        "kind": "attack",
+        "note": "Attack with Bloodmoon Ursaluna - Mad Bite",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 175,
+        "attacker_card_id": 135,
+        "display_name": "Bloodmoon Ursaluna - Mad Bite",
+        "metrics": {
+          "damage_with_weakness": 200,
+          "energy_cost_total": 3,
+          "expected_damage": 100,
+          "hits_to_ko_meta": {
+            "p25": 3,
+            "p50": 4,
+            "p75": 4,
+            "p90": 4
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n08",
+          "n09",
+          "n16",
+          "n21"
+        ],
+        "path_id": "primary:135:175",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1143,
+        "attacker_card_id": 791,
+        "display_name": "Moltres - Fighting Wings",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 1,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.875,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n04",
+          "n10",
+          "n13"
+        ],
+        "path_id": "primary:791:1143",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 148,
+        "attacker_card_id": 117,
+        "display_name": "Cornerstone Mask Ogerpon ex - Demolish",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.0694,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2368,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n07",
+          "n15",
+          "n20"
+        ],
+        "path_id": "secondary:117:148",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n18",
+          "n19"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n03",
+          "n12",
+          "n02",
+          "n11",
+          "n05",
+          "n14",
+          "n17"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "117": 650,
+      "135": 1050,
+      "676": 100,
+      "791": 950
+    },
+    "attack_priority": {
+      "1143": 552,
+      "148": 504,
+      "175": 637,
+      "980": 500
+    },
+    "attacker_ids": [
+      117,
+      135,
+      676,
+      791
+    ],
+    "card_priority": {
+      "1051": 400,
+      "1052": 700,
+      "1097": 690,
+      "112": 400,
+      "1122": 800,
+      "1142": 800,
+      "1152": 800,
+      "116": 400,
+      "117": 871,
+      "1174": 640,
+      "1175": 650,
+      "1182": 760,
+      "1194": 800,
+      "1197": 720,
+      "1198": 800,
+      "12": 680,
+      "1210": 800,
+      "1227": 820,
+      "1238": 690,
+      "1251": 660,
+      "1264": 660,
+      "135": 901,
+      "16": 680,
+      "2": 680,
+      "6": 680,
+      "675": 700,
+      "676": 600,
+      "7": 680,
+      "791": 871
+    },
+    "energy_card_ids": [
+      2,
+      6,
+      7,
+      12,
+      16
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "117": 971,
+      "1227": 870,
+      "135": 1001,
+      "791": 971
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1097": 760,
+      "1122": 860,
+      "1142": 900,
+      "1152": 900,
+      "1174": 640,
+      "1175": 600,
+      "1182": 840,
+      "1194": 860,
+      "1197": 760,
+      "1198": 900,
+      "1210": 860,
+      "1227": 940,
+      "1238": 760,
+      "1251": 660,
+      "1264": 660
+    },
+    "preferred_active": {
+      "1051": 300,
+      "112": 300,
+      "116": 300,
+      "117": 707,
+      "135": 752,
+      "791": 707
+    },
+    "preferred_bench": {
+      "1051": 300,
+      "1052": 500,
+      "112": 300,
+      "116": 300,
+      "117": 750,
+      "135": 750,
+      "675": 600,
+      "676": 450,
+      "791": 750
+    },
+    "setup_ids": [
+      117,
+      135,
+      675,
+      791,
+      1052
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Okidogi",
+    "archetype_slug": "okidogi-twm",
+    "deck_file": "configs/decks/tournaments/066_okidogi-twm.csv",
+    "deck_fingerprint": "58e422faafd231379916e258ff0f5161e14661f8142529c37e754946450df1f7",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:okidogi-cornerstone-mask-ogerpon-ex:dcc8c5c25b412b49"
+  },
+  "schema_version": "deck-policy.v1"
+}

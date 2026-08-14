@@ -1,0 +1,1026 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 154,
+        "attack_name": "Phantom Dive",
+        "card_id": 121,
+        "card_name": "Dragapult ex",
+        "quality": 0.525,
+        "score": 0.5708,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 453,
+        "attack_name": "Smolder-sault",
+        "card_id": 326,
+        "card_name": "Blaziken ex",
+        "quality": 0.5111,
+        "score": 0.5639,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 323,
+        "attack_name": "Itchy Pollen",
+        "card_id": 235,
+        "card_name": "Budew",
+        "quality": 0.1188,
+        "score": 0.4261,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 371,
+        "attack_name": "Full Moon Rondo",
+        "card_id": 272,
+        "card_name": "Lillie’s Clefairy ex",
+        "quality": 0.2375,
+        "score": 0.3979,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.75,
+      "by_type": {
+        "D": 2,
+        "P": 3,
+        "R": 4
+      },
+      "schedule": [
+        {
+          "energy_type": "P",
+          "target_card_id": 121,
+          "turn": 1
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 121,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 9
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 410,
+          "card_name": "Torchic",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 326,
+          "card_name": "Blaziken ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1231,
+          "card_name": "Dawn",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.3182,
+      "prize_liabilities": [
+        {
+          "card_id": 121,
+          "card_name": "Dragapult ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 272,
+          "card_name": "Lillie’s Clefairy ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 326,
+          "card_name": "Blaziken ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 119,
+          "card_name": "Dreepy",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 410,
+          "card_name": "Torchic",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 411,
+          "card_name": "Combusken",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 16.3% with only 13 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 13,
+      "mulligan_rate": 0.1628,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          121,
+          326
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          121,
+          326
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          235,
+          1080,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n24"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 119,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Dreepy",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 235,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Budew",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 272,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Lillie’s Clefairy ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 410,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Torchic",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Blaziken ex",
+        "target_card_id": 326,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Dragapult ex",
+        "target_card_id": 121,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n09",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 323,
+        "card_id": 235,
+        "component": "card:235:attack-id:323",
+        "id": "n10",
+        "kind": "attack",
+        "note": "Attack with Budew - Itchy Pollen",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 120,
+        "id": "n11",
+        "kind": "evolve",
+        "note": "Evolve Dreepy into Drakloak",
+        "target_card_id": 119,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 411,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Torchic into Combusken",
+        "target_card_id": 410,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Dragapult ex",
+        "target_card_id": 121,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Blaziken ex",
+        "target_card_id": 326,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 120,
+        "component": "card:120:ability:0",
+        "id": "n16",
+        "kind": "use_ability",
+        "note": "Use Drakloak ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1080,
+        "component": "card:1080:play_effect:0",
+        "id": "n17",
+        "kind": "use_trainer_engine",
+        "note": "Play Unfair Stamp (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n18",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 371,
+        "card_id": 272,
+        "component": "card:272:attack-id:371",
+        "id": "n19",
+        "kind": "attack",
+        "note": "Attack with Lillie’s Clefairy ex - Full Moon Rondo",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 121,
+        "id": "n20",
+        "kind": "evolve",
+        "note": "Evolve Drakloak into Dragapult ex",
+        "target_card_id": 120,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 326,
+        "id": "n21",
+        "kind": "evolve",
+        "note": "Evolve Combusken into Blaziken ex",
+        "target_card_id": 411,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 326,
+        "component": "card:326:ability:0",
+        "id": "n22",
+        "kind": "use_ability",
+        "note": "Use Blaziken ex ability (energy_acceleration)",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 154,
+        "card_id": 121,
+        "component": "card:121:attack-id:154",
+        "id": "n23",
+        "kind": "attack",
+        "note": "Attack with Dragapult ex - Phantom Dive",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 453,
+        "card_id": 326,
+        "component": "card:326:attack-id:453",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Blaziken ex - Smolder-sault",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 154,
+        "attacker_card_id": 121,
+        "display_name": "Dragapult ex - Phantom Dive",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n11",
+          "n20",
+          "n07",
+          "n13",
+          "n23"
+        ],
+        "path_id": "primary:121:154",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 453,
+        "attacker_card_id": 326,
+        "display_name": "Blaziken ex - Smolder-sault",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.246,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5111,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n05",
+          "n12",
+          "n21",
+          "n06",
+          "n15",
+          "n24"
+        ],
+        "path_id": "primary:326:453",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 323,
+        "attacker_card_id": 235,
+        "display_name": "Budew - Itchy Pollen",
+        "metrics": {
+          "damage_with_weakness": 20,
+          "energy_cost_total": 0,
+          "expected_damage": 10,
+          "hits_to_ko_meta": {
+            "p25": 21,
+            "p50": 31,
+            "p75": 33,
+            "p90": 34
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.9355,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1188,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n10"
+        ],
+        "path_id": "secondary:235:323",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 371,
+        "attacker_card_id": 272,
+        "display_name": "Lillie’s Clefairy ex - Full Moon Rondo",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 2,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -1.875,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n04",
+          "n08",
+          "n14",
+          "n19"
+        ],
+        "path_id": "secondary:272:371",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n18",
+          "n17"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n01",
+          "n11",
+          "n16",
+          "n05",
+          "n12",
+          "n21",
+          "n22",
+          "n02",
+          "n09"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "119": 500,
+      "120": 550,
+      "121": 1000,
+      "235": 650,
+      "272": 650,
+      "326": 1000,
+      "410": 500,
+      "411": 550
+    },
+    "attack_priority": {
+      "150": 450,
+      "151": 450,
+      "152": 450,
+      "153": 546,
+      "154": 796,
+      "323": 427,
+      "371": 504,
+      "453": 784,
+      "575": 450,
+      "576": 450,
+      "577": 450,
+      "578": 450
+    },
+    "attacker_ids": [
+      119,
+      120,
+      121,
+      235,
+      272,
+      326,
+      410,
+      411
+    ],
+    "card_priority": {
+      "1071": 700,
+      "1079": 810,
+      "1080": 800,
+      "1086": 810,
+      "1097": 690,
+      "112": 400,
+      "1121": 800,
+      "1152": 800,
+      "1182": 760,
+      "119": 750,
+      "1198": 800,
+      "120": 800,
+      "121": 958,
+      "1227": 820,
+      "1231": 800,
+      "1256": 660,
+      "1260": 660,
+      "140": 700,
+      "2": 700,
+      "235": 836,
+      "272": 871,
+      "326": 953,
+      "343": 400,
+      "410": 750,
+      "411": 800,
+      "5": 700,
+      "7": 700
+    },
+    "energy_card_ids": [
+      2,
+      5,
+      7
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "119": 750,
+      "120": 800,
+      "121": 1058,
+      "1227": 870,
+      "235": 936,
+      "272": 971,
+      "326": 1053,
+      "410": 850,
+      "411": 900
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1079": 910,
+      "1080": 820,
+      "1086": 910,
+      "1097": 760,
+      "1121": 900,
+      "1152": 900,
+      "1182": 840,
+      "1198": 860,
+      "1227": 940,
+      "1231": 900,
+      "1256": 660,
+      "1260": 660
+    },
+    "preferred_active": {
+      "112": 300,
+      "119": 500,
+      "121": 836,
+      "235": 653,
+      "272": 707,
+      "326": 830,
+      "343": 300,
+      "410": 500
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "112": 300,
+      "119": 950,
+      "120": 800,
+      "121": 750,
+      "140": 600,
+      "235": 750,
+      "272": 750,
+      "326": 750,
+      "343": 300,
+      "410": 950,
+      "411": 800
+    },
+    "setup_ids": [
+      119,
+      120,
+      121,
+      140,
+      235,
+      272,
+      326,
+      410,
+      411,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Dragapult Blaziken",
+    "archetype_slug": "dragapult-blaziken",
+    "deck_file": "configs/decks/tournaments/004_dragapult-blaziken.csv",
+    "deck_fingerprint": "2ce47998602db31d3404c3043a64bf414b422530a73f00e7a7b6b0ff13c9b797",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:spread-pressure",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:dragapult-ex:3b9cab428d203f8e"
+  },
+  "schema_version": "deck-policy.v1"
+}

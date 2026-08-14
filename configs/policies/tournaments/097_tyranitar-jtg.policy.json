@@ -1,0 +1,886 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 313,
+        "attack_name": "Crashing Headbutt",
+        "card_id": 229,
+        "card_name": "Hydreigon ex",
+        "quality": 0.4889,
+        "score": 0.4694,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 400,
+        "attack_name": "Cracking Stomp",
+        "card_id": 290,
+        "card_name": "Tyranitar",
+        "quality": 0.3472,
+        "score": 0.4486,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1117,
+        "attack_name": "Void Gale",
+        "card_id": 772,
+        "card_name": "Mega Gengar ex",
+        "quality": 0.6167,
+        "score": 0.4167,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1529,
+        "attack_name": "Mind Jack",
+        "card_id": 1059,
+        "card_name": "Gengar",
+        "quality": 0.1688,
+        "score": 0.2927,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "D": 6,
+        "M": 2,
+        "P": 2,
+        "R": 2,
+        "W": 2
+      },
+      "schedule": [
+        {
+          "energy_type": "D",
+          "target_card_id": 229,
+          "turn": 1
+        },
+        {
+          "energy_type": "D",
+          "target_card_id": 229,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 14
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 229,
+          "card_name": "Hydreigon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 290,
+          "card_name": "Tyranitar",
+          "component_kinds": [
+            "ability",
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1197,
+          "card_name": "Xerosic’s Machinations",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 231,
+          "card_name": "Tatsugiri ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 834,
+          "card_name": "Toxtricity",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1230,
+          "card_name": "Grimsley's Move",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 772,
+          "card_name": "Mega Gengar ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 834,
+          "card_name": "Toxtricity",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1168,
+          "card_name": "Counter Gain",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1221,
+          "card_name": "N's Plan",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1088,
+          "card_name": "Prime Catcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1129,
+          "card_name": "Sacred Ash",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1139,
+          "card_name": "Energy Recycler",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.1825,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.6111,
+      "prize_liabilities": [
+        {
+          "card_id": 772,
+          "card_name": "Mega Gengar ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 229,
+          "card_name": "Hydreigon ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 231,
+          "card_name": "Tatsugiri ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 290,
+          "card_name": "Tyranitar",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 834,
+          "card_name": "Toxtricity",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1059,
+          "card_name": "Gengar",
+          "copies": 2,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 20 prizes across at most three card names; guard the bench.",
+      "Only 0 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 68.5% with only 3 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 3,
+      "mulligan_rate": 0.6846,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          229,
+          290
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          229,
+          290,
+          1088,
+          1182,
+          1197
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n21"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 229,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Hydreigon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 290,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Tyranitar",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 772,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Mega Gengar ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 834,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Toxtricity",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1059,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Gengar",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Hydreigon ex",
+        "target_card_id": 229,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Hydreigon ex",
+        "target_card_id": 229,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Tyranitar",
+        "target_card_id": 290,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Tyranitar",
+        "target_card_id": 290,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Mega Gengar ex",
+        "target_card_id": 772,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Mega Gengar ex",
+        "target_card_id": 772,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Gengar",
+        "target_card_id": 1059,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 290,
+        "component": "card:290:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Tyranitar ability (resource_denial)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 834,
+        "component": "card:834:ability:0",
+        "id": "n14",
+        "kind": "use_ability",
+        "note": "Use Toxtricity ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1088,
+        "component": "card:1088:play_effect:0",
+        "id": "n15",
+        "kind": "use_trainer_engine",
+        "note": "Play Prime Catcher (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n16",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1197,
+        "component": "card:1197:play_effect:0",
+        "id": "n17",
+        "kind": "use_trainer_engine",
+        "note": "Play Xerosic’s Machinations (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 313,
+        "card_id": 229,
+        "component": "card:229:attack-id:313",
+        "id": "n18",
+        "kind": "attack",
+        "note": "Attack with Hydreigon ex - Crashing Headbutt",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 400,
+        "card_id": 290,
+        "component": "card:290:attack-id:400",
+        "id": "n19",
+        "kind": "attack",
+        "note": "Attack with Tyranitar - Cracking Stomp",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1117,
+        "card_id": 772,
+        "component": "card:772:attack-id:1117",
+        "id": "n20",
+        "kind": "attack",
+        "note": "Attack with Mega Gengar ex - Void Gale",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1529,
+        "card_id": 1059,
+        "component": "card:1059:attack-id:1529",
+        "id": "n21",
+        "kind": "attack",
+        "note": "Attack with Gengar - Mind Jack",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 313,
+        "attacker_card_id": 229,
+        "display_name": "Hydreigon ex - Crashing Headbutt",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.1825,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4889,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n07",
+          "n18"
+        ],
+        "path_id": "primary:229:313",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 400,
+        "attacker_card_id": 290,
+        "display_name": "Tyranitar - Cracking Stomp",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 2,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.0456,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3472,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n08",
+          "n09",
+          "n19"
+        ],
+        "path_id": "primary:290:400",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1117,
+        "attacker_card_id": 772,
+        "display_name": "Mega Gengar ex - Void Gale",
+        "metrics": {
+          "damage_with_weakness": 460,
+          "energy_cost_total": 2,
+          "expected_damage": 230,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.3869,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.6167,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n10",
+          "n11",
+          "n20"
+        ],
+        "path_id": "secondary:772:1117",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1529,
+        "attacker_card_id": 1059,
+        "display_name": "Gengar - Mind Jack",
+        "metrics": {
+          "damage_with_weakness": 20,
+          "energy_cost_total": 1,
+          "expected_damage": 10,
+          "hits_to_ko_meta": {
+            "p25": 21,
+            "p50": 31,
+            "p75": 33,
+            "p90": 34
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.9355,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1688,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n05",
+          "n12",
+          "n21"
+        ],
+        "path_id": "secondary:1059:1529",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 4,
+          "total_copies": 8
+        },
+        "node_ids": [
+          "n02",
+          "n13",
+          "n16",
+          "n17",
+          "n15"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 1
+        },
+        "node_ids": [
+          "n04",
+          "n14"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "1059": 650,
+      "229": 1000,
+      "290": 1000,
+      "772": 650
+    },
+    "attack_priority": {
+      "1117": 751,
+      "1529": 460,
+      "313": 766,
+      "314": 516,
+      "400": 645
+    },
+    "attacker_ids": [
+      229,
+      290,
+      772,
+      1059
+    ],
+    "card_priority": {
+      "1059": 851,
+      "1088": 760,
+      "1122": 800,
+      "1129": 690,
+      "1139": 690,
+      "1168": 780,
+      "1174": 640,
+      "1182": 760,
+      "1197": 720,
+      "1198": 800,
+      "1219": 800,
+      "1221": 780,
+      "1230": 810,
+      "1248": 660,
+      "2": 680,
+      "229": 947,
+      "231": 400,
+      "290": 904,
+      "3": 680,
+      "5": 680,
+      "7": 680,
+      "772": 985,
+      "8": 680,
+      "834": 700
+    },
+    "energy_card_ids": [
+      2,
+      3,
+      5,
+      7,
+      8
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1059": 951,
+      "229": 947,
+      "290": 904,
+      "772": 1085
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1088": 800,
+      "1122": 900,
+      "1129": 720,
+      "1139": 720,
+      "1168": 880,
+      "1174": 640,
+      "1182": 840,
+      "1197": 800,
+      "1198": 900,
+      "1219": 900,
+      "1221": 840,
+      "1230": 910,
+      "1248": 700
+    },
+    "preferred_active": {
+      "1059": 676,
+      "229": 820,
+      "231": 150,
+      "290": 756,
+      "772": 878
+    },
+    "preferred_bench": {
+      "1059": 750,
+      "229": 750,
+      "231": 300,
+      "290": 750,
+      "772": 750,
+      "834": 500
+    },
+    "setup_ids": [
+      229,
+      290,
+      772,
+      834,
+      1059
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Tyranitar",
+    "archetype_slug": "tyranitar-jtg",
+    "deck_file": "configs/decks/tournaments/097_tyranitar-jtg.csv",
+    "deck_fingerprint": "5312fce7912f24e38a17f7b62d4fb1977a179035131033b67df444b1c1d15731",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:hydreigon-ex-tatsugiri-ex:c33b26dda8e7acdf"
+  },
+  "schema_version": "deck-policy.v1"
+}

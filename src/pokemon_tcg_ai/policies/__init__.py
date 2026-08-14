@@ -24,6 +24,10 @@ from .archetype_notebooks import (
 )
 from .generic_notebook import GenericHeuristicPolicy
 from .lucario_notebook import LucarioNotebookPolicy
+from .profiled import (
+    PolicyProfileNotFoundError,
+    ProfiledArchetypePolicy,
+)
 from .strategic import StrategicHeuristicPolicy
 from .strategic_search import StrategicSearchPolicy
 from .registry import (
@@ -52,8 +56,10 @@ __all__ = [
     "POLICY_REGISTRY",
     "Policy",
     "PolicyError",
+    "PolicyProfileNotFoundError",
     "PolicyRegistration",
     "PROMOTED_POLICIES",
+    "ProfiledArchetypePolicy",
     "RandomPolicy",
     "RankedOption",
     "RUNNABLE_POLICIES",

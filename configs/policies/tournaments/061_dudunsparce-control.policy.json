@@ -1,0 +1,1115 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.4653,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1092,
+        "attack_name": "Rapid-Fire Combo",
+        "card_id": 756,
+        "card_name": "Mega Kangaskhan ex",
+        "quality": 0.525,
+        "score": 0.4542,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 323,
+        "attack_name": "Itchy Pollen",
+        "card_id": 235,
+        "card_name": "Budew",
+        "quality": 0.1188,
+        "score": 0.4261,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 742,
+        "attack_name": "Slight Shift",
+        "card_id": 521,
+        "card_name": "Elgyem",
+        "quality": 0.1,
+        "score": 0.4167,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "A": 2,
+        "C": 1,
+        "P": 4
+      },
+      "schedule": [
+        {
+          "energy_type": "P",
+          "target_card_id": 184,
+          "turn": 1
+        },
+        {
+          "energy_type": "P",
+          "target_card_id": 184,
+          "turn": 2
+        },
+        {
+          "energy_type": "P",
+          "target_card_id": 184,
+          "turn": 3
+        }
+      ],
+      "total_energy_cards": 7
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 279,
+          "card_name": "Lillie’s Ribombee",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 378,
+          "card_name": "Ethan's Sudowoodo",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 521,
+          "card_name": "Elgyem",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 975,
+          "card_name": "Stunfisk ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1081,
+          "card_name": "Enhanced Hammer",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1091,
+          "card_name": "Accompanying Flute",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 13,
+          "card_name": "Enriching Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 19,
+          "card_name": "Telepath Psychic Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 66,
+          "card_name": "Dudunsparce",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 279,
+          "card_name": "Lillie’s Ribombee",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1091,
+          "card_name": "Accompanying Flute",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 13,
+          "card_name": "Enriching Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 16,
+          "card_name": "Prism Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 19,
+          "card_name": "Telepath Psychic Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1161,
+          "card_name": "Handheld Fan",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0635,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.2632,
+      "prize_liabilities": [
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 117,
+          "card_name": "Cornerstone Mask Ogerpon ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 975,
+          "card_name": "Stunfisk ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 65,
+          "card_name": "Dunsparce",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 66,
+          "card_name": "Dudunsparce",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 278,
+          "card_name": "Lillie’s Cutiefly",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 279,
+          "card_name": "Lillie’s Ribombee",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 305,
+          "card_name": "Dunsparce",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 378,
+          "card_name": "Ethan's Sudowoodo",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 521,
+          "card_name": "Elgyem",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 711,
+          "card_name": "Shuckle",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 858,
+          "card_name": "Psyduck",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 7 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (7 cards against a 3-cost ranked attack); every attachment matters.",
+      "A chosen attack carries unknown effect semantics; its printed damage understates or misstates its real value.",
+      "Mulligan rate 13.9% with only 14 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 14,
+      "mulligan_rate": 0.1386,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          184,
+          756
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          235,
+          279,
+          378,
+          521,
+          975,
+          1081,
+          1091,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n22",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n23",
+        "relation": "requires",
+        "to": "n25"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 65,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Dunsparce",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 235,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Budew",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 278,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Lillie’s Cutiefly",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 521,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Elgyem",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Mega Kangaskhan ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Elgyem",
+        "target_card_id": 521,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "component": "card:756:ability:0",
+        "id": "n10",
+        "kind": "use_ability",
+        "note": "Use Mega Kangaskhan ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 323,
+        "card_id": 235,
+        "component": "card:235:attack-id:323",
+        "id": "n11",
+        "kind": "attack",
+        "note": "Attack with Budew - Itchy Pollen",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 742,
+        "card_id": 521,
+        "component": "card:521:attack-id:742",
+        "id": "n12",
+        "kind": "attack",
+        "note": "Attack with Elgyem - Slight Shift",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 66,
+        "id": "n13",
+        "kind": "evolve",
+        "note": "Evolve Dunsparce into Dudunsparce",
+        "target_card_id": 65,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 279,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Lillie’s Cutiefly into Lillie’s Ribombee",
+        "target_card_id": 278,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 66,
+        "component": "card:66:ability:0",
+        "id": "n17",
+        "kind": "use_ability",
+        "note": "Use Dudunsparce ability (draw)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 279,
+        "component": "card:279:ability:0",
+        "id": "n18",
+        "kind": "use_ability",
+        "note": "Use Lillie’s Ribombee ability (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1081,
+        "component": "card:1081:play_effect:0",
+        "id": "n19",
+        "kind": "use_trainer_engine",
+        "note": "Play Enhanced Hammer (resource_denial)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1091,
+        "component": "card:1091:play_effect:0",
+        "id": "n20",
+        "kind": "use_trainer_engine",
+        "note": "Play Accompanying Flute (deck_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n21",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n22",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 3,
+        "card_id": 19,
+        "energy_type": "P",
+        "id": "n23",
+        "kind": "attach_energy",
+        "note": "Attach Telepath Psychic Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1092,
+        "card_id": 756,
+        "component": "card:756:attack-id:1092",
+        "id": "n25",
+        "kind": "attack",
+        "note": "Attack with Mega Kangaskhan ex - Rapid-Fire Combo",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n07",
+          "n15",
+          "n22",
+          "n24"
+        ],
+        "path_id": "primary:184:243",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1092,
+        "attacker_card_id": 756,
+        "display_name": "Mega Kangaskhan ex - Rapid-Fire Combo",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n06",
+          "n09",
+          "n16",
+          "n23",
+          "n25"
+        ],
+        "path_id": "primary:756:1092",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 323,
+        "attacker_card_id": 235,
+        "display_name": "Budew - Itchy Pollen",
+        "metrics": {
+          "damage_with_weakness": 20,
+          "energy_cost_total": 0,
+          "expected_damage": 10,
+          "hits_to_ko_meta": {
+            "p25": 21,
+            "p50": 31,
+            "p75": 33,
+            "p90": 34
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.9355,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1188,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n11"
+        ],
+        "path_id": "secondary:235:323",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 742,
+        "attacker_card_id": 521,
+        "display_name": "Elgyem - Slight Shift",
+        "metrics": {
+          "damage_with_weakness": 0,
+          "energy_cost_total": 1,
+          "expected_damage": 0,
+          "hits_to_ko_meta": {
+            "p25": 21,
+            "p50": 31,
+            "p75": 33,
+            "p90": 34
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.9355,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n05",
+          "n08",
+          "n12"
+        ],
+        "path_id": "secondary:521:742",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 4,
+          "total_copies": 11
+        },
+        "node_ids": [
+          "n21",
+          "n20",
+          "n04",
+          "n14",
+          "n18",
+          "n19"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n01",
+          "n13",
+          "n17",
+          "n04",
+          "n14",
+          "n18",
+          "n06",
+          "n10"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "184": 1050,
+      "235": 650,
+      "378": 100,
+      "521": 650,
+      "65": 100,
+      "756": 1050,
+      "975": 100
+    },
+    "attack_priority": {
+      "1092": 796,
+      "1402": 500,
+      "1403": 500,
+      "243": 730,
+      "323": 427,
+      "527": 500,
+      "528": 500,
+      "74": 500,
+      "742": 415,
+      "743": 350,
+      "75": 500
+    },
+    "attacker_ids": [
+      65,
+      184,
+      235,
+      378,
+      521,
+      756,
+      975
+    ],
+    "card_priority": {
+      "1081": 720,
+      "1086": 810,
+      "1091": 720,
+      "1097": 690,
+      "1114": 650,
+      "1121": 800,
+      "1152": 800,
+      "1161": 780,
+      "117": 400,
+      "1182": 760,
+      "1210": 800,
+      "1219": 800,
+      "1225": 800,
+      "1227": 820,
+      "13": 700,
+      "16": 700,
+      "184": 934,
+      "19": 700,
+      "235": 836,
+      "278": 400,
+      "279": 700,
+      "305": 400,
+      "378": 600,
+      "521": 830,
+      "65": 600,
+      "66": 700,
+      "711": 400,
+      "756": 958,
+      "858": 400,
+      "975": 600
+    },
+    "energy_card_ids": [
+      13,
+      16,
+      19
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "184": 1034,
+      "235": 936,
+      "521": 930,
+      "756": 1058
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1081": 800,
+      "1086": 910,
+      "1091": 800,
+      "1097": 760,
+      "1114": 600,
+      "1121": 900,
+      "1152": 900,
+      "1161": 880,
+      "1182": 840,
+      "1210": 900,
+      "1219": 900,
+      "1225": 900,
+      "1227": 940
+    },
+    "preferred_active": {
+      "117": 150,
+      "184": 801,
+      "235": 653,
+      "278": 300,
+      "305": 300,
+      "378": 750,
+      "521": 645,
+      "711": 300,
+      "756": 836,
+      "858": 300
+    },
+    "preferred_bench": {
+      "117": 300,
+      "184": 750,
+      "235": 750,
+      "278": 300,
+      "279": 500,
+      "305": 300,
+      "378": 450,
+      "521": 750,
+      "65": 450,
+      "66": 600,
+      "711": 300,
+      "756": 750,
+      "858": 300,
+      "975": 450
+    },
+    "setup_ids": [
+      66,
+      184,
+      235,
+      279,
+      521,
+      756
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Dudunsparce Control",
+    "archetype_slug": "dudunsparce-control",
+    "deck_file": "configs/decks/tournaments/061_dudunsparce-control.csv",
+    "deck_fingerprint": "500805a4dfd23250495ecacd626e65a0ee50b4c215746b75dec0a8abcc79d669",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:dudunsparce-latias-ex:b15aab040969db40"
+  },
+  "schema_version": "deck-policy.v1"
+}

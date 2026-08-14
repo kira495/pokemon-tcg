@@ -1,0 +1,605 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 447,
+        "attack_name": "Raging Amethyst",
+        "card_id": 320,
+        "card_name": "Ceruledge ex",
+        "quality": 0.5521,
+        "score": 0.651,
+        "tier": "primary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "C": 3,
+        "F": 12,
+        "R": 6
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 320,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 320,
+          "turn": 2
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 320,
+          "turn": 3
+        }
+      ],
+      "total_energy_cards": 21
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 81,
+          "card_name": "Drilbur",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 675,
+          "card_name": "Lunatone",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1128,
+          "card_name": "Brilliant Blender",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1192,
+          "card_name": "Carmine",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 11,
+          "card_name": "Mist Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.25,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.4345,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.2857,
+      "prize_liabilities": [
+        {
+          "card_id": 320,
+          "card_name": "Ceruledge ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 81,
+          "card_name": "Drilbur",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 319,
+          "card_name": "Charcadet",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 675,
+          "card_name": "Lunatone",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 676,
+          "card_name": "Solrock",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 9 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 22.2% with only 11 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 11,
+      "mulligan_rate": 0.2224,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          320
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n13"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 81,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Drilbur",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 319,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Charcadet",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 675,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Lunatone",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Ceruledge ex",
+        "target_card_id": 320,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 81,
+        "component": "card:81:ability:0",
+        "id": "n06",
+        "kind": "use_ability",
+        "note": "Use Drilbur ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 675,
+        "component": "card:675:ability:0",
+        "id": "n07",
+        "kind": "use_ability",
+        "note": "Use Lunatone ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n08",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 320,
+        "id": "n09",
+        "kind": "evolve",
+        "note": "Evolve Charcadet into Ceruledge ex",
+        "target_card_id": 319,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Ceruledge ex",
+        "target_card_id": 320,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n11",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ceruledge ex",
+        "target_card_id": 320,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 447,
+        "card_id": 320,
+        "component": "card:320:attack-id:447",
+        "id": "n13",
+        "kind": "attack",
+        "note": "Attack with Ceruledge ex - Raging Amethyst",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 447,
+        "attacker_card_id": 320,
+        "display_name": "Ceruledge ex - Raging Amethyst",
+        "metrics": {
+          "damage_with_weakness": 560,
+          "energy_cost_total": 3,
+          "expected_damage": 280,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.4345,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5521,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n09",
+          "n05",
+          "n10",
+          "n12",
+          "n13"
+        ],
+        "path_id": "primary:320:447",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n11"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n03",
+          "n07",
+          "n01",
+          "n06",
+          "n04",
+          "n08"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "319": 550,
+      "320": 1050,
+      "676": 100
+    },
+    "attack_priority": {
+      "445": 450,
+      "446": 569,
+      "447": 819,
+      "980": 500
+    },
+    "attacker_ids": [
+      319,
+      320,
+      676
+    ],
+    "card_priority": {
+      "1071": 700,
+      "1086": 810,
+      "1097": 690,
+      "11": 680,
+      "1121": 800,
+      "1128": 650,
+      "1142": 800,
+      "1152": 800,
+      "1182": 760,
+      "1192": 820,
+      "1227": 820,
+      "1252": 660,
+      "2": 680,
+      "319": 800,
+      "320": 966,
+      "6": 680,
+      "675": 700,
+      "676": 600,
+      "81": 700
+    },
+    "energy_card_ids": [
+      2,
+      6,
+      11
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1192": 870,
+      "319": 800,
+      "320": 966
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 870,
+      "1097": 760,
+      "1121": 900,
+      "1128": 600,
+      "1142": 900,
+      "1152": 900,
+      "1182": 840,
+      "1192": 940,
+      "1227": 940,
+      "1252": 660
+    },
+    "preferred_active": {
+      "319": 550,
+      "320": 848
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "319": 950,
+      "320": 750,
+      "675": 600,
+      "676": 450,
+      "81": 500
+    },
+    "setup_ids": [
+      81,
+      319,
+      320,
+      675,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Ceruledge",
+    "archetype_slug": "ceruledge-ex",
+    "deck_file": "configs/decks/tournaments/031_ceruledge-ex.csv",
+    "deck_fingerprint": "c2c7780567bf1bbfee52c4fe3c6146fadad2213037f912e635437b606e6bd60a",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:ceruledge-ex:f5d080dacac0b7fc"
+  },
+  "schema_version": "deck-policy.v1"
+}

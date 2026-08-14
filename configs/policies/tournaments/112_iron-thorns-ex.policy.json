@@ -1,0 +1,649 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 136,
+        "attack_name": "Torrential Pump",
+        "card_id": 108,
+        "card_name": "Wellspring Mask Ogerpon ex",
+        "quality": 0.4257,
+        "score": 0.6254,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 29,
+        "attack_name": "Volt Cyclone",
+        "card_id": 37,
+        "card_name": "Iron Thorns ex",
+        "quality": 0.3278,
+        "score": 0.5764,
+        "tier": "primary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "L": 5,
+        "R": 5,
+        "W": 5
+      },
+      "schedule": [
+        {
+          "energy_type": "R",
+          "target_card_id": 108,
+          "turn": 1
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 108,
+          "turn": 1
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 108,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 15
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1126,
+          "card_name": "Precious Trolley",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1257,
+          "card_name": "Team Rocket's Factory",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 37,
+          "card_name": "Iron Thorns ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1124,
+          "card_name": "Pokémon Catcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0377,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.6667,
+      "prize_liabilities": [
+        {
+          "card_id": 37,
+          "card_name": "Iron Thorns ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 20 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 34.6% with only 8 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 8,
+      "mulligan_rate": 0.3464,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          37,
+          108
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          37,
+          108
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          108,
+          1124,
+          1182,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n13"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 37,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Iron Thorns ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 108,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Wellspring Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Iron Thorns ex",
+        "target_card_id": 37,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Iron Thorns ex",
+        "target_card_id": 37,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Iron Thorns ex",
+        "target_card_id": 37,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1124,
+        "component": "card:1124:play_effect:0",
+        "id": "n09",
+        "kind": "use_trainer_engine",
+        "note": "Play Pokémon Catcher (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n11",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 29,
+        "card_id": 37,
+        "component": "card:37:attack-id:29",
+        "id": "n12",
+        "kind": "attack",
+        "note": "Attack with Iron Thorns ex - Volt Cyclone",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 136,
+        "card_id": 108,
+        "component": "card:108:attack-id:136",
+        "id": "n13",
+        "kind": "attack",
+        "note": "Attack with Wellspring Mask Ogerpon ex - Torrential Pump",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 136,
+        "attacker_card_id": 108,
+        "display_name": "Wellspring Mask Ogerpon ex - Torrential Pump",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4257,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n05",
+          "n04",
+          "n08",
+          "n13"
+        ],
+        "path_id": "primary:108:136",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 29,
+        "attacker_card_id": 37,
+        "display_name": "Iron Thorns ex - Volt Cyclone",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1746,
+          "one_shot_rate": 0.0437,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.3278,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n03",
+          "n07",
+          "n12"
+        ],
+        "path_id": "primary:37:29",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 3,
+          "total_copies": 8
+        },
+        "node_ids": [
+          "n09",
+          "n10",
+          "n11"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "108": 1050,
+      "37": 1050
+    },
+    "attack_priority": {
+      "135": 462,
+      "136": 712,
+      "29": 629
+    },
+    "attacker_ids": [
+      37,
+      108
+    ],
+    "card_priority": {
+      "108": 928,
+      "1122": 800,
+      "1124": 760,
+      "1126": 810,
+      "1147": 640,
+      "1182": 760,
+      "1198": 800,
+      "1213": 820,
+      "1219": 800,
+      "1227": 820,
+      "1228": 650,
+      "1257": 800,
+      "2": 680,
+      "3": 680,
+      "37": 898,
+      "4": 680,
+      "666": 700
+    },
+    "energy_card_ids": [
+      2,
+      3,
+      4
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "108": 928,
+      "1227": 870,
+      "37": 898
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1122": 900,
+      "1124": 840,
+      "1126": 870,
+      "1147": 640,
+      "1182": 840,
+      "1198": 900,
+      "1213": 940,
+      "1219": 900,
+      "1227": 940,
+      "1228": 600,
+      "1257": 860
+    },
+    "preferred_active": {
+      "108": 792,
+      "37": 748
+    },
+    "preferred_bench": {
+      "108": 750,
+      "37": 750,
+      "666": 500
+    },
+    "setup_ids": [
+      37,
+      108,
+      666
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Iron Thorns",
+    "archetype_slug": "iron-thorns-ex",
+    "deck_file": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+    "deck_fingerprint": "7d1696ad6c65c792de3558a7ef3c3d4716e87a89e8b240c5d5473e843f4b4e29",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:spread-pressure",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:iron-thorns-ex-wellspring-mask-ogerpon-ex:1cdd0f1e090420b8"
+  },
+  "schema_version": "deck-policy.v1"
+}

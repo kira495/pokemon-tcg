@@ -1,0 +1,917 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1533,
+        "attack_name": "Soul Destroyer",
+        "card_id": 1062,
+        "card_name": "Yveltal ex",
+        "quality": 0.7354,
+        "score": 0.6469,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 313,
+        "attack_name": "Crashing Headbutt",
+        "card_id": 229,
+        "card_name": "Hydreigon ex",
+        "quality": 0.4889,
+        "score": 0.5528,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1454,
+        "attack_name": "Ear Force",
+        "card_id": 1006,
+        "card_name": "Mega Audino ex",
+        "quality": 0.1875,
+        "score": 0.3896,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "D": 5,
+        "M": 3,
+        "P": 3
+      },
+      "schedule": [
+        {
+          "energy_type": "D",
+          "target_card_id": 1062,
+          "turn": 1
+        },
+        {
+          "energy_type": "D",
+          "target_card_id": 1062,
+          "turn": 1
+        },
+        {
+          "energy_type": "D",
+          "target_card_id": 1062,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 11
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 227,
+          "card_name": "Deino",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 228,
+          "card_name": "Zweilous",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 229,
+          "card_name": "Hydreigon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 173,
+          "card_name": "Noctowl",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1006,
+          "card_name": "Mega Audino ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1249,
+          "card_name": "Grand Tree",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1006,
+          "card_name": "Mega Audino ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1168,
+          "card_name": "Counter Gain",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1240,
+          "card_name": "Rosa's Encouragement",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 173,
+          "card_name": "Noctowl",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.3869,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.3889,
+      "prize_liabilities": [
+        {
+          "card_id": 1006,
+          "card_name": "Mega Audino ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 229,
+          "card_name": "Hydreigon ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1062,
+          "card_name": "Yveltal ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 172,
+          "card_name": "Hoothoot",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 173,
+          "card_name": "Noctowl",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 227,
+          "card_name": "Deino",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 228,
+          "card_name": "Zweilous",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 12 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 34.6% with only 8 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 8,
+      "mulligan_rate": 0.3464,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          1062
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          227,
+          228,
+          229,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n20"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 172,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Hoothoot",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 227,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Deino",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1006,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Mega Audino ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1062,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Yveltal ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Hydreigon ex",
+        "target_card_id": 229,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Hydreigon ex",
+        "target_card_id": 229,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Mega Audino ex",
+        "target_card_id": 1006,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Mega Audino ex",
+        "target_card_id": 1006,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Yveltal ex",
+        "target_card_id": 1062,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Yveltal ex",
+        "target_card_id": 1062,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 173,
+        "id": "n11",
+        "kind": "evolve",
+        "note": "Evolve Hoothoot into Noctowl",
+        "target_card_id": 172,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 228,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Deino into Zweilous",
+        "target_card_id": 227,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Mega Audino ex",
+        "target_card_id": 1006,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Yveltal ex",
+        "target_card_id": 1062,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 173,
+        "component": "card:173:ability:0",
+        "id": "n15",
+        "kind": "use_ability",
+        "note": "Use Noctowl ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n16",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1454,
+        "card_id": 1006,
+        "component": "card:1006:attack-id:1454",
+        "id": "n17",
+        "kind": "attack",
+        "note": "Attack with Mega Audino ex - Ear Force",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1533,
+        "card_id": 1062,
+        "component": "card:1062:attack-id:1533",
+        "id": "n18",
+        "kind": "attack",
+        "note": "Attack with Yveltal ex - Soul Destroyer",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 229,
+        "id": "n19",
+        "kind": "evolve",
+        "note": "Evolve Zweilous into Hydreigon ex",
+        "target_card_id": 228,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 313,
+        "card_id": 229,
+        "component": "card:229:attack-id:313",
+        "id": "n20",
+        "kind": "attack",
+        "note": "Attack with Hydreigon ex - Crashing Headbutt",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1533,
+        "attacker_card_id": 1062,
+        "display_name": "Yveltal ex - Soul Destroyer",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 3,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.3869,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.7354,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n10",
+          "n14",
+          "n18"
+        ],
+        "path_id": "primary:1062:1533",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 313,
+        "attacker_card_id": 229,
+        "display_name": "Hydreigon ex - Crashing Headbutt",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.1825,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4889,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n12",
+          "n19",
+          "n05",
+          "n06",
+          "n20"
+        ],
+        "path_id": "secondary:229:313",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1454,
+        "attacker_card_id": 1006,
+        "display_name": "Mega Audino ex - Ear Force",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 3,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -1.375,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.1875,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n07",
+          "n08",
+          "n13",
+          "n17"
+        ],
+        "path_id": "secondary:1006:1454",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n16"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 1
+        },
+        "node_ids": [
+          "n01",
+          "n11",
+          "n15"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "1006": 650,
+      "1062": 1050,
+      "172": 100,
+      "227": 350,
+      "228": 400,
+      "229": 650
+    },
+    "attack_priority": {
+      "1453": 350,
+      "1454": 472,
+      "1533": 975,
+      "1534": 725,
+      "228": 500,
+      "309": 450,
+      "310": 450,
+      "311": 450,
+      "312": 450,
+      "313": 668,
+      "314": 418
+    },
+    "attacker_ids": [
+      172,
+      227,
+      228,
+      229,
+      1006,
+      1062
+    ],
+    "card_priority": {
+      "1006": 856,
+      "1062": 1021,
+      "1079": 810,
+      "1086": 810,
+      "1097": 690,
+      "1121": 800,
+      "1134": 800,
+      "1168": 780,
+      "1174": 640,
+      "1176": 650,
+      "1182": 760,
+      "1198": 800,
+      "1219": 800,
+      "1227": 820,
+      "1240": 780,
+      "1249": 810,
+      "1260": 660,
+      "172": 600,
+      "173": 700,
+      "227": 750,
+      "228": 800,
+      "229": 947,
+      "5": 680,
+      "666": 700,
+      "7": 680,
+      "8": 680
+    },
+    "energy_card_ids": [
+      5,
+      7,
+      8
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1006": 956,
+      "1062": 1121,
+      "1227": 870,
+      "227": 750,
+      "228": 900,
+      "229": 1047
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1079": 870,
+      "1086": 910,
+      "1097": 720,
+      "1121": 900,
+      "1134": 900,
+      "1168": 840,
+      "1174": 640,
+      "1176": 600,
+      "1182": 840,
+      "1198": 860,
+      "1219": 900,
+      "1227": 940,
+      "1240": 840,
+      "1249": 870,
+      "1260": 700
+    },
+    "preferred_active": {
+      "1006": 684,
+      "1062": 931,
+      "227": 500,
+      "229": 820
+    },
+    "preferred_bench": {
+      "1006": 750,
+      "1062": 750,
+      "172": 450,
+      "173": 600,
+      "227": 850,
+      "228": 750,
+      "229": 750,
+      "666": 500
+    },
+    "setup_ids": [
+      173,
+      227,
+      228,
+      229,
+      666,
+      1006,
+      1062
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Hydreigon",
+    "archetype_slug": "hydreigon-ex",
+    "deck_file": "configs/decks/tournaments/051_hydreigon-ex.csv",
+    "deck_fingerprint": "fffa43f5c46ef9a86f565deb7ae4397e32da2e5011aecbfc76824078e8ad10d1",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:mixed-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:hydreigon-ex-mega-audino-ex:fb09f753122e86b4"
+  },
+  "schema_version": "deck-policy.v1"
+}
