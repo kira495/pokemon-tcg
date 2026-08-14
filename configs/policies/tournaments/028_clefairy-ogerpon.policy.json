@@ -1,0 +1,1344 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.5694,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 371,
+        "attack_name": "Full Moon Rondo",
+        "card_id": 272,
+        "card_name": "Lillie’s Clefairy ex",
+        "quality": 0.2375,
+        "score": 0.5687,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1092,
+        "attack_name": "Rapid-Fire Combo",
+        "card_id": 756,
+        "card_name": "Mega Kangaskhan ex",
+        "quality": 0.525,
+        "score": 0.5583,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 120,
+        "attack_name": "Myriad Leaf Shower",
+        "card_id": 96,
+        "card_name": "Teal Mask Ogerpon ex",
+        "quality": 0.2063,
+        "score": 0.5156,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 89,
+        "attack_name": "Prism Edge",
+        "card_id": 75,
+        "card_name": "Iron Leaves ex",
+        "quality": 0.4597,
+        "score": 0.509,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 281,
+        "attack_name": "Icicle Loop",
+        "card_id": 209,
+        "card_name": "Chien-Pao",
+        "quality": 0.1882,
+        "score": 0.4233,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 1225,
+        "attack_name": "Gale Thrust",
+        "card_id": 849,
+        "card_name": "Mega Lopunny ex",
+        "quality": 0.3125,
+        "score": 0.3854,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "F": 3,
+        "G": 7,
+        "P": 3
+      },
+      "schedule": [
+        {
+          "energy_type": "P",
+          "target_card_id": 184,
+          "turn": 1
+        },
+        {
+          "energy_type": "P",
+          "target_card_id": 184,
+          "turn": 1
+        },
+        {
+          "energy_type": "G",
+          "target_card_id": 184,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 13
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1080,
+          "card_name": "Unfair Stamp",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1188,
+          "card_name": "Ciphermaniac’s Codebreaking",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1205,
+          "card_name": "Cyrano",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 20,
+          "card_name": "Rock Fighting Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 75,
+          "card_name": "Iron Leaves ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1116,
+          "card_name": "Energy Switch",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 209,
+          "card_name": "Chien-Pao",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1205,
+          "card_name": "Cyrano",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0635,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 2.0,
+      "prize_liabilities": [
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 849,
+          "card_name": "Mega Lopunny ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 75,
+          "card_name": "Iron Leaves ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 272,
+          "card_name": "Lillie’s Clefairy ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 209,
+          "card_name": "Chien-Pao",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 758,
+          "card_name": "Buneary",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 858,
+          "card_name": "Psyduck",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 11 prizes across at most three card names; guard the bench.",
+      "Only 2 draw-supporter copies; dead hands recover slowly.",
+      "A chosen attack carries unknown effect semantics; its printed damage understates or misstates its real value."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 19,
+      "mulligan_rate": 0.0582,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          184,
+          272
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n38"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n39"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n26",
+        "relation": "requires",
+        "to": "n39"
+      },
+      {
+        "from": "n27",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n28",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n29",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n30",
+        "relation": "requires",
+        "to": "n37"
+      },
+      {
+        "from": "n31",
+        "relation": "requires",
+        "to": "n38"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 75,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Iron Leaves ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Teal Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 209,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Chien-Pao",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 272,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Lillie’s Clefairy ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Mega Kangaskhan ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 758,
+        "id": "n07",
+        "kind": "play_basic",
+        "note": "Bench Buneary",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n08",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Chien-Pao",
+        "target_card_id": 209,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Chien-Pao",
+        "target_card_id": 209,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Lopunny ex",
+        "target_card_id": 849,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n21",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "component": "card:96:ability:0",
+        "id": "n22",
+        "kind": "use_ability",
+        "note": "Use Teal Mask Ogerpon ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "component": "card:756:ability:0",
+        "id": "n23",
+        "kind": "use_ability",
+        "note": "Use Mega Kangaskhan ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n24",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 371,
+        "card_id": 272,
+        "component": "card:272:attack-id:371",
+        "id": "n25",
+        "kind": "attack",
+        "note": "Attack with Lillie’s Clefairy ex - Full Moon Rondo",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 849,
+        "id": "n26",
+        "kind": "evolve",
+        "note": "Evolve Buneary into Mega Lopunny ex",
+        "target_card_id": 758,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n27",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n28",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n29",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n30",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Chien-Pao",
+        "target_card_id": 209,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n31",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1080,
+        "component": "card:1080:play_effect:0",
+        "id": "n32",
+        "kind": "use_trainer_engine",
+        "note": "Play Unfair Stamp (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n33",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 89,
+        "card_id": 75,
+        "component": "card:75:attack-id:89",
+        "id": "n34",
+        "kind": "attack",
+        "note": "Attack with Iron Leaves ex - Prism Edge",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 120,
+        "card_id": 96,
+        "component": "card:96:attack-id:120",
+        "id": "n35",
+        "kind": "attack",
+        "note": "Attack with Teal Mask Ogerpon ex - Myriad Leaf Shower",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n36",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 281,
+        "card_id": 209,
+        "component": "card:209:attack-id:281",
+        "id": "n37",
+        "kind": "attack",
+        "note": "Attack with Chien-Pao - Icicle Loop",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1092,
+        "card_id": 756,
+        "component": "card:756:attack-id:1092",
+        "id": "n38",
+        "kind": "attack",
+        "note": "Attack with Mega Kangaskhan ex - Rapid-Fire Combo",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1225,
+        "card_id": 849,
+        "component": "card:849:attack-id:1225",
+        "id": "n39",
+        "kind": "attack",
+        "note": "Attack with Mega Lopunny ex - Gale Thrust",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n19",
+          "n20",
+          "n29",
+          "n36"
+        ],
+        "path_id": "primary:184:243",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 371,
+        "attacker_card_id": 272,
+        "display_name": "Lillie’s Clefairy ex - Full Moon Rondo",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 2,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -1.875,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n05",
+          "n21",
+          "n15",
+          "n25"
+        ],
+        "path_id": "primary:272:371",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1092,
+        "attacker_card_id": 756,
+        "display_name": "Mega Kangaskhan ex - Rapid-Fire Combo",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n06",
+          "n16",
+          "n17",
+          "n31",
+          "n38"
+        ],
+        "path_id": "secondary:756:1092",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 120,
+        "attacker_card_id": 96,
+        "display_name": "Teal Mask Ogerpon ex - Myriad Leaf Shower",
+        "metrics": {
+          "damage_with_weakness": 60,
+          "energy_cost_total": 3,
+          "expected_damage": 30,
+          "hits_to_ko_meta": {
+            "p25": 7,
+            "p50": 11,
+            "p75": 11,
+            "p90": 12
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8182,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2063,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n11",
+          "n12",
+          "n28",
+          "n35"
+        ],
+        "path_id": "secondary:96:120",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 89,
+        "attacker_card_id": 75,
+        "display_name": "Iron Leaves ex - Prism Edge",
+        "metrics": {
+          "damage_with_weakness": 360,
+          "energy_cost_total": 3,
+          "expected_damage": 180,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.2063,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4597,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n09",
+          "n10",
+          "n27",
+          "n34"
+        ],
+        "path_id": "fallback:75:89",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 281,
+        "attacker_card_id": 209,
+        "display_name": "Chien-Pao - Icicle Loop",
+        "metrics": {
+          "damage_with_weakness": 240,
+          "energy_cost_total": 3,
+          "expected_damage": 120,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1882,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n04",
+          "n13",
+          "n14",
+          "n30",
+          "n37"
+        ],
+        "path_id": "fallback:209:281",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 1225,
+        "attacker_card_id": 849,
+        "display_name": "Mega Lopunny ex - Gale Thrust",
+        "metrics": {
+          "damage_with_weakness": 120,
+          "energy_cost_total": 1,
+          "expected_damage": 60,
+          "hits_to_ko_meta": {
+            "p25": 4,
+            "p50": 6,
+            "p75": 6,
+            "p90": 6
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -1.1667,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.3125,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n07",
+          "n26",
+          "n18",
+          "n39"
+        ],
+        "path_id": "fallback:849:1225",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n33",
+          "n32"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n02",
+          "n22",
+          "n08",
+          "n24",
+          "n06",
+          "n23"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "184": 1050,
+      "209": 500,
+      "272": 1000,
+      "75": 500,
+      "756": 650,
+      "758": 400,
+      "849": 500,
+      "96": 650
+    },
+    "attack_priority": {
+      "1092": 691,
+      "1095": 450,
+      "1096": 450,
+      "120": 484,
+      "1225": 506,
+      "1226": 350,
+      "243": 730,
+      "281": 444,
+      "371": 552,
+      "89": 580
+    },
+    "attacker_ids": [
+      75,
+      96,
+      184,
+      209,
+      272,
+      756,
+      758,
+      849
+    ],
+    "card_priority": {
+      "1": 680,
+      "1071": 700,
+      "1080": 800,
+      "1097": 690,
+      "1116": 780,
+      "1121": 800,
+      "1172": 650,
+      "1182": 760,
+      "1188": 650,
+      "1198": 800,
+      "1205": 800,
+      "1210": 800,
+      "1227": 820,
+      "1250": 660,
+      "140": 700,
+      "184": 934,
+      "20": 680,
+      "209": 856,
+      "272": 871,
+      "5": 680,
+      "75": 938,
+      "756": 958,
+      "758": 800,
+      "849": 894,
+      "858": 400,
+      "96": 862
+    },
+    "energy_card_ids": [
+      1,
+      5,
+      20
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "184": 1034,
+      "209": 956,
+      "272": 871,
+      "75": 1038,
+      "756": 1058,
+      "758": 900,
+      "849": 994,
+      "96": 862
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1080": 820,
+      "1097": 720,
+      "1116": 880,
+      "1121": 900,
+      "1172": 640,
+      "1182": 840,
+      "1188": 600,
+      "1198": 900,
+      "1205": 860,
+      "1210": 860,
+      "1227": 940,
+      "1250": 700
+    },
+    "preferred_active": {
+      "184": 801,
+      "209": 685,
+      "272": 707,
+      "75": 807,
+      "756": 836,
+      "758": 550,
+      "849": 741,
+      "858": 300,
+      "96": 693
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "140": 600,
+      "184": 750,
+      "209": 750,
+      "272": 750,
+      "75": 750,
+      "756": 750,
+      "758": 850,
+      "849": 750,
+      "858": 300,
+      "96": 750
+    },
+    "setup_ids": [
+      75,
+      96,
+      140,
+      184,
+      272,
+      756,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Clefairy Ogerpon",
+    "archetype_slug": "clefairy-ogerpon",
+    "deck_file": "configs/decks/tournaments/028_clefairy-ogerpon.csv",
+    "deck_fingerprint": "973918654a41bf2102156eee6ee0486ca73428de1a79b18ac07a5223f136cf20",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:teal-mask-ogerpon-ex-lillie-s-clefairy-ex:269aa3c9751043fd"
+  },
+  "schema_version": "deck-policy.v1"
+}

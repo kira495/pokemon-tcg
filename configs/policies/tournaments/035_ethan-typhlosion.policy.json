@@ -1,0 +1,664 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 491,
+        "attack_name": "Steam Artillery",
+        "card_id": 354,
+        "card_name": "Ethan's Typhlosion",
+        "quality": 0.2431,
+        "score": 0.5465,
+        "tier": "primary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "R": 5
+      },
+      "schedule": [
+        {
+          "energy_type": "R",
+          "target_card_id": 354,
+          "turn": 1
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 354,
+          "turn": 2
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 354,
+          "turn": 3
+        }
+      ],
+      "total_energy_cards": 5
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 353,
+          "card_name": "Ethan's Quilava",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1192,
+          "card_name": "Carmine",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1215,
+          "card_name": "Ethan's Adventure",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1129,
+          "card_name": "Sacred Ash",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 353,
+          "card_name": "Ethan's Quilava",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1215,
+          "card_name": "Ethan's Adventure",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.75,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.123,
+      "two_shot_rate_primary": 0.5
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0476,
+      "prize_liabilities": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 119,
+          "card_name": "Dreepy",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 202,
+          "card_name": "Victini",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 352,
+          "card_name": "Ethan's Cyndaquil",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 353,
+          "card_name": "Ethan's Quilava",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 354,
+          "card_name": "Ethan's Typhlosion",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (5 cards against a 3-cost ranked attack); every attachment matters.",
+      "Mulligan rate 22.2% with only 11 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 11,
+      "mulligan_rate": 0.2224,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          354
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n14"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 119,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Dreepy",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 352,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Ethan's Cyndaquil",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Typhlosion",
+        "target_card_id": 354,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n05",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 120,
+        "id": "n06",
+        "kind": "evolve",
+        "note": "Evolve Dreepy into Drakloak",
+        "target_card_id": 119,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 353,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Ethan's Cyndaquil into Ethan's Quilava",
+        "target_card_id": 352,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Typhlosion",
+        "target_card_id": 354,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 120,
+        "component": "card:120:ability:0",
+        "id": "n09",
+        "kind": "use_ability",
+        "note": "Use Drakloak ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 353,
+        "component": "card:353:ability:0",
+        "id": "n10",
+        "kind": "use_ability",
+        "note": "Use Ethan's Quilava ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n11",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 354,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Ethan's Quilava into Ethan's Typhlosion",
+        "target_card_id": 353,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Typhlosion",
+        "target_card_id": 354,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 491,
+        "card_id": 354,
+        "component": "card:354:attack-id:491",
+        "id": "n14",
+        "kind": "attack",
+        "note": "Attack with Ethan's Typhlosion - Steam Artillery",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 491,
+        "attacker_card_id": 354,
+        "display_name": "Ethan's Typhlosion - Steam Artillery",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 3,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.123,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2431,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n03",
+          "n07",
+          "n12",
+          "n04",
+          "n08",
+          "n13",
+          "n14"
+        ],
+        "path_id": "primary:354:491",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n11"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n03",
+          "n07",
+          "n10",
+          "n01",
+          "n06",
+          "n09",
+          "n02",
+          "n05"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "119": 100,
+      "352": 500,
+      "353": 550,
+      "354": 1050
+    },
+    "attack_priority": {
+      "150": 500,
+      "151": 500,
+      "488": 450,
+      "489": 450,
+      "490": 350,
+      "491": 557
+    },
+    "attacker_ids": [
+      119,
+      352,
+      353,
+      354
+    ],
+    "card_priority": {
+      "1079": 810,
+      "1086": 810,
+      "1092": 800,
+      "1097": 690,
+      "1114": 650,
+      "1121": 800,
+      "1129": 690,
+      "1152": 800,
+      "1175": 650,
+      "1182": 760,
+      "119": 600,
+      "1191": 640,
+      "1192": 820,
+      "120": 700,
+      "1215": 800,
+      "1252": 660,
+      "1264": 660,
+      "140": 700,
+      "2": 700,
+      "202": 400,
+      "343": 400,
+      "352": 750,
+      "353": 800,
+      "354": 873
+    },
+    "energy_card_ids": [
+      2
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1192": 870,
+      "352": 750,
+      "353": 800,
+      "354": 873
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1079": 870,
+      "1086": 910,
+      "1092": 860,
+      "1097": 760,
+      "1114": 600,
+      "1121": 900,
+      "1129": 720,
+      "1152": 900,
+      "1175": 640,
+      "1182": 840,
+      "1191": 600,
+      "1192": 940,
+      "1215": 900,
+      "1252": 660,
+      "1264": 700
+    },
+    "preferred_active": {
+      "202": 300,
+      "343": 300,
+      "352": 500,
+      "354": 709
+    },
+    "preferred_bench": {
+      "119": 450,
+      "120": 600,
+      "140": 600,
+      "202": 300,
+      "343": 300,
+      "352": 950,
+      "353": 800,
+      "354": 750
+    },
+    "setup_ids": [
+      120,
+      140,
+      352,
+      353,
+      354
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Ethan's Typhlosion",
+    "archetype_slug": "ethan-typhlosion",
+    "deck_file": "configs/decks/tournaments/035_ethan-typhlosion.csv",
+    "deck_fingerprint": "402fd26bc4d85194adc6fff44f10e980aa00042defd1d7807074b310578e15ef",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:victini-ethan-s-typhlosion:82586aeec2f2b673"
+  },
+  "schema_version": "deck-policy.v1"
+}

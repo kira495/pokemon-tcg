@@ -1,0 +1,787 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 149,
+        "attack_name": "Steel Burst",
+        "card_id": 118,
+        "card_name": "Heatran",
+        "quality": 0.4458,
+        "score": 0.6854,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 347,
+        "attack_name": "Jewel Breaker",
+        "card_id": 251,
+        "card_name": "Regigigas",
+        "quality": 0.2875,
+        "score": 0.4729,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 780,
+        "attack_name": "Protect Charge",
+        "card_id": 547,
+        "card_name": "Genesect ex",
+        "quality": 0.2458,
+        "score": 0.4687,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "M": 20
+      },
+      "schedule": [
+        {
+          "energy_type": "M",
+          "target_card_id": 118,
+          "turn": 1
+        },
+        {
+          "energy_type": "M",
+          "target_card_id": 118,
+          "turn": 1
+        },
+        {
+          "energy_type": "M",
+          "target_card_id": 118,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 20
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 86,
+          "card_name": "Metang",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 547,
+          "card_name": "Genesect ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1126,
+          "card_name": "Precious Trolley",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 86,
+          "card_name": "Metang",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1139,
+          "card_name": "Energy Recycler",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 547,
+          "card_name": "Genesect ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0417,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.125,
+      "prize_liabilities": [
+        {
+          "card_id": 547,
+          "card_name": "Genesect ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 85,
+          "card_name": "Beldum",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 86,
+          "card_name": "Metang",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 118,
+          "card_name": "Heatran",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 251,
+          "card_name": "Regigigas",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 12 prizes across at most three card names; guard the bench.",
+      "Only 0 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 19.1% with only 12 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 12,
+      "mulligan_rate": 0.1906,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          118
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n21"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 85,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Beldum",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 118,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Heatran",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 251,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Regigigas",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 547,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Genesect ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Heatran",
+        "target_card_id": 118,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Heatran",
+        "target_card_id": 118,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Regigigas",
+        "target_card_id": 251,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Regigigas",
+        "target_card_id": 251,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Genesect ex",
+        "target_card_id": 547,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Genesect ex",
+        "target_card_id": 547,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 547,
+        "component": "card:547:ability:0",
+        "id": "n11",
+        "kind": "use_ability",
+        "note": "Use Genesect ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 86,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Beldum into Metang",
+        "target_card_id": 85,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Heatran",
+        "target_card_id": 118,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Regigigas",
+        "target_card_id": 251,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Regigigas",
+        "target_card_id": 251,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Genesect ex",
+        "target_card_id": 547,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 86,
+        "component": "card:86:ability:0",
+        "id": "n17",
+        "kind": "use_ability",
+        "note": "Use Metang ability (energy_acceleration)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n18",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 149,
+        "card_id": 118,
+        "component": "card:118:attack-id:149",
+        "id": "n19",
+        "kind": "attack",
+        "note": "Attack with Heatran - Steel Burst",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 347,
+        "card_id": 251,
+        "component": "card:251:attack-id:347",
+        "id": "n20",
+        "kind": "attack",
+        "note": "Attack with Regigigas - Jewel Breaker",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 780,
+        "card_id": 547,
+        "component": "card:547:attack-id:780",
+        "id": "n21",
+        "kind": "attack",
+        "note": "Attack with Genesect ex - Protect Charge",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 149,
+        "attacker_card_id": 118,
+        "display_name": "Heatran - Steel Burst",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 3,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1667,
+          "one_shot_rate": 0.0417,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.4458,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n05",
+          "n06",
+          "n13",
+          "n19"
+        ],
+        "path_id": "primary:118:149",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 347,
+        "attacker_card_id": 251,
+        "display_name": "Regigigas - Jewel Breaker",
+        "metrics": {
+          "damage_with_weakness": 200,
+          "energy_cost_total": 4,
+          "expected_damage": 100,
+          "hits_to_ko_meta": {
+            "p25": 3,
+            "p50": 4,
+            "p75": 4,
+            "p90": 4
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2875,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n07",
+          "n08",
+          "n14",
+          "n15",
+          "n20"
+        ],
+        "path_id": "secondary:251:347",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 780,
+        "attacker_card_id": 547,
+        "display_name": "Genesect ex - Protect Charge",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 3,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1667,
+          "one_shot_rate": 0.0417,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2458,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n10",
+          "n16",
+          "n21"
+        ],
+        "path_id": "secondary:547:780",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n18"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n01",
+          "n12",
+          "n17",
+          "n04",
+          "n11"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "118": 1050,
+      "251": 650,
+      "547": 650,
+      "85": 100
+    },
+    "attack_priority": {
+      "102": 500,
+      "103": 500,
+      "149": 729,
+      "347": 537,
+      "780": 510
+    },
+    "attacker_ids": [
+      85,
+      118,
+      251,
+      547
+    ],
+    "card_priority": {
+      "1086": 810,
+      "1097": 690,
+      "1126": 810,
+      "1134": 800,
+      "1139": 690,
+      "1174": 640,
+      "118": 934,
+      "1182": 760,
+      "1210": 800,
+      "1219": 800,
+      "1264": 660,
+      "251": 886,
+      "343": 400,
+      "547": 874,
+      "8": 680,
+      "85": 600,
+      "86": 700
+    },
+    "energy_card_ids": [
+      8
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "118": 934,
+      "251": 986,
+      "547": 974
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 870,
+      "1097": 760,
+      "1126": 870,
+      "1134": 900,
+      "1139": 760,
+      "1174": 640,
+      "1182": 840,
+      "1210": 900,
+      "1219": 900,
+      "1264": 700
+    },
+    "preferred_active": {
+      "118": 801,
+      "251": 729,
+      "343": 300,
+      "547": 711
+    },
+    "preferred_bench": {
+      "118": 750,
+      "251": 750,
+      "343": 300,
+      "547": 750,
+      "85": 450,
+      "86": 500
+    },
+    "setup_ids": [
+      86,
+      118,
+      251,
+      547
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Heatran Metang",
+    "archetype_slug": "heatran-metang",
+    "deck_file": "configs/decks/tournaments/078_heatran-metang.csv",
+    "deck_fingerprint": "a5320882b60fe4e3a86e9bf7433bbf790a3ea6d77d810a6093a57dbac8d32ed0",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:heatran-genesect-ex:f1d7dc792774504c"
+  },
+  "schema_version": "deck-policy.v1"
+}

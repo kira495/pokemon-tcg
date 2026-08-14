@@ -1,0 +1,975 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 99,
+        "attack_name": "Dirty Beam",
+        "card_id": 83,
+        "card_name": "Farigiraf ex",
+        "quality": 0.4819,
+        "score": 0.5868,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.5694,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 58,
+        "attack_name": "Evolution Jammer",
+        "card_id": 55,
+        "card_name": "Bronzong",
+        "quality": 0.1562,
+        "score": 0.5406,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 371,
+        "attack_name": "Full Moon Rondo",
+        "card_id": 272,
+        "card_name": "Lillie’s Clefairy ex",
+        "quality": 0.2375,
+        "score": 0.3979,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.5,
+      "by_type": {
+        "C": 3,
+        "D": 3,
+        "F": 5,
+        "P": 3
+      },
+      "schedule": [
+        {
+          "energy_type": "P",
+          "target_card_id": 83,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 83,
+          "turn": 2
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 83,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 14
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 55,
+          "card_name": "Bronzong",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1189,
+          "card_name": "Salvatore",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 17,
+          "card_name": "Ignition Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 20,
+          "card_name": "Rock Fighting Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.25,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0913,
+      "two_shot_rate_primary": 0.5
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.4286,
+      "prize_liabilities": [
+        {
+          "card_id": 83,
+          "card_name": "Farigiraf ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 117,
+          "card_name": "Cornerstone Mask Ogerpon ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 272,
+          "card_name": "Lillie’s Clefairy ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 38,
+          "card_name": "Girafarig",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 54,
+          "card_name": "Bronzor",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 55,
+          "card_name": "Bronzong",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 16,
+      "mulligan_rate": 0.0992,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          83,
+          184
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          83,
+          184
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          55,
+          235,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n24"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 38,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Girafarig",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 54,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Bronzor",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 272,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Lillie’s Clefairy ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Bronzong",
+        "target_card_id": 55,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Farigiraf ex",
+        "target_card_id": 83,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n11",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 55,
+        "id": "n13",
+        "kind": "evolve",
+        "note": "Evolve Bronzor into Bronzong",
+        "target_card_id": 54,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 83,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Girafarig into Farigiraf ex",
+        "target_card_id": 38,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Farigiraf ex",
+        "target_card_id": 83,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Farigiraf ex",
+        "target_card_id": 83,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n20",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 58,
+        "card_id": 55,
+        "component": "card:55:attack-id:58",
+        "id": "n21",
+        "kind": "attack",
+        "note": "Attack with Bronzong - Evolution Jammer",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 99,
+        "card_id": 83,
+        "component": "card:83:attack-id:99",
+        "id": "n22",
+        "kind": "attack",
+        "note": "Attack with Farigiraf ex - Dirty Beam",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n23",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 371,
+        "card_id": 272,
+        "component": "card:272:attack-id:371",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Lillie’s Clefairy ex - Full Moon Rondo",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 99,
+        "attacker_card_id": 83,
+        "display_name": "Farigiraf ex - Dirty Beam",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 3,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.0913,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4819,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n01",
+          "n14",
+          "n08",
+          "n16",
+          "n17",
+          "n22"
+        ],
+        "path_id": "primary:83:99",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n15",
+          "n18",
+          "n23"
+        ],
+        "path_id": "primary:184:243",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 58,
+        "attacker_card_id": 55,
+        "display_name": "Bronzong - Evolution Jammer",
+        "metrics": {
+          "damage_with_weakness": 60,
+          "energy_cost_total": 1,
+          "expected_damage": 30,
+          "hits_to_ko_meta": {
+            "p25": 7,
+            "p50": 11,
+            "p75": 11,
+            "p90": 12
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8182,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1562,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n13",
+          "n07",
+          "n21"
+        ],
+        "path_id": "secondary:55:58",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 371,
+        "attacker_card_id": 272,
+        "display_name": "Lillie’s Clefairy ex - Full Moon Rondo",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 2,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -1.875,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n05",
+          "n10",
+          "n19",
+          "n24"
+        ],
+        "path_id": "secondary:272:371",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 3
+        },
+        "node_ids": [
+          "n20"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n06",
+          "n12",
+          "n03",
+          "n11"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "184": 1050,
+      "235": 100,
+      "272": 650,
+      "38": 550,
+      "54": 400,
+      "55": 650,
+      "83": 1050
+    },
+    "attack_priority": {
+      "243": 730,
+      "30": 450,
+      "323": 500,
+      "371": 504,
+      "57": 450,
+      "58": 452,
+      "59": 350,
+      "99": 760
+    },
+    "attacker_ids": [
+      38,
+      54,
+      55,
+      83,
+      184,
+      235,
+      272
+    ],
+    "card_priority": {
+      "1071": 700,
+      "112": 400,
+      "1121": 800,
+      "1123": 640,
+      "1152": 800,
+      "1159": 650,
+      "117": 400,
+      "1182": 760,
+      "1189": 810,
+      "1198": 800,
+      "1225": 800,
+      "1227": 820,
+      "140": 700,
+      "17": 680,
+      "184": 934,
+      "20": 680,
+      "235": 600,
+      "272": 871,
+      "38": 800,
+      "5": 680,
+      "54": 800,
+      "55": 847,
+      "6": 680,
+      "7": 680,
+      "83": 945
+    },
+    "energy_card_ids": [
+      5,
+      6,
+      7,
+      17,
+      20
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "184": 1034,
+      "272": 971,
+      "38": 900,
+      "54": 800,
+      "55": 847,
+      "83": 1045
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1121": 900,
+      "1123": 640,
+      "1152": 900,
+      "1159": 600,
+      "1182": 840,
+      "1189": 870,
+      "1198": 900,
+      "1225": 900,
+      "1227": 940
+    },
+    "preferred_active": {
+      "112": 300,
+      "117": 150,
+      "184": 801,
+      "235": 750,
+      "272": 707,
+      "38": 550,
+      "54": 550,
+      "55": 670,
+      "83": 817
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "112": 300,
+      "117": 300,
+      "140": 600,
+      "184": 750,
+      "235": 450,
+      "272": 750,
+      "38": 950,
+      "54": 850,
+      "55": 750,
+      "83": 750
+    },
+    "setup_ids": [
+      38,
+      54,
+      55,
+      83,
+      140,
+      184,
+      272,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Farigiraf",
+    "archetype_slug": "farigiraf-ex",
+    "deck_file": "configs/decks/tournaments/085_farigiraf-ex.csv",
+    "deck_fingerprint": "796c00f19073f0ccd816d9cb7e4363ebd2561887a61e740a6595738d9c73e5ca",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:spread-pressure",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:bronzong-farigiraf-ex:8d3c5459f25a6924"
+  },
+  "schema_version": "deck-policy.v1"
+}

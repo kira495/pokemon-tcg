@@ -1,0 +1,666 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 532,
+        "attack_name": "Draconic Buster",
+        "card_id": 381,
+        "card_name": "Cynthia's Garchomp ex",
+        "quality": 0.5604,
+        "score": 0.6552,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 540,
+        "attack_name": "Raging Curse",
+        "card_id": 387,
+        "card_name": "Cynthia's Spiritomb",
+        "quality": 0.2563,
+        "score": 0.4948,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "A": 1,
+        "F": 4,
+        "P": 3
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 381,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 381,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 8
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 19,
+          "card_name": "Telepath Psychic Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 380,
+          "card_name": "Cynthia's Gabite",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 381,
+          "card_name": "Cynthia's Garchomp ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1203,
+          "card_name": "Surfer",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 10,
+          "card_name": "Neo Upper Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 19,
+          "card_name": "Telepath Psychic Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 380,
+          "card_name": "Cynthia's Gabite",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.4583,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.15,
+      "prize_liabilities": [
+        {
+          "card_id": 381,
+          "card_name": "Cynthia's Garchomp ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 341,
+          "card_name": "Cynthia's Roselia",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 342,
+          "card_name": "Cynthia's Roserade",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 379,
+          "card_name": "Cynthia's Gible",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 380,
+          "card_name": "Cynthia's Gabite",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 387,
+          "card_name": "Cynthia's Spiritomb",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 14 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 30.0% with only 9 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 9,
+      "mulligan_rate": 0.2998,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          381
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n12"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 379,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Cynthia's Gible",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 387,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Cynthia's Spiritomb",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Cynthia's Garchomp ex",
+        "target_card_id": 381,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Cynthia's Spiritomb",
+        "target_card_id": 387,
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 540,
+        "card_id": 387,
+        "component": "card:387:attack-id:540",
+        "id": "n05",
+        "kind": "attack",
+        "note": "Attack with Cynthia's Spiritomb - Raging Curse",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 380,
+        "id": "n06",
+        "kind": "evolve",
+        "note": "Evolve Cynthia's Gible into Cynthia's Gabite",
+        "target_card_id": 379,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Cynthia's Garchomp ex",
+        "target_card_id": 381,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 380,
+        "component": "card:380:ability:0",
+        "id": "n08",
+        "kind": "use_ability",
+        "note": "Use Cynthia's Gabite ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n09",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 381,
+        "id": "n11",
+        "kind": "evolve",
+        "note": "Evolve Cynthia's Gabite into Cynthia's Garchomp ex",
+        "target_card_id": 380,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 532,
+        "card_id": 381,
+        "component": "card:381:attack-id:532",
+        "id": "n12",
+        "kind": "attack",
+        "note": "Attack with Cynthia's Garchomp ex - Draconic Buster",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 532,
+        "attacker_card_id": 381,
+        "display_name": "Cynthia's Garchomp ex - Draconic Buster",
+        "metrics": {
+          "damage_with_weakness": 520,
+          "energy_cost_total": 2,
+          "expected_damage": 260,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.4583,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5604,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n11",
+          "n03",
+          "n07",
+          "n12"
+        ],
+        "path_id": "primary:381:532",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 540,
+        "attacker_card_id": 387,
+        "display_name": "Cynthia's Spiritomb - Raging Curse",
+        "metrics": {
+          "damage_with_weakness": 60,
+          "energy_cost_total": 1,
+          "expected_damage": 30,
+          "hits_to_ko_meta": {
+            "p25": 7,
+            "p50": 11,
+            "p75": 11,
+            "p90": 12
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.8182,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2563,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n04",
+          "n05"
+        ],
+        "path_id": "secondary:387:540",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n09",
+          "n10"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 1
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n08"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "341": 100,
+      "379": 500,
+      "380": 550,
+      "381": 1000,
+      "387": 650
+    },
+    "attack_priority": {
+      "475": 500,
+      "529": 450,
+      "530": 450,
+      "531": 576,
+      "532": 826,
+      "540": 517
+    },
+    "attacker_ids": [
+      341,
+      379,
+      380,
+      381,
+      387
+    ],
+    "card_priority": {
+      "10": 700,
+      "1086": 810,
+      "1097": 690,
+      "1141": 650,
+      "1142": 800,
+      "1152": 800,
+      "1173": 650,
+      "1182": 760,
+      "1191": 640,
+      "1203": 820,
+      "1213": 820,
+      "1225": 800,
+      "1227": 820,
+      "1256": 660,
+      "19": 700,
+      "341": 600,
+      "342": 400,
+      "379": 750,
+      "380": 800,
+      "381": 968,
+      "387": 877,
+      "6": 700
+    },
+    "energy_card_ids": [
+      6,
+      10,
+      19
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "379": 750,
+      "380": 800,
+      "381": 968,
+      "387": 977
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1097": 760,
+      "1141": 640,
+      "1142": 900,
+      "1152": 900,
+      "1173": 640,
+      "1182": 840,
+      "1191": 600,
+      "1203": 900,
+      "1213": 900,
+      "1225": 900,
+      "1227": 940,
+      "1256": 700
+    },
+    "preferred_active": {
+      "342": 300,
+      "379": 500,
+      "381": 852,
+      "387": 715
+    },
+    "preferred_bench": {
+      "341": 450,
+      "342": 300,
+      "379": 950,
+      "380": 800,
+      "381": 750,
+      "387": 750
+    },
+    "setup_ids": [
+      379,
+      380,
+      381,
+      387
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Cynthia's Garchomp",
+    "archetype_slug": "cynthia-garchomp-ex",
+    "deck_file": "configs/decks/tournaments/010_cynthia-garchomp-ex.csv",
+    "deck_fingerprint": "61fb775d381f35fa1cc420d5d6b954393ebbffb8da453ee21c96c1a1f156ec3c",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:cynthia-s-garchomp-ex:c80c99bf8b3146c7"
+  },
+  "schema_version": "deck-policy.v1"
+}

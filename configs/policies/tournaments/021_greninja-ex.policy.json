@@ -1,0 +1,1055 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 172,
+        "attack_name": "Shadow Bind",
+        "card_id": 133,
+        "card_name": "Dusknoir",
+        "quality": 0.2868,
+        "score": 0.5017,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 33,
+        "attack_name": "Shinobi Blade",
+        "card_id": 40,
+        "card_name": "Greninja ex",
+        "quality": 0.366,
+        "score": 0.4913,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1240,
+        "attack_name": "Resentful Refrain",
+        "card_id": 861,
+        "card_name": "Mega Froslass ex",
+        "quality": 0.4944,
+        "score": 0.4764,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.4653,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "C": 2,
+        "W": 7
+      },
+      "schedule": [
+        {
+          "energy_type": "W",
+          "target_card_id": 133,
+          "turn": 1
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 133,
+          "turn": 2
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 133,
+          "turn": 3
+        }
+      ],
+      "total_energy_cards": 9
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 133,
+          "card_name": "Dusknoir",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 33,
+          "card_name": "Froakie",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 40,
+          "card_name": "Greninja ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1249,
+          "card_name": "Grand Tree",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 17,
+          "card_name": "Ignition Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 131,
+          "card_name": "Duskull",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 40,
+          "card_name": "Greninja ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0159,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.381,
+      "prize_liabilities": [
+        {
+          "card_id": 861,
+          "card_name": "Mega Froslass ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 40,
+          "card_name": "Greninja ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 33,
+          "card_name": "Froakie",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 34,
+          "card_name": "Frogadier",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 131,
+          "card_name": "Duskull",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 132,
+          "card_name": "Dusclops",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 133,
+          "card_name": "Dusknoir",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 860,
+          "card_name": "Snorunt",
+          "copies": 2,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 9 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (9 cards against a 3-cost ranked attack); every attachment matters.",
+      "Mulligan rate 19.1% with only 12 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 12,
+      "mulligan_rate": 0.1906,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          40,
+          133
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          133,
+          235,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n22",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n23",
+        "relation": "requires",
+        "to": "n26"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 33,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Froakie",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 131,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Duskull",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 860,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Snorunt",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Greninja ex",
+        "target_card_id": 40,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Dusknoir",
+        "target_card_id": 133,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Froslass ex",
+        "target_card_id": 861,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n11",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 34,
+        "id": "n13",
+        "kind": "evolve",
+        "note": "Evolve Froakie into Frogadier",
+        "target_card_id": 33,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 132,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Duskull into Dusclops",
+        "target_card_id": 131,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 861,
+        "id": "n15",
+        "kind": "evolve",
+        "note": "Evolve Snorunt into Mega Froslass ex",
+        "target_card_id": 860,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Dusknoir",
+        "target_card_id": 133,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n18",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1240,
+        "card_id": 861,
+        "component": "card:861:attack-id:1240",
+        "id": "n19",
+        "kind": "attack",
+        "note": "Attack with Mega Froslass ex - Resentful Refrain",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 40,
+        "id": "n20",
+        "kind": "evolve",
+        "note": "Evolve Frogadier into Greninja ex",
+        "target_card_id": 34,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 133,
+        "id": "n21",
+        "kind": "evolve",
+        "note": "Evolve Dusclops into Dusknoir",
+        "target_card_id": 132,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n22",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Dusknoir",
+        "target_card_id": 133,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n23",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 33,
+        "card_id": 40,
+        "component": "card:40:attack-id:33",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Greninja ex - Shinobi Blade",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 172,
+        "card_id": 133,
+        "component": "card:133:attack-id:172",
+        "id": "n25",
+        "kind": "attack",
+        "note": "Attack with Dusknoir - Shadow Bind",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n26",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 172,
+        "attacker_card_id": 133,
+        "display_name": "Dusknoir - Shadow Bind",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 3,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0159,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2868,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n14",
+          "n21",
+          "n08",
+          "n16",
+          "n22",
+          "n25"
+        ],
+        "path_id": "primary:133:172",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 33,
+        "attacker_card_id": 40,
+        "display_name": "Greninja ex - Shinobi Blade",
+        "metrics": {
+          "damage_with_weakness": 340,
+          "energy_cost_total": 1,
+          "expected_damage": 170,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.2778,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.366,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n13",
+          "n20",
+          "n07",
+          "n24"
+        ],
+        "path_id": "primary:40:33",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1240,
+        "attacker_card_id": 861,
+        "display_name": "Mega Froslass ex - Resentful Refrain",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 1,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8333,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4944,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n05",
+          "n15",
+          "n10",
+          "n19"
+        ],
+        "path_id": "secondary:861:1240",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n17",
+          "n23",
+          "n26"
+        ],
+        "path_id": "secondary:184:243",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n18"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n06",
+          "n12",
+          "n03",
+          "n11"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "131": 500,
+      "132": 550,
+      "133": 1050,
+      "184": 650,
+      "235": 100,
+      "33": 500,
+      "34": 550,
+      "40": 950,
+      "860": 400,
+      "861": 650
+    },
+    "attack_priority": {
+      "1239": 450,
+      "1240": 671,
+      "1241": 421,
+      "169": 450,
+      "170": 450,
+      "171": 450,
+      "172": 594,
+      "23": 450,
+      "24": 450,
+      "243": 641,
+      "25": 450,
+      "323": 500,
+      "33": 661,
+      "34": 411
+    },
+    "attacker_ids": [
+      33,
+      34,
+      40,
+      131,
+      132,
+      133,
+      184,
+      235,
+      860,
+      861
+    ],
+    "card_priority": {
+      "1071": 700,
+      "1079": 810,
+      "1086": 810,
+      "1097": 690,
+      "1121": 800,
+      "1152": 800,
+      "1182": 760,
+      "1191": 640,
+      "1194": 800,
+      "1225": 800,
+      "1227": 820,
+      "1249": 810,
+      "1252": 660,
+      "131": 750,
+      "132": 800,
+      "133": 886,
+      "140": 700,
+      "17": 700,
+      "184": 934,
+      "235": 600,
+      "3": 700,
+      "33": 750,
+      "34": 800,
+      "40": 910,
+      "860": 800,
+      "861": 948
+    },
+    "energy_card_ids": [
+      3,
+      17
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "131": 850,
+      "132": 900,
+      "133": 986,
+      "184": 1034,
+      "33": 750,
+      "34": 900,
+      "40": 1010,
+      "860": 900,
+      "861": 1048
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1079": 910,
+      "1086": 910,
+      "1097": 760,
+      "1121": 900,
+      "1152": 900,
+      "1182": 840,
+      "1191": 600,
+      "1194": 900,
+      "1225": 900,
+      "1227": 940,
+      "1249": 870,
+      "1252": 660
+    },
+    "preferred_active": {
+      "131": 500,
+      "133": 729,
+      "184": 801,
+      "235": 750,
+      "33": 500,
+      "40": 765,
+      "860": 550,
+      "861": 822
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "131": 950,
+      "132": 800,
+      "133": 750,
+      "140": 600,
+      "184": 750,
+      "235": 450,
+      "33": 950,
+      "34": 800,
+      "40": 750,
+      "860": 850,
+      "861": 750
+    },
+    "setup_ids": [
+      33,
+      34,
+      40,
+      131,
+      132,
+      133,
+      140,
+      184,
+      860,
+      861,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Greninja",
+    "archetype_slug": "greninja-ex",
+    "deck_file": "configs/decks/tournaments/021_greninja-ex.csv",
+    "deck_fingerprint": "d4982712c614b516fd65d903d4cf744fdc029faf13cdaa00a29e01e7fb1cf2b2",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:greninja-ex-meowth-ex:a5407670b0550a7a"
+  },
+  "schema_version": "deck-policy.v1"
+}

@@ -1,0 +1,793 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 323,
+        "attack_name": "Itchy Pollen",
+        "card_id": 235,
+        "card_name": "Budew",
+        "quality": 0.1188,
+        "score": 0.4927,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1240,
+        "attack_name": "Resentful Refrain",
+        "card_id": 861,
+        "card_name": "Mega Froslass ex",
+        "quality": 0.4944,
+        "score": 0.4764,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 998,
+        "attack_name": "Dark Feather",
+        "card_id": 689,
+        "card_name": "Yveltal",
+        "quality": 0.1722,
+        "score": 0.3778,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "A": 4,
+        "D": 4,
+        "W": 2
+      },
+      "schedule": [],
+      "total_energy_cards": 10
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 378,
+          "card_name": "Ethan's Sudowoodo",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 689,
+          "card_name": "Yveltal",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1237,
+          "card_name": "Lucian",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1237,
+          "card_name": "Lucian",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 16,
+          "card_name": "Prism Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0,
+      "two_shot_rate_primary": 0.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.1176,
+      "prize_liabilities": [
+        {
+          "card_id": 861,
+          "card_name": "Mega Froslass ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 104,
+          "card_name": "Froslass",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 378,
+          "card_name": "Ethan's Sudowoodo",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 689,
+          "card_name": "Yveltal",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 860,
+          "card_name": "Snorunt",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 31-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 10 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 16.3% with only 13 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 13,
+      "mulligan_rate": 0.1628,
+      "primary_online_turn_estimate": 1,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          235,
+          861
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          235,
+          378,
+          689,
+          1182,
+          1237
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n13"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 235,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Budew",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 689,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Yveltal",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 860,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Snorunt",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Yveltal",
+        "target_card_id": 689,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 16,
+        "energy_type": "A",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Prism Energy to Mega Froslass ex",
+        "target_card_id": 861,
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 323,
+        "card_id": 235,
+        "component": "card:235:attack-id:323",
+        "id": "n06",
+        "kind": "attack",
+        "note": "Attack with Budew - Itchy Pollen",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 861,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Snorunt into Mega Froslass ex",
+        "target_card_id": 860,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Yveltal",
+        "target_card_id": 689,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n09",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1237,
+        "component": "card:1237:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Lucian (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1240,
+        "card_id": 861,
+        "component": "card:861:attack-id:1240",
+        "id": "n11",
+        "kind": "attack",
+        "note": "Attack with Mega Froslass ex - Resentful Refrain",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 7,
+        "energy_type": "D",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {D} Energy to Yveltal",
+        "target_card_id": 689,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 998,
+        "card_id": 689,
+        "component": "card:689:attack-id:998",
+        "id": "n13",
+        "kind": "attack",
+        "note": "Attack with Yveltal - Dark Feather",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 323,
+        "attacker_card_id": 235,
+        "display_name": "Budew - Itchy Pollen",
+        "metrics": {
+          "damage_with_weakness": 20,
+          "energy_cost_total": 0,
+          "expected_damage": 10,
+          "hits_to_ko_meta": {
+            "p25": 21,
+            "p50": 31,
+            "p75": 33,
+            "p90": 34
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.9355,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1188,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n01",
+          "n06"
+        ],
+        "path_id": "primary:235:323",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1240,
+        "attacker_card_id": 861,
+        "display_name": "Mega Froslass ex - Resentful Refrain",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 1,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8333,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4944,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n03",
+          "n07",
+          "n05",
+          "n11"
+        ],
+        "path_id": "primary:861:1240",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 998,
+        "attacker_card_id": 689,
+        "display_name": "Yveltal - Dark Feather",
+        "metrics": {
+          "damage_with_weakness": 220,
+          "energy_cost_total": 3,
+          "expected_damage": 110,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 4
+          },
+          "meta_weakness_hit_rate": 0.1825,
+          "one_shot_rate": 0.0456,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1722,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n04",
+          "n08",
+          "n12",
+          "n13"
+        ],
+        "path_id": "secondary:689:998",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n10",
+          "n09"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "235": 900,
+      "378": 100,
+      "689": 650,
+      "860": 550,
+      "861": 950
+    },
+    "attack_priority": {
+      "1239": 450,
+      "1240": 770,
+      "1241": 520,
+      "323": 451,
+      "527": 500,
+      "528": 500,
+      "997": 350,
+      "998": 462
+    },
+    "attacker_ids": [
+      235,
+      378,
+      689,
+      860,
+      861
+    ],
+    "card_priority": {
+      "104": 400,
+      "1086": 810,
+      "1092": 800,
+      "1097": 690,
+      "1119": 800,
+      "112": 400,
+      "1121": 800,
+      "1122": 800,
+      "1123": 640,
+      "1152": 800,
+      "1174": 640,
+      "1182": 760,
+      "1194": 800,
+      "1219": 800,
+      "1225": 800,
+      "1227": 820,
+      "1237": 820,
+      "1256": 660,
+      "1260": 660,
+      "16": 700,
+      "235": 836,
+      "3": 700,
+      "343": 400,
+      "378": 600,
+      "689": 852,
+      "7": 700,
+      "860": 800,
+      "861": 948
+    },
+    "energy_card_ids": [
+      3,
+      7,
+      16
+    ],
+    "go_first": false,
+    "keep_priority": {
+      "1227": 870,
+      "235": 936,
+      "689": 952,
+      "860": 800,
+      "861": 1048
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1092": 860,
+      "1097": 760,
+      "1119": 900,
+      "1121": 860,
+      "1122": 860,
+      "1123": 600,
+      "1152": 900,
+      "1174": 640,
+      "1182": 800,
+      "1194": 860,
+      "1219": 900,
+      "1225": 860,
+      "1227": 940,
+      "1237": 940,
+      "1256": 660,
+      "1260": 700
+    },
+    "preferred_active": {
+      "104": 300,
+      "112": 300,
+      "235": 653,
+      "343": 300,
+      "378": 750,
+      "689": 677,
+      "860": 550,
+      "861": 822
+    },
+    "preferred_bench": {
+      "104": 300,
+      "112": 300,
+      "235": 750,
+      "343": 300,
+      "378": 450,
+      "689": 750,
+      "860": 950,
+      "861": 750
+    },
+    "setup_ids": [
+      235,
+      689,
+      860,
+      861
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Froslass Munkidori",
+    "archetype_slug": "froslass-munkidori",
+    "deck_file": "configs/decks/tournaments/048_froslass-munkidori.csv",
+    "deck_fingerprint": "078702b93c09d539c671cea127c41ba2fea2b1a3a11c90f6c6e9cfa06f7fb785",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:control",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:budew-mega-froslass-ex:05c31150f67ff60c"
+  },
+  "schema_version": "deck-policy.v1"
+}

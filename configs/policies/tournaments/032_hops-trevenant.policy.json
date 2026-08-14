@@ -1,0 +1,1057 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 433,
+        "attack_name": "Fickle Spitting",
+        "card_id": 311,
+        "card_name": "Hop’s Cramorant",
+        "quality": 0.425,
+        "score": 0.6458,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1267,
+        "attack_name": "Horrifying Revenge",
+        "card_id": 879,
+        "card_name": "Hop's Trevenant",
+        "quality": 0.2563,
+        "score": 0.5906,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 413,
+        "attack_name": "Brave Slash",
+        "card_id": 299,
+        "card_name": "Hop’s Zacian ex",
+        "quality": 0.5813,
+        "score": 0.4948,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.4653,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 422,
+        "attack_name": "Dynamic Press",
+        "card_id": 304,
+        "card_name": "Hop’s Snorlax",
+        "quality": 0.2125,
+        "score": 0.4646,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "C": 3,
+        "F": 4
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 311,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 7
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 142,
+          "card_name": "Genesect",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 879,
+          "card_name": "Hop's Trevenant",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1115,
+          "card_name": "Hop’s Bag",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1193,
+          "card_name": "Hassel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 11,
+          "card_name": "Mist Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 20,
+          "card_name": "Rock Fighting Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1193,
+          "card_name": "Hassel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.2353,
+      "prize_liabilities": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 272,
+          "card_name": "Lillie’s Clefairy ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 299,
+          "card_name": "Hop’s Zacian ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 142,
+          "card_name": "Genesect",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 304,
+          "card_name": "Hop’s Snorlax",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 311,
+          "card_name": "Hop’s Cramorant",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 878,
+          "card_name": "Hop's Phantump",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 879,
+          "card_name": "Hop's Trevenant",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 6 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (7 cards against a 4-cost ranked attack); every attachment matters.",
+      "Mulligan rate 13.9% with only 14 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 14,
+      "mulligan_rate": 0.1386,
+      "primary_online_turn_estimate": 1,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          311
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          142,
+          879,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n22",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n23",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n24",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n27",
+        "relation": "requires",
+        "to": "n28"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 140,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 142,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Genesect",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 299,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Hop’s Zacian ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 304,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Hop’s Snorlax",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 311,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Hop’s Cramorant",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 878,
+        "id": "n07",
+        "kind": "play_basic",
+        "note": "Bench Hop's Phantump",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Zacian ex",
+        "target_card_id": 299,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Snorlax",
+        "target_card_id": 304,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Cramorant",
+        "target_card_id": 311,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop's Trevenant",
+        "target_card_id": 879,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 142,
+        "component": "card:142:ability:0",
+        "id": "n14",
+        "kind": "use_ability",
+        "note": "Use Genesect ability (resource_denial)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 433,
+        "card_id": 311,
+        "component": "card:311:attack-id:433",
+        "id": "n15",
+        "kind": "attack",
+        "note": "Attack with Hop’s Cramorant - Fickle Spitting",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 879,
+        "id": "n16",
+        "kind": "evolve",
+        "note": "Evolve Hop's Phantump into Hop's Trevenant",
+        "target_card_id": 878,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Zacian ex",
+        "target_card_id": 299,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Snorlax",
+        "target_card_id": 304,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n20",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1267,
+        "card_id": 879,
+        "component": "card:879:attack-id:1267",
+        "id": "n21",
+        "kind": "attack",
+        "note": "Attack with Hop's Trevenant - Horrifying Revenge",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n22",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 3,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n23",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Zacian ex",
+        "target_card_id": 299,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 3,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n24",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Snorlax",
+        "target_card_id": 304,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n25",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 422,
+        "card_id": 304,
+        "component": "card:304:attack-id:422",
+        "id": "n26",
+        "kind": "attack",
+        "note": "Attack with Hop’s Snorlax - Dynamic Press",
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 4,
+        "card_id": 20,
+        "energy_type": "F",
+        "id": "n27",
+        "kind": "attach_energy",
+        "note": "Attach Rock Fighting Energy to Hop’s Zacian ex",
+        "target_card_id": 299,
+        "turn_estimate": 4
+      },
+      {
+        "attack_id": 413,
+        "card_id": 299,
+        "component": "card:299:attack-id:413",
+        "id": "n28",
+        "kind": "attack",
+        "note": "Attack with Hop’s Zacian ex - Brave Slash",
+        "turn_estimate": 4
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 433,
+        "attacker_card_id": 311,
+        "display_name": "Hop’s Cramorant - Fickle Spitting",
+        "metrics": {
+          "damage_with_weakness": 240,
+          "energy_cost_total": 1,
+          "expected_damage": 120,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.425,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n06",
+          "n11",
+          "n15"
+        ],
+        "path_id": "primary:311:433",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1267,
+        "attacker_card_id": 879,
+        "display_name": "Hop's Trevenant - Horrifying Revenge",
+        "metrics": {
+          "damage_with_weakness": 60,
+          "energy_cost_total": 1,
+          "expected_damage": 30,
+          "hits_to_ko_meta": {
+            "p25": 7,
+            "p50": 11,
+            "p75": 11,
+            "p90": 12
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8182,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2563,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n07",
+          "n16",
+          "n12",
+          "n21"
+        ],
+        "path_id": "secondary:879:1267",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 413,
+        "attacker_card_id": 299,
+        "display_name": "Hop’s Zacian ex - Brave Slash",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 4,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1667,
+          "one_shot_rate": 0.375,
+          "online_turn_estimate": 4,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5813,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n18",
+          "n23",
+          "n27",
+          "n28"
+        ],
+        "path_id": "secondary:299:413",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n08",
+          "n17",
+          "n22",
+          "n25"
+        ],
+        "path_id": "fallback:184:243",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 422,
+        "attacker_card_id": 304,
+        "display_name": "Hop’s Snorlax - Dynamic Press",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2125,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n05",
+          "n10",
+          "n19",
+          "n24",
+          "n26"
+        ],
+        "path_id": "fallback:304:422",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 5
+        },
+        "node_ids": [
+          "n20",
+          "n02",
+          "n14"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 1
+        },
+        "node_ids": [
+          "n01",
+          "n13"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "184": 500,
+      "299": 650,
+      "304": 500,
+      "311": 950,
+      "878": 400,
+      "879": 650
+    },
+    "attack_priority": {
+      "1266": 450,
+      "1267": 517,
+      "1268": 350,
+      "243": 574,
+      "412": 478,
+      "413": 728,
+      "422": 456,
+      "433": 711
+    },
+    "attacker_ids": [
+      184,
+      299,
+      304,
+      311,
+      878,
+      879
+    ],
+    "card_priority": {
+      "1092": 800,
+      "1097": 690,
+      "11": 700,
+      "1115": 810,
+      "1121": 800,
+      "1122": 800,
+      "1152": 800,
+      "1171": 650,
+      "1174": 640,
+      "1182": 760,
+      "1193": 800,
+      "1219": 800,
+      "1227": 820,
+      "1255": 660,
+      "140": 700,
+      "142": 400,
+      "184": 934,
+      "20": 700,
+      "272": 400,
+      "299": 974,
+      "304": 864,
+      "311": 928,
+      "343": 400,
+      "878": 800,
+      "879": 877
+    },
+    "energy_card_ids": [
+      11,
+      20
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "184": 1034,
+      "299": 1074,
+      "304": 964,
+      "311": 1028,
+      "878": 800,
+      "879": 877
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1092": 860,
+      "1097": 760,
+      "1115": 910,
+      "1121": 860,
+      "1122": 900,
+      "1152": 900,
+      "1171": 640,
+      "1174": 600,
+      "1182": 840,
+      "1193": 900,
+      "1219": 900,
+      "1227": 940,
+      "1255": 700
+    },
+    "preferred_active": {
+      "142": 300,
+      "184": 801,
+      "272": 150,
+      "299": 862,
+      "304": 696,
+      "311": 791,
+      "343": 300,
+      "878": 550,
+      "879": 715
+    },
+    "preferred_bench": {
+      "140": 600,
+      "142": 300,
+      "184": 750,
+      "272": 300,
+      "299": 750,
+      "304": 750,
+      "311": 750,
+      "343": 300,
+      "878": 850,
+      "879": 750
+    },
+    "setup_ids": [
+      140,
+      299,
+      311,
+      878,
+      879
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Hop's Trevenant",
+    "archetype_slug": "hops-trevenant",
+    "deck_file": "configs/decks/tournaments/032_hops-trevenant.csv",
+    "deck_fingerprint": "0b99a3c82af70d30460373a5f8ff2d9a7c95852f674f83117c5103db69d40981",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:hop-s-snorlax-hop-s-trevenant:db7d2ff2e985bd8f"
+  },
+  "schema_version": "deck-policy.v1"
+}

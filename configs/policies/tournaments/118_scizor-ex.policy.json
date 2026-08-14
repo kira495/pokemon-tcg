@@ -1,0 +1,714 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 101,
+        "attack_name": "Cross Breaker",
+        "card_id": 84,
+        "card_name": "Scizor ex",
+        "quality": 1.0,
+        "score": 0.9125,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1006,
+        "attack_name": "Gobble Down",
+        "card_id": 695,
+        "card_name": "Mega Mawile ex",
+        "quality": 0.7812,
+        "score": 0.6573,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "M": 13
+      },
+      "schedule": [
+        {
+          "energy_type": "M",
+          "target_card_id": 84,
+          "turn": 1
+        },
+        {
+          "energy_type": "M",
+          "target_card_id": 84,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 13
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 86,
+          "card_name": "Metang",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1192,
+          "card_name": "Carmine",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 86,
+          "card_name": "Metang",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1163,
+          "card_name": "Powerglass",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1064,
+          "card_name": "Mega Skarmory ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1139,
+          "card_name": "Energy Recycler",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.25,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 1.0,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.5625,
+      "prize_liabilities": [
+        {
+          "card_id": 695,
+          "card_name": "Mega Mawile ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 1064,
+          "card_name": "Mega Skarmory ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 84,
+          "card_name": "Scizor ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 85,
+          "card_name": "Beldum",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 86,
+          "card_name": "Metang",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 916,
+          "card_name": "Scyther",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 1-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 12 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 25.9% with only 10 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 10,
+      "mulligan_rate": 0.2586,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          84
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n13"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 85,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Beldum",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 695,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Mega Mawile ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 916,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Scyther",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Scizor ex",
+        "target_card_id": 84,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Scizor ex",
+        "target_card_id": 84,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Mega Mawile ex",
+        "target_card_id": 695,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 8,
+        "energy_type": "M",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {M} Energy to Mega Mawile ex",
+        "target_card_id": 695,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n09",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 1006,
+        "card_id": 695,
+        "component": "card:695:attack-id:1006",
+        "id": "n10",
+        "kind": "attack",
+        "note": "Attack with Mega Mawile ex - Gobble Down",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 84,
+        "id": "n11",
+        "kind": "evolve",
+        "note": "Evolve Scyther into Scizor ex",
+        "target_card_id": 916,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 86,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Beldum into Metang",
+        "target_card_id": 85,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 86,
+        "component": "card:86:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Metang ability (energy_acceleration)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n14",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n15",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 101,
+        "card_id": 84,
+        "component": "card:84:attack-id:101",
+        "id": "n16",
+        "kind": "attack",
+        "note": "Attack with Scizor ex - Cross Breaker",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 101,
+        "attacker_card_id": 84,
+        "display_name": "Scizor ex - Cross Breaker",
+        "metrics": {
+          "damage_with_weakness": 720,
+          "energy_cost_total": 2,
+          "expected_damage": 360,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 1,
+            "p75": 1,
+            "p90": 1
+          },
+          "meta_weakness_hit_rate": 0.1667,
+          "one_shot_rate": 1.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 1.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 1.0,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n11",
+          "n05",
+          "n06",
+          "n16"
+        ],
+        "path_id": "primary:84:101",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1006,
+        "attacker_card_id": 695,
+        "display_name": "Mega Mawile ex - Gobble Down",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 2,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1667,
+          "one_shot_rate": 0.375,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.7812,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n07",
+          "n08",
+          "n10"
+        ],
+        "path_id": "secondary:695:1006",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n14",
+          "n15"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n01",
+          "n12",
+          "n13",
+          "n04",
+          "n09"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "695": 650,
+      "84": 1000,
+      "85": 100,
+      "916": 550
+    },
+    "attack_priority": {
+      "100": 950,
+      "1006": 858,
+      "1007": 608,
+      "101": 1200,
+      "102": 500,
+      "103": 500,
+      "1320": 450,
+      "1321": 450
+    },
+    "attacker_ids": [
+      84,
+      85,
+      695,
+      916
+    ],
+    "card_priority": {
+      "1064": 400,
+      "1071": 700,
+      "1086": 810,
+      "1121": 800,
+      "1123": 640,
+      "1139": 690,
+      "1140": 650,
+      "1152": 800,
+      "1159": 650,
+      "1163": 780,
+      "1182": 760,
+      "1192": 820,
+      "1213": 820,
+      "1219": 800,
+      "1227": 820,
+      "1244": 660,
+      "695": 1034,
+      "8": 680,
+      "84": 1100,
+      "85": 600,
+      "86": 700,
+      "916": 800
+    },
+    "energy_card_ids": [
+      8
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "695": 1134,
+      "84": 1100,
+      "916": 800
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1121": 900,
+      "1123": 640,
+      "1139": 760,
+      "1140": 640,
+      "1152": 900,
+      "1159": 600,
+      "1163": 880,
+      "1182": 840,
+      "1192": 900,
+      "1213": 940,
+      "1219": 860,
+      "1227": 940,
+      "1244": 700
+    },
+    "preferred_active": {
+      "1064": 150,
+      "695": 952,
+      "84": 1050,
+      "916": 550
+    },
+    "preferred_bench": {
+      "1064": 300,
+      "1071": 600,
+      "695": 750,
+      "84": 750,
+      "85": 450,
+      "86": 500,
+      "916": 950
+    },
+    "setup_ids": [
+      84,
+      86,
+      695,
+      916,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Scizor",
+    "archetype_slug": "scizor-ex",
+    "deck_file": "configs/decks/tournaments/118_scizor-ex.csv",
+    "deck_fingerprint": "671913ba47e829b4856eb37e2347ae0d7cc9d89c733ab8a10a33e97b749f716b",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:scizor-ex-metang:8f0cd6fc0a7f4659"
+  },
+  "schema_version": "deck-policy.v1"
+}

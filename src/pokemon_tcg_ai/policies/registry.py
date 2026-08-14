@@ -25,6 +25,7 @@ from .base import Policy
 from .baselines import FirstLegalPolicy, RandomPolicy
 from .generic_notebook import GenericHeuristicPolicy
 from .lucario_notebook import LucarioNotebookPolicy
+from .profiled import ProfiledArchetypePolicy
 from .strategic import StrategicHeuristicPolicy
 from .strategic_search import StrategicSearchPolicy
 
@@ -79,6 +80,17 @@ POLICY_REGISTRY = {
             default_deck=None,
             strategic_role=(
                 "belief-conditioned bounded-search strategic baseline"
+            ),
+        ),
+        PolicyRegistration(
+            key="profiled",
+            policy_type=ProfiledArchetypePolicy,
+            status="baseline",
+            fidelity="project_native",
+            source="project",
+            default_deck="configs/decks/tournaments/001_dragapult-ex.csv",
+            strategic_role=(
+                "per-deck synthesized policy resolved by deck fingerprint"
             ),
         ),
         PolicyRegistration(

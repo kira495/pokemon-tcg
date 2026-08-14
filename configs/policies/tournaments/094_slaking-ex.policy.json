@@ -1,0 +1,1275 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 453,
+        "attack_name": "Smolder-sault",
+        "card_id": 326,
+        "card_name": "Blaziken ex",
+        "quality": 0.5111,
+        "score": 0.4805,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 318,
+        "attack_name": "Great Swing",
+        "card_id": 232,
+        "card_name": "Slaking ex",
+        "quality": 0.4875,
+        "score": 0.4021,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1240,
+        "attack_name": "Resentful Refrain",
+        "card_id": 861,
+        "card_name": "Mega Froslass ex",
+        "quality": 0.4944,
+        "score": 0.393,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1354,
+        "attack_name": "Megaton Fall",
+        "card_id": 943,
+        "card_name": "Walrein",
+        "quality": 0.3215,
+        "score": 0.3691,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 94,
+        "attack_name": "Blaze Blast",
+        "card_id": 79,
+        "card_name": "Incineroar ex",
+        "quality": 0.5021,
+        "score": 0.3427,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 1490,
+        "attack_name": "Freezing Chill",
+        "card_id": 1033,
+        "card_name": "Aurorus",
+        "quality": 0.2944,
+        "score": 0.2889,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "D": 4,
+        "R": 4,
+        "W": 5
+      },
+      "schedule": [
+        {
+          "energy_type": "R",
+          "target_card_id": 326,
+          "turn": 1
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 326,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 13
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 133,
+          "card_name": "Dusknoir",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 854,
+          "card_name": "Dustox",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1033,
+          "card_name": "Aurorus",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 40,
+          "card_name": "Greninja ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 125,
+          "card_name": "Blissey ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 231,
+          "card_name": "Tatsugiri ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1084,
+          "card_name": "Boxed Order",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 79,
+          "card_name": "Incineroar ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 125,
+          "card_name": "Blissey ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 326,
+          "card_name": "Blaziken ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 576,
+          "card_name": "Samurott",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "recovery": [],
+      "tutor": [
+        {
+          "card_id": 40,
+          "card_name": "Greninja ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1084,
+          "card_name": "Boxed Order",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.246,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.7727,
+      "prize_liabilities": [
+        {
+          "card_id": 861,
+          "card_name": "Mega Froslass ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 40,
+          "card_name": "Greninja ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 79,
+          "card_name": "Incineroar ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 125,
+          "card_name": "Blissey ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 231,
+          "card_name": "Tatsugiri ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 232,
+          "card_name": "Slaking ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 326,
+          "card_name": "Blaziken ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 133,
+          "card_name": "Dusknoir",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 214,
+          "card_name": "Togekiss",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 576,
+          "card_name": "Samurott",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 854,
+          "card_name": "Dustox",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 943,
+          "card_name": "Walrein",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1033,
+          "card_name": "Aurorus",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 10 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (13 cards against a 5-cost ranked attack); every attachment matters.",
+      "Mulligan rate 60.1% with only 4 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 4,
+      "mulligan_rate": 0.6005,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          326
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          133,
+          576,
+          854,
+          1033,
+          1182
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n26",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n27",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n28",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n31",
+        "relation": "requires",
+        "to": "n32"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 79,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Incineroar ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 125,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Blissey ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 232,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Slaking ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 326,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Blaziken ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 576,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Samurott",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 854,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Dustox",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 861,
+        "id": "n07",
+        "kind": "play_basic",
+        "note": "Bench Mega Froslass ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 943,
+        "id": "n08",
+        "kind": "play_basic",
+        "note": "Bench Walrein",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1033,
+        "id": "n09",
+        "kind": "play_basic",
+        "note": "Bench Aurorus",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Incineroar ex",
+        "target_card_id": 79,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Blaziken ex",
+        "target_card_id": 326,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Incineroar ex",
+        "target_card_id": 79,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Slaking ex",
+        "target_card_id": 232,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Slaking ex",
+        "target_card_id": 232,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Blaziken ex",
+        "target_card_id": 326,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Froslass ex",
+        "target_card_id": 861,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Walrein",
+        "target_card_id": 943,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Walrein",
+        "target_card_id": 943,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Aurorus",
+        "target_card_id": 1033,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Aurorus",
+        "target_card_id": 1033,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 79,
+        "component": "card:79:ability:0",
+        "id": "n21",
+        "kind": "use_ability",
+        "note": "Use Incineroar ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 125,
+        "component": "card:125:ability:0",
+        "id": "n22",
+        "kind": "use_ability",
+        "note": "Use Blissey ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 326,
+        "component": "card:326:ability:0",
+        "id": "n23",
+        "kind": "use_ability",
+        "note": "Use Blaziken ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 576,
+        "component": "card:576:ability:0",
+        "id": "n24",
+        "kind": "use_ability",
+        "note": "Use Samurott ability (gust)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 854,
+        "component": "card:854:ability:0",
+        "id": "n25",
+        "kind": "use_ability",
+        "note": "Use Dustox ability (resource_denial)",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n26",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Incineroar ex",
+        "target_card_id": 79,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n27",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Incineroar ex",
+        "target_card_id": 79,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n28",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Aurorus",
+        "target_card_id": 1033,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n29",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1240,
+        "card_id": 861,
+        "component": "card:861:attack-id:1240",
+        "id": "n30",
+        "kind": "attack",
+        "note": "Attack with Mega Froslass ex - Resentful Refrain",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 5,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n31",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Incineroar ex",
+        "target_card_id": 79,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 94,
+        "card_id": 79,
+        "component": "card:79:attack-id:94",
+        "id": "n32",
+        "kind": "attack",
+        "note": "Attack with Incineroar ex - Blaze Blast",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 318,
+        "card_id": 232,
+        "component": "card:232:attack-id:318",
+        "id": "n33",
+        "kind": "attack",
+        "note": "Attack with Slaking ex - Great Swing",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 453,
+        "card_id": 326,
+        "component": "card:326:attack-id:453",
+        "id": "n34",
+        "kind": "attack",
+        "note": "Attack with Blaziken ex - Smolder-sault",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1354,
+        "card_id": 943,
+        "component": "card:943:attack-id:1354",
+        "id": "n35",
+        "kind": "attack",
+        "note": "Attack with Walrein - Megaton Fall",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1490,
+        "card_id": 1033,
+        "component": "card:1033:attack-id:1490",
+        "id": "n36",
+        "kind": "attack",
+        "note": "Attack with Aurorus - Freezing Chill",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 453,
+        "attacker_card_id": 326,
+        "display_name": "Blaziken ex - Smolder-sault",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.246,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5111,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n04",
+          "n11",
+          "n15",
+          "n34"
+        ],
+        "path_id": "primary:326:453",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 318,
+        "attacker_card_id": 232,
+        "display_name": "Slaking ex - Great Swing",
+        "metrics": {
+          "damage_with_weakness": 560,
+          "energy_cost_total": 2,
+          "expected_damage": 280,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.25,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4875,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n13",
+          "n14",
+          "n33"
+        ],
+        "path_id": "secondary:232:318",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1240,
+        "attacker_card_id": 861,
+        "display_name": "Mega Froslass ex - Resentful Refrain",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 1,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8333,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4944,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n07",
+          "n16",
+          "n30"
+        ],
+        "path_id": "secondary:861:1240",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1354,
+        "attacker_card_id": 943,
+        "display_name": "Walrein - Megaton Fall",
+        "metrics": {
+          "damage_with_weakness": 340,
+          "energy_cost_total": 2,
+          "expected_damage": 170,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.1508,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3215,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n08",
+          "n17",
+          "n18",
+          "n35"
+        ],
+        "path_id": "fallback:943:1354",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 94,
+        "attacker_card_id": 79,
+        "display_name": "Incineroar ex - Blaze Blast",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 5,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.4345,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.5021,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n10",
+          "n12",
+          "n26",
+          "n27",
+          "n31",
+          "n32"
+        ],
+        "path_id": "fallback:79:94",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 1490,
+        "attacker_card_id": 1033,
+        "display_name": "Aurorus - Freezing Chill",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 3,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2944,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n09",
+          "n19",
+          "n20",
+          "n28",
+          "n36"
+        ],
+        "path_id": "fallback:1033:1490",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 3,
+          "total_copies": 3
+        },
+        "node_ids": [
+          "n05",
+          "n24",
+          "n06",
+          "n25",
+          "n29"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n04",
+          "n23",
+          "n01",
+          "n21",
+          "n02",
+          "n22"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "1033": 500,
+      "232": 650,
+      "326": 1000,
+      "79": 500,
+      "861": 650,
+      "943": 500
+    },
+    "attack_priority": {
+      "1240": 671,
+      "1241": 421,
+      "1353": 350,
+      "1354": 511,
+      "1490": 497,
+      "318": 667,
+      "453": 784,
+      "94": 601
+    },
+    "attacker_ids": [
+      79,
+      232,
+      326,
+      861,
+      943,
+      1033
+    ],
+    "card_priority": {
+      "1033": 888,
+      "1084": 800,
+      "1092": 800,
+      "1119": 800,
+      "1122": 800,
+      "1182": 760,
+      "1198": 800,
+      "1219": 800,
+      "1227": 820,
+      "1248": 660,
+      "125": 700,
+      "133": 400,
+      "2": 680,
+      "214": 400,
+      "231": 400,
+      "232": 946,
+      "3": 680,
+      "326": 953,
+      "40": 400,
+      "576": 400,
+      "7": 680,
+      "79": 951,
+      "854": 400,
+      "861": 948,
+      "943": 896
+    },
+    "energy_card_ids": [
+      2,
+      3,
+      7
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1033": 988,
+      "1227": 870,
+      "232": 1046,
+      "326": 953,
+      "79": 1051,
+      "861": 1048,
+      "943": 996
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1084": 900,
+      "1092": 860,
+      "1119": 900,
+      "1122": 900,
+      "1182": 800,
+      "1198": 900,
+      "1219": 860,
+      "1227": 940,
+      "1248": 700
+    },
+    "preferred_active": {
+      "1033": 732,
+      "133": 300,
+      "214": 300,
+      "231": 150,
+      "232": 819,
+      "326": 830,
+      "40": 150,
+      "576": 300,
+      "79": 826,
+      "854": 300,
+      "861": 822,
+      "943": 745
+    },
+    "preferred_bench": {
+      "1033": 750,
+      "125": 600,
+      "133": 300,
+      "214": 300,
+      "231": 300,
+      "232": 750,
+      "326": 750,
+      "40": 300,
+      "576": 300,
+      "79": 750,
+      "854": 300,
+      "861": 750,
+      "943": 750
+    },
+    "setup_ids": [
+      79,
+      125,
+      232,
+      326,
+      861
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Slaking",
+    "archetype_slug": "slaking-ex",
+    "deck_file": "configs/decks/tournaments/094_slaking-ex.csv",
+    "deck_fingerprint": "b1505059bd8423831cc41bd31af63cd84441e62b376f243ea00a1139a77a170b",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:tatsugiri-ex-blaziken-ex:4df3cdc12c4f0d50"
+  },
+  "schema_version": "deck-policy.v1"
+}

@@ -1,0 +1,1010 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 983,
+        "attack_name": "Mega Brave",
+        "card_id": 678,
+        "card_name": "Mega Lucario ex",
+        "quality": 0.7104,
+        "score": 0.7177,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1306,
+        "attack_name": "Rampaging Thunder",
+        "card_id": 906,
+        "card_name": "N's Zekrom",
+        "quality": 0.5375,
+        "score": 0.5979,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 356,
+        "attack_name": "Flamebody Cannon",
+        "card_id": 258,
+        "card_name": "N’s Darmanitan",
+        "quality": 0.434,
+        "score": 0.5462,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 420,
+        "attack_name": "Powerful Rage",
+        "card_id": 303,
+        "card_name": "N’s Reshiram",
+        "quality": 0.3125,
+        "score": 0.5229,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "D": 3,
+        "F": 4
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 678,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 678,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 7
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1197,
+          "card_name": "Xerosic’s Machinations",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 293,
+          "card_name": "N’s Zoroark ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 678,
+          "card_name": "Mega Lucario ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1113,
+          "card_name": "N’s PP Up",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1210,
+          "card_name": "Brock’s Scouting",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.4583,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.55,
+      "prize_liabilities": [
+        {
+          "card_id": 678,
+          "card_name": "Mega Lucario ex",
+          "copies": 3,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 293,
+          "card_name": "N’s Zoroark ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 257,
+          "card_name": "N’s Darumaka",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 258,
+          "card_name": "N’s Darmanitan",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 292,
+          "card_name": "N’s Zorua",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 303,
+          "card_name": "N’s Reshiram",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 677,
+          "card_name": "Riolu",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 906,
+          "card_name": "N's Zekrom",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 3 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 19 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (7 cards against a 4-cost ranked attack); every attachment matters.",
+      "Mulligan rate 19.1% with only 12 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 12,
+      "mulligan_rate": 0.1906,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          678
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          678
+        ],
+        "kind": "spread-accumulation"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n22",
+        "relation": "requires",
+        "to": "n28"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 140,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 257,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench N’s Darumaka",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 292,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench N’s Zorua",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 303,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench N’s Reshiram",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 677,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Riolu",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 906,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench N's Zekrom",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N’s Darmanitan",
+        "target_card_id": 258,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N’s Darmanitan",
+        "target_card_id": 258,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N’s Reshiram",
+        "target_card_id": 303,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N’s Reshiram",
+        "target_card_id": 303,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Lucario ex",
+        "target_card_id": 678,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Lucario ex",
+        "target_card_id": 678,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N's Zekrom",
+        "target_card_id": 906,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N's Zekrom",
+        "target_card_id": 906,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n15",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 420,
+        "card_id": 303,
+        "component": "card:303:attack-id:420",
+        "id": "n16",
+        "kind": "attack",
+        "note": "Attack with N’s Reshiram - Powerful Rage",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 258,
+        "id": "n17",
+        "kind": "evolve",
+        "note": "Evolve N’s Darumaka into N’s Darmanitan",
+        "target_card_id": 257,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 293,
+        "id": "n18",
+        "kind": "evolve",
+        "note": "Evolve N’s Zorua into N’s Zoroark ex",
+        "target_card_id": 292,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 678,
+        "id": "n19",
+        "kind": "evolve",
+        "note": "Evolve Riolu into Mega Lucario ex",
+        "target_card_id": 677,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N’s Darmanitan",
+        "target_card_id": 258,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n21",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N's Zekrom",
+        "target_card_id": 906,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n22",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to N's Zekrom",
+        "target_card_id": 906,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 293,
+        "component": "card:293:ability:0",
+        "id": "n23",
+        "kind": "use_ability",
+        "note": "Use N’s Zoroark ex ability (draw)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n24",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1197,
+        "component": "card:1197:play_effect:0",
+        "id": "n25",
+        "kind": "use_trainer_engine",
+        "note": "Play Xerosic’s Machinations (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 356,
+        "card_id": 258,
+        "component": "card:258:attack-id:356",
+        "id": "n26",
+        "kind": "attack",
+        "note": "Attack with N’s Darmanitan - Flamebody Cannon",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 983,
+        "card_id": 678,
+        "component": "card:678:attack-id:983",
+        "id": "n27",
+        "kind": "attack",
+        "note": "Attack with Mega Lucario ex - Mega Brave",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1306,
+        "card_id": 906,
+        "component": "card:906:attack-id:1306",
+        "id": "n28",
+        "kind": "attack",
+        "note": "Attack with N's Zekrom - Rampaging Thunder",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 983,
+        "attacker_card_id": 678,
+        "display_name": "Mega Lucario ex - Mega Brave",
+        "metrics": {
+          "damage_with_weakness": 540,
+          "energy_cost_total": 2,
+          "expected_damage": 270,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.4583,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.7104,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n05",
+          "n19",
+          "n11",
+          "n12",
+          "n27"
+        ],
+        "path_id": "primary:678:983",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1306,
+        "attacker_card_id": 906,
+        "display_name": "N's Zekrom - Rampaging Thunder",
+        "metrics": {
+          "damage_with_weakness": 500,
+          "energy_cost_total": 4,
+          "expected_damage": 250,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.25,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.5375,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n06",
+          "n13",
+          "n14",
+          "n21",
+          "n22",
+          "n28"
+        ],
+        "path_id": "secondary:906:1306",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 356,
+        "attacker_card_id": 258,
+        "display_name": "N’s Darmanitan - Flamebody Cannon",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.0615,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.434,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n17",
+          "n07",
+          "n08",
+          "n20",
+          "n26"
+        ],
+        "path_id": "secondary:258:356",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 420,
+        "attacker_card_id": 303,
+        "display_name": "N’s Reshiram - Powerful Rage",
+        "metrics": {
+          "damage_with_weakness": 120,
+          "energy_cost_total": 2,
+          "expected_damage": 60,
+          "hits_to_ko_meta": {
+            "p25": 4,
+            "p50": 6,
+            "p75": 6,
+            "p90": 6
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.6667,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3125,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n10",
+          "n16"
+        ],
+        "path_id": "fallback:303:420",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n24",
+          "n25"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n03",
+          "n18",
+          "n23",
+          "n01",
+          "n15"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "257": 400,
+      "258": 650,
+      "292": 100,
+      "303": 500,
+      "677": 550,
+      "678": 1000,
+      "906": 650
+    },
+    "attack_priority": {
+      "1305": 449,
+      "1306": 699,
+      "353": 450,
+      "354": 450,
+      "355": 382,
+      "356": 632,
+      "402": 500,
+      "420": 506,
+      "421": 350,
+      "981": 450,
+      "982": 704,
+      "983": 954
+    },
+    "attacker_ids": [
+      257,
+      258,
+      292,
+      303,
+      677,
+      678,
+      906
+    ],
+    "card_priority": {
+      "1086": 810,
+      "1092": 800,
+      "1097": 690,
+      "1113": 780,
+      "112": 400,
+      "1121": 800,
+      "1141": 650,
+      "1142": 800,
+      "1152": 800,
+      "1174": 640,
+      "1182": 760,
+      "1197": 720,
+      "1210": 800,
+      "1227": 820,
+      "140": 700,
+      "257": 800,
+      "258": 930,
+      "292": 600,
+      "293": 700,
+      "303": 894,
+      "6": 700,
+      "677": 800,
+      "678": 1013,
+      "7": 700,
+      "906": 961
+    },
+    "energy_card_ids": [
+      6,
+      7
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "257": 900,
+      "258": 1030,
+      "303": 994,
+      "677": 800,
+      "678": 1013,
+      "906": 1061
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1092": 860,
+      "1097": 760,
+      "1113": 880,
+      "1121": 900,
+      "1141": 640,
+      "1142": 900,
+      "1152": 900,
+      "1174": 640,
+      "1182": 840,
+      "1197": 760,
+      "1210": 900,
+      "1227": 940
+    },
+    "preferred_active": {
+      "112": 300,
+      "257": 550,
+      "258": 795,
+      "303": 741,
+      "677": 550,
+      "678": 920,
+      "906": 842
+    },
+    "preferred_bench": {
+      "112": 300,
+      "140": 600,
+      "257": 850,
+      "258": 750,
+      "292": 450,
+      "293": 600,
+      "303": 750,
+      "677": 950,
+      "678": 750,
+      "906": 750
+    },
+    "setup_ids": [
+      140,
+      257,
+      258,
+      293,
+      677,
+      678,
+      906
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Zoroark Lucario",
+    "archetype_slug": "n-zoroark-lucario",
+    "deck_file": "configs/decks/tournaments/120_n-zoroark-lucario.csv",
+    "deck_fingerprint": "c1ae8a9a889a93c619cf8a6d99eeac524373854ca48027ee8332d2854a4061b9",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:mega-lucario-ex:3aa2702a97692d17"
+  },
+  "schema_version": "deck-policy.v1"
+}

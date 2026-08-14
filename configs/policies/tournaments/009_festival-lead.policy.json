@@ -1,0 +1,737 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 115,
+        "attack_name": "Do the Wave",
+        "card_id": 93,
+        "card_name": "Dipplin",
+        "quality": 0.3125,
+        "score": 0.6187,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 113,
+        "attack_name": "Wood Hammer",
+        "card_id": 91,
+        "card_name": "Rillaboom",
+        "quality": 0.3597,
+        "score": 0.4715,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "G": 5
+      },
+      "schedule": [
+        {
+          "energy_type": "G",
+          "target_card_id": 93,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 5
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 91,
+          "card_name": "Rillaboom",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 100,
+          "card_name": "Goldeen",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 90,
+          "card_name": "Thwackey",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 240,
+          "card_name": "Seaking",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1094,
+          "card_name": "Bug Catching Set",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1184,
+          "card_name": "Lana’s Aid",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 90,
+          "card_name": "Thwackey",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1094,
+          "card_name": "Bug Catching Set",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0,
+      "two_shot_rate_primary": 0.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0,
+      "prize_liabilities": [
+        {
+          "card_id": 89,
+          "card_name": "Grookey",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 90,
+          "card_name": "Thwackey",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 91,
+          "card_name": "Rillaboom",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 92,
+          "card_name": "Applin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 93,
+          "card_name": "Dipplin",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 100,
+          "card_name": "Goldeen",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 149,
+          "card_name": "Applin",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 240,
+          "card_name": "Seaking",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 858,
+          "card_name": "Psyduck",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 6-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 9 prizes across at most three card names; guard the bench.",
+      "Only 5 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (5 cards against a 2-cost ranked attack); every attachment matters.",
+      "Mulligan rate 19.1% with only 12 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 12,
+      "mulligan_rate": 0.1906,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          93
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          91,
+          100,
+          1182,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n13"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 89,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Grookey",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 92,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Applin",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Rillaboom",
+        "target_card_id": 91,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Dipplin",
+        "target_card_id": 93,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 90,
+        "id": "n05",
+        "kind": "evolve",
+        "note": "Evolve Grookey into Thwackey",
+        "target_card_id": 89,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 93,
+        "id": "n06",
+        "kind": "evolve",
+        "note": "Evolve Applin into Dipplin",
+        "target_card_id": 92,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Rillaboom",
+        "target_card_id": 91,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 90,
+        "component": "card:90:ability:0",
+        "id": "n08",
+        "kind": "use_ability",
+        "note": "Use Thwackey ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n09",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 115,
+        "card_id": 93,
+        "component": "card:93:attack-id:115",
+        "id": "n11",
+        "kind": "attack",
+        "note": "Attack with Dipplin - Do the Wave",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 91,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Thwackey into Rillaboom",
+        "target_card_id": 90,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 113,
+        "card_id": 91,
+        "component": "card:91:attack-id:113",
+        "id": "n13",
+        "kind": "attack",
+        "note": "Attack with Rillaboom - Wood Hammer",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 115,
+        "attacker_card_id": 93,
+        "display_name": "Dipplin - Do the Wave",
+        "metrics": {
+          "damage_with_weakness": 120,
+          "energy_cost_total": 1,
+          "expected_damage": 60,
+          "hits_to_ko_meta": {
+            "p25": 4,
+            "p50": 6,
+            "p75": 6,
+            "p90": 6
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.6667,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3125,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n06",
+          "n04",
+          "n11"
+        ],
+        "path_id": "primary:93:115",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 113,
+        "attacker_card_id": 91,
+        "display_name": "Rillaboom - Wood Hammer",
+        "metrics": {
+          "damage_with_weakness": 360,
+          "energy_cost_total": 2,
+          "expected_damage": 180,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.2063,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3597,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n05",
+          "n12",
+          "n03",
+          "n07",
+          "n13"
+        ],
+        "path_id": "secondary:91:113",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n09",
+          "n10"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 1
+        },
+        "node_ids": [
+          "n01",
+          "n05",
+          "n08"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "149": 100,
+      "89": 350,
+      "90": 400,
+      "91": 650,
+      "92": 550,
+      "93": 950
+    },
+    "attack_priority": {
+      "109": 450,
+      "110": 450,
+      "111": 450,
+      "112": 350,
+      "113": 584,
+      "114": 450,
+      "115": 616,
+      "194": 500
+    },
+    "attacker_ids": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      149
+    ],
+    "card_priority": {
+      "1": 700,
+      "100": 400,
+      "1086": 810,
+      "1094": 800,
+      "1097": 690,
+      "1122": 800,
+      "1152": 800,
+      "1158": 650,
+      "1174": 640,
+      "1175": 650,
+      "1182": 760,
+      "1184": 690,
+      "1191": 640,
+      "1211": 650,
+      "1213": 820,
+      "1225": 800,
+      "1227": 820,
+      "1245": 660,
+      "149": 600,
+      "240": 700,
+      "343": 400,
+      "858": 400,
+      "89": 750,
+      "90": 800,
+      "91": 908,
+      "92": 800,
+      "93": 894
+    },
+    "energy_card_ids": [
+      1
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "89": 750,
+      "90": 800,
+      "91": 1008,
+      "92": 900,
+      "93": 894
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1094": 900,
+      "1097": 720,
+      "1122": 860,
+      "1152": 900,
+      "1158": 600,
+      "1174": 600,
+      "1175": 640,
+      "1182": 840,
+      "1184": 720,
+      "1191": 640,
+      "1211": 600,
+      "1213": 900,
+      "1225": 860,
+      "1227": 940,
+      "1245": 700
+    },
+    "preferred_active": {
+      "100": 300,
+      "343": 300,
+      "858": 300,
+      "89": 500,
+      "91": 762,
+      "92": 550,
+      "93": 741
+    },
+    "preferred_bench": {
+      "100": 300,
+      "149": 450,
+      "240": 600,
+      "343": 300,
+      "858": 300,
+      "89": 850,
+      "90": 750,
+      "91": 750,
+      "92": 950,
+      "93": 750
+    },
+    "setup_ids": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      240
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Festival Lead",
+    "archetype_slug": "festival-lead",
+    "deck_file": "configs/decks/tournaments/009_festival-lead.csv",
+    "deck_fingerprint": "3b9406985a8998610a6c720bd9227b327624d6ff3330eab9c094c0ad851bb48a",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:dipplin:59ebef215d67caea"
+  },
+  "schema_version": "deck-policy.v1"
+}

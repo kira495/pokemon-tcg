@@ -1,0 +1,523 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1180,
+        "attack_name": "Raging Charge",
+        "card_id": 819,
+        "card_name": "Paldean Tauros",
+        "quality": 0.4493,
+        "score": 0.7247,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 546,
+        "attack_name": "Clean Hit",
+        "card_id": 390,
+        "card_name": "Tauros",
+        "quality": 0.2938,
+        "score": 0.6094,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "F": 7
+      },
+      "schedule": [
+        {
+          "energy_type": "F",
+          "target_card_id": 819,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 7
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1193,
+          "card_name": "Hassel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1184,
+          "card_name": "Lana’s Aid",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1193,
+          "card_name": "Hassel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0694,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0,
+      "prize_liabilities": [
+        {
+          "card_id": 390,
+          "card_name": "Tauros",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 819,
+          "card_name": "Paldean Tauros",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 8 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (7 cards against a 2-cost ranked attack); every attachment matters.",
+      "Mulligan rate 34.6% with only 8 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 8,
+      "mulligan_rate": 0.3464,
+      "primary_online_turn_estimate": 1,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          819
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n08"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 390,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Tauros",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 819,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Paldean Tauros",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Tauros",
+        "target_card_id": 390,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Paldean Tauros",
+        "target_card_id": 819,
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 1180,
+        "card_id": 819,
+        "component": "card:819:attack-id:1180",
+        "id": "n05",
+        "kind": "attack",
+        "note": "Attack with Paldean Tauros - Raging Charge",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Tauros",
+        "target_card_id": 390,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n07",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 546,
+        "card_id": 390,
+        "component": "card:390:attack-id:546",
+        "id": "n08",
+        "kind": "attack",
+        "note": "Attack with Tauros - Clean Hit",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1180,
+        "attacker_card_id": 819,
+        "display_name": "Paldean Tauros - Raging Charge",
+        "metrics": {
+          "damage_with_weakness": 240,
+          "energy_cost_total": 1,
+          "expected_damage": 120,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.0694,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.4493,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n04",
+          "n05"
+        ],
+        "path_id": "primary:819:1180",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 546,
+        "attacker_card_id": 390,
+        "display_name": "Tauros - Clean Hit",
+        "metrics": {
+          "damage_with_weakness": 100,
+          "energy_cost_total": 2,
+          "expected_damage": 50,
+          "hits_to_ko_meta": {
+            "p25": 5,
+            "p50": 7,
+            "p75": 7,
+            "p90": 7
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.7143,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2938,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n01",
+          "n03",
+          "n06",
+          "n08"
+        ],
+        "path_id": "secondary:390:546",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 3
+        },
+        "node_ids": [
+          "n07"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "390": 650,
+      "819": 950
+    },
+    "attack_priority": {
+      "1180": 732,
+      "1181": 482,
+      "545": 350,
+      "546": 541
+    },
+    "attacker_ids": [
+      390,
+      819
+    ],
+    "card_priority": {
+      "1092": 800,
+      "1097": 690,
+      "1122": 800,
+      "1123": 640,
+      "1133": 650,
+      "1141": 650,
+      "1142": 800,
+      "1152": 800,
+      "1174": 640,
+      "1175": 650,
+      "1182": 760,
+      "1184": 690,
+      "1193": 800,
+      "1219": 800,
+      "1227": 820,
+      "1260": 660,
+      "390": 888,
+      "6": 700,
+      "819": 935
+    },
+    "energy_card_ids": [
+      6
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "390": 888,
+      "819": 935
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1092": 860,
+      "1097": 760,
+      "1122": 900,
+      "1123": 600,
+      "1133": 640,
+      "1141": 640,
+      "1142": 900,
+      "1152": 900,
+      "1174": 640,
+      "1175": 640,
+      "1182": 840,
+      "1184": 720,
+      "1193": 900,
+      "1219": 900,
+      "1227": 940,
+      "1260": 700
+    },
+    "preferred_active": {
+      "390": 732,
+      "819": 802
+    },
+    "preferred_bench": {
+      "390": 750,
+      "819": 750
+    },
+    "setup_ids": [
+      390,
+      819
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Paldean Tauros",
+    "archetype_slug": "paldean-tauros-pfl",
+    "deck_file": "configs/decks/tournaments/072_paldean-tauros-pfl.csv",
+    "deck_fingerprint": "8d2394f6d9f14af071f16aea919909cd20a5628807de298f593c0292c3c73eae",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:tauros-paldean-tauros:d706a028219bcacd"
+  },
+  "schema_version": "deck-policy.v1"
+}

@@ -1,0 +1,1479 @@
+{
+  "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+  "generator_version": "deck-policy-synthesis.v1",
+  "meta_benchmarks": {
+    "deck_count": 126,
+    "fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "primary_damage_quantiles": {
+      "p25": 160,
+      "p50": 200,
+      "p75": 240,
+      "p90": 280
+    },
+    "primary_hp_quantiles": {
+      "p25": 210,
+      "p50": 310,
+      "p75": 330,
+      "p90": 340
+    },
+    "prize_worth_distribution": {
+      "1": 0.1349,
+      "2": 0.5159,
+      "3": 0.3492
+    },
+    "prize_worth_mode": 2,
+    "setup_floor_distribution": {
+      "1": 0.1905,
+      "2": 0.5079,
+      "3": 0.2778,
+      "4": 0.0159,
+      "5": 0.0079
+    },
+    "weakness_frequency": {
+      "D": 0.1825,
+      "F": 0.2778,
+      "G": 0.2063,
+      "L": 0.1746,
+      "M": 0.1667,
+      "P": 0.0635,
+      "R": 0.246,
+      "W": 0.1508
+    }
+  },
+  "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+  "policies": {
+    "01d7dc0170f34dea6d96bc0a6980757195a02aa7af1b8ccf6ef0909fbf09beab": {
+      "archetype_display_name": "Farigiraf Milotic",
+      "deck_file": "configs/decks/tournaments/110_farigiraf-milotic.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "110_farigiraf-milotic.plan.md",
+      "policy_file": "110_farigiraf-milotic.policy.json",
+      "primary_attacker_ids": [
+        83
+      ]
+    },
+    "06a2652e82f180d784c44d68ad8b0f6abf3956f4944ea957c9bc0864ead0ae2f": {
+      "archetype_display_name": "Hop's Zacian",
+      "deck_file": "configs/decks/tournaments/049_hop-zacian.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "049_hop-zacian.plan.md",
+      "policy_file": "049_hop-zacian.policy.json",
+      "primary_attacker_ids": [
+        299,
+        879
+      ]
+    },
+    "078702b93c09d539c671cea127c41ba2fea2b1a3a11c90f6c6e9cfa06f7fb785": {
+      "archetype_display_name": "Froslass Munkidori",
+      "deck_file": "configs/decks/tournaments/048_froslass-munkidori.csv",
+      "go_first": false,
+      "path_count": 4,
+      "plan_file": "048_froslass-munkidori.plan.md",
+      "policy_file": "048_froslass-munkidori.policy.json",
+      "primary_attacker_ids": [
+        235,
+        861
+      ]
+    },
+    "08c34b5dbd7d064ce90c035bd9c5fedd7c8268d8c1d721219548b5e93014875a": {
+      "archetype_display_name": "Seaking Festival Lead",
+      "deck_file": "configs/decks/tournaments/129_seaking-pre.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "129_seaking-pre.plan.md",
+      "policy_file": "129_seaking-pre.policy.json",
+      "primary_attacker_ids": [
+        743
+      ]
+    },
+    "0926de81df4768a8df51e81ad13c5e510e86dfae4052065948c970cb3afe8036": {
+      "archetype_display_name": "Iono's Bellibolt",
+      "deck_file": "configs/decks/tournaments/064_iono-bellibolt.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "064_iono-bellibolt.plan.md",
+      "policy_file": "064_iono-bellibolt.policy.json",
+      "primary_attacker_ids": [
+        269
+      ]
+    },
+    "09612b5b2a4b73bcc807100c4e0bd34dbc2feb2921888b6b36d0778d12d84042": {
+      "archetype_display_name": "Mega Camerupt",
+      "deck_file": "configs/decks/tournaments/077_mega-camerupt-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "077_mega-camerupt-ex.plan.md",
+      "policy_file": "077_mega-camerupt-ex.policy.json",
+      "primary_attacker_ids": [
+        662,
+        857
+      ]
+    },
+    "097caf7d65a432b4b6b01bf4c530c0f54c4630b6c26c9b0cd4f58e27b0c3d030": {
+      "archetype_display_name": "Mega Charizard X",
+      "deck_file": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "046_mega-charizard-x-ex.plan.md",
+      "policy_file": "046_mega-charizard-x-ex.policy.json",
+      "primary_attacker_ids": [
+        790
+      ]
+    },
+    "0b7308cb57a099db0e437e99f2ebdd863619607bb242057ff5d01da93a2ebf42": {
+      "archetype_display_name": "Blaziken Zoroark",
+      "deck_file": "configs/decks/tournaments/082_blaziken-zoroark.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "082_blaziken-zoroark.plan.md",
+      "policy_file": "082_blaziken-zoroark.policy.json",
+      "primary_attacker_ids": [
+        326
+      ]
+    },
+    "0b99a3c82af70d30460373a5f8ff2d9a7c95852f674f83117c5103db69d40981": {
+      "archetype_display_name": "Hop's Trevenant",
+      "deck_file": "configs/decks/tournaments/032_hops-trevenant.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "032_hops-trevenant.plan.md",
+      "policy_file": "032_hops-trevenant.policy.json",
+      "primary_attacker_ids": [
+        311
+      ]
+    },
+    "0c21e913b8d0e235a3aa167eb74d356b2ef79a81fe42f12ce3b16f3824b42659": {
+      "archetype_display_name": "Lucario Hariyama",
+      "deck_file": "configs/decks/tournaments/003_lucario-hariyama.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "003_lucario-hariyama.plan.md",
+      "policy_file": "003_lucario-hariyama.policy.json",
+      "primary_attacker_ids": [
+        678
+      ]
+    },
+    "0e8c65625073a2e676343b441e5d2076eeca6903c227faeac88da678591b6e4f": {
+      "archetype_display_name": "Rocket's Spidops",
+      "deck_file": "configs/decks/tournaments/037_rocket-spidops.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "037_rocket-spidops.plan.md",
+      "policy_file": "037_rocket-spidops.policy.json",
+      "primary_attacker_ids": [
+        401
+      ]
+    },
+    "113820dde60c956be3914660ac1a8ef2e620b7944a69ad62e96aabd0dc42eceb": {
+      "archetype_display_name": "Rocket's Mewtwo",
+      "deck_file": "configs/decks/tournaments/007_rocket-mewtwo-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "007_rocket-mewtwo-ex.plan.md",
+      "policy_file": "007_rocket-mewtwo-ex.policy.json",
+      "primary_attacker_ids": [
+        401
+      ]
+    },
+    "1501fb821aff3cbbe5fef8714e9d7fdb1a763b8d4ad59f3453e17a5e1aee748c": {
+      "archetype_display_name": "Mega Gengar",
+      "deck_file": "configs/decks/tournaments/090_mega-gengar-ex.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "090_mega-gengar-ex.plan.md",
+      "policy_file": "090_mega-gengar-ex.policy.json",
+      "primary_attacker_ids": [
+        611
+      ]
+    },
+    "1c9d7f347b63b1cb3c3aa740a97e95f8d7ae1ea610e1b10f80ef98af00509942": {
+      "archetype_display_name": "N's Zoroark",
+      "deck_file": "configs/decks/tournaments/006_n-zoroark.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "006_n-zoroark.plan.md",
+      "policy_file": "006_n-zoroark.policy.json",
+      "primary_attacker_ids": [
+        141,
+        906
+      ]
+    },
+    "1f1dd6b89599ee03b6506c72bdd9847c490718d9711de7c745dc868c68ffd9bd": {
+      "archetype_display_name": "Alakazam Dudunsparce",
+      "deck_file": "configs/decks/tournaments/005_alakazam-dudunsparce.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "005_alakazam-dudunsparce.plan.md",
+      "policy_file": "005_alakazam-dudunsparce.policy.json",
+      "primary_attacker_ids": [
+        743
+      ]
+    },
+    "1fe9e4817db996746edf2db74a34461121e8c11332438abfe5c323d2c2f6d9ae": {
+      "archetype_display_name": "Dragonite Eelektrik",
+      "deck_file": "configs/decks/tournaments/093_dragonite-eelektrik.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "093_dragonite-eelektrik.plan.md",
+      "policy_file": "093_dragonite-eelektrik.policy.json",
+      "primary_attacker_ids": [
+        904
+      ]
+    },
+    "1ffa94f74f5e9057cfa77192abf7ea585508f0e570a64b304d784e8ed83eceae": {
+      "archetype_display_name": "Jellicent Dusknoir",
+      "deck_file": "configs/decks/tournaments/042_jellicent-dusknoir.csv",
+      "go_first": false,
+      "path_count": 7,
+      "plan_file": "042_jellicent-dusknoir.plan.md",
+      "policy_file": "042_jellicent-dusknoir.policy.json",
+      "primary_attacker_ids": [
+        766
+      ]
+    },
+    "215714014d3b41abbad8055ed680e54679e51dd2a3af30a114516170e1f46897": {
+      "archetype_display_name": "Azumarill",
+      "deck_file": "configs/decks/tournaments/075_azumarill-ssp.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "075_azumarill-ssp.plan.md",
+      "policy_file": "075_azumarill-ssp.policy.json",
+      "primary_attacker_ids": [
+        315
+      ]
+    },
+    "228b5f13eca031ef72ac8a27855ec064066c79189db8268121fb532cb42d2dba": {
+      "archetype_display_name": "Diancie Dusknoir",
+      "deck_file": "configs/decks/tournaments/033_diancie-dusknoir.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "033_diancie-dusknoir.plan.md",
+      "policy_file": "033_diancie-dusknoir.policy.json",
+      "primary_attacker_ids": [
+        766
+      ]
+    },
+    "27c2329aecdd0f5f982f6cc8c6c377e2b386fce7ff097e150444028065b3af0c": {
+      "archetype_display_name": "Eelektrik",
+      "deck_file": "configs/decks/tournaments/057_eelektrik-blk.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "057_eelektrik-blk.plan.md",
+      "policy_file": "057_eelektrik-blk.policy.json",
+      "primary_attacker_ids": [
+        515,
+        953
+      ]
+    },
+    "28c55fa553e2262323368af60af385c7d387581777c4d46bd7fd65a5a053130b": {
+      "archetype_display_name": "Mega Diancie",
+      "deck_file": "configs/decks/tournaments/070_mega-diancie-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "070_mega-diancie-ex.plan.md",
+      "policy_file": "070_mega-diancie-ex.policy.json",
+      "primary_attacker_ids": [
+        766
+      ]
+    },
+    "28c770f7b8b60bd951cda72d99b0163e5bb25ff4dccbe7cd91bbcdc27270d86a": {
+      "archetype_display_name": "Mega Venusaur",
+      "deck_file": "configs/decks/tournaments/024_mega-venusaur-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "024_mega-venusaur-ex.plan.md",
+      "policy_file": "024_mega-venusaur-ex.policy.json",
+      "primary_attacker_ids": [
+        96,
+        652
+      ]
+    },
+    "2ce47998602db31d3404c3043a64bf414b422530a73f00e7a7b6b0ff13c9b797": {
+      "archetype_display_name": "Dragapult Blaziken",
+      "deck_file": "configs/decks/tournaments/004_dragapult-blaziken.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "004_dragapult-blaziken.plan.md",
+      "policy_file": "004_dragapult-blaziken.policy.json",
+      "primary_attacker_ids": [
+        121,
+        326
+      ]
+    },
+    "2d559a63186c47c315504911b2ee090f36cd0426bcdba9a61e37381570fbd647": {
+      "archetype_display_name": "Raging Bolt",
+      "deck_file": "configs/decks/tournaments/127_raging-bolt-ex.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "127_raging-bolt-ex.plan.md",
+      "policy_file": "127_raging-bolt-ex.policy.json",
+      "primary_attacker_ids": [
+        63
+      ]
+    },
+    "2e3b725e281c5b1227cd8d6707f4ee71e67f7d8a32abaa5926175fa40d3cef4e": {
+      "archetype_display_name": "Dragapult Dusknoir",
+      "deck_file": "configs/decks/tournaments/002_dragapult-dusknoir.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "002_dragapult-dusknoir.plan.md",
+      "policy_file": "002_dragapult-dusknoir.policy.json",
+      "primary_attacker_ids": [
+        121
+      ]
+    },
+    "2eb9fd5399f6df5706c935ee17bcb5e9e220d456cd419d3d4420f9467627e70e": {
+      "archetype_display_name": "Okidogi",
+      "deck_file": "configs/decks/tournaments/115_okidogi-ex.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "115_okidogi-ex.plan.md",
+      "policy_file": "115_okidogi-ex.policy.json",
+      "primary_attacker_ids": [
+        141
+      ]
+    },
+    "33ee0d055a5ed8f87c40fa6cd2193a1ba748e6d8adb772d4ce1e32cd301e07ff": {
+      "archetype_display_name": "Scovillain",
+      "deck_file": "configs/decks/tournaments/117_scovillain-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "117_scovillain-ex.plan.md",
+      "policy_file": "117_scovillain-ex.policy.json",
+      "primary_attacker_ids": [
+        205,
+        235
+      ]
+    },
+    "3572fefee99a3189ea6064aff9cd1fe34ed5c584e38ec91550985e46e56d7ed2": {
+      "archetype_display_name": "Dragapult Froslass",
+      "deck_file": "configs/decks/tournaments/065_dragapult-froslass.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "065_dragapult-froslass.plan.md",
+      "policy_file": "065_dragapult-froslass.policy.json",
+      "primary_attacker_ids": [
+        121
+      ]
+    },
+    "3918cf91ab69b5a51089f23a015270d96f79276144dac0444e7f7c0b7574a765": {
+      "archetype_display_name": "Mega Manectric",
+      "deck_file": "configs/decks/tournaments/100_mega-manectric-ex-meg.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "100_mega-manectric-ex-meg.plan.md",
+      "policy_file": "100_mega-manectric-ex-meg.policy.json",
+      "primary_attacker_ids": [
+        326,
+        737
+      ]
+    },
+    "39c670f024ff12dc83acf4d625e929ef438191ae77067c317936b75d5e19ecbe": {
+      "archetype_display_name": "Grimmsnarl Froslass",
+      "deck_file": "configs/decks/tournaments/014_grimmsnarl-froslass.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "014_grimmsnarl-froslass.plan.md",
+      "policy_file": "014_grimmsnarl-froslass.policy.json",
+      "primary_attacker_ids": [
+        648
+      ]
+    },
+    "39d9fbbcf44bff3825c2b2939c6f40f94faef4656e45a92758d0405344c6caa2": {
+      "archetype_display_name": "Slowking",
+      "deck_file": "configs/decks/tournaments/020_slowking-scr.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "020_slowking-scr.plan.md",
+      "policy_file": "020_slowking-scr.policy.json",
+      "primary_attacker_ids": [
+        184,
+        880
+      ]
+    },
+    "3b4e43286d3cc1dc302ecc66173060b5bd1d8ea2a497eb074e8df6f02b0e8cd9": {
+      "archetype_display_name": "Greninja Blaziken",
+      "deck_file": "configs/decks/tournaments/108_greninja-blaziken.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "108_greninja-blaziken.plan.md",
+      "policy_file": "108_greninja-blaziken.policy.json",
+      "primary_attacker_ids": [
+        326
+      ]
+    },
+    "3b9406985a8998610a6c720bd9227b327624d6ff3330eab9c094c0ad851bb48a": {
+      "archetype_display_name": "Festival Lead",
+      "deck_file": "configs/decks/tournaments/009_festival-lead.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "009_festival-lead.plan.md",
+      "policy_file": "009_festival-lead.policy.json",
+      "primary_attacker_ids": [
+        93
+      ]
+    },
+    "3c7e4884fc5cc385eaa45ce2531baf5bf2073d7c1f0b0765cf583eae85cf6185": {
+      "archetype_display_name": "Mega Sharpedo",
+      "deck_file": "configs/decks/tournaments/101_mega-sharpedo-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "101_mega-sharpedo-ex.plan.md",
+      "policy_file": "101_mega-sharpedo-ex.policy.json",
+      "primary_attacker_ids": [
+        141,
+        306
+      ]
+    },
+    "3e6cd6a3dfee9f3e7e6c987c523bfbe0e3e5decfb69bfada0d4243fdf37e3213": {
+      "archetype_display_name": "Greninja Froslass",
+      "deck_file": "configs/decks/tournaments/113_greninja-froslass.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "113_greninja-froslass.plan.md",
+      "policy_file": "113_greninja-froslass.policy.json",
+      "primary_attacker_ids": [
+        40,
+        861
+      ]
+    },
+    "402fd26bc4d85194adc6fff44f10e980aa00042defd1d7807074b310578e15ef": {
+      "archetype_display_name": "Ethan's Typhlosion",
+      "deck_file": "configs/decks/tournaments/035_ethan-typhlosion.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "035_ethan-typhlosion.plan.md",
+      "policy_file": "035_ethan-typhlosion.policy.json",
+      "primary_attacker_ids": [
+        354
+      ]
+    },
+    "42f74a42a4bb693fa114ea7fad80bf9dd4c39efb91debd14a06c5d69a38c8bf5": {
+      "archetype_display_name": "Ogerpon Meganium Hydrapple",
+      "deck_file": "configs/decks/tournaments/026_ogerpon-meganium-hydrapple.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "026_ogerpon-meganium-hydrapple.plan.md",
+      "policy_file": "026_ogerpon-meganium-hydrapple.policy.json",
+      "primary_attacker_ids": [
+        96
+      ]
+    },
+    "43f6d4a82513d1f83cf7fad2399baaa38d21a922af8826e4379fcb8fe60e2eb2": {
+      "archetype_display_name": "Basic Box",
+      "deck_file": "configs/decks/tournaments/022_basic-box-m.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "022_basic-box-m.plan.md",
+      "policy_file": "022_basic-box-m.policy.json",
+      "primary_attacker_ids": [
+        75,
+        96
+      ]
+    },
+    "478b1adee1221695e1a8e023565b55a192d5e2288c0e0b34096bd709bd31fb43": {
+      "archetype_display_name": "Lopunny Dudunsparce",
+      "deck_file": "configs/decks/tournaments/019_lopunny-dudunsparce.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "019_lopunny-dudunsparce.plan.md",
+      "policy_file": "019_lopunny-dudunsparce.policy.json",
+      "primary_attacker_ids": [
+        306,
+        861
+      ]
+    },
+    "48284b40288fe4ac226b952e10c12f0c76ca553ab32f43596f260b3b791b306b": {
+      "archetype_display_name": "Raging Bolt Bellibolt",
+      "deck_file": "configs/decks/tournaments/083_reging-bolt-bellibolt.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "083_reging-bolt-bellibolt.plan.md",
+      "policy_file": "083_reging-bolt-bellibolt.policy.json",
+      "primary_attacker_ids": [
+        63,
+        269
+      ]
+    },
+    "48b4bd7c32cffe244cca9ffea0a45863c9732c4f0739c3a633d4d7ae01374f1c": {
+      "archetype_display_name": "Mega Latias",
+      "deck_file": "configs/decks/tournaments/099_mega-latias-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "099_mega-latias-ex.plan.md",
+      "policy_file": "099_mega-latias-ex.policy.json",
+      "primary_attacker_ids": [
+        184,
+        754
+      ]
+    },
+    "4b4d7209ae9a13d6776ad8178183fe0e0f6cb2cd2d85f1a4d413f9930ce0b5b0": {
+      "archetype_display_name": "Yanmega",
+      "deck_file": "configs/decks/tournaments/043_yanmega-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "043_yanmega-ex.plan.md",
+      "policy_file": "043_yanmega-ex.policy.json",
+      "primary_attacker_ids": [
+        340
+      ]
+    },
+    "4dca912ee75a72a5872d75cf4fc72c97b3866d4e6b3fa3d43dcdbee7a783516f": {
+      "archetype_display_name": "Terapagos Noctowl",
+      "deck_file": "configs/decks/tournaments/069_terapagos-noctowl.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "069_terapagos-noctowl.plan.md",
+      "policy_file": "069_terapagos-noctowl.policy.json",
+      "primary_attacker_ids": [
+        176
+      ]
+    },
+    "4e9a17eaae9d9b7a3252a33619016d7e20785f0fee1b10a5fa8c7ae4e8ce957e": {
+      "archetype_display_name": "Mamoswine",
+      "deck_file": "configs/decks/tournaments/079_mamoswine-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "079_mamoswine-ex.plan.md",
+      "policy_file": "079_mamoswine-ex.policy.json",
+      "primary_attacker_ids": [
+        283
+      ]
+    },
+    "500805a4dfd23250495ecacd626e65a0ee50b4c215746b75dec0a8abcc79d669": {
+      "archetype_display_name": "Dudunsparce Control",
+      "deck_file": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "061_dudunsparce-control.plan.md",
+      "policy_file": "061_dudunsparce-control.policy.json",
+      "primary_attacker_ids": [
+        184,
+        756
+      ]
+    },
+    "5312fce7912f24e38a17f7b62d4fb1977a179035131033b67df444b1c1d15731": {
+      "archetype_display_name": "Tyranitar",
+      "deck_file": "configs/decks/tournaments/097_tyranitar-jtg.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "097_tyranitar-jtg.plan.md",
+      "policy_file": "097_tyranitar-jtg.policy.json",
+      "primary_attacker_ids": [
+        229,
+        290
+      ]
+    },
+    "544605eb07bcb2252f5d3ce7ac0ff7dc523b02160e62a886439ec835af33ece7": {
+      "archetype_display_name": "Flareon Noctowl",
+      "deck_file": "configs/decks/tournaments/030_flareon-noctowl.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "030_flareon-noctowl.plan.md",
+      "policy_file": "030_flareon-noctowl.policy.json",
+      "primary_attacker_ids": [
+        239
+      ]
+    },
+    "548bc40b6e196cc9f5cdffca25b0363e9534c372aede2dd09c60f2d90f4de452": {
+      "archetype_display_name": "Toxtricity Box",
+      "deck_file": "configs/decks/tournaments/047_toxtricity-box.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "047_toxtricity-box.plan.md",
+      "policy_file": "047_toxtricity-box.policy.json",
+      "primary_attacker_ids": [
+        141,
+        687
+      ]
+    },
+    "58e422faafd231379916e258ff0f5161e14661f8142529c37e754946450df1f7": {
+      "archetype_display_name": "Okidogi",
+      "deck_file": "configs/decks/tournaments/066_okidogi-twm.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "066_okidogi-twm.plan.md",
+      "policy_file": "066_okidogi-twm.policy.json",
+      "primary_attacker_ids": [
+        135,
+        791
+      ]
+    },
+    "5ebbb229763567ac9bfb32be6809212bdd0dec15fc5bba1669bb41e253cbaa18": {
+      "archetype_display_name": "Dragapult Dudunsparce",
+      "deck_file": "configs/decks/tournaments/018_dragapult-dudunsparce.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "018_dragapult-dudunsparce.plan.md",
+      "policy_file": "018_dragapult-dudunsparce.policy.json",
+      "primary_attacker_ids": [
+        121
+      ]
+    },
+    "603cc0dabe11686e99aa7e11394e9a006c2c983c7b610e7f2a081e4b1095142a": {
+      "archetype_display_name": "Dragapult Iron Thorns",
+      "deck_file": "configs/decks/tournaments/109_dragapult-iron-thorns.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "109_dragapult-iron-thorns.plan.md",
+      "policy_file": "109_dragapult-iron-thorns.policy.json",
+      "primary_attacker_ids": [
+        37,
+        121
+      ]
+    },
+    "61fb775d381f35fa1cc420d5d6b954393ebbffb8da453ee21c96c1a1f156ec3c": {
+      "archetype_display_name": "Cynthia's Garchomp",
+      "deck_file": "configs/decks/tournaments/010_cynthia-garchomp-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "010_cynthia-garchomp-ex.plan.md",
+      "policy_file": "010_cynthia-garchomp-ex.policy.json",
+      "primary_attacker_ids": [
+        381
+      ]
+    },
+    "6214ca31eed701c9eb1f3028606a6705a51a34320ac2b036eb3c9aa25ec9a3fc": {
+      "archetype_display_name": "Other",
+      "deck_file": "configs/decks/tournaments/011_other.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "011_other.plan.md",
+      "policy_file": "011_other.policy.json",
+      "primary_attacker_ids": [
+        756
+      ]
+    },
+    "62b8969bce5ba279229bf9873598f231f91c76d90fab6e92f17d93c5817f1356": {
+      "archetype_display_name": "Alakazam",
+      "deck_file": "configs/decks/tournaments/092_alakazam-meg.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "092_alakazam-meg.plan.md",
+      "policy_file": "092_alakazam-meg.policy.json",
+      "primary_attacker_ids": [
+        743
+      ]
+    },
+    "62fe8687ea07543c3f4f47581ee5042aca05e1306d1cc991161852519e45da66": {
+      "archetype_display_name": "Hydrapple",
+      "deck_file": "configs/decks/tournaments/102_hydrapple-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "102_hydrapple-ex.plan.md",
+      "policy_file": "102_hydrapple-ex.policy.json",
+      "primary_attacker_ids": [
+        96,
+        117
+      ]
+    },
+    "671913ba47e829b4856eb37e2347ae0d7cc9d89c733ab8a10a33e97b749f716b": {
+      "archetype_display_name": "Scizor",
+      "deck_file": "configs/decks/tournaments/118_scizor-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "118_scizor-ex.plan.md",
+      "policy_file": "118_scizor-ex.policy.json",
+      "primary_attacker_ids": [
+        84
+      ]
+    },
+    "6b5ef190290cb07468b5fd2f9e8e9a91d5cdacaeed2593ea7187352f01e952b0": {
+      "archetype_display_name": "Decidueye",
+      "deck_file": "configs/decks/tournaments/040_decidueye-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "040_decidueye-ex.plan.md",
+      "policy_file": "040_decidueye-ex.policy.json",
+      "primary_attacker_ids": [
+        1022
+      ]
+    },
+    "6e92aee6d48172ce9e15905a99d7cbcdf87dfbc48904562bddd6142b1e57b8cc": {
+      "archetype_display_name": "Flygon",
+      "deck_file": "configs/decks/tournaments/121_flygon-ex-ssp.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "121_flygon-ex-ssp.plan.md",
+      "policy_file": "121_flygon-ex-ssp.policy.json",
+      "primary_attacker_ids": [
+        184,
+        255
+      ]
+    },
+    "6f17da143bf8807f68f8d0d2b7f5767cc3097b2e0608d6cfe50ef109e69ec925": {
+      "archetype_display_name": "Ogerpon Meganium Arboliva",
+      "deck_file": "configs/decks/tournaments/013_ogerpon-meganium-arboliva.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "013_ogerpon-meganium-arboliva.plan.md",
+      "policy_file": "013_ogerpon-meganium-arboliva.policy.json",
+      "primary_attacker_ids": [
+        96
+      ]
+    },
+    "6f52121668a0ce23047dc7b0169180f259d5f069f18420c0ba8dd878950cdb42": {
+      "archetype_display_name": "Zoroark Crustle",
+      "deck_file": "configs/decks/tournaments/107_zoroark-crustle.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "107_zoroark-crustle.plan.md",
+      "policy_file": "107_zoroark-crustle.policy.json",
+      "primary_attacker_ids": [
+        345,
+        906
+      ]
+    },
+    "719db2d788c059e40e47e4258b9d6bff878d94078f1eac7106ee9591a846e09d": {
+      "archetype_display_name": "Sinistcha Ogerpon",
+      "deck_file": "configs/decks/tournaments/116_sinistcha-ogerpon.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "116_sinistcha-ogerpon.plan.md",
+      "policy_file": "116_sinistcha-ogerpon.policy.json",
+      "primary_attacker_ids": [
+        94
+      ]
+    },
+    "7576cbf6910c60f99b063db0392ed6a34005dba2d1f3b76e100ff6366f1eb558": {
+      "archetype_display_name": "Mega Dragonite",
+      "deck_file": "configs/decks/tournaments/056_mega-dragonite-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "056_mega-dragonite-ex.plan.md",
+      "policy_file": "056_mega-dragonite-ex.policy.json",
+      "primary_attacker_ids": [
+        326
+      ]
+    },
+    "75e27e3c41524e66337b8eeaffca65060c6beba55071b06f0daddad1d15f48b3": {
+      "archetype_display_name": "Steven's Metagross",
+      "deck_file": "configs/decks/tournaments/023_stevens-metagross.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "023_stevens-metagross.plan.md",
+      "policy_file": "023_stevens-metagross.policy.json",
+      "primary_attacker_ids": [
+        695
+      ]
+    },
+    "7742266bbd1a67586df840ee127ad1a611c4702ed136a8447350fe80c88527dd": {
+      "archetype_display_name": "Starmie Dusknoir",
+      "deck_file": "configs/decks/tournaments/027_starmie-dusknoir.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "027_starmie-dusknoir.plan.md",
+      "policy_file": "027_starmie-dusknoir.policy.json",
+      "primary_attacker_ids": [
+        133,
+        1031
+      ]
+    },
+    "78b45f0bba66519387cfcf6a31f7a0e80a6ba66bce883753e63624be09121f88": {
+      "archetype_display_name": "Kangaskhan Bouffalant",
+      "deck_file": "configs/decks/tournaments/044_kangaskhan-bouffalant.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "044_kangaskhan-bouffalant.plan.md",
+      "policy_file": "044_kangaskhan-bouffalant.policy.json",
+      "primary_attacker_ids": [
+        175,
+        184
+      ]
+    },
+    "7905daaa1aaa561bc04a9a05a9c758e58998346120da0f47e0e4d6185f9af1a6": {
+      "archetype_display_name": "Mega Zygarde",
+      "deck_file": "configs/decks/tournaments/062_mega-zygarde-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "062_mega-zygarde-ex.plan.md",
+      "policy_file": "062_mega-zygarde-ex.policy.json",
+      "primary_attacker_ids": [
+        678
+      ]
+    },
+    "796c00f19073f0ccd816d9cb7e4363ebd2561887a61e740a6595738d9c73e5ca": {
+      "archetype_display_name": "Farigiraf",
+      "deck_file": "configs/decks/tournaments/085_farigiraf-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "085_farigiraf-ex.plan.md",
+      "policy_file": "085_farigiraf-ex.policy.json",
+      "primary_attacker_ids": [
+        83,
+        184
+      ]
+    },
+    "79d6f7c0a4a5b6948d6bdd547c0f74db44b975ee360bff69c35cc5530896a3e7": {
+      "archetype_display_name": "Alolan Exeggutor ex",
+      "deck_file": "configs/decks/tournaments/080_alolan-exeggutor-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "080_alolan-exeggutor-ex.plan.md",
+      "policy_file": "080_alolan-exeggutor-ex.policy.json",
+      "primary_attacker_ids": [
+        193
+      ]
+    },
+    "7cec8e15fc4001a061868b00c24c43d9d7e1d42777430b7f143988b3dfbd0707": {
+      "archetype_display_name": "Mega Lopunny",
+      "deck_file": "configs/decks/tournaments/084_mega-lopunny-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "084_mega-lopunny-ex.plan.md",
+      "policy_file": "084_mega-lopunny-ex.policy.json",
+      "primary_attacker_ids": [
+        861
+      ]
+    },
+    "7d1696ad6c65c792de3558a7ef3c3d4716e87a89e8b240c5d5473e843f4b4e29": {
+      "archetype_display_name": "Iron Thorns",
+      "deck_file": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "112_iron-thorns-ex.plan.md",
+      "policy_file": "112_iron-thorns-ex.policy.json",
+      "primary_attacker_ids": [
+        37,
+        108
+      ]
+    },
+    "7f256fdae0a3e63c4f884bbce6581f304b61fad7ce7cd32761dd60201583ce1f": {
+      "archetype_display_name": "Ethan's Magcargo",
+      "deck_file": "configs/decks/tournaments/096_ethan-magcargo.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "096_ethan-magcargo.plan.md",
+      "policy_file": "096_ethan-magcargo.policy.json",
+      "primary_attacker_ids": [
+        356
+      ]
+    },
+    "7f6269316bb8517cec62ccb9cb1cb2f7d6dd11e1a9a3d122e1fb07b67d5f971b": {
+      "archetype_display_name": "Cornerstone Mask Ogerpon",
+      "deck_file": "configs/decks/tournaments/119_cornerstone-mask-ogerpon-ex.csv",
+      "go_first": false,
+      "path_count": 4,
+      "plan_file": "119_cornerstone-mask-ogerpon-ex.plan.md",
+      "policy_file": "119_cornerstone-mask-ogerpon-ex.policy.json",
+      "primary_attacker_ids": [
+        117
+      ]
+    },
+    "81e59c4bd5f7c65b78ec5d69a94947dfb380590fc3c4577825226b681477845c": {
+      "archetype_display_name": "Future Box",
+      "deck_file": "configs/decks/tournaments/123_future-box.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "123_future-box.plan.md",
+      "policy_file": "123_future-box.policy.json",
+      "primary_attacker_ids": [
+        75
+      ]
+    },
+    "8a1d385d595b525463ee1b066fc273577d22c57af95551ccaf7285ccd3780566": {
+      "archetype_display_name": "Froslass Dudunsparce",
+      "deck_file": "configs/decks/tournaments/063_mega-froslass-dudunsparce.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "063_mega-froslass-dudunsparce.plan.md",
+      "policy_file": "063_mega-froslass-dudunsparce.policy.json",
+      "primary_attacker_ids": [
+        861
+      ]
+    },
+    "8d2394f6d9f14af071f16aea919909cd20a5628807de298f593c0292c3c73eae": {
+      "archetype_display_name": "Paldean Tauros",
+      "deck_file": "configs/decks/tournaments/072_paldean-tauros-pfl.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "072_paldean-tauros-pfl.plan.md",
+      "policy_file": "072_paldean-tauros-pfl.policy.json",
+      "primary_attacker_ids": [
+        819
+      ]
+    },
+    "8eb771f5b86df81af86baac560db3277f0281e9610a50ffc706b507418f6f9e1": {
+      "archetype_display_name": "Milotic",
+      "deck_file": "configs/decks/tournaments/103_milotic-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "103_milotic-ex.plan.md",
+      "policy_file": "103_milotic-ex.policy.json",
+      "primary_attacker_ids": [
+        861
+      ]
+    },
+    "8f6a95f2fe171e53c9c816d0d893d75ffdf98a978281da565725db956305c1ee": {
+      "archetype_display_name": "Ursaluna Lunatone",
+      "deck_file": "configs/decks/tournaments/034_ursaluna-lunatone.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "034_ursaluna-lunatone.plan.md",
+      "policy_file": "034_ursaluna-lunatone.policy.json",
+      "primary_attacker_ids": [
+        41,
+        135
+      ]
+    },
+    "8fdbf499f1cb2e2857a3f85e04e9c199e8c6b268402c78f57b4239ceca9af295": {
+      "archetype_display_name": "Raging Bolt Ogerpon",
+      "deck_file": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "012_raging-bolt-ogerpon.plan.md",
+      "policy_file": "012_raging-bolt-ogerpon.policy.json",
+      "primary_attacker_ids": [
+        63
+      ]
+    },
+    "9160901c8f56af5bc13a40baea47d9ccb5a11d8b1007119bd39bd1cb28f05975": {
+      "archetype_display_name": "Lillie's Clefairy",
+      "deck_file": "configs/decks/tournaments/076_lillie-clefairy.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "076_lillie-clefairy.plan.md",
+      "policy_file": "076_lillie-clefairy.policy.json",
+      "primary_attacker_ids": [
+        743
+      ]
+    },
+    "93216590226387597146045a966946aaf2cce72bd1c1736cb1dacd333259f60e": {
+      "archetype_display_name": "Rocket's Porygon-Z",
+      "deck_file": "configs/decks/tournaments/111_rocket-porygon-z.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "111_rocket-porygon-z.plan.md",
+      "policy_file": "111_rocket-porygon-z.policy.json",
+      "primary_attacker_ids": [
+        475
+      ]
+    },
+    "973918654a41bf2102156eee6ee0486ca73428de1a79b18ac07a5223f136cf20": {
+      "archetype_display_name": "Clefairy Ogerpon",
+      "deck_file": "configs/decks/tournaments/028_clefairy-ogerpon.csv",
+      "go_first": true,
+      "path_count": 9,
+      "plan_file": "028_clefairy-ogerpon.plan.md",
+      "policy_file": "028_clefairy-ogerpon.policy.json",
+      "primary_attacker_ids": [
+        184,
+        272
+      ]
+    },
+    "9d67a740d1dab2f2303925ef42bbb9558b56e1cead84e62e7310ceb9b55a016b": {
+      "archetype_display_name": "Palafin",
+      "deck_file": "configs/decks/tournaments/060_palafin-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "060_palafin-ex.plan.md",
+      "policy_file": "060_palafin-ex.policy.json",
+      "primary_attacker_ids": [
+        107
+      ]
+    },
+    "a46e929339c521842f4bd634db212bf0df44247b4e1e3198ceda073bd57f74a2": {
+      "archetype_display_name": "Okidogi Barbaracle",
+      "deck_file": "configs/decks/tournaments/015_okidogi-barbaracle.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "015_okidogi-barbaracle.plan.md",
+      "policy_file": "015_okidogi-barbaracle.policy.json",
+      "primary_attacker_ids": [
+        135
+      ]
+    },
+    "a5320882b60fe4e3a86e9bf7433bbf790a3ea6d77d810a6093a57dbac8d32ed0": {
+      "archetype_display_name": "Heatran Metang",
+      "deck_file": "configs/decks/tournaments/078_heatran-metang.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "078_heatran-metang.plan.md",
+      "policy_file": "078_heatran-metang.policy.json",
+      "primary_attacker_ids": [
+        118
+      ]
+    },
+    "a7a4e97269205d1c9777db7abac4d3b7b568a96c9b4767d13f789ab2e23ea6be": {
+      "archetype_display_name": "Crustle",
+      "deck_file": "configs/decks/tournaments/017_crustle-dri.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "017_crustle-dri.plan.md",
+      "policy_file": "017_crustle-dri.policy.json",
+      "primary_attacker_ids": [
+        345
+      ]
+    },
+    "a9a45b4d5bbc36c1048df6b18285e8f33155eebf6eabe9210d297a33bdda9d6b": {
+      "archetype_display_name": "Mega Froslass",
+      "deck_file": "configs/decks/tournaments/041_mega-froslass-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "041_mega-froslass-ex.plan.md",
+      "policy_file": "041_mega-froslass-ex.policy.json",
+      "primary_attacker_ids": [
+        184,
+        861
+      ]
+    },
+    "ac2a5377b8885a3709676573eda8155a753958ac0f5ba431d5b8a35f19e6f3b6": {
+      "archetype_display_name": "Mega Absol Box",
+      "deck_file": "configs/decks/tournaments/025_mega-absol-box.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "025_mega-absol-box.plan.md",
+      "policy_file": "025_mega-absol-box.policy.json",
+      "primary_attacker_ids": [
+        687
+      ]
+    },
+    "adcb23ef497de7ede900e619ff46d0963d0a56ea65c353e7461d3968e9f31778": {
+      "archetype_display_name": "Feraligatr",
+      "deck_file": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "086_feraligatr-tef.plan.md",
+      "policy_file": "086_feraligatr-tef.policy.json",
+      "primary_attacker_ids": [
+        49
+      ]
+    },
+    "b0b27a4d7d8deef917dd25b5fcabf49437284540f745e704affd7628d69b6a2e": {
+      "archetype_display_name": "Zygarde Barbaracle",
+      "deck_file": "configs/decks/tournaments/054_zygarde-barbaracle.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "054_zygarde-barbaracle.plan.md",
+      "policy_file": "054_zygarde-barbaracle.policy.json",
+      "primary_attacker_ids": [
+        674
+      ]
+    },
+    "b1505059bd8423831cc41bd31af63cd84441e62b376f243ea00a1139a77a170b": {
+      "archetype_display_name": "Slaking",
+      "deck_file": "configs/decks/tournaments/094_slaking-ex.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "094_slaking-ex.plan.md",
+      "policy_file": "094_slaking-ex.policy.json",
+      "primary_attacker_ids": [
+        326
+      ]
+    },
+    "b4f09844fd72c76bce8ecc8d381b948985b763b957df04778f78addbde335193": {
+      "archetype_display_name": "Starmie Froslass",
+      "deck_file": "configs/decks/tournaments/008_starmie-froslass.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "008_starmie-froslass.plan.md",
+      "policy_file": "008_starmie-froslass.policy.json",
+      "primary_attacker_ids": [
+        1031
+      ]
+    },
+    "b615c87f7c97ca7b27cc9bcc6d89760e6095dfb00cd43be58450993b81c20aca": {
+      "archetype_display_name": "Toxtricity Brute Bonnet",
+      "deck_file": "configs/decks/tournaments/106_toxtricity-brute-bonnet.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "106_toxtricity-brute-bonnet.plan.md",
+      "policy_file": "106_toxtricity-brute-bonnet.policy.json",
+      "primary_attacker_ids": [
+        141
+      ]
+    },
+    "b9a43f628df632de7c673066642ab9d3e4581a78cfa6df4417db4c2aa4d7e010": {
+      "archetype_display_name": "Archaludon Zoroark",
+      "deck_file": "configs/decks/tournaments/059_archaludon-zoroark.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "059_archaludon-zoroark.plan.md",
+      "policy_file": "059_archaludon-zoroark.policy.json",
+      "primary_attacker_ids": [
+        190,
+        695
+      ]
+    },
+    "ba31f1bd93517b897fab35b345d6c2d8f54c08eecb2adcb405d832c798669d36": {
+      "archetype_display_name": "Archaludon",
+      "deck_file": "configs/decks/tournaments/045_archaludon-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "045_archaludon-ex.plan.md",
+      "policy_file": "045_archaludon-ex.policy.json",
+      "primary_attacker_ids": [
+        190,
+        695
+      ]
+    },
+    "bb0edee4ad46fad758f77d42332ae163d1238b563c09f700b199b551ba0c20b4": {
+      "archetype_display_name": "Misty's Gyarados",
+      "deck_file": "configs/decks/tournaments/088_misty-gyarados.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "088_misty-gyarados.plan.md",
+      "policy_file": "088_misty-gyarados.policy.json",
+      "primary_attacker_ids": [
+        363
+      ]
+    },
+    "bbab9abdfc1a10752fb4ea81475c0c9c5e1be5e5f616454bbb6702b233ea1bdc": {
+      "archetype_display_name": "Toxtricity",
+      "deck_file": "configs/decks/tournaments/074_toxtricity-pfl.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "074_toxtricity-pfl.plan.md",
+      "policy_file": "074_toxtricity-pfl.policy.json",
+      "primary_attacker_ids": [
+        141
+      ]
+    },
+    "bc88e9d80de42ad8267cab145fb69866ed89127731fa555b723aa71a9769d4f4": {
+      "archetype_display_name": "Erika's Victreebel",
+      "deck_file": "configs/decks/tournaments/087_erikas-victreebel.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "087_erikas-victreebel.plan.md",
+      "policy_file": "087_erikas-victreebel.policy.json",
+      "primary_attacker_ids": [
+        914
+      ]
+    },
+    "c01efaad9cb753e33d63e1785aa71a452de4fb0877b50bf74ffd5ae58a83f071": {
+      "archetype_display_name": "Iron Thorns Crustle",
+      "deck_file": "configs/decks/tournaments/068_iron-thorns-crustle.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "068_iron-thorns-crustle.plan.md",
+      "policy_file": "068_iron-thorns-crustle.policy.json",
+      "primary_attacker_ids": [
+        37,
+        345
+      ]
+    },
+    "c1ae8a9a889a93c619cf8a6d99eeac524373854ca48027ee8332d2854a4061b9": {
+      "archetype_display_name": "Zoroark Lucario",
+      "deck_file": "configs/decks/tournaments/120_n-zoroark-lucario.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "120_n-zoroark-lucario.plan.md",
+      "policy_file": "120_n-zoroark-lucario.policy.json",
+      "primary_attacker_ids": [
+        678
+      ]
+    },
+    "c2c7780567bf1bbfee52c4fe3c6146fadad2213037f912e635437b606e6bd60a": {
+      "archetype_display_name": "Ceruledge",
+      "deck_file": "configs/decks/tournaments/031_ceruledge-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "031_ceruledge-ex.plan.md",
+      "policy_file": "031_ceruledge-ex.policy.json",
+      "primary_attacker_ids": [
+        320
+      ]
+    },
+    "c4bd3b2f66e8b07bf0f2247340468e16c1ee0b3dcccba49cbb06ea8e64106124": {
+      "archetype_display_name": "Mega Lucario",
+      "deck_file": "configs/decks/tournaments/029_mega-lucario-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "029_mega-lucario-ex.plan.md",
+      "policy_file": "029_mega-lucario-ex.policy.json",
+      "primary_attacker_ids": [
+        678
+      ]
+    },
+    "c8eeb5f8a25edecc7b11fa89f86fb5526c007ea548252fef8928f4b9f40cd9ab": {
+      "archetype_display_name": "Lopunny Dusknoir",
+      "deck_file": "configs/decks/tournaments/081_lopunny-dusknoir.csv",
+      "go_first": false,
+      "path_count": 5,
+      "plan_file": "081_lopunny-dusknoir.plan.md",
+      "policy_file": "081_lopunny-dusknoir.policy.json",
+      "primary_attacker_ids": [
+        133
+      ]
+    },
+    "c8fc0b903b2cb0c1a4161f6136350bd182c1c2d85903120c753d4196987f5df7": {
+      "archetype_display_name": "Marnie's Grimmsnarl",
+      "deck_file": "configs/decks/tournaments/050_marnie-grimmsnarl-ex.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "050_marnie-grimmsnarl-ex.plan.md",
+      "policy_file": "050_marnie-grimmsnarl-ex.policy.json",
+      "primary_attacker_ids": [
+        141,
+        648
+      ]
+    },
+    "c94a3b10106c042aa081df4e933e76333cc96ffb549ddecaf15b0ee21d5d70c5": {
+      "archetype_display_name": "Mega Starmie",
+      "deck_file": "configs/decks/tournaments/036_mega-starmie-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "036_mega-starmie-ex.plan.md",
+      "policy_file": "036_mega-starmie-ex.policy.json",
+      "primary_attacker_ids": [
+        1031
+      ]
+    },
+    "cab1d69e9dd28c10a578cf88f4f1b7c6af6919e30e421b7e9fcf5a13ded980b5": {
+      "archetype_display_name": "Blissey",
+      "deck_file": "configs/decks/tournaments/089_blissey-ex.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "089_blissey-ex.plan.md",
+      "policy_file": "089_blissey-ex.policy.json",
+      "primary_attacker_ids": [
+        141,
+        648
+      ]
+    },
+    "cc51d10154fde52af4ad2f69b84c33d4f606571d9710b5e971e0c4417188f166": {
+      "archetype_display_name": "Hydrapple Ogerpon",
+      "deck_file": "configs/decks/tournaments/105_hydrapple-ogerpon.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "105_hydrapple-ogerpon.plan.md",
+      "policy_file": "105_hydrapple-ogerpon.policy.json",
+      "primary_attacker_ids": [
+        96,
+        920
+      ]
+    },
+    "cd9cd562669bbc944807a756c6d0522c9453d0e44f2711935ab19cdd2c0e5593": {
+      "archetype_display_name": "Rocket's Honchkrow",
+      "deck_file": "configs/decks/tournaments/016_rockets-honchkrow.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "016_rockets-honchkrow.plan.md",
+      "policy_file": "016_rockets-honchkrow.policy.json",
+      "primary_attacker_ids": [
+        891
+      ]
+    },
+    "d29f45a164340b983f03091a15e11829df9f985381dc5450153074cacfeb795d": {
+      "archetype_display_name": "Joltik Box",
+      "deck_file": "configs/decks/tournaments/055_joltik-box.csv",
+      "go_first": true,
+      "path_count": 9,
+      "plan_file": "055_joltik-box.plan.md",
+      "policy_file": "055_joltik-box.policy.json",
+      "primary_attacker_ids": [
+        184,
+        210
+      ]
+    },
+    "d2e8616628600d144c06388630da0e8b9e3fa8099ee32c05cb3b80036e33e49a": {
+      "archetype_display_name": "Cinderace",
+      "deck_file": "configs/decks/tournaments/114_cinderace-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "114_cinderace-ex.plan.md",
+      "policy_file": "114_cinderace-ex.policy.json",
+      "primary_attacker_ids": [
+        153
+      ]
+    },
+    "d34e231239602696d4e3214da659389463bcd85eadc4069f43e2dee9a7ac334b": {
+      "archetype_display_name": "Ogerpon Meganium",
+      "deck_file": "configs/decks/tournaments/039_ogerpon-meganium.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "039_ogerpon-meganium.plan.md",
+      "policy_file": "039_ogerpon-meganium.policy.json",
+      "primary_attacker_ids": [
+        96
+      ]
+    },
+    "d45a604b3f4eb8a969e297ee5621e9b5b30538baf5a00cb3bee1c35cf35bb265": {
+      "archetype_display_name": "Mega Feraligatr",
+      "deck_file": "configs/decks/tournaments/073_mega-feraligatr-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "073_mega-feraligatr-ex.plan.md",
+      "policy_file": "073_mega-feraligatr-ex.policy.json",
+      "primary_attacker_ids": [
+        49,
+        939
+      ]
+    },
+    "d4982712c614b516fd65d903d4cf744fdc029faf13cdaa00a29e01e7fb1cf2b2": {
+      "archetype_display_name": "Greninja",
+      "deck_file": "configs/decks/tournaments/021_greninja-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "021_greninja-ex.plan.md",
+      "policy_file": "021_greninja-ex.policy.json",
+      "primary_attacker_ids": [
+        40,
+        133
+      ]
+    },
+    "d67362479c8fa125e2f4ed4cd11a48dd96587d8932a172308caa41da0fd6d409": {
+      "archetype_display_name": "Bloodmoon Ursaluna",
+      "deck_file": "configs/decks/tournaments/091_bloodmoon-ursaluna-sfa.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "091_bloodmoon-ursaluna-sfa.plan.md",
+      "policy_file": "091_bloodmoon-ursaluna-sfa.policy.json",
+      "primary_attacker_ids": [
+        135
+      ]
+    },
+    "d938c6c8ccaed6957c7d145983e431a19d71f58f01f6a58d24fd78f0893a8650": {
+      "archetype_display_name": "Dragapult Zoroark",
+      "deck_file": "configs/decks/tournaments/126_dragapult-zoroark.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "126_dragapult-zoroark.plan.md",
+      "policy_file": "126_dragapult-zoroark.policy.json",
+      "primary_attacker_ids": [
+        121,
+        906
+      ]
+    },
+    "dc817e709104c880f962f2d536bb886e86b328807327731b3fa8022b765548bd": {
+      "archetype_display_name": "Mega Abomasnow",
+      "deck_file": "configs/decks/tournaments/053_mega-abomasnow-ex.csv",
+      "go_first": true,
+      "path_count": 1,
+      "plan_file": "053_mega-abomasnow-ex.plan.md",
+      "policy_file": "053_mega-abomasnow-ex.policy.json",
+      "primary_attacker_ids": [
+        723
+      ]
+    },
+    "df2e166dcffc45d516c557e21cac28dd4899a2149fc53b3b2855cb9a371ad148": {
+      "archetype_display_name": "Sharpedo Toxtricity",
+      "deck_file": "configs/decks/tournaments/052_sharpedo-toxtricity.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "052_sharpedo-toxtricity.plan.md",
+      "policy_file": "052_sharpedo-toxtricity.policy.json",
+      "primary_attacker_ids": [
+        141
+      ]
+    },
+    "e40bcd85731e428b8d9eba5a980b06daff48f157cfa188b6b5cbca6acea42d88": {
+      "archetype_display_name": "Rocket's Nidoking",
+      "deck_file": "configs/decks/tournaments/095_rocket-nidoking-ex.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "095_rocket-nidoking-ex.plan.md",
+      "policy_file": "095_rocket-nidoking-ex.policy.json",
+      "primary_attacker_ids": [
+        141
+      ]
+    },
+    "e68d738ca2caacc72079502923f13de2dbb019f1a4ad27a5c4a9ec5e392fdb6f": {
+      "archetype_display_name": "Manectric Eelektrik",
+      "deck_file": "configs/decks/tournaments/067_manectric-eelektrik.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "067_manectric-eelektrik.plan.md",
+      "policy_file": "067_manectric-eelektrik.policy.json",
+      "primary_attacker_ids": [
+        737
+      ]
+    },
+    "e6942a57aa669db50b8406fc580c690230ba712d0aa1e5e5140f7fcea0e55688": {
+      "archetype_display_name": "Dragapult",
+      "deck_file": "configs/decks/tournaments/001_dragapult-ex.csv",
+      "go_first": true,
+      "path_count": 7,
+      "plan_file": "001_dragapult-ex.plan.md",
+      "policy_file": "001_dragapult-ex.policy.json",
+      "primary_attacker_ids": [
+        121
+      ]
+    },
+    "e75bd45949477a822e08f5a3409c70580ffa011a445fe06ab38ebb6d039f22b2": {
+      "archetype_display_name": "Blaziken",
+      "deck_file": "configs/decks/tournaments/071_blaziken-ex-jtg.csv",
+      "go_first": true,
+      "path_count": 4,
+      "plan_file": "071_blaziken-ex-jtg.plan.md",
+      "policy_file": "071_blaziken-ex-jtg.policy.json",
+      "primary_attacker_ids": [
+        326
+      ]
+    },
+    "ea200a46e98d7ca20afd586df88b68d18553339167f06a26b8438a0265efba13": {
+      "archetype_display_name": "Archaludon Dudunsparce",
+      "deck_file": "configs/decks/tournaments/058_archaludon-dudunsparce.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "058_archaludon-dudunsparce.plan.md",
+      "policy_file": "058_archaludon-dudunsparce.policy.json",
+      "primary_attacker_ids": [
+        190,
+        695
+      ]
+    },
+    "ed835ebecc61b907b7ae400bb3f10e8cb27dc5375cd098ae19f3b5204982007c": {
+      "archetype_display_name": "Tera Box",
+      "deck_file": "configs/decks/tournaments/038_tera-box.csv",
+      "go_first": true,
+      "path_count": 9,
+      "plan_file": "038_tera-box.plan.md",
+      "policy_file": "038_tera-box.policy.json",
+      "primary_attacker_ids": [
+        75,
+        108
+      ]
+    },
+    "f21ee7eefcf8478171973a8a5dcf7f30003cd80a40f11765c1ad7d2643091565": {
+      "archetype_display_name": "Luxray",
+      "deck_file": "configs/decks/tournaments/125_luxray-ex.csv",
+      "go_first": true,
+      "path_count": 6,
+      "plan_file": "125_luxray-ex.plan.md",
+      "policy_file": "125_luxray-ex.policy.json",
+      "primary_attacker_ids": [
+        954,
+        1037
+      ]
+    },
+    "f33a3fc5edb1b1c1c7c9c687d00ab6bdadecfc256c6052c3ae8c443680215bc6": {
+      "archetype_display_name": "Flareon",
+      "deck_file": "configs/decks/tournaments/098_flareon-ex.csv",
+      "go_first": true,
+      "path_count": 8,
+      "plan_file": "098_flareon-ex.plan.md",
+      "policy_file": "098_flareon-ex.policy.json",
+      "primary_attacker_ids": [
+        154,
+        239
+      ]
+    },
+    "ffc63fe1546eafa7c5a163be2b20bfc8f2e302677d4e6cb6acbd40646246d255": {
+      "archetype_display_name": "Incineroar",
+      "deck_file": "configs/decks/tournaments/124_incineroar-ex.csv",
+      "go_first": true,
+      "path_count": 3,
+      "plan_file": "124_incineroar-ex.plan.md",
+      "policy_file": "124_incineroar-ex.policy.json",
+      "primary_attacker_ids": [
+        79
+      ]
+    },
+    "fffa43f5c46ef9a86f565deb7ae4397e32da2e5011aecbfc76824078e8ad10d1": {
+      "archetype_display_name": "Hydreigon",
+      "deck_file": "configs/decks/tournaments/051_hydreigon-ex.csv",
+      "go_first": true,
+      "path_count": 5,
+      "plan_file": "051_hydreigon-ex.plan.md",
+      "policy_file": "051_hydreigon-ex.policy.json",
+      "primary_attacker_ids": [
+        1062
+      ]
+    }
+  },
+  "policy_count": 126,
+  "schema_version": "deck-policy-manifest.v1"
+}

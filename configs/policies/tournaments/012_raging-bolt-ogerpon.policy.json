@@ -1,0 +1,1278 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 72,
+        "attack_name": "Bellowing Thunder",
+        "card_id": 63,
+        "card_name": "Raging Bolt ex",
+        "quality": 0.6812,
+        "score": 0.7906,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.5694,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 136,
+        "attack_name": "Torrential Pump",
+        "card_id": 108,
+        "card_name": "Wellspring Mask Ogerpon ex",
+        "quality": 0.4257,
+        "score": 0.5587,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 89,
+        "attack_name": "Prism Edge",
+        "card_id": 75,
+        "card_name": "Iron Leaves ex",
+        "quality": 0.4597,
+        "score": 0.509,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 1092,
+        "attack_name": "Rapid-Fire Combo",
+        "card_id": 756,
+        "card_name": "Mega Kangaskhan ex",
+        "quality": 0.525,
+        "score": 0.4917,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 160,
+        "attack_name": "Shocking Web",
+        "card_id": 126,
+        "card_name": "Galvantula",
+        "quality": 0.2938,
+        "score": 0.4761,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "F": 3,
+        "G": 7,
+        "L": 4,
+        "W": 2
+      },
+      "schedule": [
+        {
+          "energy_type": "L",
+          "target_card_id": 63,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 63,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 16
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 63,
+          "card_name": "Raging Bolt ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 160,
+          "card_name": "Joltik",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1126,
+          "card_name": "Precious Trolley",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 75,
+          "card_name": "Iron Leaves ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 160,
+          "card_name": "Joltik",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1116,
+          "card_name": "Energy Switch",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1118,
+          "card_name": "Energy Retrieval",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.25,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.8889,
+      "prize_liabilities": [
+        {
+          "card_id": 756,
+          "card_name": "Mega Kangaskhan ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 63,
+          "card_name": "Raging Bolt ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 75,
+          "card_name": "Iron Leaves ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 108,
+          "card_name": "Wellspring Mask Ogerpon ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 126,
+          "card_name": "Galvantula",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 160,
+          "card_name": "Joltik",
+          "copies": 2,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 11 prizes across at most three card names; guard the bench.",
+      "Only 3 draw-supporter copies; dead hands recover slowly.",
+      "A chosen attack carries unknown effect semantics; its printed damage understates or misstates its real value."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 17,
+      "mulligan_rate": 0.0834,
+      "primary_online_turn_estimate": 1,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          63
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          63
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          108,
+          1182,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n21"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n22"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n23"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n25",
+        "relation": "requires",
+        "to": "n34"
+      },
+      {
+        "from": "n26",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n27",
+        "relation": "requires",
+        "to": "n33"
+      },
+      {
+        "from": "n28",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n29",
+        "relation": "requires",
+        "to": "n36"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 63,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Raging Bolt ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 75,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Iron Leaves ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Teal Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 108,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Wellspring Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 160,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Joltik",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n07",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 756,
+        "id": "n08",
+        "kind": "play_basic",
+        "note": "Bench Mega Kangaskhan ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n12",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Galvantula",
+        "target_card_id": 126,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n13",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Galvantula",
+        "target_card_id": 126,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n14",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Raging Bolt ex",
+        "target_card_id": 63,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Raging Bolt ex",
+        "target_card_id": 63,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 75,
+        "component": "card:75:ability:0",
+        "id": "n21",
+        "kind": "use_ability",
+        "note": "Use Iron Leaves ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "component": "card:96:ability:0",
+        "id": "n22",
+        "kind": "use_ability",
+        "note": "Use Teal Mask Ogerpon ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n23",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 72,
+        "card_id": 63,
+        "component": "card:63:attack-id:72",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Raging Bolt ex - Bellowing Thunder",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 126,
+        "id": "n25",
+        "kind": "evolve",
+        "note": "Evolve Joltik into Galvantula",
+        "target_card_id": 160,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n26",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Leaves ex",
+        "target_card_id": 75,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n27",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Wellspring Mask Ogerpon ex",
+        "target_card_id": 108,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n28",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n29",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Kangaskhan ex",
+        "target_card_id": 756,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n30",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n31",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 89,
+        "card_id": 75,
+        "component": "card:75:attack-id:89",
+        "id": "n32",
+        "kind": "attack",
+        "note": "Attack with Iron Leaves ex - Prism Edge",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 136,
+        "card_id": 108,
+        "component": "card:108:attack-id:136",
+        "id": "n33",
+        "kind": "attack",
+        "note": "Attack with Wellspring Mask Ogerpon ex - Torrential Pump",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 160,
+        "card_id": 126,
+        "component": "card:126:attack-id:160",
+        "id": "n34",
+        "kind": "attack",
+        "note": "Attack with Galvantula - Shocking Web",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n35",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1092,
+        "card_id": 756,
+        "component": "card:756:attack-id:1092",
+        "id": "n36",
+        "kind": "attack",
+        "note": "Attack with Mega Kangaskhan ex - Rapid-Fire Combo",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 72,
+        "attacker_card_id": 63,
+        "display_name": "Raging Bolt ex - Bellowing Thunder",
+        "metrics": {
+          "damage_with_weakness": 420,
+          "energy_cost_total": 2,
+          "expected_damage": 210,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.25,
+          "online_turn_estimate": 1,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.6812,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n20",
+          "n19",
+          "n24"
+        ],
+        "path_id": "primary:63:72",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n07",
+          "n14",
+          "n15",
+          "n28",
+          "n35"
+        ],
+        "path_id": "secondary:184:243",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 136,
+        "attacker_card_id": 108,
+        "display_name": "Wellspring Mask Ogerpon ex - Torrential Pump",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4257,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n04",
+          "n18",
+          "n11",
+          "n27",
+          "n33"
+        ],
+        "path_id": "secondary:108:136",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 89,
+        "attacker_card_id": 75,
+        "display_name": "Iron Leaves ex - Prism Edge",
+        "metrics": {
+          "damage_with_weakness": 360,
+          "energy_cost_total": 3,
+          "expected_damage": 180,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.2063,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4597,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n09",
+          "n10",
+          "n26",
+          "n32"
+        ],
+        "path_id": "fallback:75:89",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 1092,
+        "attacker_card_id": 756,
+        "display_name": "Mega Kangaskhan ex - Rapid-Fire Combo",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n08",
+          "n16",
+          "n17",
+          "n29",
+          "n36"
+        ],
+        "path_id": "fallback:756:1092",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 160,
+        "attacker_card_id": 126,
+        "display_name": "Galvantula - Shocking Web",
+        "metrics": {
+          "damage_with_weakness": 100,
+          "energy_cost_total": 2,
+          "expected_damage": 50,
+          "hits_to_ko_meta": {
+            "p25": 5,
+            "p50": 7,
+            "p75": 7,
+            "p90": 7
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.7143,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2938,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n06",
+          "n25",
+          "n12",
+          "n13",
+          "n34"
+        ],
+        "path_id": "fallback:126:160",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n30",
+          "n31"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n03",
+          "n22",
+          "n02",
+          "n21",
+          "n05",
+          "n23"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "108": 650,
+      "126": 500,
+      "160": 400,
+      "184": 650,
+      "63": 1000,
+      "75": 500,
+      "756": 500
+    },
+    "attack_priority": {
+      "1092": 612,
+      "135": 377,
+      "136": 627,
+      "160": 497,
+      "208": 450,
+      "243": 641,
+      "71": 679,
+      "72": 929,
+      "89": 580
+    },
+    "attacker_ids": [
+      63,
+      75,
+      108,
+      126,
+      160,
+      184,
+      756
+    ],
+    "card_priority": {
+      "1": 680,
+      "1071": 700,
+      "108": 928,
+      "1097": 690,
+      "1116": 780,
+      "1118": 690,
+      "1121": 800,
+      "1126": 810,
+      "1182": 760,
+      "1198": 800,
+      "1201": 650,
+      "1213": 820,
+      "1219": 800,
+      "1227": 820,
+      "1250": 660,
+      "126": 888,
+      "140": 700,
+      "160": 800,
+      "184": 934,
+      "3": 680,
+      "4": 680,
+      "6": 680,
+      "63": 1004,
+      "75": 938,
+      "756": 958,
+      "96": 700
+    },
+    "energy_card_ids": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "108": 1028,
+      "1227": 870,
+      "126": 988,
+      "160": 900,
+      "184": 1034,
+      "63": 1004,
+      "75": 1038,
+      "756": 1058
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1097": 720,
+      "1116": 840,
+      "1118": 760,
+      "1121": 900,
+      "1126": 870,
+      "1182": 840,
+      "1198": 900,
+      "1201": 600,
+      "1213": 900,
+      "1219": 900,
+      "1227": 940,
+      "1250": 700
+    },
+    "preferred_active": {
+      "108": 792,
+      "126": 732,
+      "160": 550,
+      "184": 801,
+      "63": 907,
+      "75": 807,
+      "756": 836
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "108": 750,
+      "126": 750,
+      "140": 600,
+      "160": 850,
+      "184": 750,
+      "63": 750,
+      "75": 750,
+      "756": 750,
+      "96": 600
+    },
+    "setup_ids": [
+      63,
+      75,
+      96,
+      108,
+      140,
+      184,
+      756,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Raging Bolt Ogerpon",
+    "archetype_slug": "raging-bolt-ogerpon",
+    "deck_file": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+    "deck_fingerprint": "8fdbf499f1cb2e2857a3f85e04e9c199e8c6b268402c78f57b4239ceca9af295",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-basic",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:raging-bolt-ex-teal-mask-ogerpon-ex:40a8ebf5623ac760"
+  },
+  "schema_version": "deck-policy.v1"
+}

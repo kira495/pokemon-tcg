@@ -1,0 +1,916 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 259,
+        "attack_name": "Swinging Sphene",
+        "card_id": 193,
+        "card_name": "Alolan Exeggutor ex",
+        "quality": 0.6875,
+        "score": 0.7562,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 752,
+        "attack_name": "Piercing Drill",
+        "card_id": 527,
+        "card_name": "Excadrill ex",
+        "quality": 0.4868,
+        "score": 0.5226,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1525,
+        "attack_name": "Gaia Wave",
+        "card_id": 1056,
+        "card_name": "Mega Zygarde ex",
+        "quality": 0.4222,
+        "score": 0.5069,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "F": 8,
+        "G": 3,
+        "W": 3
+      },
+      "schedule": [
+        {
+          "energy_type": "G",
+          "target_card_id": 193,
+          "turn": 1
+        },
+        {
+          "energy_type": "F",
+          "target_card_id": 193,
+          "turn": 1
+        },
+        {
+          "energy_type": "W",
+          "target_card_id": 193,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 14
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 81,
+          "card_name": "Drilbur",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 177,
+          "card_name": "Exeggcute",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 193,
+          "card_name": "Alolan Exeggutor ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1163,
+          "card_name": "Powerglass",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1118,
+          "card_name": "Energy Retrieval",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1238,
+          "card_name": "Tarragon",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1092,
+          "card_name": "Secret Box",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1142,
+          "card_name": "Fighting Gong",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.25,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.7143,
+      "prize_liabilities": [
+        {
+          "card_id": 1056,
+          "card_name": "Mega Zygarde ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 117,
+          "card_name": "Cornerstone Mask Ogerpon ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 193,
+          "card_name": "Alolan Exeggutor ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 527,
+          "card_name": "Excadrill ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 81,
+          "card_name": "Drilbur",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 177,
+          "card_name": "Exeggcute",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 14 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 25.9% with only 10 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 10,
+      "mulligan_rate": 0.2586,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          193
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          193
+        ],
+        "kind": "spread-accumulation"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n20"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n19"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n18"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n20"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 81,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Drilbur",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 177,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Exeggcute",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1056,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Mega Zygarde ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Alolan Exeggutor ex",
+        "target_card_id": 193,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Alolan Exeggutor ex",
+        "target_card_id": 193,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Excadrill ex",
+        "target_card_id": 527,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Excadrill ex",
+        "target_card_id": 527,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Zygarde ex",
+        "target_card_id": 1056,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Zygarde ex",
+        "target_card_id": 1056,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 81,
+        "component": "card:81:ability:0",
+        "id": "n11",
+        "kind": "use_ability",
+        "note": "Use Drilbur ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 193,
+        "id": "n13",
+        "kind": "evolve",
+        "note": "Evolve Exeggcute into Alolan Exeggutor ex",
+        "target_card_id": 177,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 527,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Drilbur into Excadrill ex",
+        "target_card_id": 81,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Alolan Exeggutor ex",
+        "target_card_id": 193,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 6,
+        "energy_type": "F",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {F} Energy to Mega Zygarde ex",
+        "target_card_id": 1056,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n17",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 259,
+        "card_id": 193,
+        "component": "card:193:attack-id:259",
+        "id": "n18",
+        "kind": "attack",
+        "note": "Attack with Alolan Exeggutor ex - Swinging Sphene",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 752,
+        "card_id": 527,
+        "component": "card:527:attack-id:752",
+        "id": "n19",
+        "kind": "attack",
+        "note": "Attack with Excadrill ex - Piercing Drill",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1525,
+        "card_id": 1056,
+        "component": "card:1056:attack-id:1525",
+        "id": "n20",
+        "kind": "attack",
+        "note": "Attack with Mega Zygarde ex - Gaia Wave",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 259,
+        "attacker_card_id": 193,
+        "display_name": "Alolan Exeggutor ex - Swinging Sphene",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 3,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.25,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.6875,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n13",
+          "n06",
+          "n05",
+          "n15",
+          "n18"
+        ],
+        "path_id": "primary:193:259",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 752,
+        "attacker_card_id": 527,
+        "display_name": "Excadrill ex - Piercing Drill",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 2,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.0694,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4868,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n01",
+          "n14",
+          "n07",
+          "n08",
+          "n19"
+        ],
+        "path_id": "secondary:527:752",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1525,
+        "attacker_card_id": 1056,
+        "display_name": "Mega Zygarde ex - Gaia Wave",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2778,
+          "one_shot_rate": 0.2778,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4222,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n09",
+          "n10",
+          "n16",
+          "n20"
+        ],
+        "path_id": "secondary:1056:1525",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 2
+        },
+        "node_ids": [
+          "n17"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n01",
+          "n11",
+          "n04",
+          "n12"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "1056": 650,
+      "177": 550,
+      "193": 1050,
+      "527": 650,
+      "81": 400
+    },
+    "attack_priority": {
+      "1525": 624,
+      "1526": 374,
+      "1556": 600,
+      "234": 450,
+      "258": 684,
+      "259": 934,
+      "752": 666,
+      "753": 416,
+      "96": 450
+    },
+    "attacker_ids": [
+      81,
+      177,
+      193,
+      527,
+      1056
+    ],
+    "card_priority": {
+      "1": 680,
+      "1056": 927,
+      "1071": 700,
+      "1086": 810,
+      "1092": 800,
+      "1118": 690,
+      "1119": 800,
+      "1121": 800,
+      "1122": 800,
+      "1123": 640,
+      "1142": 800,
+      "1163": 780,
+      "117": 400,
+      "1174": 640,
+      "1180": 790,
+      "1182": 760,
+      "1198": 800,
+      "1219": 800,
+      "1227": 820,
+      "1238": 690,
+      "1264": 660,
+      "177": 800,
+      "193": 1006,
+      "3": 680,
+      "527": 946,
+      "6": 680,
+      "81": 800
+    },
+    "energy_card_ids": [
+      1,
+      3,
+      6
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1056": 1027,
+      "1227": 870,
+      "177": 800,
+      "193": 1006,
+      "527": 1046,
+      "81": 900
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 870,
+      "1092": 860,
+      "1118": 760,
+      "1119": 900,
+      "1121": 900,
+      "1122": 900,
+      "1123": 640,
+      "1142": 900,
+      "1163": 840,
+      "1174": 600,
+      "1180": 850,
+      "1182": 840,
+      "1198": 900,
+      "1219": 900,
+      "1227": 940,
+      "1238": 720,
+      "1264": 700
+    },
+    "preferred_active": {
+      "1056": 790,
+      "117": 150,
+      "177": 550,
+      "193": 909,
+      "527": 819,
+      "81": 550
+    },
+    "preferred_bench": {
+      "1056": 750,
+      "1071": 600,
+      "117": 300,
+      "177": 950,
+      "193": 750,
+      "527": 750,
+      "81": 850
+    },
+    "setup_ids": [
+      81,
+      177,
+      193,
+      527,
+      1056,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Alolan Exeggutor ex",
+    "archetype_slug": "alolan-exeggutor-ex",
+    "deck_file": "configs/decks/tournaments/080_alolan-exeggutor-ex.csv",
+    "deck_fingerprint": "79d6f7c0a4a5b6948d6bdd547c0f74db44b975ee360bff69c35cc5530896a3e7",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:alternate-prize",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:alolan-exeggutor-ex-mega-zygarde-ex:1c35d1b27f6bb25b"
+  },
+  "schema_version": "deck-policy.v1"
+}

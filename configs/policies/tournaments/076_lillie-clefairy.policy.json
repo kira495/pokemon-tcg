@@ -1,0 +1,663 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1072,
+        "attack_name": "Powerful Hand",
+        "card_id": 743,
+        "card_name": "Alakazam",
+        "quality": 0.4611,
+        "score": 0.6555,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 371,
+        "attack_name": "Full Moon Rondo",
+        "card_id": 272,
+        "card_name": "Lillie’s Clefairy ex",
+        "quality": 0.2375,
+        "score": 0.5312,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.75,
+      "by_type": {
+        "F": 4,
+        "P": 6
+      },
+      "schedule": [
+        {
+          "energy_type": "P",
+          "target_card_id": 743,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 10
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 142,
+          "card_name": "Genesect",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 742,
+          "card_name": "Kadabra",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 743,
+          "card_name": "Alakazam",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1224,
+          "card_name": "Cheren",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 20,
+          "card_name": "Rock Fighting Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1146,
+          "card_name": "Wondrous Patch",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1110,
+          "card_name": "Max Rod",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0317,
+      "two_shot_rate_primary": 0.5
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.1667,
+      "prize_liabilities": [
+        {
+          "card_id": 272,
+          "card_name": "Lillie’s Clefairy ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 109,
+          "card_name": "Abra",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 142,
+          "card_name": "Genesect",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 741,
+          "card_name": "Abra",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 742,
+          "card_name": "Kadabra",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 743,
+          "card_name": "Alakazam",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 9 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 22.2% with only 11 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 11,
+      "mulligan_rate": 0.2224,
+      "primary_online_turn_estimate": 3,
+      "setup_turn_floor": 2
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          743
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          743
+        ],
+        "kind": "spread-accumulation"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n12",
+        "relation": "requires",
+        "to": "n14"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 109,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Abra",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 142,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Genesect",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 272,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Lillie’s Clefairy ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Alakazam",
+        "target_card_id": 743,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 142,
+        "component": "card:142:ability:0",
+        "id": "n06",
+        "kind": "use_ability",
+        "note": "Use Genesect ability (resource_denial)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 742,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Abra into Kadabra",
+        "target_card_id": 109,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 5,
+        "energy_type": "P",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {P} Energy to Lillie’s Clefairy ex",
+        "target_card_id": 272,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 742,
+        "component": "card:742:ability:0",
+        "id": "n09",
+        "kind": "use_ability",
+        "note": "Use Kadabra ability (draw)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 371,
+        "card_id": 272,
+        "component": "card:272:attack-id:371",
+        "id": "n11",
+        "kind": "attack",
+        "note": "Attack with Lillie’s Clefairy ex - Full Moon Rondo",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 743,
+        "id": "n12",
+        "kind": "evolve",
+        "note": "Evolve Kadabra into Alakazam",
+        "target_card_id": 742,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 743,
+        "component": "card:743:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Alakazam ability (draw)",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1072,
+        "card_id": 743,
+        "component": "card:743:attack-id:1072",
+        "id": "n14",
+        "kind": "attack",
+        "note": "Attack with Alakazam - Powerful Hand",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1072,
+        "attacker_card_id": 743,
+        "display_name": "Alakazam - Powerful Hand",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 1,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0317,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.4611,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n01",
+          "n07",
+          "n12",
+          "n05",
+          "n14"
+        ],
+        "path_id": "primary:743:1072",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 371,
+        "attacker_card_id": 272,
+        "display_name": "Lillie’s Clefairy ex - Full Moon Rondo",
+        "metrics": {
+          "damage_with_weakness": 40,
+          "energy_cost_total": 2,
+          "expected_damage": 20,
+          "hits_to_ko_meta": {
+            "p25": 11,
+            "p50": 16,
+            "p75": 17,
+            "p90": 17
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -1.875,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2375,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n04",
+          "n08",
+          "n11"
+        ],
+        "path_id": "secondary:272:371",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n02",
+          "n06",
+          "n10"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n01",
+          "n07",
+          "n09",
+          "n12",
+          "n13"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "109": 500,
+      "272": 650,
+      "741": 100,
+      "742": 550,
+      "743": 950
+    },
+    "attack_priority": {
+      "1070": 500,
+      "1071": 450,
+      "1072": 742,
+      "137": 450,
+      "371": 504
+    },
+    "attacker_ids": [
+      109,
+      272,
+      741,
+      742,
+      743
+    ],
+    "card_priority": {
+      "1086": 810,
+      "109": 750,
+      "1097": 690,
+      "1110": 690,
+      "1112": 640,
+      "1121": 800,
+      "1123": 640,
+      "1146": 780,
+      "1152": 800,
+      "1172": 650,
+      "1182": 760,
+      "1224": 820,
+      "1227": 820,
+      "142": 400,
+      "20": 700,
+      "272": 871,
+      "343": 400,
+      "5": 700,
+      "741": 600,
+      "742": 800,
+      "743": 938
+    },
+    "energy_card_ids": [
+      5,
+      20
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "109": 850,
+      "1224": 870,
+      "272": 871,
+      "742": 800,
+      "743": 938
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1097": 720,
+      "1110": 720,
+      "1112": 600,
+      "1121": 900,
+      "1123": 640,
+      "1146": 880,
+      "1152": 900,
+      "1172": 640,
+      "1182": 840,
+      "1224": 940,
+      "1227": 940
+    },
+    "preferred_active": {
+      "109": 500,
+      "142": 300,
+      "272": 707,
+      "343": 300,
+      "743": 807
+    },
+    "preferred_bench": {
+      "109": 950,
+      "142": 300,
+      "272": 750,
+      "343": 300,
+      "741": 450,
+      "742": 800,
+      "743": 750
+    },
+    "setup_ids": [
+      109,
+      272,
+      742,
+      743
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Lillie's Clefairy",
+    "archetype_slug": "lillie-clefairy",
+    "deck_file": "configs/decks/tournaments/076_lillie-clefairy.csv",
+    "deck_fingerprint": "9160901c8f56af5bc13a40baea47d9ccb5a11d8b1007119bd39bd1cb28f05975",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:spread-pressure",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:lillie-s-clefairy-ex-alakazam:314ef691e23cfd32"
+  },
+  "schema_version": "deck-policy.v1"
+}

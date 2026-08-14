@@ -1,0 +1,538 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 501,
+        "attack_name": "Splashing Panic",
+        "card_id": 363,
+        "card_name": "Misty's Gyarados",
+        "quality": 0.7208,
+        "score": 0.8229,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 499,
+        "attack_name": "Abrupt Flash",
+        "card_id": 361,
+        "card_name": "Misty's Starmie",
+        "quality": 0.3125,
+        "score": 0.6187,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.0,
+      "by_type": {
+        "W": 8
+      },
+      "schedule": [
+        {
+          "energy_type": "W",
+          "target_card_id": 363,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 8
+    },
+    "engines": {
+      "disruption": [],
+      "draw": [
+        {
+          "card_id": 364,
+          "card_name": "Misty's Lapras",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1208,
+          "card_name": "Iris’s Fighting Spirit",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1110,
+          "card_name": "Max Rod",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1129,
+          "card_name": "Sacred Ash",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1184,
+          "card_name": "Lana’s Aid",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 364,
+          "card_name": "Misty's Lapras",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.75,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.3631,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.0,
+      "prize_liabilities": [
+        {
+          "card_id": 359,
+          "card_name": "Misty's Psyduck",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 360,
+          "card_name": "Misty's Staryu",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 361,
+          "card_name": "Misty's Starmie",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 362,
+          "card_name": "Misty's Magikarp",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 363,
+          "card_name": "Misty's Gyarados",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 364,
+          "card_name": "Misty's Lapras",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 858,
+          "card_name": "Psyduck",
+          "copies": 1,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 12 prizes across at most three card names; guard the bench."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 17,
+      "mulligan_rate": 0.0834,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          363
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n05"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n09"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 360,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Misty's Staryu",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 362,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Misty's Magikarp",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Misty's Starmie",
+        "target_card_id": 361,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Misty's Gyarados",
+        "target_card_id": 363,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 361,
+        "id": "n05",
+        "kind": "evolve",
+        "note": "Evolve Misty's Staryu into Misty's Starmie",
+        "target_card_id": 360,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 363,
+        "id": "n06",
+        "kind": "evolve",
+        "note": "Evolve Misty's Magikarp into Misty's Gyarados",
+        "target_card_id": 362,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n07",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 499,
+        "card_id": 361,
+        "component": "card:361:attack-id:499",
+        "id": "n08",
+        "kind": "attack",
+        "note": "Attack with Misty's Starmie - Abrupt Flash",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 501,
+        "card_id": 363,
+        "component": "card:363:attack-id:501",
+        "id": "n09",
+        "kind": "attack",
+        "note": "Attack with Misty's Gyarados - Splashing Panic",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 501,
+        "attacker_card_id": 363,
+        "display_name": "Misty's Gyarados - Splashing Panic",
+        "metrics": {
+          "damage_with_weakness": 420,
+          "energy_cost_total": 1,
+          "expected_damage": 210,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.3631,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.7208,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n06",
+          "n04",
+          "n09"
+        ],
+        "path_id": "primary:363:501",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 499,
+        "attacker_card_id": 361,
+        "display_name": "Misty's Starmie - Abrupt Flash",
+        "metrics": {
+          "damage_with_weakness": 120,
+          "energy_cost_total": 1,
+          "expected_damage": 60,
+          "hits_to_ko_meta": {
+            "p25": 4,
+            "p50": 6,
+            "p75": 6,
+            "p90": 6
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.6667,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.3125,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n01",
+          "n05",
+          "n03",
+          "n08"
+        ],
+        "path_id": "secondary:361:499",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 1,
+          "total_copies": 1
+        },
+        "node_ids": [
+          "n07"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "359": 100,
+      "360": 400,
+      "361": 650,
+      "362": 550,
+      "363": 950
+    },
+    "attack_priority": {
+      "497": 500,
+      "498": 450,
+      "499": 553,
+      "500": 450,
+      "501": 963,
+      "502": 713
+    },
+    "attacker_ids": [
+      359,
+      360,
+      361,
+      362,
+      363
+    ],
+    "card_priority": {
+      "1086": 810,
+      "1097": 690,
+      "1110": 690,
+      "1129": 690,
+      "1152": 800,
+      "1182": 760,
+      "1184": 690,
+      "1208": 820,
+      "1227": 820,
+      "3": 700,
+      "359": 600,
+      "360": 800,
+      "361": 894,
+      "362": 800,
+      "363": 1016,
+      "364": 400,
+      "858": 400
+    },
+    "energy_card_ids": [
+      3
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1208": 870,
+      "360": 800,
+      "361": 894,
+      "362": 800,
+      "363": 1016
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1097": 760,
+      "1110": 720,
+      "1129": 760,
+      "1152": 900,
+      "1182": 800,
+      "1184": 720,
+      "1208": 940,
+      "1227": 940
+    },
+    "preferred_active": {
+      "360": 550,
+      "361": 741,
+      "362": 550,
+      "363": 924,
+      "364": 300,
+      "858": 300
+    },
+    "preferred_bench": {
+      "359": 450,
+      "360": 850,
+      "361": 750,
+      "362": 950,
+      "363": 750,
+      "364": 300,
+      "858": 300
+    },
+    "setup_ids": [
+      360,
+      361,
+      362,
+      363
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Misty's Gyarados",
+    "archetype_slug": "misty-gyarados",
+    "deck_file": "configs/decks/tournaments/088_misty-gyarados.csv",
+    "deck_fingerprint": "bb0edee4ad46fad758f77d42332ae163d1238b563c09f700b199b551ba0c20b4",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:misty-s-starmie-misty-s-gyarados:01a11720fb740871"
+  },
+  "schema_version": "deck-policy.v1"
+}

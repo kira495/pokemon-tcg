@@ -1,0 +1,835 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1487,
+        "attack_name": "Jetting Blow",
+        "card_id": 1031,
+        "card_name": "Mega Starmie ex",
+        "quality": 0.4757,
+        "score": 0.6004,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 154,
+        "attack_name": "Phantom Dive",
+        "card_id": 121,
+        "card_name": "Dragapult ex",
+        "quality": 0.525,
+        "score": 0.5042,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 323,
+        "attack_name": "Itchy Pollen",
+        "card_id": 235,
+        "card_name": "Budew",
+        "quality": 0.1188,
+        "score": 0.4261,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.5,
+      "by_type": {
+        "A": 1,
+        "C": 1,
+        "D": 2,
+        "W": 6
+      },
+      "schedule": [
+        {
+          "energy_type": "W",
+          "target_card_id": 1031,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 10
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 10,
+          "card_name": "Neo Upper Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 17,
+          "card_name": "Ignition Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0377,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.4211,
+      "prize_liabilities": [
+        {
+          "card_id": 1031,
+          "card_name": "Mega Starmie ex",
+          "copies": 3,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 121,
+          "card_name": "Dragapult ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 112,
+          "card_name": "Munkidori",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 119,
+          "card_name": "Dreepy",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 120,
+          "card_name": "Drakloak",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 858,
+          "card_name": "Psyduck",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 1030,
+          "card_name": "Staryu",
+          "copies": 4,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 3 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 13 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 19.1% with only 12 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 12,
+      "mulligan_rate": 0.1906,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          1031
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Bank damage across the opponent's board so later turns convert multiple knockouts at once.",
+        "evidence_card_ids": [
+          1031
+        ],
+        "kind": "spread-accumulation"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          235,
+          1182,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n09"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n08"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n10"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n16"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n17"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n17"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 119,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Dreepy",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 235,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Budew",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1030,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Staryu",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Meowth ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Starmie ex",
+        "target_card_id": 1031,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 10,
+        "energy_type": "A",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Neo Upper Energy to Dragapult ex",
+        "target_card_id": 121,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 1071,
+        "component": "card:1071:ability:0",
+        "id": "n07",
+        "kind": "use_ability",
+        "note": "Use Meowth ex ability (look_or_reorder)",
+        "turn_estimate": 1
+      },
+      {
+        "attack_id": 323,
+        "card_id": 235,
+        "component": "card:235:attack-id:323",
+        "id": "n08",
+        "kind": "attack",
+        "note": "Attack with Budew - Itchy Pollen",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 120,
+        "id": "n09",
+        "kind": "evolve",
+        "note": "Evolve Dreepy into Drakloak",
+        "target_card_id": 119,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1031,
+        "id": "n10",
+        "kind": "evolve",
+        "note": "Evolve Staryu into Mega Starmie ex",
+        "target_card_id": 1030,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 10,
+        "energy_type": "A",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Neo Upper Energy to Dragapult ex",
+        "target_card_id": 121,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 120,
+        "component": "card:120:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Drakloak ability (look_or_reorder)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n13",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n14",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1487,
+        "card_id": 1031,
+        "component": "card:1031:attack-id:1487",
+        "id": "n15",
+        "kind": "attack",
+        "note": "Attack with Mega Starmie ex - Jetting Blow",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 121,
+        "id": "n16",
+        "kind": "evolve",
+        "note": "Evolve Drakloak into Dragapult ex",
+        "target_card_id": 120,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 154,
+        "card_id": 121,
+        "component": "card:121:attack-id:154",
+        "id": "n17",
+        "kind": "attack",
+        "note": "Attack with Dragapult ex - Phantom Dive",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1487,
+        "attacker_card_id": 1031,
+        "display_name": "Mega Starmie ex - Jetting Blow",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 1,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8333,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4757,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n03",
+          "n10",
+          "n05",
+          "n15"
+        ],
+        "path_id": "primary:1031:1487",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 154,
+        "attacker_card_id": 121,
+        "display_name": "Dragapult ex - Phantom Dive",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 2,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.525,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n09",
+          "n16",
+          "n06",
+          "n11",
+          "n17"
+        ],
+        "path_id": "secondary:121:154",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 323,
+        "attacker_card_id": 235,
+        "display_name": "Budew - Itchy Pollen",
+        "metrics": {
+          "damage_with_weakness": 20,
+          "energy_cost_total": 0,
+          "expected_damage": 10,
+          "hits_to_ko_meta": {
+            "p25": 21,
+            "p50": 31,
+            "p75": 33,
+            "p90": 34
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 1,
+          "prize_trade_score": -0.9355,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1188,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n02",
+          "n08"
+        ],
+        "path_id": "secondary:235:323",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 5
+        },
+        "node_ids": [
+          "n13",
+          "n14"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 2
+        },
+        "node_ids": [
+          "n01",
+          "n09",
+          "n12",
+          "n04",
+          "n07"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "1030": 550,
+      "1031": 950,
+      "119": 350,
+      "120": 400,
+      "121": 650,
+      "235": 650
+    },
+    "attack_priority": {
+      "1486": 450,
+      "1487": 754,
+      "1488": 504,
+      "150": 450,
+      "151": 450,
+      "152": 450,
+      "153": 441,
+      "154": 691,
+      "323": 427
+    },
+    "attacker_ids": [
+      119,
+      120,
+      121,
+      235,
+      1030,
+      1031
+    ],
+    "card_priority": {
+      "10": 700,
+      "1030": 800,
+      "1031": 943,
+      "1071": 700,
+      "1086": 810,
+      "1097": 690,
+      "112": 400,
+      "1121": 800,
+      "1152": 800,
+      "1174": 640,
+      "1182": 760,
+      "119": 750,
+      "1198": 800,
+      "120": 800,
+      "121": 958,
+      "1213": 820,
+      "1225": 800,
+      "1227": 820,
+      "1260": 660,
+      "17": 700,
+      "235": 836,
+      "3": 700,
+      "7": 700,
+      "858": 400
+    },
+    "energy_card_ids": [
+      3,
+      7,
+      10,
+      17
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1030": 800,
+      "1031": 943,
+      "119": 750,
+      "120": 800,
+      "121": 1058,
+      "1227": 870,
+      "235": 936
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1097": 760,
+      "1121": 900,
+      "1152": 900,
+      "1174": 640,
+      "1182": 840,
+      "1198": 900,
+      "1213": 940,
+      "1225": 900,
+      "1227": 940,
+      "1260": 700
+    },
+    "preferred_active": {
+      "1030": 550,
+      "1031": 814,
+      "112": 300,
+      "119": 500,
+      "121": 836,
+      "235": 653,
+      "858": 300
+    },
+    "preferred_bench": {
+      "1030": 950,
+      "1031": 750,
+      "1071": 600,
+      "112": 300,
+      "119": 850,
+      "120": 750,
+      "121": 750,
+      "235": 750,
+      "858": 300
+    },
+    "setup_ids": [
+      119,
+      120,
+      121,
+      235,
+      1030,
+      1031,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Mega Starmie",
+    "archetype_slug": "mega-starmie-ex",
+    "deck_file": "configs/decks/tournaments/036_mega-starmie-ex.csv",
+    "deck_fingerprint": "c94a3b10106c042aa081df4e933e76333cc96ffb549ddecaf15b0ee21d5d70c5",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:multi-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:mega-starmie-ex:c3cbb73aaf0fdb7d"
+  },
+  "schema_version": "deck-policy.v1"
+}

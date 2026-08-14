@@ -1,0 +1,618 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 1240,
+        "attack_name": "Resentful Refrain",
+        "card_id": 861,
+        "card_name": "Mega Froslass ex",
+        "quality": 0.4944,
+        "score": 0.6097,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 279,
+        "attack_name": "Hypno Splash",
+        "card_id": 207,
+        "card_name": "Milotic ex",
+        "quality": 0.3764,
+        "score": 0.534,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "C": 4,
+        "W": 10
+      },
+      "schedule": [
+        {
+          "energy_type": "W",
+          "target_card_id": 861,
+          "turn": 1
+        }
+      ],
+      "total_energy_cards": 14
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1223,
+          "card_name": "Harlequin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1086,
+          "card_name": "Buddy-Buddy Poffin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1145,
+          "card_name": "Mega Signal",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1223,
+          "card_name": "Harlequin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 11,
+          "card_name": "Mist Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1229,
+          "card_name": "Wally's Compassion",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1145,
+          "card_name": "Mega Signal",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1225,
+          "card_name": "Hilda",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0377,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.5714,
+      "prize_liabilities": [
+        {
+          "card_id": 861,
+          "card_name": "Mega Froslass ex",
+          "copies": 3,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 207,
+          "card_name": "Milotic ex",
+          "copies": 2,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 206,
+          "card_name": "Feebas",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 666,
+          "card_name": "Cinderace",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 860,
+          "card_name": "Snorunt",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 3 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 15 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 52.5% with only 5 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 5,
+      "mulligan_rate": 0.5254,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 1
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          861
+        ],
+        "kind": "prize-race"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n06"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n11"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n11"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 206,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Feebas",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 860,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Snorunt",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Milotic ex",
+        "target_card_id": 207,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Milotic ex",
+        "target_card_id": 207,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Mega Froslass ex",
+        "target_card_id": 861,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 207,
+        "id": "n06",
+        "kind": "evolve",
+        "note": "Evolve Feebas into Milotic ex",
+        "target_card_id": 206,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 861,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Snorunt into Mega Froslass ex",
+        "target_card_id": 860,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 3,
+        "energy_type": "W",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {W} Energy to Milotic ex",
+        "target_card_id": 207,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n09",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1223,
+        "component": "card:1223:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Harlequin (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 279,
+        "card_id": 207,
+        "component": "card:207:attack-id:279",
+        "id": "n11",
+        "kind": "attack",
+        "note": "Attack with Milotic ex - Hypno Splash",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 1240,
+        "card_id": 861,
+        "component": "card:861:attack-id:1240",
+        "id": "n12",
+        "kind": "attack",
+        "note": "Attack with Mega Froslass ex - Resentful Refrain",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 1240,
+        "attacker_card_id": 861,
+        "display_name": "Mega Froslass ex - Resentful Refrain",
+        "metrics": {
+          "damage_with_weakness": 300,
+          "energy_cost_total": 1,
+          "expected_damage": 150,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0377,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8333,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4944,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n07",
+          "n05",
+          "n12"
+        ],
+        "path_id": "primary:861:1240",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 279,
+        "attacker_card_id": 207,
+        "display_name": "Milotic ex - Hypno Splash",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 3,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1508,
+          "one_shot_rate": 0.0754,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.3764,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n03",
+          "n04",
+          "n08",
+          "n11"
+        ],
+        "path_id": "secondary:207:279",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 2,
+          "total_copies": 7
+        },
+        "node_ids": [
+          "n09",
+          "n10"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "206": 400,
+      "207": 650,
+      "860": 550,
+      "861": 950
+    },
+    "attack_priority": {
+      "1239": 450,
+      "1240": 770,
+      "1241": 520,
+      "278": 450,
+      "279": 595
+    },
+    "attacker_ids": [
+      206,
+      207,
+      860,
+      861
+    ],
+    "card_priority": {
+      "1086": 810,
+      "11": 680,
+      "1121": 800,
+      "1123": 640,
+      "1145": 800,
+      "1147": 640,
+      "1159": 650,
+      "1182": 760,
+      "1219": 800,
+      "1223": 820,
+      "1225": 800,
+      "1227": 820,
+      "1229": 690,
+      "1264": 660,
+      "206": 800,
+      "207": 913,
+      "3": 680,
+      "666": 700,
+      "860": 800,
+      "861": 948
+    },
+    "energy_card_ids": [
+      3,
+      11
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "206": 900,
+      "207": 1013,
+      "860": 800,
+      "861": 948
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1086": 910,
+      "1121": 900,
+      "1123": 640,
+      "1145": 900,
+      "1147": 640,
+      "1159": 600,
+      "1182": 840,
+      "1219": 900,
+      "1223": 940,
+      "1225": 900,
+      "1227": 940,
+      "1229": 760,
+      "1264": 660
+    },
+    "preferred_active": {
+      "206": 550,
+      "207": 769,
+      "860": 550,
+      "861": 822
+    },
+    "preferred_bench": {
+      "206": 850,
+      "207": 750,
+      "666": 500,
+      "860": 950,
+      "861": 750
+    },
+    "setup_ids": [
+      206,
+      207,
+      666,
+      860,
+      861
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Milotic",
+    "archetype_slug": "milotic-ex",
+    "deck_file": "configs/decks/tournaments/103_milotic-ex.csv",
+    "deck_fingerprint": "8eb771f5b86df81af86baac560db3277f0281e9610a50ffc706b507418f6f9e1",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:mixed-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:milotic-ex-mega-froslass-ex:9c0c4f243659c493"
+  },
+  "schema_version": "deck-policy.v1"
+}

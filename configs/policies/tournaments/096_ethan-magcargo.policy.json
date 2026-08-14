@@ -1,0 +1,1261 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 493,
+        "attack_name": "Lava Burst",
+        "card_id": 356,
+        "card_name": "Ethan's Magcargo",
+        "quality": 0.6958,
+        "score": 0.8104,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 243,
+        "attack_name": "Eon Blade",
+        "card_id": 184,
+        "card_name": "Latias ex",
+        "quality": 0.4472,
+        "score": 0.5028,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 494,
+        "attack_name": "Shining Feathers",
+        "card_id": 357,
+        "card_name": "Ethan's Ho-Oh ex",
+        "quality": 0.2431,
+        "score": 0.4965,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 41,
+        "attack_name": "Blood Moon",
+        "card_id": 44,
+        "card_name": "Bloodmoon Ursaluna ex",
+        "quality": 0.4875,
+        "score": 0.4854,
+        "tier": "fallback"
+      },
+      {
+        "attack_id": 471,
+        "attack_name": "Rallying Horn",
+        "card_id": 338,
+        "card_name": "Ethan's Pinsir",
+        "quality": 0.2813,
+        "score": 0.4698,
+        "tier": "fallback"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 1.75,
+      "by_type": {
+        "R": 10
+      },
+      "schedule": [
+        {
+          "energy_type": "R",
+          "target_card_id": 356,
+          "turn": 1
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 356,
+          "turn": 2
+        },
+        {
+          "energy_type": "R",
+          "target_card_id": 356,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 10
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1148,
+          "card_name": "Blowtorch",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1126,
+          "card_name": "Precious Trolley",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1215,
+          "card_name": "Ethan's Adventure",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1232,
+          "card_name": "Firebreather",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 44,
+          "card_name": "Bloodmoon Ursaluna ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 357,
+          "card_name": "Ethan's Ho-Oh ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1118,
+          "card_name": "Energy Retrieval",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1134,
+          "card_name": "Team Rocket's Transceiver",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1215,
+          "card_name": "Ethan's Adventure",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1232,
+          "card_name": "Firebreather",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 1.0,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.4345,
+      "two_shot_rate_primary": 1.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.4118,
+      "prize_liabilities": [
+        {
+          "card_id": 44,
+          "card_name": "Bloodmoon Ursaluna ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 184,
+          "card_name": "Latias ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 357,
+          "card_name": "Ethan's Ho-Oh ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 235,
+          "card_name": "Budew",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 338,
+          "card_name": "Ethan's Pinsir",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 343,
+          "card_name": "Shaymin",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 355,
+          "card_name": "Ethan's Slugma",
+          "copies": 4,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 356,
+          "card_name": "Ethan's Magcargo",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 2-hit knockout while giving up 1 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 6 prizes across at most three card names; guard the bench.",
+      "Only 5 draw-supporter copies; dead hands recover slowly.",
+      "Energy supply is tight (10 cards against a 5-cost ranked attack); every attachment matters.",
+      "Mulligan rate 13.9% with only 14 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 14,
+      "mulligan_rate": 0.1386,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          356
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          235,
+          1148,
+          1182,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n29"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n15"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n29"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n29"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n29"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n21",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n22",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n23",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n24",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n25",
+        "relation": "requires",
+        "to": "n36"
+      },
+      {
+        "from": "n32",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n33",
+        "relation": "requires",
+        "to": "n35"
+      },
+      {
+        "from": "n34",
+        "relation": "requires",
+        "to": "n36"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 44,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Bloodmoon Ursaluna ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Fezandipiti ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 184,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Latias ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 338,
+        "id": "n04",
+        "kind": "play_basic",
+        "note": "Bench Ethan's Pinsir",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 355,
+        "id": "n05",
+        "kind": "play_basic",
+        "note": "Bench Ethan's Slugma",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 357,
+        "id": "n06",
+        "kind": "play_basic",
+        "note": "Bench Ethan's Ho-Oh ex",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Pinsir",
+        "target_card_id": 338,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Magcargo",
+        "target_card_id": 356,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Ho-Oh ex",
+        "target_card_id": 357,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 44,
+        "component": "card:44:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Bloodmoon Ursaluna ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 140,
+        "component": "card:140:ability:0",
+        "id": "n13",
+        "kind": "use_ability",
+        "note": "Use Fezandipiti ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 357,
+        "component": "card:357:ability:0",
+        "id": "n14",
+        "kind": "use_ability",
+        "note": "Use Ethan's Ho-Oh ex ability (energy_acceleration)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 356,
+        "id": "n15",
+        "kind": "evolve",
+        "note": "Evolve Ethan's Slugma into Ethan's Magcargo",
+        "target_card_id": 355,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Latias ex",
+        "target_card_id": 184,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Pinsir",
+        "target_card_id": 338,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n21",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Pinsir",
+        "target_card_id": 338,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n22",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Magcargo",
+        "target_card_id": 356,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n23",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Magcargo",
+        "target_card_id": 356,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 2,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n24",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Ho-Oh ex",
+        "target_card_id": 357,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n25",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Ho-Oh ex",
+        "target_card_id": 357,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1148,
+        "component": "card:1148:play_effect:0",
+        "id": "n26",
+        "kind": "use_trainer_engine",
+        "note": "Play Blowtorch (resource_denial)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n27",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n28",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 243,
+        "card_id": 184,
+        "component": "card:184:attack-id:243",
+        "id": "n29",
+        "kind": "attack",
+        "note": "Attack with Latias ex - Eon Blade",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 471,
+        "card_id": 338,
+        "component": "card:338:attack-id:471",
+        "id": "n30",
+        "kind": "attack",
+        "note": "Attack with Ethan's Pinsir - Rallying Horn",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 493,
+        "card_id": 356,
+        "component": "card:356:attack-id:493",
+        "id": "n31",
+        "kind": "attack",
+        "note": "Attack with Ethan's Magcargo - Lava Burst",
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n32",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 5,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n33",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Bloodmoon Ursaluna ex",
+        "target_card_id": 44,
+        "turn_estimate": 3
+      },
+      {
+        "attach_index": 4,
+        "card_id": 2,
+        "energy_type": "R",
+        "id": "n34",
+        "kind": "attach_energy",
+        "note": "Attach Basic {R} Energy to Ethan's Ho-Oh ex",
+        "target_card_id": 357,
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 41,
+        "card_id": 44,
+        "component": "card:44:attack-id:41",
+        "id": "n35",
+        "kind": "attack",
+        "note": "Attack with Bloodmoon Ursaluna ex - Blood Moon",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 494,
+        "card_id": 357,
+        "component": "card:357:attack-id:494",
+        "id": "n36",
+        "kind": "attack",
+        "note": "Attack with Ethan's Ho-Oh ex - Shining Feathers",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 493,
+        "attacker_card_id": 356,
+        "display_name": "Ethan's Magcargo - Lava Burst",
+        "metrics": {
+          "damage_with_weakness": 420,
+          "energy_cost_total": 3,
+          "expected_damage": 210,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.4345,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.6958,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n05",
+          "n15",
+          "n10",
+          "n22",
+          "n23",
+          "n31"
+        ],
+        "path_id": "primary:356:493",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 243,
+        "attacker_card_id": 184,
+        "display_name": "Latias ex - Eon Blade",
+        "metrics": {
+          "damage_with_weakness": 400,
+          "energy_cost_total": 3,
+          "expected_damage": 200,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0635,
+          "one_shot_rate": 0.0635,
+          "online_turn_estimate": 2,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4472,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n03",
+          "n08",
+          "n18",
+          "n19",
+          "n29"
+        ],
+        "path_id": "secondary:184:243",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 494,
+        "attacker_card_id": 357,
+        "display_name": "Ethan's Ho-Oh ex - Shining Feathers",
+        "metrics": {
+          "damage_with_weakness": 320,
+          "energy_cost_total": 4,
+          "expected_damage": 160,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 2,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.246,
+          "one_shot_rate": 0.123,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2431,
+          "two_shot_rate": 0.5
+        },
+        "node_ids": [
+          "n06",
+          "n11",
+          "n24",
+          "n25",
+          "n34",
+          "n36"
+        ],
+        "path_id": "secondary:357:494",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 41,
+        "attacker_card_id": 44,
+        "display_name": "Bloodmoon Ursaluna ex - Blood Moon",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 5,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.0,
+          "one_shot_rate": 0.25,
+          "online_turn_estimate": 3,
+          "prize_trade_score": 0.0,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.4875,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n01",
+          "n07",
+          "n16",
+          "n17",
+          "n32",
+          "n33",
+          "n35"
+        ],
+        "path_id": "fallback:44:41",
+        "role": "fallback"
+      },
+      {
+        "attack_id": 471,
+        "attacker_card_id": 338,
+        "display_name": "Ethan's Pinsir - Rallying Horn",
+        "metrics": {
+          "damage_with_weakness": 140,
+          "energy_cost_total": 3,
+          "expected_damage": 70,
+          "hits_to_ko_meta": {
+            "p25": 3,
+            "p50": 5,
+            "p75": 5,
+            "p90": 5
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.6,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.2813,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n04",
+          "n09",
+          "n20",
+          "n21",
+          "n30"
+        ],
+        "path_id": "fallback:338:471",
+        "role": "fallback"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 3,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n27",
+          "n26",
+          "n28"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n06",
+          "n14",
+          "n01",
+          "n12",
+          "n02",
+          "n13"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "184": 650,
+      "235": 100,
+      "338": 500,
+      "355": 550,
+      "356": 1050,
+      "357": 650,
+      "44": 500
+    },
+    "attack_priority": {
+      "243": 641,
+      "323": 500,
+      "41": 594,
+      "470": 350,
+      "471": 491,
+      "492": 450,
+      "493": 941,
+      "494": 508
+    },
+    "attacker_ids": [
+      44,
+      184,
+      235,
+      338,
+      355,
+      356,
+      357
+    ],
+    "card_priority": {
+      "1071": 700,
+      "1097": 690,
+      "1118": 690,
+      "1121": 800,
+      "1122": 800,
+      "1123": 640,
+      "1126": 810,
+      "1134": 800,
+      "1148": 720,
+      "1152": 800,
+      "1175": 650,
+      "1182": 760,
+      "1213": 820,
+      "1215": 800,
+      "1219": 800,
+      "1227": 820,
+      "1232": 800,
+      "1264": 660,
+      "140": 700,
+      "184": 934,
+      "2": 700,
+      "235": 600,
+      "338": 884,
+      "343": 400,
+      "355": 800,
+      "356": 1009,
+      "357": 873,
+      "44": 946
+    },
+    "energy_card_ids": [
+      2
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "184": 1034,
+      "338": 984,
+      "355": 800,
+      "356": 1009,
+      "357": 873,
+      "44": 1046
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1097": 760,
+      "1118": 760,
+      "1121": 900,
+      "1122": 860,
+      "1123": 600,
+      "1126": 870,
+      "1134": 860,
+      "1148": 760,
+      "1152": 900,
+      "1175": 600,
+      "1182": 840,
+      "1213": 900,
+      "1215": 900,
+      "1219": 900,
+      "1227": 940,
+      "1232": 860,
+      "1264": 660
+    },
+    "preferred_active": {
+      "184": 801,
+      "235": 750,
+      "338": 727,
+      "343": 300,
+      "355": 550,
+      "356": 913,
+      "357": 709,
+      "44": 819
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "140": 600,
+      "184": 750,
+      "235": 450,
+      "338": 750,
+      "343": 300,
+      "355": 950,
+      "356": 750,
+      "357": 750,
+      "44": 750
+    },
+    "setup_ids": [
+      44,
+      140,
+      184,
+      355,
+      356,
+      357,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Ethan's Magcargo",
+    "archetype_slug": "ethan-magcargo",
+    "deck_file": "configs/decks/tournaments/096_ethan-magcargo.csv",
+    "deck_fingerprint": "7f256fdae0a3e63c4f884bbce6581f304b61fad7ce7cd32761dd60201583ce1f",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:single-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:ethan-s-magcargo-ethan-s-ho-oh-ex:e1982bad9e74ca01"
+  },
+  "schema_version": "deck-policy.v1"
+}

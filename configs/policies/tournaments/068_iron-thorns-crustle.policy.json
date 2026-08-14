@@ -1,0 +1,698 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 29,
+        "attack_name": "Volt Cyclone",
+        "card_id": 37,
+        "card_name": "Iron Thorns ex",
+        "quality": 0.3278,
+        "score": 0.5764,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 479,
+        "attack_name": "Superb Scissors",
+        "card_id": 345,
+        "card_name": "Crustle",
+        "quality": 0.1931,
+        "score": 0.5591,
+        "tier": "primary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "C": 3,
+        "G": 7,
+        "L": 4
+      },
+      "schedule": [
+        {
+          "energy_type": "G",
+          "target_card_id": 37,
+          "turn": 1
+        },
+        {
+          "energy_type": "L",
+          "target_card_id": 37,
+          "turn": 1
+        },
+        {
+          "energy_type": "G",
+          "target_card_id": 37,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 14
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 1081,
+          "card_name": "Enhanced Hammer",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 344,
+          "card_name": "Dwebble",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 11,
+          "card_name": "Mist Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 18,
+          "card_name": "Grow Grass Energy",
+          "component_kinds": [
+            "attach_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 37,
+          "card_name": "Iron Thorns ex",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1204,
+          "card_name": "Lisia’s Appeal",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 1119,
+          "card_name": "Energy Search",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1122,
+          "card_name": "Pokégear 3.0",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1198,
+          "card_name": "Crispin",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1219,
+          "card_name": "Team Rocket's Petrel",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0437,
+      "two_shot_rate_primary": 0.25
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.3333,
+      "prize_liabilities": [
+        {
+          "card_id": 37,
+          "card_name": "Iron Thorns ex",
+          "copies": 3,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 344,
+          "card_name": "Dwebble",
+          "copies": 3,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 345,
+          "card_name": "Crustle",
+          "copies": 3,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 3-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 12 prizes across at most three card names; guard the bench.",
+      "Only 4 draw-supporter copies; dead hands recover slowly.",
+      "Mulligan rate 45.9% with only 6 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 6,
+      "mulligan_rate": 0.4586,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 3
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          37,
+          345
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          1081,
+          1182,
+          1204
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n07"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n14"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 37,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Iron Thorns ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 344,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Dwebble",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n03",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Thorns ex",
+        "target_card_id": 37,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Crustle",
+        "target_card_id": 345,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Crustle",
+        "target_card_id": 345,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 4,
+        "energy_type": "L",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {L} Energy to Iron Thorns ex",
+        "target_card_id": 37,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 345,
+        "id": "n07",
+        "kind": "evolve",
+        "note": "Evolve Dwebble into Crustle",
+        "target_card_id": 344,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Iron Thorns ex",
+        "target_card_id": 37,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Crustle",
+        "target_card_id": 345,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1081,
+        "component": "card:1081:play_effect:0",
+        "id": "n10",
+        "kind": "use_trainer_engine",
+        "note": "Play Enhanced Hammer (resource_denial)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n11",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1204,
+        "component": "card:1204:play_effect:0",
+        "id": "n12",
+        "kind": "use_trainer_engine",
+        "note": "Play Lisia’s Appeal (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 29,
+        "card_id": 37,
+        "component": "card:37:attack-id:29",
+        "id": "n13",
+        "kind": "attack",
+        "note": "Attack with Iron Thorns ex - Volt Cyclone",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 479,
+        "card_id": 345,
+        "component": "card:345:attack-id:479",
+        "id": "n14",
+        "kind": "attack",
+        "note": "Attack with Crustle - Superb Scissors",
+        "turn_estimate": 2
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 29,
+        "attacker_card_id": 37,
+        "display_name": "Iron Thorns ex - Volt Cyclone",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 3,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.1746,
+          "one_shot_rate": 0.0437,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.3278,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n01",
+          "n06",
+          "n03",
+          "n08",
+          "n13"
+        ],
+        "path_id": "primary:37:29",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 479,
+        "attacker_card_id": 345,
+        "display_name": "Crustle - Superb Scissors",
+        "metrics": {
+          "damage_with_weakness": 240,
+          "energy_cost_total": 3,
+          "expected_damage": 120,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0516,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1931,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n02",
+          "n07",
+          "n04",
+          "n05",
+          "n09",
+          "n14"
+        ],
+        "path_id": "primary:345:479",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 3,
+          "total_copies": 6
+        },
+        "node_ids": [
+          "n11",
+          "n10",
+          "n12"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "344": 550,
+      "345": 1050,
+      "37": 1050
+    },
+    "attack_priority": {
+      "29": 629,
+      "478": 450,
+      "479": 514
+    },
+    "attacker_ids": [
+      37,
+      344,
+      345
+    ],
+    "card_priority": {
+      "1": 680,
+      "1081": 720,
+      "1097": 690,
+      "11": 680,
+      "1119": 800,
+      "1122": 800,
+      "1123": 640,
+      "1137": 650,
+      "1147": 640,
+      "1152": 800,
+      "1159": 650,
+      "1182": 760,
+      "1194": 800,
+      "1198": 800,
+      "1204": 760,
+      "1219": 800,
+      "1227": 820,
+      "1256": 660,
+      "18": 680,
+      "344": 800,
+      "345": 858,
+      "37": 898,
+      "4": 680
+    },
+    "energy_card_ids": [
+      1,
+      4,
+      11,
+      18
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "344": 800,
+      "345": 858,
+      "37": 898
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1081": 760,
+      "1097": 720,
+      "1119": 860,
+      "1122": 900,
+      "1123": 600,
+      "1137": 600,
+      "1147": 640,
+      "1152": 900,
+      "1159": 600,
+      "1182": 840,
+      "1194": 900,
+      "1198": 900,
+      "1204": 800,
+      "1219": 900,
+      "1227": 940,
+      "1256": 700
+    },
+    "preferred_active": {
+      "344": 550,
+      "345": 687,
+      "37": 748
+    },
+    "preferred_bench": {
+      "344": 950,
+      "345": 750,
+      "37": 750
+    },
+    "setup_ids": [
+      37,
+      344,
+      345
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Iron Thorns Crustle",
+    "archetype_slug": "iron-thorns-crustle",
+    "deck_file": "configs/decks/tournaments/068_iron-thorns-crustle.csv",
+    "deck_fingerprint": "c01efaad9cb753e33d63e1785aa71a452de4fb0877b50bf74ffd5ae58a83f071",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:mixed-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:iron-thorns-ex-crustle:389be4a23215e071"
+  },
+  "schema_version": "deck-policy.v1"
+}

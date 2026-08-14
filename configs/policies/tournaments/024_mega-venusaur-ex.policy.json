@@ -1,0 +1,1194 @@
+{
+  "analysis": {
+    "attackers": [
+      {
+        "attack_id": 120,
+        "attack_name": "Myriad Leaf Shower",
+        "card_id": 96,
+        "card_name": "Teal Mask Ogerpon ex",
+        "quality": 0.2063,
+        "score": 0.5156,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 941,
+        "attack_name": "Jungle Dump",
+        "card_id": 652,
+        "card_name": "Mega Venusaur ex",
+        "quality": 0.4417,
+        "score": 0.4792,
+        "tier": "primary"
+      },
+      {
+        "attack_id": 1028,
+        "attack_name": "Solar Beam",
+        "card_id": 710,
+        "card_name": "Meganium",
+        "quality": 0.1306,
+        "score": 0.4236,
+        "tier": "secondary"
+      },
+      {
+        "attack_id": 1325,
+        "attack_name": "Giant Bouquet",
+        "card_id": 919,
+        "card_name": "Mega Meganium ex",
+        "quality": 0.2313,
+        "score": 0.3073,
+        "tier": "secondary"
+      }
+    ],
+    "energy": {
+      "attach_rate_estimate": 2.0,
+      "by_type": {
+        "G": 12
+      },
+      "schedule": [
+        {
+          "energy_type": "G",
+          "target_card_id": 96,
+          "turn": 1
+        },
+        {
+          "energy_type": "G",
+          "target_card_id": 96,
+          "turn": 1
+        },
+        {
+          "energy_type": "G",
+          "target_card_id": 96,
+          "turn": 2
+        }
+      ],
+      "total_energy_cards": 12
+    },
+    "engines": {
+      "disruption": [
+        {
+          "card_id": 650,
+          "card_name": "Bulbasaur",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1197,
+          "card_name": "Xerosic’s Machinations",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "draw": [
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 655,
+          "card_name": "Celebi",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1094,
+          "card_name": "Bug Catching Set",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1187,
+          "card_name": "Morty’s Conviction",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1213,
+          "card_name": "Judge",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1227,
+          "card_name": "Lillie's Determination",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        }
+      ],
+      "energy_acceleration": [
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 652,
+          "card_name": "Mega Venusaur ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 710,
+          "card_name": "Meganium",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "gust": [
+        {
+          "card_id": 709,
+          "card_name": "Bayleef",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1182,
+          "card_name": "Boss’s Orders",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        }
+      ],
+      "recovery": [
+        {
+          "card_id": 1097,
+          "card_name": "Night Stretcher",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 2
+        },
+        {
+          "card_id": 1110,
+          "card_name": "Max Rod",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1229,
+          "card_name": "Wally's Compassion",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ],
+      "tutor": [
+        {
+          "card_id": 655,
+          "card_name": "Celebi",
+          "component_kinds": [
+            "attack"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "component_kinds": [
+            "ability"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        },
+        {
+          "card_id": 1094,
+          "card_name": "Bug Catching Set",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1121,
+          "card_name": "Ultra Ball",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 4
+        },
+        {
+          "card_id": 1152,
+          "card_name": "Poké Pad",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 3
+        },
+        {
+          "card_id": 1194,
+          "card_name": "Colress’s Tenacity",
+          "component_kinds": [
+            "play_effect"
+          ],
+          "confidence": 1.0,
+          "copies": 1
+        }
+      ]
+    },
+    "meta_benchmarks": {
+      "meta_deck_count": 126,
+      "meta_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+      "meta_one_shots_us_rate": 0.5,
+      "meta_primary_damage_quantiles": {
+        "p25": 160,
+        "p50": 200,
+        "p75": 240,
+        "p90": 280
+      },
+      "meta_primary_hp_quantiles": {
+        "p25": 210,
+        "p50": 310,
+        "p75": 330,
+        "p90": 340
+      },
+      "one_shot_rate_primary": 0.0,
+      "two_shot_rate_primary": 0.0
+    },
+    "prize_trade": {
+      "avg_prizes_conceded_per_ko": 1.6,
+      "prize_liabilities": [
+        {
+          "card_id": 652,
+          "card_name": "Mega Venusaur ex",
+          "copies": 2,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 919,
+          "card_name": "Mega Meganium ex",
+          "copies": 1,
+          "prizes_each": 3
+        },
+        {
+          "card_id": 96,
+          "card_name": "Teal Mask Ogerpon ex",
+          "copies": 4,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 140,
+          "card_name": "Fezandipiti ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 1071,
+          "card_name": "Meowth ex",
+          "copies": 1,
+          "prizes_each": 2
+        },
+        {
+          "card_id": 650,
+          "card_name": "Bulbasaur",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 651,
+          "card_name": "Ivysaur",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 655,
+          "card_name": "Celebi",
+          "copies": 1,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 708,
+          "card_name": "Chikorita",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 709,
+          "card_name": "Bayleef",
+          "copies": 2,
+          "prizes_each": 1
+        },
+        {
+          "card_id": 710,
+          "card_name": "Meganium",
+          "copies": 2,
+          "prizes_each": 1
+        }
+      ],
+      "prizes_taken_per_ko_typical": 2,
+      "summary": "Primary attacker trades 2 prizes per 11-hit knockout while giving up 2 when knocked out."
+    },
+    "risks": [
+      "Top prize liabilities expose 17 prizes across at most three card names; guard the bench.",
+      "Mulligan rate 22.2% with only 11 Basic Pokemon."
+    ],
+    "schema_version": "deck-analysis.v1",
+    "setup": {
+      "basics_count": 11,
+      "mulligan_rate": 0.2224,
+      "primary_online_turn_estimate": 2,
+      "setup_turn_floor": 4
+    },
+    "win_conditions": [
+      {
+        "description": "Take six prizes by repeatedly attacking with the ranked attackers before the opponent completes their own trade.",
+        "evidence_card_ids": [
+          96,
+          652
+        ],
+        "kind": "prize-race"
+      },
+      {
+        "description": "Deny the opponent's plan with the disruption package until their resources run out.",
+        "evidence_card_ids": [
+          650,
+          709,
+          1182,
+          1197,
+          1213
+        ],
+        "kind": "control-lock"
+      }
+    ]
+  },
+  "plan_graph": {
+    "edges": [
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n12"
+      },
+      {
+        "from": "n01",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n02",
+        "relation": "requires",
+        "to": "n13"
+      },
+      {
+        "from": "n03",
+        "relation": "requires",
+        "to": "n14"
+      },
+      {
+        "from": "n04",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n05",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n06",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n07",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n08",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n09",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n10",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n11",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n13",
+        "relation": "requires",
+        "to": "n25"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n26"
+      },
+      {
+        "from": "n14",
+        "relation": "requires",
+        "to": "n27"
+      },
+      {
+        "from": "n15",
+        "relation": "requires",
+        "to": "n24"
+      },
+      {
+        "from": "n16",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n17",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n18",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n19",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n20",
+        "relation": "requires",
+        "to": "n32"
+      },
+      {
+        "from": "n25",
+        "relation": "requires",
+        "to": "n28"
+      },
+      {
+        "from": "n25",
+        "relation": "requires",
+        "to": "n30"
+      },
+      {
+        "from": "n26",
+        "relation": "requires",
+        "to": "n29"
+      },
+      {
+        "from": "n26",
+        "relation": "requires",
+        "to": "n31"
+      },
+      {
+        "from": "n27",
+        "relation": "requires",
+        "to": "n32"
+      }
+    ],
+    "nodes": [
+      {
+        "card_id": 96,
+        "id": "n01",
+        "kind": "play_basic",
+        "note": "Bench Teal Mask Ogerpon ex",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 650,
+        "id": "n02",
+        "kind": "play_basic",
+        "note": "Bench Bulbasaur",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 708,
+        "id": "n03",
+        "kind": "play_basic",
+        "note": "Bench Chikorita",
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n04",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n05",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n06",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Venusaur ex",
+        "target_card_id": 652,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n07",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Venusaur ex",
+        "target_card_id": 652,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n08",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Meganium",
+        "target_card_id": 710,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n09",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Meganium",
+        "target_card_id": 710,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 1,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n10",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Meganium ex",
+        "target_card_id": 919,
+        "turn_estimate": 1
+      },
+      {
+        "attach_index": 2,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n11",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Meganium ex",
+        "target_card_id": 919,
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 96,
+        "component": "card:96:ability:0",
+        "id": "n12",
+        "kind": "use_ability",
+        "note": "Use Teal Mask Ogerpon ex ability (draw)",
+        "turn_estimate": 1
+      },
+      {
+        "card_id": 651,
+        "id": "n13",
+        "kind": "evolve",
+        "note": "Evolve Bulbasaur into Ivysaur",
+        "target_card_id": 650,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 709,
+        "id": "n14",
+        "kind": "evolve",
+        "note": "Evolve Chikorita into Bayleef",
+        "target_card_id": 708,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n15",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Teal Mask Ogerpon ex",
+        "target_card_id": 96,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n16",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Venusaur ex",
+        "target_card_id": 652,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n17",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Venusaur ex",
+        "target_card_id": 652,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n18",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Meganium",
+        "target_card_id": 710,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 4,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n19",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Meganium",
+        "target_card_id": 710,
+        "turn_estimate": 2
+      },
+      {
+        "attach_index": 3,
+        "card_id": 1,
+        "energy_type": "G",
+        "id": "n20",
+        "kind": "attach_energy",
+        "note": "Attach Basic {G} Energy to Mega Meganium ex",
+        "target_card_id": 919,
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1182,
+        "component": "card:1182:play_effect:0",
+        "id": "n21",
+        "kind": "use_trainer_engine",
+        "note": "Play Boss’s Orders (gust)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1197,
+        "component": "card:1197:play_effect:0",
+        "id": "n22",
+        "kind": "use_trainer_engine",
+        "note": "Play Xerosic’s Machinations (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 1213,
+        "component": "card:1213:play_effect:0",
+        "id": "n23",
+        "kind": "use_trainer_engine",
+        "note": "Play Judge (hand_disruption)",
+        "turn_estimate": 2
+      },
+      {
+        "attack_id": 120,
+        "card_id": 96,
+        "component": "card:96:attack-id:120",
+        "id": "n24",
+        "kind": "attack",
+        "note": "Attack with Teal Mask Ogerpon ex - Myriad Leaf Shower",
+        "turn_estimate": 2
+      },
+      {
+        "card_id": 652,
+        "id": "n25",
+        "kind": "evolve",
+        "note": "Evolve Ivysaur into Mega Venusaur ex",
+        "target_card_id": 651,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 710,
+        "id": "n26",
+        "kind": "evolve",
+        "note": "Evolve Bayleef into Meganium",
+        "target_card_id": 709,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 919,
+        "id": "n27",
+        "kind": "evolve",
+        "note": "Evolve Bayleef into Mega Meganium ex",
+        "target_card_id": 709,
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 652,
+        "component": "card:652:ability:0",
+        "id": "n28",
+        "kind": "use_ability",
+        "note": "Use Mega Venusaur ex ability (energy_acceleration)",
+        "turn_estimate": 3
+      },
+      {
+        "card_id": 710,
+        "component": "card:710:ability:0",
+        "id": "n29",
+        "kind": "use_ability",
+        "note": "Use Meganium ability (energy_acceleration)",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 941,
+        "card_id": 652,
+        "component": "card:652:attack-id:941",
+        "id": "n30",
+        "kind": "attack",
+        "note": "Attack with Mega Venusaur ex - Jungle Dump",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1028,
+        "card_id": 710,
+        "component": "card:710:attack-id:1028",
+        "id": "n31",
+        "kind": "attack",
+        "note": "Attack with Meganium - Solar Beam",
+        "turn_estimate": 3
+      },
+      {
+        "attack_id": 1325,
+        "card_id": 919,
+        "component": "card:919:attack-id:1325",
+        "id": "n32",
+        "kind": "attack",
+        "note": "Attack with Mega Meganium ex - Giant Bouquet",
+        "turn_estimate": 3
+      }
+    ],
+    "paths": [
+      {
+        "attack_id": 120,
+        "attacker_card_id": 96,
+        "display_name": "Teal Mask Ogerpon ex - Myriad Leaf Shower",
+        "metrics": {
+          "damage_with_weakness": 60,
+          "energy_cost_total": 3,
+          "expected_damage": 30,
+          "hits_to_ko_meta": {
+            "p25": 7,
+            "p50": 11,
+            "p75": 11,
+            "p90": 12
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 2,
+          "prize_trade_score": -0.8182,
+          "prizes_conceded_on_ko": 2,
+          "quality": 0.2063,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n01",
+          "n04",
+          "n05",
+          "n15",
+          "n24"
+        ],
+        "path_id": "primary:96:120",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 941,
+        "attacker_card_id": 652,
+        "display_name": "Mega Venusaur ex - Jungle Dump",
+        "metrics": {
+          "damage_with_weakness": 480,
+          "energy_cost_total": 4,
+          "expected_damage": 240,
+          "hits_to_ko_meta": {
+            "p25": 1,
+            "p50": 2,
+            "p75": 2,
+            "p90": 2
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.4048,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.5,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.4417,
+          "two_shot_rate": 1.0
+        },
+        "node_ids": [
+          "n02",
+          "n13",
+          "n25",
+          "n06",
+          "n07",
+          "n16",
+          "n17",
+          "n30"
+        ],
+        "path_id": "primary:652:941",
+        "role": "primary-line"
+      },
+      {
+        "attack_id": 1028,
+        "attacker_card_id": 710,
+        "display_name": "Meganium - Solar Beam",
+        "metrics": {
+          "damage_with_weakness": 280,
+          "energy_cost_total": 4,
+          "expected_damage": 140,
+          "hits_to_ko_meta": {
+            "p25": 2,
+            "p50": 3,
+            "p75": 3,
+            "p90": 3
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0516,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -0.3333,
+          "prizes_conceded_on_ko": 1,
+          "quality": 0.1306,
+          "two_shot_rate": 0.25
+        },
+        "node_ids": [
+          "n03",
+          "n14",
+          "n26",
+          "n08",
+          "n09",
+          "n18",
+          "n19",
+          "n31"
+        ],
+        "path_id": "secondary:710:1028",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": 1325,
+        "attacker_card_id": 919,
+        "display_name": "Mega Meganium ex - Giant Bouquet",
+        "metrics": {
+          "damage_with_weakness": 140,
+          "energy_cost_total": 3,
+          "expected_damage": 70,
+          "hits_to_ko_meta": {
+            "p25": 3,
+            "p50": 5,
+            "p75": 5,
+            "p90": 5
+          },
+          "meta_weakness_hit_rate": 0.2063,
+          "one_shot_rate": 0.0,
+          "online_turn_estimate": 3,
+          "prize_trade_score": -1.1,
+          "prizes_conceded_on_ko": 3,
+          "quality": 0.2313,
+          "two_shot_rate": 0.0
+        },
+        "node_ids": [
+          "n03",
+          "n14",
+          "n27",
+          "n10",
+          "n11",
+          "n20",
+          "n32"
+        ],
+        "path_id": "secondary:919:1325",
+        "role": "secondary-line"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Disruption package",
+        "metrics": {
+          "source_count": 3,
+          "total_copies": 4
+        },
+        "node_ids": [
+          "n21",
+          "n22",
+          "n23"
+        ],
+        "path_id": "disruption",
+        "role": "disruption"
+      },
+      {
+        "attack_id": null,
+        "attacker_card_id": null,
+        "display_name": "Board support engine",
+        "metrics": {
+          "source_count": 3
+        },
+        "node_ids": [
+          "n01",
+          "n12",
+          "n02",
+          "n13",
+          "n25",
+          "n28",
+          "n03",
+          "n14",
+          "n26",
+          "n29"
+        ],
+        "path_id": "support-engine",
+        "role": "support-engine"
+      }
+    ],
+    "schema_version": "deck-plan-graph.v1"
+  },
+  "profile": {
+    "attach_priority": {
+      "650": 500,
+      "651": 550,
+      "652": 1100,
+      "655": 100,
+      "708": 350,
+      "709": 400,
+      "710": 650,
+      "919": 650,
+      "96": 1050
+    },
+    "attack_priority": {
+      "1026": 450,
+      "1027": 450,
+      "1028": 435,
+      "120": 525,
+      "1325": 500,
+      "939": 450,
+      "940": 450,
+      "941": 725,
+      "945": 500,
+      "946": 500
+    },
+    "attacker_ids": [
+      96,
+      650,
+      651,
+      652,
+      655,
+      708,
+      709,
+      710,
+      919
+    ],
+    "card_priority": {
+      "1": 680,
+      "1071": 700,
+      "1094": 800,
+      "1097": 690,
+      "1110": 690,
+      "1121": 800,
+      "1152": 800,
+      "1182": 760,
+      "1187": 820,
+      "1194": 800,
+      "1197": 720,
+      "1213": 820,
+      "1227": 820,
+      "1229": 690,
+      "1261": 810,
+      "140": 700,
+      "650": 750,
+      "651": 800,
+      "652": 933,
+      "655": 600,
+      "708": 750,
+      "709": 800,
+      "710": 839,
+      "919": 869,
+      "96": 862
+    },
+    "energy_card_ids": [
+      1
+    ],
+    "go_first": true,
+    "keep_priority": {
+      "1227": 870,
+      "650": 850,
+      "651": 900,
+      "652": 1033,
+      "708": 850,
+      "709": 900,
+      "710": 939,
+      "919": 969,
+      "96": 862
+    },
+    "low_deck_threshold": 7,
+    "play_priority": {
+      "1094": 900,
+      "1097": 760,
+      "1110": 720,
+      "1121": 900,
+      "1152": 900,
+      "1182": 840,
+      "1187": 900,
+      "1194": 860,
+      "1197": 760,
+      "1213": 900,
+      "1227": 940,
+      "1229": 720,
+      "1261": 910
+    },
+    "preferred_active": {
+      "650": 500,
+      "652": 799,
+      "708": 500,
+      "710": 659,
+      "919": 704,
+      "96": 693
+    },
+    "preferred_bench": {
+      "1071": 600,
+      "140": 600,
+      "650": 950,
+      "651": 800,
+      "652": 750,
+      "655": 450,
+      "708": 850,
+      "709": 750,
+      "710": 750,
+      "919": 750,
+      "96": 750
+    },
+    "setup_ids": [
+      96,
+      140,
+      650,
+      651,
+      652,
+      708,
+      709,
+      710,
+      919,
+      1071
+    ]
+  },
+  "provenance": {
+    "archetype_display_name": "Mega Venusaur",
+    "archetype_slug": "mega-venusaur-ex",
+    "deck_file": "configs/decks/tournaments/024_mega-venusaur-ex.csv",
+    "deck_fingerprint": "28c770f7b8b60bd951cda72d99b0163e5bb25ff4dccbe7cd91bbcdc27270d86a",
+    "definition_fingerprint": "cd6b0c67d818174610eff0e04a1d3547e874c8fce3e1fdf679be3d3c7d387d44",
+    "family_id": "family:mixed-prize-evolution",
+    "generator_version": "deck-policy-synthesis.v1",
+    "meta_snapshot_fingerprint": "32b19a81f1cc61d0bb224fd0c3832a514bba6cff5f8badd6bbc34d1b6e1f010e",
+    "ontology_version": "mechanic-role.v3",
+    "variant_archetype_id": "archetype:teal-mask-ogerpon-ex-mega-venusaur-ex:3e17153434d78f5a"
+  },
+  "schema_version": "deck-policy.v1"
+}
