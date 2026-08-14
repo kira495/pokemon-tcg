@@ -63,17 +63,10 @@ class JointPlanPlanner:
                     )
                 )
         if impact.deadline_slack_delta is not None:
-            delta = max(-1.0, min(1.0, impact.deadline_slack_delta / 2.0))
-            if delta:
-                signals.append(
-                    signal(
-                        "tempo",
-                        delta,
-                        impact.confidence,
-                        "joint_plan_deadline_slack_delta",
-                        f"delta={impact.deadline_slack_delta}",
-                    )
-                )
+            # Deadline slack is a masked Pareto axis in PlanPortfolioVector.
+            # Keeping it on CandidatePlanImpact preserves the exact planner
+            # evidence without injecting an unversioned scalar component.
+            reasons.append("joint_plan_deadline_slack_recorded")
         if impact.plans_disabled:
             reasons.append(
                 "joint_plan_exact_disable"

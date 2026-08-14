@@ -11,9 +11,10 @@ import hashlib
 import itertools
 import json
 import math
+import re
 from collections import Counter
 from collections.abc import Mapping
-from dataclasses import dataclass, fields, is_dataclass, replace
+from dataclasses import dataclass, field, fields, is_dataclass, replace
 from enum import Enum
 
 from ..models import (
@@ -28,6 +29,12 @@ from ..models import (
 )
 from ..observation import ParsedObservation
 from .contracts import DeckProfile, MechanicRole
+from .deck_probability import (
+    ControlledDeckBelief,
+    DeadlineProbabilityEstimate,
+    DrawRequirement,
+    probability_by_deadline,
+)
 from .facts import AttackerRoute, attacker_routes, board_survival_facts
 from .knowledge import (
     ActionWindow,
@@ -52,7 +59,7 @@ from .transitions import (
 )
 
 
-PLANNER_VERSION = "strategic-plans.v5"
+PLANNER_VERSION = "strategic-plans.v7"
 
 
 class PlanKind(str, Enum):
@@ -61,6 +68,7 @@ class PlanKind(str, Enum):
     ATTACK_THIS_TURN = "attack_this_turn"
     PREPARE_NEXT_ATTACKER = "prepare_next_attacker"
     PRESERVE_ATTACKER = "preserve_attacker"
+    SACRIFICE_ATTACKER = "sacrifice_attacker"
     SURVIVE_OPPONENT_REPLY = "survive_opponent_reply"
     ESCAPE_LOCK = "escape_lock"
     DENY_OPPONENT_ATTACK = "deny_opponent_attack"
@@ -75,6 +83,124 @@ class SemanticDeadline(str, Enum):
     BEFORE_OPPONENT_ATTACK = "before_opponent_attack"
     BY_START_OF_OUR_NEXT_TURN = "by_start_of_our_next_turn"
     BEFORE_PLAN_TERMINAL = "before_plan_terminal"
+
+
+class RelativeTurnActor(str, Enum):
+    """Actor-relative owner of a projected turn."""
+
+    ACTOR = "actor"
+    OPPONENT = "opponent"
+
+
+class RelativeTurnPhase(str, Enum):
+    START = "start"
+    MAIN = "main"
+    BEFORE_ATTACK = "before_attack"
+    ATTACK = "attack"
+    END = "end"
+    CHECKUP = "checkup"
+
+
+_RELATIVE_PHASE_RANK = {
+    RelativeTurnPhase.START: 0,
+    RelativeTurnPhase.MAIN: 1,
+    RelativeTurnPhase.BEFORE_ATTACK: 2,
+    RelativeTurnPhase.ATTACK: 3,
+    RelativeTurnPhase.END: 4,
+    RelativeTurnPhase.CHECKUP: 5,
+}
+
+
+@dataclass(frozen=True, kw_only=True)
+class RelativeTurnPoint:
+    """One actor-relative point across the five-ply control horizon.
+
+    ``turn_offset`` counts turns for the named relative actor: the controlled
+    actor's current turn and the opponent's first reply both use offset zero.
+    Consequently the chronological order is actor/0, opponent/0, actor/1,
+    opponent/1, actor/2.
+    """
+
+    actor: RelativeTurnActor
+    turn_offset: int
+    phase: RelativeTurnPhase
+
+    def __post_init__(self) -> None:
+        if (
+            isinstance(self.turn_offset, bool)
+            or not isinstance(self.turn_offset, int)
+            or self.turn_offset < 0
+        ):
+            raise ValueError("relative turn offsets must be non-negative integers")
+
+    @property
+    def rank(self) -> int:
+        turn_rank = self.turn_offset * 2 + (
+            1 if self.actor == RelativeTurnActor.OPPONENT else 0
+        )
+        return turn_rank * len(RelativeTurnPhase) + _RELATIVE_PHASE_RANK[
+            self.phase
+        ]
+
+    @classmethod
+    def actor_turn(
+        cls,
+        turn_offset: int,
+        phase: RelativeTurnPhase,
+    ) -> RelativeTurnPoint:
+        return cls(
+            actor=RelativeTurnActor.ACTOR,
+            turn_offset=turn_offset,
+            phase=phase,
+        )
+
+    @classmethod
+    def opponent_reply(
+        cls,
+        reply_number: int,
+        phase: RelativeTurnPhase,
+    ) -> RelativeTurnPoint:
+        if isinstance(reply_number, bool) or reply_number < 1:
+            raise ValueError("opponent reply numbers start at one")
+        return cls(
+            actor=RelativeTurnActor.OPPONENT,
+            turn_offset=reply_number - 1,
+            phase=phase,
+        )
+
+
+_DEADLINE_TURN_POINT = {
+    SemanticDeadline.NOW: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.MAIN,
+    ),
+    SemanticDeadline.BEFORE_CURRENT_ATTACK: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.BEFORE_ATTACK,
+    ),
+    SemanticDeadline.BY_END_OF_CURRENT_TURN: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.END,
+    ),
+    SemanticDeadline.BEFORE_OPPONENT_ATTACK: RelativeTurnPoint.opponent_reply(
+        1,
+        RelativeTurnPhase.BEFORE_ATTACK,
+    ),
+    SemanticDeadline.BY_START_OF_OUR_NEXT_TURN: RelativeTurnPoint.actor_turn(
+        1,
+        RelativeTurnPhase.START,
+    ),
+    SemanticDeadline.BEFORE_PLAN_TERMINAL: RelativeTurnPoint.actor_turn(
+        2,
+        RelativeTurnPhase.END,
+    ),
+}
+
+
+def relative_turn_point_for_deadline(
+    deadline: SemanticDeadline,
+) -> RelativeTurnPoint:
+    return _DEADLINE_TURN_POINT[SemanticDeadline(deadline)]
 
 
 class Consumption(str, Enum):
@@ -162,6 +288,7 @@ def goal_transition_reachability_strength(
 
 class ReachabilityRoute(str, Enum):
     CURRENT_STATE = "current_state"
+    RAW_DRAW = "raw_draw"
     MANUAL_ATTACHMENT = "manual_attachment"
     TUTOR_SELECTION = "tutor_selection"
     RECOVERY_SELECTION = "recovery_selection"
@@ -208,6 +335,7 @@ class RequirementReachability:
     evidence: tuple[str, ...] = ()
     probability: tuple[float, float] | None = None
     confidence: float = 1.0
+    deadline_turn_point: RelativeTurnPoint = field(init=False)
 
     def __post_init__(self) -> None:
         if self.required_quantity < 0:
@@ -274,6 +402,11 @@ class RequirementReachability:
             tuple(dict.fromkeys(self.dependencies)),
         )
         object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+        object.__setattr__(
+            self,
+            "deadline_turn_point",
+            relative_turn_point_for_deadline(self.deadline),
+        )
 
     @property
     def is_categorical(self) -> bool:
@@ -317,6 +450,7 @@ class Requirement:
     use: RequirementUse = RequirementUse.PRESENT
     target: CardReference | None = None
     reachability: RequirementReachability | None = None
+    deadline_turn_point: RelativeTurnPoint = field(init=False)
 
     def __post_init__(self) -> None:
         if self.quantity < 0:
@@ -341,6 +475,11 @@ class Requirement:
             and self.reachability.required_quantity != self.quantity
         ):
             raise ValueError("reachability and requirement quantities differ")
+        object.__setattr__(
+            self,
+            "deadline_turn_point",
+            relative_turn_point_for_deadline(self.deadline),
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -358,6 +497,31 @@ class Plan:
     confidence: float
     evidence: tuple[str, ...]
     status: PlanStatus
+    deadline_probability: DeadlineProbabilityEstimate | None = None
+    deadline_turn_point: RelativeTurnPoint = field(init=False)
+
+    def __post_init__(self) -> None:
+        requirement_ids = tuple(
+            requirement.requirement_id for requirement in self.requirements
+        )
+        if len(requirement_ids) != len(set(requirement_ids)):
+            raise ValueError("plan requirement identities must be unique")
+        grouped = tuple(
+            requirement_id
+            for group in self.alternative_groups
+            for requirement_id in group
+        )
+        if any(len(group) < 2 for group in self.alternative_groups):
+            raise ValueError("plan alternative groups need at least two routes")
+        if len(grouped) != len(set(grouped)):
+            raise ValueError("plan alternative requirements cannot overlap groups")
+        if set(grouped).difference(requirement_ids):
+            raise ValueError("plan alternative group refers to an unknown requirement")
+        object.__setattr__(
+            self,
+            "deadline_turn_point",
+            relative_turn_point_for_deadline(self.deadline),
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -683,6 +847,41 @@ class PrizeRouteStep:
 
 
 @dataclass(frozen=True, kw_only=True)
+class AttackTargetPrizeRoute:
+    """One printed attack aimed at one specific visible Prize target."""
+
+    route_id: str
+    actor: PlayerIndex
+    attacker: CardReference
+    attack_id: int | None
+    attack_index: int
+    attack_name: str
+    target: CardReference
+    target_zone: Zone
+    printed_damage_interval: tuple[int, int]
+    target_hp: int | None
+    prize_value: int
+    attacks_required_lower_bound: int | None
+    self_costs: tuple[str, ...]
+    follow_up_ready: bool | None
+    requires_attacker_movement: bool
+    requires_gust: bool
+    confidence: float
+    evidence: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        if not self.route_id or not self.attack_name:
+            raise ValueError("attack-target Prize routes require stable identity")
+        lower, upper = self.printed_damage_interval
+        if lower < 0 or lower > upper:
+            raise ValueError("printed damage interval is invalid")
+        if self.prize_value < 0 or not 0.0 <= self.confidence <= 1.0:
+            raise ValueError("attack-target Prize route values are invalid")
+        object.__setattr__(self, "self_costs", tuple(dict.fromkeys(self.self_costs)))
+        object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+
+
+@dataclass(frozen=True, kw_only=True)
 class PrizeRoute:
     actor: PlayerIndex
     prizes_required: int
@@ -691,6 +890,7 @@ class PrizeRoute:
     complete_over_visible_targets: bool
     confidence: float
     evidence: tuple[str, ...]
+    attack_target_routes: tuple[AttackTargetPrizeRoute, ...] = ()
 
 
 def _stable_id(prefix: str, payload: object) -> str:
@@ -703,6 +903,10 @@ def _stable_id(prefix: str, payload: object) -> str:
         ).encode("utf-8")
     ).hexdigest()[:20]
     return f"{prefix}:{digest}"
+
+
+def _normalize_serial_token_for_sort(value: str) -> str:
+    return re.sub(r"serial:(?:None|-?\d+)", "serial:*", value)
 
 
 def _canonical_identity(value: object) -> object:
@@ -1008,14 +1212,71 @@ def build_prize_routes(
             for target in ledger.prize_targets
             if target.owner != actor
         )
-        routes.append(
-            _visible_route(
+        summary = _visible_route(
                 actor=actor,
                 prizes_required=prizes_required,
                 targets=opposing_targets,
                 damage=best_damage,
             )
+        attack_target_routes = tuple(
+            AttackTargetPrizeRoute(
+                route_id=_stable_id(
+                    "attack-target-prize-route",
+                    {
+                        "actor": int(actor),
+                        "attacker_card": state.route.board_pokemon.reference.card_id,
+                        "attacker_zone": state.route.board_pokemon.position.zone.value,
+                        "attacker_index": state.route.board_pokemon.position.index,
+                        "attack_id": state.route.attack_id,
+                        "attack_index": state.route.attack_index,
+                        "target_card": target.reference.card_id,
+                        "target_zone": target.zone.value,
+                        "target_ordinal": target_ordinal,
+                    },
+                ),
+                actor=actor,
+                attacker=state.route.board_pokemon.reference,
+                attack_id=state.route.attack_id,
+                attack_index=state.route.attack_index,
+                attack_name=state.route.attack_name,
+                target=target.reference,
+                target_zone=target.zone,
+                printed_damage_interval=(
+                    state.route.base_damage,
+                    state.route.base_damage,
+                ),
+                target_hp=target.hp,
+                prize_value=target.prizes,
+                attacks_required_lower_bound=(
+                    max(1, math.ceil(target.hp / state.route.base_damage))
+                    if target.hp is not None and state.route.base_damage > 0
+                    else None
+                ),
+                # Attack effects are not execution proof. Preserve an explicit
+                # unknown self-cost marker when the printed transition cannot
+                # certify the absence of one.
+                self_costs=("printed_attack_effect_not_executed",),
+                follow_up_ready=(
+                    True
+                    if state.printed_ready is True
+                    and state.missing_energy_units == 0
+                    else False
+                    if state.printed_ready is False
+                    else None
+                ),
+                requires_attacker_movement=state.route.requires_promotion,
+                requires_gust=target.zone == Zone.BENCH,
+                confidence=min(state.confidence, 0.5),
+                evidence=(
+                    "specific_printed_attack_and_visible_target",
+                    "live_damage_modifiers_and_attack_self_cost_unproven",
+                ),
+            )
+            for state in attack_states
+            if state.actor == actor and state.productive
+            for target_ordinal, target in enumerate(opposing_targets)
         )
+        routes.append(replace(summary, attack_target_routes=attack_target_routes))
     return tuple(routes)
 
 
@@ -1129,6 +1390,131 @@ def _card_satisfies_query(
             for required in query.energy_types
         )
     return False
+
+
+def _draw_requirement_for_query(
+    requirement: Requirement,
+    *,
+    definitions: Mapping[int, CardDefinition],
+    controlled_deck_belief: ControlledDeckBelief,
+) -> DrawRequirement | None:
+    """Compile an exact physical-card query for the natural-draw oracle."""
+
+    query = requirement.resource_query
+    if _query_owner(query) != controlled_deck_belief.player:
+        return None
+    if isinstance(query, CardSetQuery):
+        accepted = query.card_ids
+    elif isinstance(query, EvolutionPathQuery):
+        accepted = query.target_card_ids
+    elif isinstance(query, EnergyResourceQuery):
+        if query.quantity_basis != QuantityBasis.PHYSICAL_CARDS:
+            return None
+        accepted = frozenset(
+            card_id
+            for card_id in controlled_deck_belief.submitted_counts
+            if _card_satisfies_query(card_id, query, definitions)
+        )
+    else:
+        return None
+    if not accepted:
+        return None
+    return DrawRequirement(
+        requirement_id=requirement.requirement_id,
+        accepted_card_ids=frozenset(accepted),
+        quantity=requirement.quantity,
+    )
+
+
+def _guaranteed_natural_draws(deadline: SemanticDeadline) -> int:
+    """Return only draws forced by the presently modeled relative horizon."""
+
+    if deadline == SemanticDeadline.BY_START_OF_OUR_NEXT_TURN:
+        return 1
+    return 0
+
+
+def estimate_plan_deadline_probability(
+    requirements: tuple[Requirement, ...],
+    *,
+    controlled_deck_belief: ControlledDeckBelief,
+    definitions: CardDefinitionIndex | Mapping[int, CardDefinition] | None,
+    route_selected_guaranteed_draws: int = 0,
+    maximum_outcomes: int = 100_000,
+) -> DeadlineProbabilityEstimate | None:
+    """Jointly enumerate raw-draw requirements for one selected route.
+
+    Only requirements already supported by a raw-draw reachability route are
+    included. ``route_selected_guaranteed_draws`` is deliberately explicit:
+    callers may add only deterministic draw effects chosen by that route.
+    """
+
+    if route_selected_guaranteed_draws < 0:
+        raise ValueError("route-selected guaranteed draws must be non-negative")
+    cards = _definition_mapping(definitions)
+    compiled: list[DrawRequirement] = []
+    draw_counts: set[int] = set()
+    for requirement in requirements:
+        reachability = requirement.reachability
+        if (
+            requirement.use != RequirementUse.ACQUIRE_TO_HAND
+            or reachability is None
+            or ReachabilityRoute.RAW_DRAW not in reachability.routes
+        ):
+            continue
+        draw_requirement = _draw_requirement_for_query(
+            requirement,
+            definitions=cards,
+            controlled_deck_belief=controlled_deck_belief,
+        )
+        if draw_requirement is None:
+            continue
+        compiled.append(draw_requirement)
+        draw_counts.add(
+            _guaranteed_natural_draws(requirement.deadline)
+            + route_selected_guaranteed_draws
+        )
+    if not compiled:
+        return None
+    if len(draw_counts) != 1:
+        # Different prefix deadlines require a temporal allocation model, not
+        # an independence assumption. Preserve the individual reachability
+        # intervals and decline a synthetic joint point estimate.
+        lowers = [
+            requirement.reachability.probability[0]
+            for requirement in requirements
+            if requirement.reachability is not None
+            and requirement.reachability.probability is not None
+            and ReachabilityRoute.RAW_DRAW
+            in requirement.reachability.routes
+        ]
+        uppers = [
+            requirement.reachability.probability[1]
+            for requirement in requirements
+            if requirement.reachability is not None
+            and requirement.reachability.probability is not None
+            and ReachabilityRoute.RAW_DRAW
+            in requirement.reachability.routes
+        ]
+        lower = max(0.0, sum(lowers) - max(0, len(lowers) - 1))
+        upper = min(uppers, default=1.0)
+        return DeadlineProbabilityEstimate(
+            requirement_ids=tuple(item.requirement_id for item in compiled),
+            guaranteed_draws=max(draw_counts),
+            lower_probability=lower,
+            upper_probability=upper,
+            exact=False,
+            enumerated_outcomes=0,
+            maximum_outcomes=maximum_outcomes,
+            known_draw_cards=(),
+            diagnostics=("mixed_prefix_deadlines_bounded_without_independence",),
+        )
+    return probability_by_deadline(
+        controlled_deck_belief,
+        tuple(compiled),
+        guaranteed_draws=next(iter(draw_counts)),
+        maximum_outcomes=maximum_outcomes,
+    )
 
 
 def _direct_acquisition(
@@ -1637,6 +2023,7 @@ def _assess_single_query(
     definitions: Mapping[int, CardDefinition],
     deck_profile: DeckProfile | None,
     transition_surface: TransitionSurface | None,
+    controlled_deck_belief: ControlledDeckBelief | None,
 ) -> RequirementReachability:
     if requirement.quantity == 0:
         return _reachability(
@@ -1681,6 +2068,62 @@ def _assess_single_query(
         direct = _direct_acquisition(requirement, transition_surface, definitions)
         if direct is not None:
             return direct
+    if (
+        requirement.use == RequirementUse.ACQUIRE_TO_HAND
+        and controlled_deck_belief is not None
+        and transitions_allowed
+    ):
+        guaranteed_draws = _guaranteed_natural_draws(requirement.deadline)
+        draw_requirement = _draw_requirement_for_query(
+            requirement,
+            definitions=definitions,
+            controlled_deck_belief=controlled_deck_belief,
+        )
+        if guaranteed_draws and draw_requirement is not None:
+            estimate = probability_by_deadline(
+                controlled_deck_belief,
+                (draw_requirement,),
+                guaranteed_draws=guaranteed_draws,
+            )
+            probability = (
+                estimate.lower_probability,
+                estimate.upper_probability,
+            )
+            estimate_evidence = (
+                "controlled_deck_exact_natural_draw_model",
+                f"guaranteed_natural_draws={guaranteed_draws}",
+                f"enumerated_outcomes={estimate.enumerated_outcomes}",
+                *estimate.diagnostics,
+            )
+            if estimate.exact and estimate.lower_probability == 1.0:
+                return _reachability(
+                    requirement,
+                    ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+                    guaranteed=requirement.quantity,
+                    possible=requirement.quantity,
+                    routes=(ReachabilityRoute.RAW_DRAW,),
+                    evidence=estimate_evidence,
+                    probability=probability,
+                )
+            if estimate.upper_probability > 0.0:
+                return _reachability(
+                    requirement,
+                    ReachabilityStatus.PROBABILISTIC_BY_DEADLINE,
+                    possible=requirement.quantity,
+                    routes=(ReachabilityRoute.RAW_DRAW,),
+                    evidence=estimate_evidence,
+                    probability=probability,
+                    confidence=(
+                        1.0
+                        if estimate.exact
+                        else max(
+                            0.0,
+                            1.0
+                            - estimate.upper_probability
+                            + estimate.lower_probability,
+                        )
+                    ),
+                )
     if requirement.use == RequirementUse.ACQUIRE_TO_HAND:
         if possible >= requirement.quantity and proven < requirement.quantity:
             return _reachability(
@@ -2068,6 +2511,7 @@ def assess_requirement_reachability(
     definitions: CardDefinitionIndex | Mapping[int, CardDefinition] | None = None,
     deck_profile: DeckProfile | None = None,
     transition_surface: TransitionSurface | None = None,
+    controlled_deck_belief: ControlledDeckBelief | None = None,
 ) -> RequirementReachability:
     """Project current evidence onto a symbolic deadline without simulating.
 
@@ -2094,6 +2538,7 @@ def assess_requirement_reachability(
             definitions=cards,
             deck_profile=deck_profile,
             transition_surface=transition_surface,
+            controlled_deck_belief=controlled_deck_belief,
         )
     ]
     for alternative in requirement.alternatives:
@@ -2110,6 +2555,7 @@ def assess_requirement_reachability(
                 definitions=cards,
                 deck_profile=deck_profile,
                 transition_surface=transition_surface,
+                controlled_deck_belief=controlled_deck_belief,
             )
         )
     return max(
@@ -2179,13 +2625,38 @@ def _energy_query_for_state(state: AttackState) -> EnergyResourceQuery:
 def _plan_status(
     requirements: tuple[Requirement, ...],
     ledger: ResourceLedger,
+    alternative_groups: tuple[tuple[str, ...], ...] = (),
 ) -> PlanStatus:
     if not requirements:
         return PlanStatus.SATISFIED
-    statuses = [
-        _obligation_status(requirement, ledger)
+    status_by_id = {
+        requirement.requirement_id: _obligation_status(requirement, ledger)
         for requirement in requirements
+    }
+    alternative_ids = {
+        requirement_id
+        for group in alternative_groups
+        for requirement_id in group
+    }
+    alternative_strength = {
+        ObligationStatus.IMPOSSIBLE: 0,
+        ObligationStatus.UNKNOWN: 1,
+        ObligationStatus.AT_RISK: 2,
+        ObligationStatus.MISSING: 3,
+        ObligationStatus.SATISFIED: 4,
+    }
+    statuses = [
+        status
+        for requirement_id, status in status_by_id.items()
+        if requirement_id not in alternative_ids
     ]
+    statuses.extend(
+        max(
+            (status_by_id[requirement_id] for requirement_id in group),
+            key=alternative_strength.__getitem__,
+        )
+        for group in alternative_groups
+    )
     if any(status == ObligationStatus.IMPOSSIBLE for status in statuses):
         return PlanStatus.IMPOSSIBLE
     if all(status == ObligationStatus.SATISFIED for status in statuses):
@@ -2207,8 +2678,10 @@ def build_plans(
     deck_profile: DeckProfile | None = None,
     definitions: CardDefinitionIndex | Mapping[int, CardDefinition] | None = None,
     transition_surface: TransitionSurface | None = None,
+    controlled_deck_belief: ControlledDeckBelief | None = None,
 ) -> tuple[Plan, ...]:
     plans: list[Plan] = []
+    snapshot = parsed.snapshot
     actor_route = next(
         (route for route in prize_routes if route.actor == actor),
         None,
@@ -2416,9 +2889,21 @@ def build_plans(
                     definitions=definitions,
                     deck_profile=deck_profile,
                     transition_surface=transition_surface,
+                    controlled_deck_belief=controlled_deck_belief,
                 ),
             )
             for requirement in requirements
+        )
+        matching_prize_routes = tuple(
+            route
+            for route in (
+                actor_route.attack_target_routes
+                if actor_route is not None
+                else ()
+            )
+            if route.attacker == target
+            and route.attack_id == state.route.attack_id
+            and route.attack_index == state.route.attack_index
         )
         payload = {
             "kind": plan_kind.value,
@@ -2451,9 +2936,14 @@ def build_plans(
                 requirements=plan_requirements,
                 alternative_groups=(),
                 expected_prizes=(
-                    actor_route.steps[0].prizes
-                    if actor_route is not None and actor_route.steps
-                    else 0
+                    max(
+                        (
+                            route.prize_value
+                            for route in matching_prize_routes
+                            if route.attacks_required_lower_bound == 1
+                        ),
+                        default=0,
+                    )
                 ),
                 failure_consequence=(
                     "miss current productive attack"
@@ -2469,6 +2959,103 @@ def build_plans(
                 status=_plan_status(plan_requirements, ledger),
             )
         )
+        for prize_route in matching_prize_routes:
+            route_requirements = list(plan_requirements)
+            if prize_route.requires_gust:
+                gust = _requirement(
+                    prefix="gust-target",
+                    query=MechanicRoleQuery(
+                        role=MechanicRole.GUST,
+                        owner=actor,
+                        allowed_zones=frozenset(
+                            {Zone.HAND, Zone.ACTIVE, Zone.BENCH}
+                        ),
+                    ),
+                    quantity=1,
+                    constraint=(
+                        "move the specific Benched target Active before "
+                        f"attack: card {prize_route.target.card_id}"
+                    ),
+                    deadline=(
+                        SemanticDeadline.BEFORE_CURRENT_ATTACK
+                        if state.timing == "current"
+                        else SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
+                    ),
+                    confidence=0.5,
+                    use=RequirementUse.MOVE_TO_ACTIVE,
+                    target=prize_route.target,
+                )
+                route_requirements.append(
+                    replace(
+                        gust,
+                        reachability=assess_requirement_reachability(
+                            gust,
+                            ledger,
+                            parsed=parsed,
+                            definitions=definitions,
+                            deck_profile=deck_profile,
+                            transition_surface=transition_surface,
+                            controlled_deck_belief=controlled_deck_belief,
+                        ),
+                    )
+                )
+            route_requirement_tuple = tuple(route_requirements)
+            route_deadline = (
+                SemanticDeadline.BY_END_OF_CURRENT_TURN
+                if state.timing == "current"
+                and prize_route.attacks_required_lower_bound == 1
+                else SemanticDeadline.BEFORE_PLAN_TERMINAL
+            )
+            plans.append(
+                Plan(
+                    plan_id=_stable_id(
+                        "plan",
+                        {
+                            "kind": PlanKind.TAKE_PRIZES.value,
+                            "actor": int(actor),
+                            "route": prize_route.route_id,
+                            "requirements": tuple(
+                                item.requirement_id
+                                for item in route_requirement_tuple
+                            ),
+                        },
+                    ),
+                    kind=PlanKind.TAKE_PRIZES,
+                    actor=actor,
+                    target_entities=(
+                        f"attacker:{target.card_id}:serial:{target.serial}",
+                        f"attack:{state.route.attack_id}:index:{state.route.attack_index}",
+                        (
+                            f"prize-target:{prize_route.target.card_id}:"
+                            f"serial:{prize_route.target.serial}"
+                        ),
+                        prize_route.route_id,
+                    ),
+                    goal_predicate=(
+                        f"use {state.route.attack_name!r} against the specific "
+                        f"visible card {prize_route.target.card_id} target"
+                    ),
+                    deadline=route_deadline,
+                    requirements=route_requirement_tuple,
+                    alternative_groups=(),
+                    expected_prizes=prize_route.prize_value,
+                    failure_consequence="lose this attack-target Prize route",
+                    confidence=prize_route.confidence,
+                    evidence=(
+                        *prize_route.evidence,
+                        (
+                            "printed_damage_interval="
+                            f"{prize_route.printed_damage_interval}"
+                        ),
+                        f"attacks_required={prize_route.attacks_required_lower_bound}",
+                        f"requires_gust={prize_route.requires_gust}",
+                        f"requires_attacker_movement={prize_route.requires_attacker_movement}",
+                        f"follow_up_ready={prize_route.follow_up_ready}",
+                        *prize_route.self_costs,
+                    ),
+                    status=_plan_status(route_requirement_tuple, ledger),
+                )
+            )
         if (
             win_candidate is None
             and state.timing == "current"
@@ -2569,6 +3156,7 @@ def build_plans(
                         definitions=definitions,
                         deck_profile=deck_profile,
                         transition_surface=transition_surface,
+                        controlled_deck_belief=controlled_deck_belief,
                     ),
                 ),
             )
@@ -2604,21 +3192,342 @@ def build_plans(
             )
         )
 
+    actor_view = snapshot.player(actor) if snapshot is not None else None
+    opposing_actor = PlayerIndex(1 - int(actor))
+    opposing_view = (
+        snapshot.player(opposing_actor) if snapshot is not None else None
+    )
+    active = actor_view.active if actor_view is not None else None
+    bench_count = (
+        sum(item is not None for item in actor_view.bench)
+        if actor_view is not None
+        else 0
+    )
+    if active is not None:
+        active_id = f"card:{active.card_id}:serial:{active.serial}"
+        plans.append(
+            Plan(
+                plan_id=_stable_id(
+                    "plan",
+                    {
+                        "kind": PlanKind.PRESERVE_ATTACKER.value,
+                        "actor": int(actor),
+                        "active_card": active.card_id,
+                    },
+                ),
+                kind=PlanKind.PRESERVE_ATTACKER,
+                actor=actor,
+                target_entities=(active_id, "branch:preserve"),
+                goal_predicate="preserve the current attacker through the next reply",
+                deadline=SemanticDeadline.BEFORE_OPPONENT_ATTACK,
+                requirements=(),
+                alternative_groups=(),
+                expected_prizes=0,
+                failure_consequence="lose the current attacker and its attached resources",
+                confidence=0.5,
+                evidence=(
+                    "current_attacker_visible",
+                    "opponent_attack_execution_not_proven",
+                    f"current_hp={active.hp}",
+                ),
+                status=PlanStatus.UNKNOWN,
+            )
+        )
+        if bench_count:
+            plans.append(
+                Plan(
+                    plan_id=_stable_id(
+                        "plan",
+                        {
+                            "kind": PlanKind.SACRIFICE_ATTACKER.value,
+                            "actor": int(actor),
+                            "active_card": active.card_id,
+                        },
+                    ),
+                    kind=PlanKind.SACRIFICE_ATTACKER,
+                    actor=actor,
+                    target_entities=(active_id, "branch:deliberate-sacrifice"),
+                    goal_predicate=(
+                        "permit the current attacker to be lost while retaining "
+                        "a legal follow-up board"
+                    ),
+                    deadline=SemanticDeadline.BEFORE_OPPONENT_ATTACK,
+                    requirements=(),
+                    alternative_groups=(),
+                    expected_prizes=0,
+                    failure_consequence="expose the board without a follow-up attacker",
+                    confidence=0.5,
+                    evidence=(
+                        "deliberate_sacrifice_is_a_revisable_route",
+                        f"bench_occupied={bench_count}",
+                    ),
+                    status=PlanStatus.UNKNOWN,
+                )
+            )
+
+    status_locked = bool(actor_view is not None and actor_view.statuses)
+    if status_locked and active is not None:
+        escape_requirements = tuple(
+            replace(
+                requirement,
+                reachability=assess_requirement_reachability(
+                    requirement,
+                    ledger,
+                    parsed=parsed,
+                    definitions=definitions,
+                    deck_profile=deck_profile,
+                    transition_surface=transition_surface,
+                    controlled_deck_belief=controlled_deck_belief,
+                ),
+            )
+            for role, constraint in (
+                (
+                    MechanicRole.STATUS_RECOVERY,
+                    "clear the visible status from the locked Active",
+                ),
+                (
+                    MechanicRole.SWITCH_SELF,
+                    "switch the visibly locked Active to the Bench",
+                ),
+                (
+                    MechanicRole.RETREAT_SUPPORT,
+                    "retreat the visibly locked Active",
+                ),
+            )
+            for requirement in (
+                _requirement(
+                    prefix=f"escape-lock-{role.value}",
+                    query=MechanicRoleQuery(
+                        role=role,
+                        owner=actor,
+                        allowed_zones=frozenset(
+                            {Zone.HAND, Zone.ACTIVE, Zone.BENCH}
+                        ),
+                    ),
+                    quantity=1,
+                    constraint=constraint,
+                    deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+                    confidence=0.5,
+                ),
+            )
+        )
+        escape_alternatives = (
+            tuple(item.requirement_id for item in escape_requirements),
+        )
+        plans.append(
+            Plan(
+                plan_id=_stable_id(
+                    "plan",
+                    {"kind": PlanKind.ESCAPE_LOCK.value, "actor": int(actor)},
+                ),
+                kind=PlanKind.ESCAPE_LOCK,
+                actor=actor,
+                target_entities=(
+                    f"card:{active.card_id}:serial:{active.serial}",
+                    *(f"status:{status.value}" for status in actor_view.statuses),
+                ),
+                goal_predicate="restore a legal productive attack route",
+                deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+                requirements=escape_requirements,
+                alternative_groups=escape_alternatives,
+                expected_prizes=0,
+                failure_consequence="remain under the visible Active lock",
+                confidence=0.5,
+                evidence=("visible_active_status_lock",),
+                status=_plan_status(
+                    escape_requirements,
+                    ledger,
+                    escape_alternatives,
+                ),
+            )
+        )
+
+    actor_roles = {
+        item.role
+        for item in (deck_profile.role_evidence if deck_profile is not None else ())
+        if item.is_positive_capability
+    }
+    denial_roles = (
+        MechanicRole.RESOURCE_DENIAL,
+        MechanicRole.ATTACK_LOCK,
+        MechanicRole.MOVEMENT_LOCK,
+        MechanicRole.HAND_DISRUPTION,
+        MechanicRole.DECK_DISRUPTION,
+    )
+    available_denial_roles = tuple(
+        role for role in denial_roles if role in actor_roles
+    )
+    if available_denial_roles:
+        denial_requirements = tuple(
+            replace(
+                requirement,
+                reachability=assess_requirement_reachability(
+                    requirement,
+                    ledger,
+                    parsed=parsed,
+                    definitions=definitions,
+                    deck_profile=deck_profile,
+                    transition_surface=transition_surface,
+                    controlled_deck_belief=controlled_deck_belief,
+                ),
+            )
+            for role in available_denial_roles
+            for requirement in (
+                _requirement(
+                    prefix=f"deny-opponent-attack-{role.value}",
+                    query=MechanicRoleQuery(
+                        role=role,
+                        owner=actor,
+                        allowed_zones=frozenset(
+                            {Zone.HAND, Zone.ACTIVE, Zone.BENCH}
+                        ),
+                    ),
+                    quantity=1,
+                    constraint=(
+                        f"use {role.value} to remove or lock every next "
+                        "productive attack route"
+                    ),
+                    deadline=SemanticDeadline.BEFORE_OPPONENT_ATTACK,
+                    confidence=0.5,
+                ),
+            )
+        )
+        denial_alternatives = (
+            (tuple(item.requirement_id for item in denial_requirements),)
+            if len(denial_requirements) > 1
+            else ()
+        )
+        plans.append(
+            Plan(
+                plan_id=_stable_id(
+                    "plan",
+                    {
+                        "kind": PlanKind.DENY_OPPONENT_ATTACK.value,
+                        "actor": int(actor),
+                        "roles": tuple(role.value for role in available_denial_roles),
+                    },
+                ),
+                kind=PlanKind.DENY_OPPONENT_ATTACK,
+                actor=actor,
+                target_entities=("opponent_productive_attack_routes",),
+                goal_predicate="deny the opponent's next productive attack",
+                deadline=SemanticDeadline.BEFORE_OPPONENT_ATTACK,
+                requirements=denial_requirements,
+                alternative_groups=denial_alternatives,
+                expected_prizes=0,
+                failure_consequence="opponent retains a productive attack route",
+                confidence=0.5,
+                evidence=tuple(
+                    f"deck_capability:{role.value}"
+                    for role in available_denial_roles
+                ),
+                status=_plan_status(
+                    denial_requirements,
+                    ledger,
+                    denial_alternatives,
+                ),
+            )
+        )
+
+    own_deck_count = actor_view.deck_count if actor_view is not None else None
+    if own_deck_count is not None and own_deck_count <= 2:
+        plans.append(
+            Plan(
+                plan_id=_stable_id(
+                    "plan",
+                    {"kind": PlanKind.AVOID_DECK_OUT.value, "actor": int(actor)},
+                ),
+                kind=PlanKind.AVOID_DECK_OUT,
+                actor=actor,
+                target_entities=("own_deck",),
+                goal_predicate="retain a legal card for every forced future draw",
+                deadline=SemanticDeadline.BEFORE_PLAN_TERMINAL,
+                requirements=(),
+                alternative_groups=(),
+                expected_prizes=0,
+                failure_consequence="lose to a forced draw from an empty deck",
+                confidence=1.0,
+                evidence=(f"visible_deck_count={own_deck_count}",),
+                status=(
+                    PlanStatus.IMPOSSIBLE
+                    if own_deck_count == 0
+                    else PlanStatus.AT_RISK
+                ),
+            )
+        )
+
+    opponent_deck_count = (
+        opposing_view.deck_count if opposing_view is not None else None
+    )
+    if (
+        opponent_deck_count is not None
+        and opponent_deck_count <= 3
+        and available_denial_roles
+    ):
+        plans.append(
+            Plan(
+                plan_id=_stable_id(
+                    "plan",
+                    {
+                        "kind": PlanKind.RESOURCE_EXHAUSTION.value,
+                        "actor": int(actor),
+                    },
+                ),
+                kind=PlanKind.RESOURCE_EXHAUSTION,
+                actor=actor,
+                target_entities=("opponent_deck", "multi_turn_control"),
+                goal_predicate=(
+                    "exhaust opponent draw, Energy, movement, and recovery routes "
+                    "while retaining our survival source"
+                ),
+                deadline=SemanticDeadline.BEFORE_PLAN_TERMINAL,
+                requirements=(),
+                alternative_groups=(),
+                expected_prizes=0,
+                failure_consequence="opponent replenishes a productive route",
+                confidence=0.5,
+                evidence=(
+                    f"visible_opponent_deck_count={opponent_deck_count}",
+                    "requires_control_projection_and_survival_compatibility",
+                ),
+                status=PlanStatus.UNKNOWN,
+            )
+        )
+
     # Do not synthesize WIN_NOW from printed damage or printed Prize worth.
     # Runtime modifiers can change either.  A hard immediate-win fact is
     # created only from an actually executed CABT successor.
 
+    probability_annotated = tuple(
+        replace(
+            plan,
+            deadline_probability=estimate_plan_deadline_probability(
+                plan.requirements,
+                controlled_deck_belief=controlled_deck_belief,
+                definitions=definitions,
+            ),
+        )
+        if controlled_deck_belief is not None
+        else plan
+        for plan in plans
+    )
     return tuple(
         sorted(
-            plans,
+            probability_annotated,
             key=lambda plan: (
                 {
                     PlanKind.WIN_NOW: 0,
-                    PlanKind.ATTACK_THIS_TURN: 1,
-                    PlanKind.PREPARE_NEXT_ATTACKER: 2,
-                    PlanKind.SURVIVE_OPPONENT_REPLY: 3,
+                    PlanKind.TAKE_PRIZES: 1,
+                    PlanKind.ATTACK_THIS_TURN: 2,
+                    PlanKind.PREPARE_NEXT_ATTACKER: 3,
+                    PlanKind.SURVIVE_OPPONENT_REPLY: 4,
                 }.get(plan.kind, 10),
                 plan.status.value,
+                tuple(
+                    _normalize_serial_token_for_sort(item)
+                    for item in plan.target_entities
+                ),
+                plan.goal_predicate,
                 plan.plan_id,
             ),
         )
@@ -2779,6 +3688,7 @@ def build_obligations(
 
 
 __all__ = [
+    "AttackTargetPrizeRoute",
     "AttackState",
     "Consumption",
     "GoalCertificate",
@@ -2797,6 +3707,9 @@ __all__ = [
     "Requirement",
     "RequirementReachability",
     "RequirementUse",
+    "RelativeTurnActor",
+    "RelativeTurnPhase",
+    "RelativeTurnPoint",
     "SemanticDeadline",
     "assess_requirement_reachability",
     "build_attack_states",
@@ -2804,6 +3717,8 @@ __all__ = [
     "build_plans",
     "build_prize_routes",
     "create_goal_certificate",
+    "estimate_plan_deadline_probability",
     "goal_transition_reachability_strength",
     "reachability_selection_strength",
+    "relative_turn_point_for_deadline",
 ]

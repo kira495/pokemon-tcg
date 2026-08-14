@@ -13,7 +13,7 @@ import json
 import re
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, fields, is_dataclass
+from dataclasses import dataclass, field, fields, is_dataclass, replace
 from enum import Enum
 
 from ..models import CardDefinition, CardReference, EnergyType, PlayerIndex, Zone
@@ -34,16 +34,21 @@ from .knowledge import (
 )
 from .plans import (
     Consumption,
+    DeadlineProbabilityEstimate,
     Obligation,
     Plan,
     PlanKind,
     PlanStatus,
     ReachabilityRoute,
     ReachabilityStatus,
+    RelativeTurnActor,
+    RelativeTurnPhase,
+    RelativeTurnPoint,
     Requirement,
     RequirementUse,
     SemanticDeadline,
     build_obligations,
+    relative_turn_point_for_deadline,
 )
 from .transitions import (
     ActionKind,
@@ -56,7 +61,7 @@ from .transitions import (
 )
 
 
-JOINT_PLAN_GRAPH_VERSION = "joint-plan-graph.v1"
+JOINT_PLAN_GRAPH_VERSION = "joint-plan-graph.v3"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -66,7 +71,7 @@ class JointPlanGraphConfig:
     horizon: SemanticDeadline = SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
     max_routes_per_goal: int = 16
     max_allocator_states: int = 4096
-    max_allocations: int = 64
+    max_allocations: int = 128
 
     def __post_init__(self) -> None:
         for name in (
@@ -128,6 +133,65 @@ _DEADLINE_TIMEPOINT = {
     SemanticDeadline.BY_START_OF_OUR_NEXT_TURN: SemanticTimepoint.OUR_NEXT_TURN,
     SemanticDeadline.BEFORE_PLAN_TERMINAL: SemanticTimepoint.REST_OF_GAME,
 }
+
+
+_TIMEPOINT_RELATIVE = {
+    SemanticTimepoint.SETUP: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.START,
+    ),
+    SemanticTimepoint.CURRENT_PROMPT: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.MAIN,
+    ),
+    SemanticTimepoint.CURRENT_EFFECT: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.MAIN,
+    ),
+    SemanticTimepoint.OWN_TURN_MAIN: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.MAIN,
+    ),
+    SemanticTimepoint.BEFORE_CURRENT_ATTACK: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.BEFORE_ATTACK,
+    ),
+    SemanticTimepoint.ATTACK_RESOLUTION: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.ATTACK,
+    ),
+    SemanticTimepoint.END_CURRENT_TURN: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.END,
+    ),
+    SemanticTimepoint.CHECKUP: RelativeTurnPoint.actor_turn(
+        0,
+        RelativeTurnPhase.CHECKUP,
+    ),
+    SemanticTimepoint.OPPONENT_TURN: RelativeTurnPoint(
+        actor=RelativeTurnActor.OPPONENT,
+        turn_offset=0,
+        phase=RelativeTurnPhase.MAIN,
+    ),
+    SemanticTimepoint.OUR_NEXT_TURN: RelativeTurnPoint.actor_turn(
+        1,
+        RelativeTurnPhase.START,
+    ),
+    SemanticTimepoint.REST_OF_GAME: RelativeTurnPoint.actor_turn(
+        2,
+        RelativeTurnPhase.END,
+    ),
+    SemanticTimepoint.UNKNOWN: RelativeTurnPoint.actor_turn(
+        2,
+        RelativeTurnPhase.END,
+    ),
+}
+
+
+def relative_turn_point_for_timepoint(
+    timepoint: SemanticTimepoint,
+) -> RelativeTurnPoint:
+    return _TIMEPOINT_RELATIVE[SemanticTimepoint(timepoint)]
 
 
 def _canonical(value: object) -> object:
@@ -202,6 +266,7 @@ def _requirement_identity(requirement: Requirement) -> object:
                 "guaranteed": reachability.guaranteed_quantity,
                 "possible": reachability.possible_quantity,
                 "routes": tuple(route.value for route in reachability.routes),
+                "probability": reachability.probability,
             }
         ),
     }
@@ -220,6 +285,7 @@ def _plan_identity(plan: Plan) -> object:
             _requirement_identity(requirement)
             for requirement in plan.requirements
         ),
+        "alternative_groups": plan.alternative_groups,
     }
 
 
@@ -239,6 +305,8 @@ class ResourcePool:
     zone: Zone | None = None
     confidence: float = 1.0
     evidence: tuple[str, ...] = ()
+    available_turn_point: RelativeTurnPoint = field(init=False)
+    expires_turn_point: RelativeTurnPoint = field(init=False)
 
     def __post_init__(self) -> None:
         if not self.resource_id or not self.scope:
@@ -248,6 +316,12 @@ class ResourcePool:
         if not 0.0 <= self.confidence <= 1.0:
             raise ValueError("resource pool confidence must be in [0, 1]")
         object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+        available = relative_turn_point_for_timepoint(self.available_from)
+        expires = relative_turn_point_for_timepoint(self.expires_at)
+        object.__setattr__(self, "available_turn_point", available)
+        object.__setattr__(self, "expires_turn_point", expires)
+        if available.rank > expires.rank:
+            raise ValueError("resource availability follows its expiry")
 
     @property
     def exact(self) -> bool:
@@ -268,6 +342,7 @@ class ResourceClaim:
     scope: str
     confidence: float = 1.0
     evidence: tuple[str, ...] = ()
+    deadline_turn_point: RelativeTurnPoint = field(init=False)
 
     def __post_init__(self) -> None:
         if not self.claim_id or not self.step_id or not self.scope:
@@ -282,6 +357,11 @@ class ResourceClaim:
             tuple(sorted(set(self.acceptable_pool_ids))),
         )
         object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+        object.__setattr__(
+            self,
+            "deadline_turn_point",
+            relative_turn_point_for_deadline(self.deadline),
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -302,6 +382,8 @@ class PlanStep:
     completed: bool = False
     confidence: float = 1.0
     evidence: tuple[str, ...] = ()
+    earliest_turn_point: RelativeTurnPoint = field(init=False)
+    latest_turn_point: RelativeTurnPoint = field(init=False)
 
     def __post_init__(self) -> None:
         if not self.step_id:
@@ -321,6 +403,14 @@ class PlanStep:
         ):
             object.__setattr__(self, name, tuple(dict.fromkeys(getattr(self, name))))
         object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+        earliest = relative_turn_point_for_timepoint(self.earliest)
+        latest = relative_turn_point_for_timepoint(self.latest)
+        object.__setattr__(self, "earliest_turn_point", earliest)
+        object.__setattr__(self, "latest_turn_point", latest)
+        if earliest.rank > latest.rank:
+            raise ValueError("plan step relative earliest follows latest")
+        if latest.rank > relative_turn_point_for_deadline(self.deadline).rank:
+            raise ValueError("plan step relative time occurs after its deadline")
 
     @property
     def categorical(self) -> bool:
@@ -363,6 +453,7 @@ class PlanRoute:
     categorical: bool
     confidence: float
     evidence: tuple[str, ...] = ()
+    deadline_probability: DeadlineProbabilityEstimate | None = None
 
     def __post_init__(self) -> None:
         if not self.route_id or not self.goal_id or not self.source_plan_id:
@@ -393,6 +484,9 @@ class PlanGoal:
     confidence: float
     evidence: tuple[str, ...]
     status: PlanStatus
+    alternative_groups: tuple[tuple[str, ...], ...] = ()
+    deadline_probability: DeadlineProbabilityEstimate | None = None
+    deadline_turn_point: RelativeTurnPoint = field(init=False)
 
     def __post_init__(self) -> None:
         if not self.goal_id or not self.source_plan_id or not self.route_ids:
@@ -401,6 +495,11 @@ class PlanGoal:
             raise ValueError("plan goal confidence must be in [0, 1]")
         object.__setattr__(self, "route_ids", tuple(dict.fromkeys(self.route_ids)))
         object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+        object.__setattr__(
+            self,
+            "deadline_turn_point",
+            relative_turn_point_for_deadline(self.deadline),
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -509,6 +608,8 @@ class CandidatePlanImpact:
     categorical: bool
     confidence: float
     diagnostics: tuple[str, ...] = ()
+    minimum_resource_slack_after: int | None = None
+    minimum_deadline_slack_after: int | None = None
 
     def __post_init__(self) -> None:
         if not self.candidate_id or not self.transition_id:
@@ -1176,7 +1277,8 @@ def _terminal_step(
     plan_identity = plan_identity or _plan_identity(plan)
     kind = (
         PlanStepKind.ATTACK
-        if plan.kind in {PlanKind.WIN_NOW, PlanKind.ATTACK_THIS_TURN}
+        if plan.kind
+        in {PlanKind.WIN_NOW, PlanKind.TAKE_PRIZES, PlanKind.ATTACK_THIS_TURN}
         else PlanStepKind.SURVIVE
         if plan.kind == PlanKind.SURVIVE_OPPONENT_REPLY
         else PlanStepKind.CURRENT_FACT
@@ -1198,7 +1300,13 @@ def _terminal_step(
             and (
                 not attack_codes
                 or any(
-                    code.replace("attack_id:", "attack:") in attack_codes
+                    any(
+                        target == code.replace("attack_id:", "attack:")
+                        or target.startswith(
+                            code.replace("attack_id:", "attack:") + ":"
+                        )
+                        for target in attack_codes
+                    )
                     for code in binding.semantic_codes
                     if code.startswith("attack_id:")
                 )
@@ -1268,11 +1376,9 @@ def _attach_terminal_window_claim(
         evidence=("terminal_attack_window",),
     )
     return (
-        PlanStep(
-            **{
-                **terminal.__dict__,
-                "claim_ids": (*terminal.claim_ids, claim.claim_id),
-            }
+        replace(
+            terminal,
+            claim_ids=(*terminal.claim_ids, claim.claim_id),
         ),
         claim,
     )
@@ -1411,6 +1517,7 @@ def _graph_payload(
                         for dependency in reachability.route_dependencies
                     ),
                     "confidence": reachability.confidence,
+                    "probability": reachability.probability,
                 }
             ),
         }
@@ -1459,6 +1566,9 @@ def _graph_payload(
             "evidence": tuple(
                 normalize_token(item) for item in route.evidence
             ),
+            "deadline_probability": _canonical(
+                route.deadline_probability
+            ),
         }
 
     routes_by_id = {route.route_id: route for route in routes}
@@ -1485,6 +1595,10 @@ def _graph_payload(
                 "confidence": goal.confidence,
                 "evidence": goal.evidence,
                 "status": goal.status.value,
+                "alternative_groups": goal.alternative_groups,
+                "deadline_probability": _canonical(
+                    goal.deadline_probability
+                ),
             }
             for goal in goals
         ),
@@ -1627,15 +1741,20 @@ def build_joint_plan_graph(
             )
             if base is not None:
                 pools.append(
-                    ResourcePool(
-                        **{
-                            **base.__dict__,
-                            "resource_id": identifier,
-                            "scope": f"{base.scope}:target:{requirement.target.card_id}:{requirement.target.serial}",
-                            "guaranteed_capacity": min(1, base.guaranteed_capacity),
-                            "possible_capacity": min(1, base.possible_capacity),
-                            "evidence": (*base.evidence, "target_scoped_evolution_window"),
-                        }
+                    replace(
+                        base,
+                        resource_id=identifier,
+                        scope=(
+                            f"{base.scope}:target:"
+                            f"{requirement.target.card_id}:"
+                            f"{requirement.target.serial}"
+                        ),
+                        guaranteed_capacity=min(1, base.guaranteed_capacity),
+                        possible_capacity=min(1, base.possible_capacity),
+                        evidence=(
+                            *base.evidence,
+                            "target_scoped_evolution_window",
+                        ),
                     )
                 )
     claims: list[ResourceClaim] = []
@@ -1673,20 +1792,56 @@ def build_joint_plan_graph(
                 "deadline": plan.deadline.value,
             },
         )
-        route_options = tuple(
-            tuple(dict.fromkeys(requirement.reachability.routes))
-            if requirement.reachability is not None
-            and requirement.reachability.routes
-            else (None,)
+        requirements_by_id = {
+            requirement.requirement_id: requirement
             for requirement in plan.requirements
+        }
+        alternative_ids = {
+            requirement_id
+            for group in plan.alternative_groups
+            for requirement_id in group
+        }
+        mandatory = tuple(
+            requirement
+            for requirement in plan.requirements
+            if requirement.requirement_id not in alternative_ids
         )
-        variants = tuple(itertools.product(*route_options))
-        if len(variants) > settings.max_routes_per_goal:
-            variants = variants[: settings.max_routes_per_goal]
+        selected_requirement_sets = tuple(
+            (
+                *mandatory,
+                *chosen,
+            )
+            for chosen in itertools.product(
+                *(
+                    tuple(requirements_by_id[requirement_id] for requirement_id in group)
+                    for group in plan.alternative_groups
+                )
+            )
+        ) if plan.alternative_groups else (mandatory,)
+        variants: list[
+            tuple[tuple[Requirement, ...], tuple[ReachabilityRoute | None, ...]]
+        ] = []
+        variant_bound_exhausted = False
+        for selected_requirements in selected_requirement_sets:
+            route_options = tuple(
+                tuple(dict.fromkeys(requirement.reachability.routes))
+                if requirement.reachability is not None
+                and requirement.reachability.routes
+                else (None,)
+                for requirement in selected_requirements
+            )
+            for route_choices in itertools.product(*route_options):
+                if len(variants) >= settings.max_routes_per_goal:
+                    variant_bound_exhausted = True
+                    break
+                variants.append((selected_requirements, route_choices))
+            if variant_bound_exhausted:
+                break
+        if variant_bound_exhausted:
             truncated = True
             diagnostics.append(f"route_bound_exhausted:{plan.plan_id}")
         plan_route_ids: list[str] = []
-        for variant_index, variant in enumerate(variants):
+        for variant_index, (selected_requirements, variant) in enumerate(variants):
             variant_key = _stable_id(
                 "route-variant",
                 {
@@ -1696,6 +1851,10 @@ def build_joint_plan_graph(
                         route.value if route is not None else "symbolic"
                         for route in variant
                     ),
+                    "requirements": tuple(
+                        _requirement_identity(requirement)
+                        for requirement in selected_requirements
+                    ),
                 },
             )
             route_steps: list[PlanStep] = []
@@ -1703,7 +1862,7 @@ def build_joint_plan_graph(
             route_claims: list[ResourceClaim] = []
             requirement_tails: list[str] = []
             for requirement, route_choice in zip(
-                plan.requirements,
+                selected_requirements,
                 variant,
                 strict=True,
             ):
@@ -1773,7 +1932,7 @@ def build_joint_plan_graph(
                     source_plan_id=plan.plan_id,
                     step_ids=tuple(step.step_id for step in route_steps),
                     terminal_step_id=terminal.step_id,
-                    requirements=plan.requirements,
+                    requirements=selected_requirements,
                     status=plan.status,
                     critical_path_length=actions_remaining,
                     semantic_actions_remaining=actions_remaining,
@@ -1781,7 +1940,7 @@ def build_joint_plan_graph(
                     deadline_phase_slack=deadline_slack,
                     categorical=_route_categorical(
                         plan,
-                        plan.requirements,
+                        selected_requirements,
                         route_steps,
                     ),
                     confidence=min(
@@ -1798,6 +1957,7 @@ def build_joint_plan_graph(
                             if route is not None
                         ),
                     ),
+                    deadline_probability=plan.deadline_probability,
                 )
             )
             plan_route_ids.append(route_id)
@@ -1819,6 +1979,8 @@ def build_joint_plan_graph(
                 confidence=plan.confidence,
                 evidence=plan.evidence,
                 status=plan.status,
+                alternative_groups=plan.alternative_groups,
+                deadline_probability=plan.deadline_probability,
             )
         )
 
@@ -1877,14 +2039,12 @@ def build_joint_plan_graph(
         truncated = True
         diagnostics.append("joint_allocator_bound_exhausted")
         allocations = tuple(
-            JointAllocation(
-                **{
-                    **allocation.__dict__,
-                    "status": AllocationStatus.UNKNOWN,
-                    "exhaustive": False,
-                    "confidence": min(allocation.confidence, 0.5),
-                    "evidence": (*allocation.evidence, "allocator_truncated"),
-                }
+            replace(
+                allocation,
+                status=AllocationStatus.UNKNOWN,
+                exhaustive=False,
+                confidence=min(allocation.confidence, 0.5),
+                evidence=(*allocation.evidence, "allocator_truncated"),
             )
             for allocation in allocations
         )
@@ -1951,16 +2111,13 @@ def project_plans(graph: JointPlanGraph) -> tuple[Plan, ...]:
                 goal_predicate=goal.goal_predicate,
                 deadline=goal.deadline,
                 requirements=requirements,
-                alternative_groups=tuple(
-                    tuple(requirement.requirement_id for requirement in route.requirements)
-                    for route in goal_routes
-                    if len(goal_routes) > 1
-                ),
+                alternative_groups=goal.alternative_groups,
                 expected_prizes=goal.expected_prizes,
                 failure_consequence=goal.failure_consequence,
                 confidence=goal.confidence,
                 evidence=goal.evidence,
                 status=goal.status,
+                deadline_probability=goal.deadline_probability,
             )
         )
     return tuple(projected)
@@ -2262,14 +2419,12 @@ def allocate_joint_plans(
             break
     if len(results) < expected_selections:
         results = [
-            JointAllocation(
-                **{
-                    **item.__dict__,
-                    "status": AllocationStatus.UNKNOWN,
-                    "exhaustive": False,
-                    "confidence": min(item.confidence, 0.5),
-                    "evidence": (*item.evidence, "allocation_bound_exhausted"),
-                }
+            replace(
+                item,
+                status=AllocationStatus.UNKNOWN,
+                exhaustive=False,
+                confidence=min(item.confidence, 0.5),
+                evidence=(*item.evidence, "allocation_bound_exhausted"),
             )
             for item in results
         ]
@@ -2825,6 +2980,12 @@ def analyze_candidate_plan_impact(
         diagnostics=(
             ("joint_graph_truncated",) if graph.truncated else ()
         ),
+        minimum_resource_slack_after=(
+            min(after_slack) if after_slack else None
+        ),
+        minimum_deadline_slack_after=(
+            min(after_deadline) if after_deadline else None
+        ),
     )
 
 
@@ -2872,4 +3033,5 @@ __all__ = [
     "find_compatibility_certificate",
     "project_obligations",
     "project_plans",
+    "relative_turn_point_for_timepoint",
 ]

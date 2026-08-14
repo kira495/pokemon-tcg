@@ -81,7 +81,7 @@ from .worlds import (
 )
 
 
-SEARCH_PIPELINE_VERSION = "search-decision-pipeline.v5"
+SEARCH_PIPELINE_VERSION = "search-decision-pipeline.v6"
 
 _IRREVERSIBLE_ROLE_MARKERS = frozenset(
     {
@@ -958,6 +958,7 @@ def run_search_pipeline(
         root_player=root_player,
         public_knowledge=updated_knowledge,
         belief_summary=belief.summary,
+        opponent_belief=belief,
         incoming_intent=incoming_intent,
         candidate_prior=candidate_prior,
         trace_id=trace_id,

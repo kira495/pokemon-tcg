@@ -8,6 +8,7 @@ from pokemon_tcg_ai.heuristics.contracts import MechanicRole
 from pokemon_tcg_ai.heuristics.knowledge import (
     ActionWindow,
     ActionWindowQuery,
+    CardSetQuery,
     EnergyResourceQuery,
     EvolutionPathQuery,
     QuantityBasis,
@@ -25,12 +26,14 @@ from pokemon_tcg_ai.heuristics.plans import (
     SemanticDeadline,
     assess_requirement_reachability,
     create_goal_certificate,
+    estimate_plan_deadline_probability,
     goal_transition_reachability_strength,
     reachability_selection_strength,
 )
 from pokemon_tcg_ai.models import CardReference, EnergyType, PlayerIndex, Zone
 
 from tests.heuristics import test_phase6_planners as phase6
+from tests.heuristics.test_deck_probability import _belief
 from tests.heuristics.test_planners import _card, _context, _raw_main
 
 
@@ -292,6 +295,127 @@ def test_current_deck_to_hand_selection_is_exact_tutor():
     assert result.routes == (ReachabilityRoute.TUTOR_SELECTION,)
     assert result.route_dependencies[0].provider_id == "card:300:serial:19"
     assert result.route_dependencies[0].source_zone == Zone.DECK
+
+
+def test_controlled_deck_raw_draw_is_exact_probabilistic_reachability():
+    parsed, context = _context(_raw_main([{"type": 14}]))
+    requirement = Requirement(
+        requirement_id="natural-draw-target",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({901}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DECK, Zone.PRIZE}),
+        ),
+        quantity=1,
+        location_or_state_constraint="draw target by next turn",
+        deadline=SemanticDeadline.BY_START_OF_OUR_NEXT_TURN,
+        use=RequirementUse.ACQUIRE_TO_HAND,
+    )
+
+    result = assess_requirement_reachability(
+        requirement,
+        context.ledger,
+        parsed=parsed,
+        definitions=context.definitions,
+        controlled_deck_belief=_belief({901: 4, 902: 6}),
+    )
+
+    assert result.status == ReachabilityStatus.PROBABILISTIC_BY_DEADLINE
+    assert result.routes == (ReachabilityRoute.RAW_DRAW,)
+    assert result.probability == pytest.approx((0.4, 0.4))
+    assert result.guaranteed_quantity == 0
+    assert result.possible_quantity == 1
+
+
+def test_plan_deadline_probability_jointly_enumerates_route_selected_draws():
+    parsed, context = _context(_raw_main([{"type": 14}]))
+    belief = _belief({901: 2, 902: 2, 903: 6})
+    requirements = tuple(
+        Requirement(
+            requirement_id=f"piece-{card_id}",
+            resource_query=CardSetQuery(
+                card_ids=frozenset({card_id}),
+                owner=PlayerIndex.PLAYER_0,
+                allowed_zones=frozenset({Zone.DECK, Zone.PRIZE}),
+            ),
+            quantity=1,
+            location_or_state_constraint="complete both selected-route pieces",
+            deadline=SemanticDeadline.BY_START_OF_OUR_NEXT_TURN,
+            use=RequirementUse.ACQUIRE_TO_HAND,
+        )
+        for card_id in (901, 902)
+    )
+    assessed = tuple(
+        replace(
+            requirement,
+            reachability=assess_requirement_reachability(
+                requirement,
+                context.ledger,
+                parsed=parsed,
+                definitions=context.definitions,
+                controlled_deck_belief=belief,
+            ),
+        )
+        for requirement in requirements
+    )
+
+    estimate = estimate_plan_deadline_probability(
+        assessed,
+        controlled_deck_belief=belief,
+        definitions=context.definitions,
+        route_selected_guaranteed_draws=1,
+    )
+
+    assert estimate is not None
+    assert estimate.exact
+    assert estimate.guaranteed_draws == 2
+    assert estimate.lower_probability == pytest.approx(4 / 45)
+    assert estimate.upper_probability == pytest.approx(4 / 45)
+
+
+def test_exact_tutor_route_precedes_raw_draw_probability():
+    raw = _raw_main([])
+    raw["current"]["players"][0]["hand"] = []
+    raw["current"]["players"][0]["handCount"] = 0
+    raw["select"] = {
+        "type": 1,
+        "context": 7,
+        "minCount": 1,
+        "maxCount": 1,
+        "remainDamageCounter": 0,
+        "remainEnergyCost": 0,
+        "contextCard": None,
+        "effect": None,
+        "deck": [_card(300, 19)],
+        "option": [
+            {"type": 3, "area": 1, "index": 0, "playerIndex": 0}
+        ],
+    }
+    parsed, context = _context(raw)
+    requirement = Requirement(
+        requirement_id="tutor-before-draw",
+        resource_query=EnergyResourceQuery(
+            energy_types=frozenset({EnergyType.FIRE}),
+            quantity_basis=QuantityBasis.PHYSICAL_CARDS,
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DECK}),
+        ),
+        quantity=1,
+        location_or_state_constraint="move one Energy to hand",
+        deadline=SemanticDeadline.BY_START_OF_OUR_NEXT_TURN,
+        use=RequirementUse.ACQUIRE_TO_HAND,
+    )
+
+    result = assess_requirement_reachability(
+        requirement,
+        context.ledger,
+        parsed=parsed,
+        definitions=context.definitions,
+        controlled_deck_belief=_belief({300: 4, 902: 6}),
+    )
+
+    assert result.status == ReachabilityStatus.GUARANTEED_BY_DEADLINE
+    assert result.routes == (ReachabilityRoute.TUTOR_SELECTION,)
 
 
 def test_production_attack_plan_treats_tutor_as_partial_progress_only():

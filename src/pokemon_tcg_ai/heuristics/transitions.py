@@ -77,8 +77,8 @@ from .contracts import DeckProfile, SemanticSupport
 from .knowledge import ActionWindow
 
 
-STRATEGIC_TRANSITION_VERSION = "strategic-transition.v1"
-INTRINSIC_ACTION_SEMANTICS_VERSION = "intrinsic-action-semantics.v1"
+STRATEGIC_TRANSITION_VERSION = "strategic-transition.v2"
+INTRINSIC_ACTION_SEMANTICS_VERSION = "intrinsic-action-semantics.v2"
 
 
 class ActionKind(str, Enum):
@@ -181,6 +181,27 @@ class RepeatabilityStatus(str, Enum):
     SOURCE_SCOPED = "source_scoped"
     UNBOUNDED_WHILE_LEGAL = "unbounded_while_legal"
     UNKNOWN = "unknown"
+
+
+class TransitionProgramNodeKind(str, Enum):
+    """Causal node kinds preserved from Effect IR and intrinsic rules."""
+
+    SEQUENCE = "sequence"
+    ALL_OF = "all_of"
+    CHOICE = "choice"
+    OPTIONAL = "optional"
+    CONDITIONAL = "conditional"
+    RANDOM = "random"
+    COST_GATE = "cost_gate"
+    FOR_EACH = "for_each"
+    OPERATION = "operation"
+    TARGET_SELECTION = "target_selection"
+    ASSIGNMENT = "assignment"
+    INSTALL_RULE = "install_rule"
+    INSTALL_TRIGGER = "install_trigger"
+    INVOKE_REFERENCE = "invoke_reference"
+    OPAQUE = "opaque"
+    NO_OP = "no_op"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -361,6 +382,180 @@ class TransitionOutcome:
 
 
 @dataclass(frozen=True, kw_only=True)
+class TransitionProgramBranch:
+    """One explicitly scoped alternative within a causal program node."""
+
+    branch_id: str
+    label: str
+    body: TransitionProgramNode
+    predicate: Any = None
+    probability: ProbabilityBound | None = None
+    evidence: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.branch_id or not self.label:
+            raise ValueError("transition program branches need stable identities")
+        object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+
+
+@dataclass(frozen=True, kw_only=True)
+class TransitionProgramNode:
+    """A branch-local causal node with no cross-branch field flattening."""
+
+    node_id: str
+    kind: TransitionProgramNodeKind
+    path: str
+    children: tuple[TransitionProgramNode, ...] = ()
+    branches: tuple[TransitionProgramBranch, ...] = ()
+    prerequisites: tuple[TransitionRequirement, ...] = ()
+    targets: tuple[TransitionTarget, ...] = ()
+    resource_costs: tuple[TransitionCost, ...] = ()
+    state_changes: tuple[TransitionStateChange, ...] = ()
+    timing: TransitionTiming | None = None
+    minimum_selections: int | None = None
+    maximum_selections: int | None = None
+    exact: bool = True
+    unresolved_fields: tuple[str, ...] = ()
+    evidence: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.node_id or not self.path:
+            raise ValueError("transition program nodes need stable identities")
+        child_ids = tuple(child.node_id for child in self.children)
+        branch_ids = tuple(branch.branch_id for branch in self.branches)
+        if len(child_ids) != len(set(child_ids)):
+            raise ValueError("transition program child IDs must be unique")
+        if len(branch_ids) != len(set(branch_ids)):
+            raise ValueError("transition program branch IDs must be unique")
+        branch_kinds = {
+            TransitionProgramNodeKind.CHOICE,
+            TransitionProgramNodeKind.OPTIONAL,
+            TransitionProgramNodeKind.CONDITIONAL,
+            TransitionProgramNodeKind.RANDOM,
+            TransitionProgramNodeKind.COST_GATE,
+            TransitionProgramNodeKind.FOR_EACH,
+            TransitionProgramNodeKind.INSTALL_TRIGGER,
+        }
+        if self.branches and self.kind not in branch_kinds:
+            raise ValueError("only branch-capable program nodes may own branches")
+        if self.kind == TransitionProgramNodeKind.CHOICE:
+            if self.minimum_selections is None or self.maximum_selections is None:
+                raise ValueError("choice program nodes need selection bounds")
+            if not (
+                0
+                <= self.minimum_selections
+                <= self.maximum_selections
+                <= len(self.branches)
+            ):
+                raise ValueError("choice program selection bounds are invalid")
+        elif self.minimum_selections is not None or self.maximum_selections is not None:
+            raise ValueError("only choice program nodes may have selection bounds")
+        object.__setattr__(
+            self,
+            "unresolved_fields",
+            tuple(sorted(set(self.unresolved_fields))),
+        )
+        object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+
+
+@dataclass(frozen=True, kw_only=True)
+class TransitionProgram:
+    """Authoritative branch-scoped semantics for one strategic transition.
+
+    The legacy prerequisite, target, cost, change, and outcome fields exposed
+    by action templates and bound transitions are derived compatibility
+    summaries of this tree.  Consumers needing causal guarantees must inspect
+    the program instead of treating those summaries as a linear execution.
+    """
+
+    program_id: str
+    root: TransitionProgramNode
+    semantic_support: SemanticSupport
+    provenance: tuple[str, ...] = ()
+    unresolved_fields: tuple[str, ...] = ()
+    version: str = STRATEGIC_TRANSITION_VERSION
+
+    def __post_init__(self) -> None:
+        if not self.program_id:
+            raise ValueError("transition program identity must not be empty")
+        object.__setattr__(self, "provenance", tuple(dict.fromkeys(self.provenance)))
+        object.__setattr__(
+            self,
+            "unresolved_fields",
+            tuple(sorted(set(self.unresolved_fields))),
+        )
+
+    def walk(self) -> tuple[TransitionProgramNode, ...]:
+        nodes: list[TransitionProgramNode] = []
+
+        def visit(node: TransitionProgramNode) -> None:
+            nodes.append(node)
+            for child in node.children:
+                visit(child)
+            for branch in node.branches:
+                visit(branch.body)
+
+        visit(self.root)
+        return tuple(nodes)
+
+    @property
+    def dependent_prompt_parent_branch_ids(self) -> tuple[str, ...]:
+        """Return the nearest causal branch for every deferred target.
+
+        A deferred target outside a conditional/choice branch is bound to the
+        program root.  These are semantic branch identities, never future
+        CABT option indices.
+        """
+
+        identifiers: list[str] = []
+
+        def visit(
+            node: TransitionProgramNode,
+            parent_branch_id: str | None,
+        ) -> None:
+            if any(
+                target.status
+                == TargetBindingStatus.DEFERRED_TO_DEPENDENT_PROMPT
+                for target in node.targets
+            ):
+                identifiers.append(
+                    parent_branch_id or f"{self.program_id}:root"
+                )
+            for child in node.children:
+                visit(child, parent_branch_id)
+            for branch in node.branches:
+                visit(branch.body, branch.branch_id)
+
+        visit(self.root, None)
+        return tuple(dict.fromkeys(identifiers))
+
+    @property
+    def prerequisites(self) -> tuple[TransitionRequirement, ...]:
+        return tuple(
+            requirement
+            for node in self.walk()
+            for requirement in node.prerequisites
+        )
+
+    @property
+    def targets(self) -> tuple[TransitionTarget, ...]:
+        return tuple(
+            target
+            for node in self.walk()
+            for target in node.targets
+            if target.status != TargetBindingStatus.NOT_APPLICABLE
+        )
+
+    @property
+    def resource_costs(self) -> tuple[TransitionCost, ...]:
+        return _summarize_program_costs(self)
+
+    @property
+    def state_changes(self) -> tuple[TransitionStateChange, ...]:
+        return _summarize_program_state_changes(self)
+
+
+@dataclass(frozen=True, kw_only=True)
 class SemanticActionTemplate:
     template_id: str
     action_kind: ActionKind
@@ -369,6 +564,7 @@ class SemanticActionTemplate:
     effect_ids: tuple[str, ...]
     role_tags: tuple[str, ...]
     activation_triggers: tuple[TriggerKind, ...]
+    program: TransitionProgram
     prerequisites: tuple[TransitionRequirement, ...]
     target: TransitionTarget
     resource_costs: tuple[TransitionCost, ...]
@@ -428,6 +624,7 @@ class OptionTransitionBinding:
     source_components: tuple[ComponentReference, ...]
     source_entities: tuple[StableEntityReference, ...]
     source_zones: tuple[Zone, ...]
+    program: TransitionProgram
     target: TransitionTarget
     prerequisites: tuple[TransitionRequirement, ...]
     resource_costs: tuple[TransitionCost, ...]
@@ -482,6 +679,7 @@ class BoundStrategicTransition:
     source_components: tuple[ComponentReference, ...]
     source_entities: tuple[StableEntityReference, ...]
     source_zones: tuple[Zone, ...]
+    program: TransitionProgram
     target: TransitionTarget
     prerequisites: tuple[TransitionRequirement, ...]
     resource_costs: tuple[TransitionCost, ...]
@@ -569,23 +767,59 @@ class TransitionSurface:
         transition_id = "transition:" + _fingerprint(payload)
         if not bindings:
             target = TransitionTarget(status=TargetBindingStatus.NOT_APPLICABLE)
-            outcome = TransitionOutcome(
-                nature=OutcomeNature.DETERMINISTIC,
-                branches=(
-                    TransitionOutcomeBranch(
-                        branch_id=f"{transition_id}:no-op",
-                        label="no_selection",
-                        probability=None,
-                    ),
+            program = TransitionProgram(
+                program_id=f"{transition_id}:program",
+                root=_program_noop(
+                    transition_id,
+                    "empty_selection",
+                    evidence="cabt_legal_empty_selection",
                 ),
-                branch_coverage=1.0,
-                evidence=("cabt_legal_empty_selection",),
+                semantic_support=SemanticSupport.EXACT,
+                provenance=("cabt_legal_empty_selection",),
             )
+            outcome = _program_outcome(program)
             repeatability = _unknown_repeatability("empty_selection")
             timing = _current_prompt_timing()
         else:
             target = _merge_targets(tuple(item.target for item in bindings))
-            outcome = _merge_outcomes(tuple(item.outcome for item in bindings), transition_id)
+            program = TransitionProgram(
+                program_id=f"{transition_id}:program",
+                root=TransitionProgramNode(
+                    node_id=f"{transition_id}:program:root",
+                    kind=TransitionProgramNodeKind.SEQUENCE,
+                    path="candidate_selection",
+                    children=tuple(item.program.root for item in bindings),
+                    timing=_merge_timing(tuple(item.timing for item in bindings)),
+                    exact=all(
+                        item.program.semantic_support == SemanticSupport.EXACT
+                        and not item.program.unresolved_fields
+                        for item in bindings
+                    ),
+                    evidence=("cabt_ordered_selection_tuple",),
+                ),
+                semantic_support=(
+                    SemanticSupport.EXACT
+                    if all(
+                        item.program.semantic_support == SemanticSupport.EXACT
+                        and not item.program.unresolved_fields
+                        for item in bindings
+                    )
+                    else SemanticSupport.PARTIAL
+                ),
+                provenance=tuple(
+                    item.program.program_id for item in bindings
+                ),
+                unresolved_fields=tuple(
+                    sorted(
+                        {
+                            field
+                            for item in bindings
+                            for field in item.program.unresolved_fields
+                        }
+                    )
+                ),
+            )
+            outcome = _program_outcome(program)
             repeatability = _merge_repeatability(tuple(item.repeatability for item in bindings))
             timing = _merge_timing(tuple(item.timing for item in bindings))
         consumed = tuple(
@@ -641,10 +875,11 @@ class TransitionSurface:
                     key=lambda zone: zone.value,
                 )
             ),
+            program=program,
             target=target,
-            prerequisites=tuple(item for binding in bindings for item in binding.prerequisites),
-            resource_costs=tuple(item for binding in bindings for item in binding.resource_costs),
-            state_changes=tuple(item for binding in bindings for item in binding.state_changes),
+            prerequisites=program.prerequisites,
+            resource_costs=program.resource_costs,
+            state_changes=program.state_changes,
             window_footprint=ActionWindowFootprint(
                 consumed=consumed,
                 closed=closed,
@@ -686,6 +921,196 @@ def _fingerprint(value: object) -> str:
 
 def _stable_id(prefix: str, payload: object) -> str:
     return f"{prefix}:" + _fingerprint(payload)
+
+
+def _program_change_key(change: TransitionStateChange) -> str:
+    return canonical_json(
+        {
+            "code": change.code,
+            "operation": change.operation,
+        }
+    )
+
+
+def _program_cost_key(cost: TransitionCost) -> str:
+    return canonical_json(
+        {
+            "code": cost.code,
+            "operation": cost.operation,
+            "resource": cost.resource,
+            "quantity": cost.quantity,
+            "providers": cost.providers,
+            "consumption": cost.consumption,
+        }
+    )
+
+
+def _program_always_keys(
+    node: TransitionProgramNode,
+    *,
+    attribute: str,
+    key: Any,
+) -> frozenset[str]:
+    local = {
+        key(item)
+        for item in getattr(node, attribute)
+    }
+    for child in node.children:
+        local.update(
+            _program_always_keys(child, attribute=attribute, key=key)
+        )
+    if not node.branches:
+        return frozenset(local)
+
+    branch_keys = tuple(
+        _program_always_keys(
+            branch.body,
+            attribute=attribute,
+            key=key,
+        )
+        for branch in node.branches
+    )
+    if node.kind == TransitionProgramNodeKind.CHOICE:
+        minimum = node.minimum_selections or 0
+        if minimum > 0:
+            candidates = set().union(*branch_keys) if branch_keys else set()
+            local.update(
+                candidate
+                for candidate in candidates
+                if sum(candidate in values for values in branch_keys)
+                > len(branch_keys) - minimum
+            )
+    elif branch_keys:
+        local.update(set.intersection(*(set(values) for values in branch_keys)))
+    return frozenset(local)
+
+
+def _summary_authority(
+    changes: Sequence[TransitionStateChange],
+) -> TransitionAuthority:
+    authorities = {change.authority for change in changes}
+    for authority in (
+        TransitionAuthority.UNKNOWN,
+        TransitionAuthority.EFFECT_IR_PARTIAL,
+        TransitionAuthority.PROFILE_DERIVED,
+        TransitionAuthority.PRINTED_DEFINITION,
+        TransitionAuthority.EFFECT_IR_EXACT,
+        TransitionAuthority.INTRINSIC_RULE,
+        TransitionAuthority.CABT_EXECUTED,
+        TransitionAuthority.CABT_LEGAL,
+    ):
+        if authority in authorities:
+            return authority
+    return TransitionAuthority.UNKNOWN
+
+
+def _summarize_program_state_changes(
+    program: TransitionProgram,
+) -> tuple[TransitionStateChange, ...]:
+    grouped: dict[
+        str,
+        list[tuple[TransitionStateChange, TransitionProgramNode]],
+    ] = {}
+    for node in program.walk():
+        for change in node.state_changes:
+            grouped.setdefault(_program_change_key(change), []).append(
+                (change, node)
+            )
+    always = _program_always_keys(
+        program.root,
+        attribute="state_changes",
+        key=_program_change_key,
+    )
+    exact_authorities = {
+        TransitionAuthority.CABT_EXECUTED,
+        TransitionAuthority.EFFECT_IR_EXACT,
+        TransitionAuthority.PRINTED_DEFINITION,
+        TransitionAuthority.INTRINSIC_RULE,
+    }
+    summaries: list[TransitionStateChange] = []
+    for signature, occurrences in grouped.items():
+        changes = tuple(change for change, _node in occurrences)
+        representative = changes[0]
+        guaranteed = (
+            signature in always
+            and all(node.exact for _change, node in occurrences)
+            and all(change.authority in exact_authorities for change in changes)
+        )
+        summaries.append(
+            TransitionStateChange(
+                change_id=(
+                    f"{program.program_id}:summary-change:"
+                    f"{hashlib.sha256(signature.encode('utf-8')).hexdigest()[:20]}"
+                ),
+                operation=representative.operation,
+                code=representative.code,
+                guaranteed=guaranteed,
+                authority=_summary_authority(changes),
+                evidence=tuple(
+                    dict.fromkeys(
+                        (
+                            "transition_program_compatibility_summary",
+                            *(
+                                evidence
+                                for change in changes
+                                for evidence in change.evidence
+                            ),
+                        )
+                    )
+                ),
+            )
+        )
+    return tuple(summaries)
+
+
+def _summarize_program_costs(
+    program: TransitionProgram,
+) -> tuple[TransitionCost, ...]:
+    grouped: dict[str, list[tuple[TransitionCost, TransitionProgramNode]]] = {}
+    for node in program.walk():
+        for cost in node.resource_costs:
+            grouped.setdefault(_program_cost_key(cost), []).append((cost, node))
+    always = _program_always_keys(
+        program.root,
+        attribute="resource_costs",
+        key=_program_cost_key,
+    )
+    summaries: list[TransitionCost] = []
+    for signature, occurrences in grouped.items():
+        costs = tuple(cost for cost, _node in occurrences)
+        representative = costs[0]
+        summaries.append(
+            TransitionCost(
+                cost_id=(
+                    f"{program.program_id}:summary-cost:"
+                    f"{hashlib.sha256(signature.encode('utf-8')).hexdigest()[:20]}"
+                ),
+                code=representative.code,
+                operation=representative.operation,
+                resource=representative.resource,
+                quantity=representative.quantity,
+                providers=representative.providers,
+                consumption=representative.consumption,
+                mandatory=(
+                    signature in always
+                    and all(node.exact for _cost, node in occurrences)
+                    and all(cost.mandatory for cost in costs)
+                ),
+                evidence=tuple(
+                    dict.fromkeys(
+                        (
+                            "transition_program_compatibility_summary",
+                            *(
+                                evidence
+                                for cost in costs
+                                for evidence in cost.evidence
+                            ),
+                        )
+                    )
+                ),
+            )
+        )
+    return tuple(summaries)
 
 
 def _support(effects: Sequence[SemanticEffect]) -> tuple[SemanticSupport, float, tuple[str, ...]]:
@@ -872,6 +1297,662 @@ def _coin_branches(template_id: str, random_nodes: Sequence[SampleRandomNode]) -
     )
 
 
+def _program_noop(
+    template_id: str,
+    path: str,
+    *,
+    evidence: str,
+) -> TransitionProgramNode:
+    return TransitionProgramNode(
+        node_id=f"{template_id}:program:{path}",
+        kind=TransitionProgramNodeKind.NO_OP,
+        path=path,
+        evidence=(evidence,),
+    )
+
+
+def _compile_program_node(
+    template_id: str,
+    node: Any,
+    path: str,
+    *,
+    authority: TransitionAuthority,
+    timing: TransitionTiming,
+    as_cost: bool = False,
+) -> TransitionProgramNode:
+    """Compile one Effect IR node without losing its branch scope."""
+
+    node_id = f"{template_id}:program:{path}"
+    exact = authority == TransitionAuthority.EFFECT_IR_EXACT
+    common = {
+        "node_id": node_id,
+        "path": path,
+        "timing": timing,
+        "exact": exact,
+    }
+    if isinstance(node, NoOpNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.NO_OP,
+            evidence=("effect_ir_no_op", node.reason),
+            **common,
+        )
+    if isinstance(node, SequenceNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.SEQUENCE,
+            children=tuple(
+                _compile_program_node(
+                    template_id,
+                    child,
+                    f"{path}.{index}",
+                    authority=authority,
+                    timing=timing,
+                    as_cost=as_cost,
+                )
+                for index, child in enumerate(node.children)
+            ),
+            evidence=("effect_ir_sequence",),
+            **common,
+        )
+    if isinstance(node, SimultaneousNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.ALL_OF,
+            children=tuple(
+                _compile_program_node(
+                    template_id,
+                    child,
+                    f"{path}.{index}",
+                    authority=authority,
+                    timing=timing,
+                    as_cost=as_cost,
+                )
+                for index, child in enumerate(node.children)
+            ),
+            evidence=("effect_ir_simultaneous",),
+            **common,
+        )
+    if isinstance(node, PerformNode):
+        if as_cost:
+            cost = TransitionCost(
+                cost_id=f"{template_id}:cost:{path}",
+                code=node.operation.kind.value,
+                operation=node.operation,
+                resource=node.operation.source or node.operation.target,
+                quantity=node.operation.amount,
+                consumption=ResourceConsumption.CONSUMED,
+                mandatory=True,
+                evidence=(f"effect_ir_cost_node:{path}",),
+            )
+            return TransitionProgramNode(
+                kind=TransitionProgramNodeKind.OPERATION,
+                resource_costs=(cost,),
+                evidence=("effect_ir_cost_operation",),
+                **common,
+            )
+        change = _operation_change(
+            template_id,
+            path,
+            node.operation,
+            guaranteed=False,
+            authority=authority,
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.OPERATION,
+            state_changes=(change,),
+            evidence=("effect_ir_operation",),
+            **common,
+        )
+    if isinstance(node, ChooseNode):
+        target = TransitionTarget(
+            status=TargetBindingStatus.DEFERRED_TO_DEPENDENT_PROMPT,
+            specifications=(node.target,),
+            evidence=(f"effect_ir_target_node:{path}",),
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.TARGET_SELECTION,
+            targets=(target,),
+            evidence=("effect_ir_choose_target",),
+            **common,
+        )
+    if isinstance(node, ConditionalNode):
+        then_body = _compile_program_node(
+            template_id,
+            node.then_effect,
+            f"{path}.then",
+            authority=authority,
+            timing=timing,
+            as_cost=as_cost,
+        )
+        else_body = (
+            _compile_program_node(
+                template_id,
+                node.else_effect,
+                f"{path}.else",
+                authority=authority,
+                timing=timing,
+                as_cost=as_cost,
+            )
+            if node.else_effect is not None
+            else _program_noop(
+                template_id,
+                f"{path}.else",
+                evidence="effect_ir_implicit_else",
+            )
+        )
+        requirement = TransitionRequirement(
+            requirement_id=f"{template_id}:condition:{path}",
+            code="condition",
+            predicate=node.predicate,
+            evidence=(f"effect_ir_node:{path}",),
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.CONDITIONAL,
+            prerequisites=(requirement,),
+            branches=(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:then",
+                    label="condition_true",
+                    body=then_body,
+                    predicate=node.predicate,
+                    evidence=("effect_ir_conditional_then",),
+                ),
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:else",
+                    label="condition_false",
+                    body=else_body,
+                    predicate=("not", node.predicate),
+                    evidence=("effect_ir_conditional_else",),
+                ),
+            ),
+            evidence=("effect_ir_conditional",),
+            **common,
+        )
+    if isinstance(node, OptionalNode):
+        execute = _compile_program_node(
+            template_id,
+            node.effect,
+            f"{path}.execute",
+            authority=authority,
+            timing=timing,
+            as_cost=as_cost,
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.OPTIONAL,
+            branches=(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:execute",
+                    label="chosen",
+                    body=execute,
+                    evidence=(f"effect_ir_optional_chooser:{node.chooser.value}",),
+                ),
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:skip",
+                    label="declined",
+                    body=_program_noop(
+                        template_id,
+                        f"{path}.skip",
+                        evidence="effect_ir_optional_declined",
+                    ),
+                    evidence=(f"effect_ir_optional_chooser:{node.chooser.value}",),
+                ),
+            ),
+            evidence=("effect_ir_optional",),
+            **common,
+        )
+    if isinstance(node, ChoiceNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.CHOICE,
+            branches=tuple(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:option:{option.option_id}",
+                    label=option.option_id,
+                    body=_compile_program_node(
+                        template_id,
+                        option.effect,
+                        f"{path}.choice.{option.option_id}",
+                        authority=authority,
+                        timing=timing,
+                        as_cost=as_cost,
+                    ),
+                    evidence=(f"effect_ir_choice_chooser:{node.chooser.value}",),
+                )
+                for option in node.options
+            ),
+            minimum_selections=node.min_count,
+            maximum_selections=node.max_count,
+            evidence=("effect_ir_choice",),
+            **common,
+        )
+    if isinstance(node, SampleRandomNode):
+        outcome_branches = _coin_branches(template_id, (node,))
+        unresolved = () if outcome_branches is not None else ("random_outcomes",)
+        branches = (
+            tuple(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:{index}:{branch.label}",
+                    label=branch.label,
+                    probability=branch.probability,
+                    body=_program_noop(
+                        template_id,
+                        f"{path}.outcome.{index}",
+                        evidence="effect_ir_random_binding_outcome",
+                    ),
+                    evidence=("effect_ir_random_outcome",),
+                )
+                for index, branch in enumerate(outcome_branches)
+            )
+            if outcome_branches is not None
+            else (
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:unresolved",
+                    label="unresolved_outcome",
+                    probability=ProbabilityBound(lower=0.0, upper=1.0),
+                    body=_program_noop(
+                        template_id,
+                        f"{path}.outcome.unresolved",
+                        evidence="effect_ir_random_outcome_unresolved",
+                    ),
+                    evidence=("effect_ir_random_outcome_unresolved",),
+                ),
+            )
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.RANDOM,
+            branches=branches,
+            exact=exact and outcome_branches is not None,
+            unresolved_fields=unresolved,
+            evidence=(
+                f"effect_ir_random_experiment:{node.experiment}",
+                "effect_ir_random_parameters:" + canonical_json(node.parameters),
+            ),
+            node_id=node_id,
+            path=path,
+            timing=timing,
+        )
+    if isinstance(node, ForEachNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.FOR_EACH,
+            branches=(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:zero",
+                    label="empty_collection",
+                    body=_program_noop(
+                        template_id,
+                        f"{path}.zero",
+                        evidence="effect_ir_for_each_empty",
+                    ),
+                ),
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:one-or-more",
+                    label="one_or_more_items",
+                    body=_compile_program_node(
+                        template_id,
+                        node.effect,
+                        f"{path}.each",
+                        authority=authority,
+                        timing=timing,
+                        as_cost=as_cost,
+                    ),
+                    evidence=(
+                        "effect_ir_for_each_simultaneous"
+                        if node.simultaneous
+                        else "effect_ir_for_each_sequential",
+                    ),
+                ),
+            ),
+            exact=False,
+            unresolved_fields=("iteration_cardinality",),
+            evidence=("effect_ir_for_each",),
+            node_id=node_id,
+            path=path,
+            timing=timing,
+        )
+    if isinstance(node, AssignNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.ASSIGNMENT,
+            evidence=(f"effect_ir_assignment_chooser:{node.chooser.value}",),
+            **common,
+        )
+    if isinstance(node, CostGateNode):
+        paid_children = tuple(
+            _compile_program_node(
+                template_id,
+                cost,
+                f"{path}.cost.{index}",
+                authority=authority,
+                timing=timing,
+                as_cost=True,
+            )
+            for index, cost in enumerate(node.costs)
+        ) + (
+            _compile_program_node(
+                template_id,
+                node.effect,
+                f"{path}.effect",
+                authority=authority,
+                timing=timing,
+                as_cost=as_cost,
+            ),
+        )
+        paid = TransitionProgramNode(
+            node_id=f"{node_id}:paid-body",
+            kind=TransitionProgramNodeKind.SEQUENCE,
+            path=f"{path}.paid",
+            children=paid_children,
+            timing=timing,
+            exact=exact,
+            evidence=("effect_ir_cost_gate_paid_sequence",),
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.COST_GATE,
+            branches=(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:paid",
+                    label="cost_paid",
+                    body=paid,
+                    evidence=("effect_ir_cost_gate_paid",),
+                ),
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:not-paid",
+                    label="cost_not_paid",
+                    body=_program_noop(
+                        template_id,
+                        f"{path}.not_paid",
+                        evidence="effect_ir_cost_gate_not_paid",
+                    ),
+                    evidence=("effect_ir_cost_gate_not_paid",),
+                ),
+            ),
+            evidence=("effect_ir_cost_gate",),
+            **common,
+        )
+    if isinstance(node, InstallRuleNode):
+        change = TransitionStateChange(
+            change_id=f"{template_id}:change:{path}",
+            operation=None,
+            code=node.kind.value,
+            guaranteed=False,
+            authority=authority,
+            evidence=(f"effect_ir_node:{path}",),
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.INSTALL_RULE,
+            state_changes=(change,),
+            evidence=("effect_ir_install_rule",),
+            **common,
+        )
+    if isinstance(node, InstallTriggerNode):
+        change = TransitionStateChange(
+            change_id=f"{template_id}:change:{path}",
+            operation=None,
+            code=node.kind.value,
+            guaranteed=False,
+            authority=authority,
+            evidence=(f"effect_ir_node:{path}",),
+        )
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.INSTALL_TRIGGER,
+            state_changes=(change,),
+            branches=(
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:fires",
+                    label="trigger_fires",
+                    body=_compile_program_node(
+                        template_id,
+                        node.effect,
+                        f"{path}.trigger",
+                        authority=authority,
+                        timing=timing,
+                        as_cost=as_cost,
+                    ),
+                    evidence=("effect_ir_installed_trigger_fires",),
+                ),
+                TransitionProgramBranch(
+                    branch_id=f"{node_id}:does-not-fire",
+                    label="trigger_does_not_fire",
+                    body=_program_noop(
+                        template_id,
+                        f"{path}.not_triggered",
+                        evidence="effect_ir_installed_trigger_not_fired",
+                    ),
+                ),
+            ),
+            evidence=("effect_ir_install_trigger",),
+            **common,
+        )
+    if isinstance(node, InvokeReferencedEffectNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.INVOKE_REFERENCE,
+            exact=False,
+            unresolved_fields=("referenced_effect",),
+            evidence=(
+                f"effect_ir_reference_mode:{node.mode}",
+                f"effect_ir_reference_cost_policy:{node.cost_policy}",
+            ),
+            node_id=node_id,
+            path=path,
+            timing=timing,
+        )
+    if isinstance(node, OpaqueEffectNode):
+        return TransitionProgramNode(
+            kind=TransitionProgramNodeKind.OPAQUE,
+            exact=False,
+            unresolved_fields=("opaque_effect",),
+            evidence=("effect_ir_opaque", node.reason),
+            node_id=node_id,
+            path=path,
+            timing=timing,
+        )
+    return TransitionProgramNode(
+        kind=TransitionProgramNodeKind.OPAQUE,
+        exact=False,
+        unresolved_fields=("unknown_effect_node",),
+        evidence=(f"effect_ir_unknown_node:{type(node).__name__}",),
+        node_id=node_id,
+        path=path,
+        timing=timing,
+    )
+
+
+def _program_outcome(program: TransitionProgram) -> TransitionOutcome:
+    nodes = program.walk()
+    if (
+        not program.root.children
+        and not program.root.branches
+        and not program.root.state_changes
+        and program.semantic_support != SemanticSupport.EXACT
+    ):
+        return TransitionOutcome(
+            nature=OutcomeNature.UNKNOWN,
+            branch_coverage=0.0,
+            evidence=("transition_program_semantics_absent",),
+        )
+    if any(
+        node.kind
+        in {
+            TransitionProgramNodeKind.OPAQUE,
+            TransitionProgramNodeKind.INVOKE_REFERENCE,
+        }
+        for node in nodes
+    ):
+        return TransitionOutcome(
+            nature=OutcomeNature.UNKNOWN,
+            branch_coverage=0.0,
+            evidence=("transition_program_incomplete",),
+        )
+    random_nodes = tuple(
+        node for node in nodes if node.kind == TransitionProgramNodeKind.RANDOM
+    )
+    if random_nodes:
+        complete = all(
+            node.exact
+            and node.branches
+            and all(
+                branch.probability is not None
+                and branch.probability.is_exact
+                for branch in node.branches
+            )
+            for node in random_nodes
+        )
+        first = random_nodes[0]
+        return TransitionOutcome(
+            nature=OutcomeNature.STOCHASTIC,
+            branches=tuple(
+                TransitionOutcomeBranch(
+                    branch_id=branch.branch_id,
+                    label=branch.label,
+                    probability=branch.probability,
+                    state_changes=(),
+                )
+                for branch in first.branches
+            ),
+            branch_coverage=1.0 if complete else 0.0,
+            evidence=(
+                "transition_program_random_branches"
+                if complete
+                else "transition_program_random_bounds_incomplete",
+            ),
+        )
+    contingent_kinds = {
+        TransitionProgramNodeKind.CHOICE,
+        TransitionProgramNodeKind.OPTIONAL,
+        TransitionProgramNodeKind.CONDITIONAL,
+        TransitionProgramNodeKind.COST_GATE,
+        TransitionProgramNodeKind.FOR_EACH,
+        TransitionProgramNodeKind.INSTALL_TRIGGER,
+        TransitionProgramNodeKind.TARGET_SELECTION,
+        TransitionProgramNodeKind.ASSIGNMENT,
+    }
+    if any(node.kind in contingent_kinds for node in nodes):
+        return TransitionOutcome(
+            nature=OutcomeNature.CONTINGENT,
+            branch_coverage=(
+                1.0
+                if all(not node.unresolved_fields for node in nodes)
+                else 0.0
+            ),
+            evidence=("transition_program_explicit_branches",),
+        )
+    changes = program.state_changes
+    return TransitionOutcome(
+        nature=OutcomeNature.DETERMINISTIC,
+        branches=(
+            TransitionOutcomeBranch(
+                branch_id=f"{program.program_id}:deterministic",
+                label="described_effect",
+                probability=None,
+                state_changes=changes,
+            ),
+        ),
+        branch_coverage=1.0,
+        evidence=("transition_program_linear_exact_path",),
+    )
+
+
+def _build_effect_program(
+    template_id: str,
+    effects: Sequence[SemanticEffect],
+    *,
+    support: SemanticSupport,
+    provenance: Sequence[str],
+) -> TransitionProgram:
+    authority = (
+        TransitionAuthority.EFFECT_IR_EXACT
+        if support == SemanticSupport.EXACT
+        else TransitionAuthority.EFFECT_IR_PARTIAL
+    )
+    effect_nodes: list[TransitionProgramNode] = []
+    for effect_index, effect in enumerate(effects):
+        timing = _time_for_trigger(effect.activation.trigger)
+        prefix = f"effect.{effect_index}"
+        children: list[TransitionProgramNode] = []
+        if effect.activation.activation_costs:
+            children.extend(
+                _compile_program_node(
+                    template_id,
+                    cost,
+                    f"{prefix}.activation_cost.{index}",
+                    authority=authority,
+                    timing=timing,
+                    as_cost=True,
+                )
+                for index, cost in enumerate(
+                    effect.activation.activation_costs
+                )
+            )
+        children.append(
+            _compile_program_node(
+                template_id,
+                effect.body,
+                f"{prefix}.body",
+                authority=authority,
+                timing=timing,
+            )
+        )
+        prerequisites = (
+            (
+                TransitionRequirement(
+                    requirement_id=f"{template_id}:prerequisite:{effect_index}",
+                    code="activation_prerequisite",
+                    predicate=effect.activation.prerequisites,
+                    evidence=("effect_ir_activation",),
+                ),
+            )
+            if effect.activation.prerequisites is not None
+            else ()
+        )
+        effect_nodes.append(
+            TransitionProgramNode(
+                node_id=f"{template_id}:program:{prefix}",
+                kind=TransitionProgramNodeKind.SEQUENCE,
+                path=prefix,
+                children=tuple(children),
+                prerequisites=prerequisites,
+                timing=timing,
+                exact=authority == TransitionAuthority.EFFECT_IR_EXACT,
+                evidence=(
+                    f"effect_ir_activation_trigger:{effect.activation.trigger.value}",
+                ),
+            )
+        )
+    root = TransitionProgramNode(
+        node_id=f"{template_id}:program:root",
+        kind=TransitionProgramNodeKind.ALL_OF,
+        path="root",
+        children=tuple(effect_nodes),
+        exact=authority == TransitionAuthority.EFFECT_IR_EXACT,
+        evidence=("semantic_component_effects",),
+    )
+    unresolved = tuple(
+        sorted(
+            (
+                {
+                field
+                for node in (
+                    TransitionProgram(
+                        program_id=f"{template_id}:program",
+                        root=root,
+                        semantic_support=support,
+                    ).walk()
+                )
+                for field in node.unresolved_fields
+                }
+                | (
+                    {"semantic_completeness"}
+                    if support != SemanticSupport.EXACT
+                    else set()
+                )
+            )
+        )
+    )
+    return TransitionProgram(
+        program_id=f"{template_id}:program",
+        root=root,
+        semantic_support=support,
+        provenance=tuple(provenance),
+        unresolved_fields=unresolved,
+    )
+
+
 def _effect_template(
     reference: ComponentReference,
     card_id: int,
@@ -993,53 +2074,17 @@ def _effect_template(
                         + node.cost_policy
                     )
 
-    target = (
-        TransitionTarget(
-            status=TargetBindingStatus.DEFERRED_TO_DEPENDENT_PROMPT,
-            specifications=tuple(targets),
-            evidence=("effect_ir_target_spec",),
-        )
-        if targets
-        else TransitionTarget(status=TargetBindingStatus.NOT_APPLICABLE)
+    program = _build_effect_program(
+        template_id,
+        effect_tuple,
+        support=support,
+        provenance=(reference.stable_id, *support_evidence, *provenance),
     )
-    if random_nodes:
-        branches = _coin_branches(template_id, random_nodes)
-        outcome = TransitionOutcome(
-            nature=OutcomeNature.STOCHASTIC,
-            branches=branches or (),
-            branch_coverage=1.0 if branches is not None and not opaque else 0.0,
-            evidence=(
-                "effect_ir_exact_coin_distribution"
-                if branches is not None and not opaque
-                else "effect_ir_stochastic_bounds_unknown"
-            ,),
-        )
-    elif opaque or support in {SemanticSupport.OPAQUE, SemanticSupport.SCHEMA_ERROR}:
-        outcome = TransitionOutcome(
-            nature=OutcomeNature.UNKNOWN,
-            branch_coverage=0.0,
-            evidence=("effect_ir_outcome_incomplete",),
-        )
-    elif contingent:
-        outcome = TransitionOutcome(
-            nature=OutcomeNature.CONTINGENT,
-            branch_coverage=0.0,
-            evidence=("effect_ir_choice_or_condition",),
-        )
-    else:
-        outcome = TransitionOutcome(
-            nature=OutcomeNature.DETERMINISTIC,
-            branches=(
-                TransitionOutcomeBranch(
-                    branch_id=f"{template_id}:deterministic",
-                    label="described_effect",
-                    probability=None,
-                    state_changes=tuple(changes),
-                ),
-            ),
-            branch_coverage=1.0,
-            evidence=("effect_ir_no_random_node",),
-        )
+    target = _merge_targets(program.targets)
+    prerequisites = list(program.prerequisites)
+    costs = list(program.resource_costs)
+    changes = list(program.state_changes)
+    outcome = _program_outcome(program)
 
     present_limits = tuple(limit for limit in usage_limits if limit is not None)
     if present_limits:
@@ -1062,7 +2107,7 @@ def _effect_template(
         confidence=0.0,
         evidence=("effect_ir_trigger_absent",),
     )
-    unresolved = set()
+    unresolved = set(program.unresolved_fields)
     if opaque:
         unresolved.add("state_changes")
     if support != SemanticSupport.EXACT:
@@ -1079,6 +2124,7 @@ def _effect_template(
         activation_triggers=tuple(
             effect.activation.trigger for effect in effect_tuple
         ),
+        program=program,
         prerequisites=tuple(prerequisites),
         target=target,
         resource_costs=tuple(costs),
@@ -1196,17 +2242,51 @@ def _with_printed_attack_semantics(
             f"base_damage:{attack.base_damage}",
         ),
     )
-    outcome = template.outcome
-    if outcome.nature == OutcomeNature.DETERMINISTIC:
-        branches = tuple(
-            replace(
-                branch,
-                state_changes=(*branch.state_changes, damage_change),
-            )
-            for branch in outcome.branches
-        )
-        outcome = replace(outcome, branches=branches)
     no_effect_text = not template.effect_ids
+    printed_timing = TransitionTiming(
+        earliest=SemanticTimepoint.ATTACK_RESOLUTION,
+        latest=SemanticTimepoint.ATTACK_RESOLUTION,
+        confidence=1.0,
+        evidence=("printed_attack_timing",),
+    )
+    printed_node = TransitionProgramNode(
+        node_id=f"{template.template_id}:program:printed-attack",
+        kind=TransitionProgramNodeKind.OPERATION,
+        path="printed_attack",
+        prerequisites=(energy_requirement,),
+        state_changes=(replace(damage_change, guaranteed=False),),
+        timing=printed_timing,
+        exact=True,
+        evidence=("printed_attack_definition",),
+    )
+    program = replace(
+        template.program,
+        root=TransitionProgramNode(
+            node_id=f"{template.template_id}:program:attack-root",
+            kind=TransitionProgramNodeKind.ALL_OF,
+            path="attack_root",
+            children=(printed_node, template.program.root),
+            timing=printed_timing,
+            exact=template.program.root.exact or no_effect_text,
+            evidence=("printed_and_effect_attack_semantics",),
+        ),
+        semantic_support=(
+            SemanticSupport.EXACT
+            if no_effect_text
+            else template.program.semantic_support
+        ),
+        provenance=(*template.program.provenance, "printed_attack_definition"),
+        unresolved_fields=(
+            tuple(
+                field_name
+                for field_name in template.program.unresolved_fields
+                if field_name != "semantic_completeness"
+            )
+            if no_effect_text
+            else template.program.unresolved_fields
+        ),
+    )
+    outcome = _program_outcome(program)
     return replace(
         template,
         activation_triggers=tuple(
@@ -1215,15 +2295,12 @@ def _with_printed_attack_semantics(
                 TriggerKind.ATTACK_RESOLUTION,
             }
         ),
-        prerequisites=(energy_requirement, *template.prerequisites),
-        state_changes=(damage_change, *template.state_changes),
+        program=program,
+        prerequisites=program.prerequisites,
+        resource_costs=program.resource_costs,
+        state_changes=program.state_changes,
         outcome=outcome,
-        timing=TransitionTiming(
-            earliest=SemanticTimepoint.ATTACK_RESOLUTION,
-            latest=SemanticTimepoint.ATTACK_RESOLUTION,
-            confidence=1.0,
-            evidence=("printed_attack_timing",),
-        ),
+        timing=printed_timing,
         semantic_support=(
             SemanticSupport.EXACT
             if no_effect_text
@@ -1407,29 +2484,38 @@ def compile_intrinsic_action_templates() -> tuple[SemanticActionTemplate, ...]:
                 evidence=("intrinsic_action_timing",),
             )
         )
-        outcome = TransitionOutcome(
-            nature=(
-                OutcomeNature.UNKNOWN
+        program = TransitionProgram(
+            program_id=f"{template_id}:program",
+            root=TransitionProgramNode(
+                node_id=f"{template_id}:program:root",
+                kind=(
+                    TransitionProgramNodeKind.OPAQUE
+                    if unknown
+                    else TransitionProgramNodeKind.TARGET_SELECTION
+                    if selection
+                    else TransitionProgramNodeKind.OPERATION
+                ),
+                path="root",
+                prerequisites=prerequisites,
+                targets=(target,),
+                resource_costs=costs,
+                state_changes=tuple(
+                    replace(change, guaranteed=False) for change in changes
+                ),
+                timing=timing,
+                exact=not unknown,
+                unresolved_fields=("action_kind",) if unknown else (),
+                evidence=("intrinsic_rule_semantics",),
+            ),
+            semantic_support=(
+                SemanticSupport.UNASSESSED
                 if unknown
-                else OutcomeNature.CONTINGENT
-                if selection
-                else OutcomeNature.DETERMINISTIC
+                else SemanticSupport.EXACT
             ),
-            branches=(
-                ()
-                if selection or unknown
-                else (
-                    TransitionOutcomeBranch(
-                        branch_id=f"{template_id}:rule",
-                        label="intrinsic_rule_transition",
-                        probability=None,
-                        state_changes=changes,
-                    ),
-                )
-            ),
-            branch_coverage=0.0 if selection or unknown else 1.0,
-            evidence=("intrinsic_rule_semantics",),
+            provenance=(INTRINSIC_ACTION_SEMANTICS_VERSION,),
+            unresolved_fields=("action_kind",) if unknown else (),
         )
+        outcome = _program_outcome(program)
         templates.append(
             SemanticActionTemplate(
                 template_id=template_id,
@@ -1439,10 +2525,11 @@ def compile_intrinsic_action_templates() -> tuple[SemanticActionTemplate, ...]:
                 effect_ids=(),
                 role_tags=(),
                 activation_triggers=(),
-                prerequisites=prerequisites,
+                program=program,
+                prerequisites=program.prerequisites,
                 target=target,
-                resource_costs=costs,
-                state_changes=changes,
+                resource_costs=program.resource_costs,
+                state_changes=program.state_changes,
                 window_footprint=window,
                 ordering_constraints=(),
                 repeatability=(
@@ -2059,6 +3146,93 @@ def build_transition_surface(
             TransitionAuthority.INTRINSIC_RULE,
             *(authority for template in templates for authority in template.authorities),
         }
+        intrinsic_program_node = TransitionProgramNode(
+            node_id=(
+                f"option-program:{prompt_identity}:{option.choice_index}:intrinsic"
+            ),
+            kind=(
+                TransitionProgramNodeKind.OPAQUE
+                if kind == ActionKind.UNKNOWN
+                else TransitionProgramNodeKind.TARGET_SELECTION
+                if kind
+                in {
+                    ActionKind.CHOOSE,
+                    ActionKind.SELECT_TARGET,
+                    ActionKind.SELECT_RESOURCE,
+                    ActionKind.PAY_COST,
+                }
+                else TransitionProgramNodeKind.OPERATION
+            ),
+            path="intrinsic",
+            prerequisites=intrinsic_prerequisites,
+            targets=(target,),
+            resource_costs=intrinsic_costs,
+            state_changes=tuple(
+                replace(change, guaranteed=False)
+                for change in intrinsic_changes
+            ),
+            timing=_current_prompt_timing(),
+            exact=kind != ActionKind.UNKNOWN,
+            unresolved_fields=("action_kind",)
+            if kind == ActionKind.UNKNOWN
+            else (),
+            evidence=(
+                "cabt_current_legal_option",
+                "intrinsic_action_semantics",
+            ),
+        )
+        program_id = (
+            f"option-program:{prompt_identity}:{option.choice_index}"
+        )
+        option_program = TransitionProgram(
+            program_id=program_id,
+            root=TransitionProgramNode(
+                node_id=f"{program_id}:root",
+                kind=TransitionProgramNodeKind.ALL_OF,
+                path="root",
+                children=(
+                    *(template.program.root for template in templates),
+                    intrinsic_program_node,
+                ),
+                timing=_current_prompt_timing(),
+                exact=(
+                    kind != ActionKind.UNKNOWN
+                    and not unknown
+                    and all(
+                        template.semantic_support == SemanticSupport.EXACT
+                        for template in templates
+                    )
+                ),
+                unresolved_fields=tuple(unknown),
+                evidence=("option_transition_program",),
+            ),
+            semantic_support=(
+                SemanticSupport.EXACT
+                if kind != ActionKind.UNKNOWN
+                and not unknown
+                and all(
+                    template.semantic_support == SemanticSupport.EXACT
+                    for template in templates
+                )
+                else SemanticSupport.PARTIAL
+                if templates or kind != ActionKind.UNKNOWN
+                else SemanticSupport.UNASSESSED
+            ),
+            provenance=(
+                "cabt_current_legal_option",
+                *(template.program.program_id for template in templates),
+            ),
+            unresolved_fields=tuple(
+                sorted(
+                    set(unknown)
+                    | {
+                        field
+                        for template in templates
+                        for field in template.program.unresolved_fields
+                    }
+                )
+            ),
+        )
         bindings.append(
             OptionTransitionBinding(
                 choice_index=option.choice_index,
@@ -2081,61 +3255,15 @@ def build_transition_surface(
                 source_components=source_components,
                 source_entities=source_entities,
                 source_zones=_source_zones(option),
+                program=option_program,
                 target=target,
-                prerequisites=(*prerequisites, *intrinsic_prerequisites),
-                resource_costs=(*static_costs, *intrinsic_costs),
-                state_changes=(*static_changes, *intrinsic_changes),
+                prerequisites=option_program.prerequisites,
+                resource_costs=option_program.resource_costs,
+                state_changes=option_program.state_changes,
                 window_footprint=window,
                 ordering_constraints=ordering,
                 repeatability=repeatability,
-                outcome=(
-                    outcome
-                    if templates
-                    else TransitionOutcome(
-                        nature=(
-                            OutcomeNature.UNKNOWN
-                            if kind == ActionKind.UNKNOWN
-                            else OutcomeNature.CONTINGENT
-                            if kind in {
-                                ActionKind.CHOOSE,
-                                ActionKind.SELECT_TARGET,
-                                ActionKind.SELECT_RESOURCE,
-                                ActionKind.PAY_COST,
-                            }
-                            else OutcomeNature.DETERMINISTIC
-                        ),
-                        branches=(
-                            ()
-                            if kind in {
-                                ActionKind.UNKNOWN,
-                                ActionKind.CHOOSE,
-                                ActionKind.SELECT_TARGET,
-                                ActionKind.SELECT_RESOURCE,
-                                ActionKind.PAY_COST,
-                            }
-                            else (
-                                TransitionOutcomeBranch(
-                                    branch_id=f"intrinsic:{kind.value}:{option.choice_index}",
-                                    label="cabt_intrinsic_transition",
-                                    probability=None,
-                                    state_changes=intrinsic_changes,
-                                ),
-                            )
-                        ),
-                        branch_coverage=(
-                            1.0
-                            if kind not in {
-                                ActionKind.UNKNOWN,
-                                ActionKind.CHOOSE,
-                                ActionKind.SELECT_TARGET,
-                                ActionKind.SELECT_RESOURCE,
-                                ActionKind.PAY_COST,
-                            }
-                            else 0.0
-                        ),
-                        evidence=("intrinsic_action_semantics",),
-                    )
-                ),
+                outcome=_program_outcome(option_program),
                 timing=_current_prompt_timing(),
                 authorities=tuple(authorities),
                 confidence=confidence,
@@ -2291,6 +3419,10 @@ __all__ = [
     "TransitionOrderingConstraint",
     "TransitionOutcome",
     "TransitionOutcomeBranch",
+    "TransitionProgram",
+    "TransitionProgramBranch",
+    "TransitionProgramNode",
+    "TransitionProgramNodeKind",
     "TransitionRepeatability",
     "TransitionRequirement",
     "TransitionStateChange",

@@ -142,7 +142,7 @@ from .trace import (
 from .worlds import DeterminizedWorld, WorldBatch
 
 
-SEARCH_ENGINE_VERSION = "world-major-search.v15"
+SEARCH_ENGINE_VERSION = "world-major-search.v16"
 SEARCH_GATE_VERSION = "search-gate.v3"
 
 

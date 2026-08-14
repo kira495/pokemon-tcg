@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from types import MappingProxyType
 from typing import Any, Protocol
@@ -27,15 +27,17 @@ from .plans import (
     PlanStatus,
     ReachabilityStatus,
     Requirement,
+    SemanticDeadline,
     goal_transition_reachability_strength,
 )
 from .plan_graphs import CandidatePlanImpact, find_compatibility_certificate
 from .strategic_state import StrategicState
 
 
-EVALUATOR_VERSION = "transparent-evaluator.v10"
+EVALUATOR_VERSION = "transparent-evaluator.v12"
 DETERMINISTIC_MILESTONE_VERSION = "deterministic-milestones.v1"
 RISK_POSTURE_POLICY_VERSION = "risk-posture-policy.v2"
+PLAN_PORTFOLIO_VERSION = "plan-portfolio.v1"
 
 # Documented seat-symmetry tolerance: evaluating one fully known symmetric
 # state (identical knowledge supplied for both seats) from opposite root
@@ -116,6 +118,7 @@ class PolicyDecisionLevel(str, Enum):
     DETERMINISTIC_OUTCOME = "deterministic_outcome"
     HARD_CLASSIFICATION = "hard_classification"
     DETERMINISTIC_MILESTONES = "deterministic_milestones"
+    PLAN_PORTFOLIO = "plan_portfolio"
     WITHIN_CLASS_VALUE = "within_class_value"
     CONFIDENCE = "confidence"
     CATASTROPHIC_RISK = "catastrophic_risk"
@@ -617,6 +620,97 @@ class MilestoneDominance(str, Enum):
     UNKNOWN = "unknown"
 
 
+class PlanPortfolioAuthority(str, Enum):
+    """Authority masks for portfolio axes; unlike axes are incomparable."""
+
+    CABT_EXACT = "cabt_exact"
+    ALLOCATOR_EXACT = "allocator_exact"
+    CONSERVATIVE_MODEL = "conservative_model"
+    HEURISTIC = "heuristic"
+
+
+class PlanPortfolioDominance(str, Enum):
+    FIRST_DOMINATES = "first_dominates"
+    SECOND_DOMINATES = "second_dominates"
+    EQUIVALENT = "equivalent"
+    INCOMPARABLE = "incomparable"
+    UNKNOWN = "unknown"
+
+
+@dataclass(frozen=True, kw_only=True)
+class PlanPortfolioAxis:
+    """One known positive-direction value and its comparison authority."""
+
+    value: float
+    authority: PlanPortfolioAuthority
+    confidence: float
+    evidence: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if (
+            isinstance(self.value, bool)
+            or not isinstance(self.value, (int, float))
+            or not math.isfinite(float(self.value))
+        ):
+            raise ValueError("plan portfolio axis values must be finite")
+        if not 0.0 <= float(self.confidence) <= 1.0:
+            raise ValueError("plan portfolio axis confidence must be in [0, 1]")
+        object.__setattr__(self, "value", float(self.value))
+        object.__setattr__(self, "confidence", float(self.confidence))
+        object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+
+
+@dataclass(frozen=True, kw_only=True)
+class PlanPortfolioVector:
+    """Masked, positive-direction strategic axes for one candidate."""
+
+    candidate_id: str
+    urgent_goals_preserved: PlanPortfolioAxis | None = None
+    current_turn_goals_advanced: PlanPortfolioAxis | None = None
+    immediate_prize_lower_bound: PlanPortfolioAxis | None = None
+    prize_clock_improvement: PlanPortfolioAxis | None = None
+    compatible_route_bundles: PlanPortfolioAxis | None = None
+    control_lower_bound: PlanPortfolioAxis | None = None
+    viable_alternative_routes: PlanPortfolioAxis | None = None
+    minimum_deadline_slack: PlanPortfolioAxis | None = None
+    minimum_resource_slack: PlanPortfolioAxis | None = None
+    negative_opportunity_cost: PlanPortfolioAxis | None = None
+    diagnostics: tuple[str, ...] = ()
+    version: str = PLAN_PORTFOLIO_VERSION
+
+    def __post_init__(self) -> None:
+        if not self.candidate_id:
+            raise ValueError("plan portfolio candidate identity is required")
+        if self.version != PLAN_PORTFOLIO_VERSION:
+            raise ValueError("unsupported plan portfolio version")
+        object.__setattr__(
+            self,
+            "diagnostics",
+            tuple(dict.fromkeys(self.diagnostics)),
+        )
+
+    def axes(self) -> Mapping[str, PlanPortfolioAxis]:
+        names = (
+            "urgent_goals_preserved",
+            "current_turn_goals_advanced",
+            "immediate_prize_lower_bound",
+            "prize_clock_improvement",
+            "compatible_route_bundles",
+            "control_lower_bound",
+            "viable_alternative_routes",
+            "minimum_deadline_slack",
+            "minimum_resource_slack",
+            "negative_opportunity_cost",
+        )
+        return MappingProxyType(
+            {
+                name: value
+                for name in names
+                if (value := getattr(self, name)) is not None
+            }
+        )
+
+
 @dataclass(frozen=True, kw_only=True)
 class DeterministicMilestoneVector:
     """Root-relative, probability-free facts from one executed successor.
@@ -815,12 +909,21 @@ class LineOutcome:
     goal_transition: GoalTransition | None = None
     proof_facts: tuple[str, ...] = ()
     evidence: tuple[str, ...] = ()
+    immediate_prizes_awarded: int | None = None
 
     def __post_init__(self) -> None:
         if not self.line_id:
             raise ValueError("line_id must not be empty")
         if self.semantic_action_count < 0:
             raise ValueError("semantic_action_count must be non-negative")
+        if (
+            self.immediate_prizes_awarded is not None
+            and (
+                type(self.immediate_prizes_awarded) is not int
+                or self.immediate_prizes_awarded < 0
+            )
+        ):
+            raise ValueError("immediate Prize award must be non-negative")
         terminal_class = (
             None
             if self.deterministic_milestones is None
@@ -917,11 +1020,25 @@ class HeuristicAssessment:
     plans_enabled: tuple[str, ...] = ()
     plans_disabled: tuple[str, ...] = ()
     plan_impact: CandidatePlanImpact | None = None
+    plan_portfolio: PlanPortfolioVector | None = None
     diagnostics: tuple[str, ...] = ()
     line_outcome: LineOutcome | None = None
     line_outcome_availability: LineOutcomeAvailability = field(init=False)
 
     def __post_init__(self) -> None:
+        if self.plan_portfolio is not None:
+            candidate_id = str(
+                getattr(self.candidate, "candidate_id", repr(self.candidate))
+            )
+            if self.plan_portfolio.candidate_id != candidate_id:
+                # Preserve dataclasses.replace compatibility for search and
+                # learning adapters that clone an assessment onto an
+                # identity-equivalent candidate.
+                object.__setattr__(
+                    self,
+                    "plan_portfolio",
+                    replace(self.plan_portfolio, candidate_id=candidate_id),
+                )
         object.__setattr__(
             self,
             "line_outcome_availability",
@@ -931,6 +1048,280 @@ class HeuristicAssessment:
                 else LineOutcomeAvailability.NOT_EVALUATED
             ),
         )
+
+
+def _portfolio_axis(
+    value: float | int,
+    authority: PlanPortfolioAuthority,
+    confidence: float,
+    *evidence: str,
+) -> PlanPortfolioAxis:
+    return PlanPortfolioAxis(
+        value=float(value),
+        authority=authority,
+        confidence=confidence,
+        evidence=tuple(evidence),
+    )
+
+
+def build_plan_portfolio_vector(
+    candidate_id: str,
+    state: StrategicState,
+    *,
+    obligations_completed: Sequence[str] = (),
+    plans_enabled: Sequence[str] = (),
+    plan_impact: CandidatePlanImpact | None = None,
+    line_outcome: LineOutcome | None = None,
+    control_lower_bound: PlanPortfolioAxis | None = None,
+) -> PlanPortfolioVector:
+    """Build the masked portfolio axes supported for one root candidate."""
+
+    graph = state.plan_graph
+    impact = plan_impact
+    disabled = set(impact.plans_disabled if impact is not None else ())
+    lost_routes = set(impact.routes_lost if impact is not None else ())
+    impact_confidence = impact.confidence if impact is not None else 1.0
+    allocator_authority = (
+        PlanPortfolioAuthority.ALLOCATOR_EXACT
+        if impact is not None and impact.categorical and not graph.truncated
+        else PlanPortfolioAuthority.HEURISTIC
+    )
+
+    urgent = tuple(
+        goal
+        for goal in graph.goals
+        if goal.kind
+        in {
+            PlanKind.SURVIVE_OPPONENT_REPLY,
+            PlanKind.AVOID_DECK_OUT,
+        }
+        and goal.status != PlanStatus.IMPOSSIBLE
+    )
+    urgent_preserved = sum(
+        goal.source_plan_id not in disabled for goal in urgent
+    )
+
+    current_deadlines = {
+        SemanticDeadline.NOW,
+        SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        SemanticDeadline.BY_END_OF_CURRENT_TURN,
+    }
+    current_plan_ids = {
+        goal.source_plan_id
+        for goal in graph.goals
+        if goal.deadline in current_deadlines
+    }
+    obligation_plan = {
+        obligation.obligation_id: obligation.plan_id
+        for obligation in graph.obligations
+    }
+    completed_plan_ids = {
+        obligation_plan[obligation_id]
+        for obligation_id in obligations_completed
+        if obligation_id in obligation_plan
+    }
+    advanced_plan_ids = current_plan_ids.intersection(
+        set(plans_enabled) | completed_plan_ids
+    )
+    goal_by_plan = {goal.source_plan_id: goal for goal in graph.goals}
+    advanced = sum(
+        (
+            goal_by_plan[plan_id].deadline_probability.lower_probability
+            if goal_by_plan[plan_id].deadline_probability is not None
+            else 1.0
+        )
+        for plan_id in advanced_plan_ids
+    )
+
+    bundle = find_compatibility_certificate(
+        graph,
+        PlanKind.ATTACK_THIS_TURN,
+        PlanKind.PREPARE_NEXT_ATTACKER,
+        PlanKind.SURVIVE_OPPONENT_REPLY,
+    )
+    bundle_preserved = int(
+        bundle is not None
+        and not disabled.intersection(bundle.plan_ids)
+        and not lost_routes.intersection(bundle.route_ids)
+    )
+
+    viable_routes = tuple(
+        route
+        for route in graph.routes
+        if route.status != PlanStatus.IMPOSSIBLE
+        and route.source_plan_id not in disabled
+        and route.route_id not in lost_routes
+    )
+    probabilistic_viable_routes = tuple(
+        route
+        for route in viable_routes
+        if route.deadline_probability is not None
+    )
+    viable_route_lower_bound = sum(
+        (
+            route.deadline_probability.lower_probability
+            if route.deadline_probability is not None
+            else 1.0
+        )
+        for route in viable_routes
+    )
+
+    milestone = (
+        line_outcome.deterministic_milestones
+        if line_outcome is not None
+        else None
+    )
+    prize_clock = (
+        None
+        if milestone is None or milestone.prize_clock_lower_bound is None
+        else _portfolio_axis(
+            -milestone.prize_clock_lower_bound,
+            PlanPortfolioAuthority.CABT_EXACT,
+            1.0,
+            "deterministic_prize_clock_lower_bound",
+        )
+    )
+    immediate_prizes = (
+        None
+        if line_outcome is None
+        or line_outcome.immediate_prizes_awarded is None
+        else _portfolio_axis(
+            line_outcome.immediate_prizes_awarded,
+            PlanPortfolioAuthority.CABT_EXACT,
+            1.0,
+            "cabt_executed_immediate_prize_award",
+        )
+    )
+    resource_slack = (
+        impact.minimum_resource_slack_after
+        if impact is not None
+        else None
+    )
+    deadline_slack = (
+        impact.minimum_deadline_slack_after
+        if impact is not None
+        else None
+    )
+    opportunity_cost = (
+        sum(cost.urgency for cost in impact.opportunity_costs)
+        if impact is not None
+        else None
+    )
+    if control_lower_bound is None and state.control_projection is not None:
+        projection = state.control_projection
+        control_lower_bound = _portfolio_axis(
+            projection.control_lower_bound,
+            PlanPortfolioAuthority.CONSERVATIVE_MODEL,
+            projection.confidence,
+            "opponent_scenario_control_projection",
+            *projection.diagnostics,
+        )
+    return PlanPortfolioVector(
+        candidate_id=candidate_id,
+        urgent_goals_preserved=_portfolio_axis(
+            urgent_preserved,
+            allocator_authority,
+            impact_confidence,
+            "urgent_survival_and_deck_out_goals",
+        ),
+        current_turn_goals_advanced=_portfolio_axis(
+            advanced,
+            PlanPortfolioAuthority.HEURISTIC,
+            impact_confidence,
+            "current_turn_goal_and_obligation_progress",
+        ),
+        immediate_prize_lower_bound=immediate_prizes,
+        prize_clock_improvement=prize_clock,
+        compatible_route_bundles=_portfolio_axis(
+            bundle_preserved,
+            (
+                PlanPortfolioAuthority.ALLOCATOR_EXACT
+                if bundle is not None and bundle.categorical and not graph.truncated
+                else PlanPortfolioAuthority.HEURISTIC
+            ),
+            impact_confidence,
+            "current_next_survival_bundle",
+        ),
+        control_lower_bound=control_lower_bound,
+        viable_alternative_routes=_portfolio_axis(
+            viable_route_lower_bound,
+            (
+                PlanPortfolioAuthority.CONSERVATIVE_MODEL
+                if probabilistic_viable_routes
+                else allocator_authority
+            ),
+            impact_confidence,
+            "joint_plan_viable_routes_after_candidate",
+            *(
+                ("probabilistic_route_lower_bounds_applied",)
+                if probabilistic_viable_routes
+                else ()
+            ),
+        ),
+        minimum_deadline_slack=(
+            None
+            if deadline_slack is None
+            else _portfolio_axis(
+                deadline_slack,
+                allocator_authority,
+                impact_confidence,
+                "joint_plan_minimum_deadline_slack_after_candidate",
+            )
+        ),
+        minimum_resource_slack=(
+            None
+            if resource_slack is None
+            else _portfolio_axis(
+                resource_slack,
+                allocator_authority,
+                impact_confidence,
+                "joint_plan_minimum_resource_slack_after_candidate",
+            )
+        ),
+        negative_opportunity_cost=(
+            None
+            if opportunity_cost is None
+            else _portfolio_axis(
+                -opportunity_cost,
+                allocator_authority,
+                impact_confidence,
+                "joint_plan_irreversible_opportunity_cost",
+            )
+        ),
+        diagnostics=(
+            ("joint_graph_truncated",) if graph.truncated else ()
+        ),
+    )
+
+
+def compare_plan_portfolios(
+    first: PlanPortfolioVector,
+    second: PlanPortfolioVector,
+) -> PlanPortfolioDominance:
+    """Compare only common axes with identical authority masks."""
+
+    first_axes = first.axes()
+    second_axes = second.axes()
+    common = tuple(
+        name
+        for name in first_axes.keys() & second_axes.keys()
+        if first_axes[name].authority == second_axes[name].authority
+    )
+    if not common:
+        return PlanPortfolioDominance.UNKNOWN
+    first_better = any(
+        first_axes[name].value > second_axes[name].value for name in common
+    )
+    second_better = any(
+        second_axes[name].value > first_axes[name].value for name in common
+    )
+    if first_better and not second_better:
+        return PlanPortfolioDominance.FIRST_DOMINATES
+    if second_better and not first_better:
+        return PlanPortfolioDominance.SECOND_DOMINATES
+    if first_better and second_better:
+        return PlanPortfolioDominance.INCOMPARABLE
+    return PlanPortfolioDominance.EQUIVALENT
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -2720,6 +3111,18 @@ def _assessment_milestone_relation(
     )
 
 
+def _assessment_portfolio_relation(
+    first: HeuristicAssessment,
+    second: HeuristicAssessment,
+) -> PlanPortfolioDominance:
+    if first.plan_portfolio is None or second.plan_portfolio is None:
+        return PlanPortfolioDominance.UNKNOWN
+    return compare_plan_portfolios(
+        first.plan_portfolio,
+        second.plan_portfolio,
+    )
+
+
 def compare_assessments(
     first: HeuristicAssessment,
     second: HeuristicAssessment,
@@ -2742,6 +3145,11 @@ def compare_assessments(
     if relation == MilestoneDominance.FIRST_DOMINATES:
         return -1
     if relation == MilestoneDominance.SECOND_DOMINATES:
+        return 1
+    portfolio_relation = _assessment_portfolio_relation(first, second)
+    if portfolio_relation == PlanPortfolioDominance.FIRST_DOMINATES:
+        return -1
+    if portfolio_relation == PlanPortfolioDominance.SECOND_DOMINATES:
         return 1
     first_key = assessment_preference_key(first, posture=posture)
     second_key = assessment_preference_key(second, posture=posture)
@@ -2873,12 +3281,44 @@ def sort_assessments(
             # make policy selection loop forever.
             if not front:
                 front = [remaining[0]]
-            front.sort(
-                key=lambda assessment: preference_key_by_identity[
-                    id(assessment)
+            portfolio_remaining = list(front)
+            portfolio_dominators: dict[int, set[int]] = {
+                id(candidate): set() for candidate in portfolio_remaining
+            }
+            for index, first in enumerate(portfolio_remaining):
+                for second in portfolio_remaining[index + 1 :]:
+                    relation = _assessment_portfolio_relation(first, second)
+                    if relation == PlanPortfolioDominance.FIRST_DOMINATES:
+                        portfolio_dominators[id(second)].add(id(first))
+                    elif relation == PlanPortfolioDominance.SECOND_DOMINATES:
+                        portfolio_dominators[id(first)].add(id(second))
+            while portfolio_remaining:
+                portfolio_identities = {
+                    id(candidate) for candidate in portfolio_remaining
+                }
+                portfolio_front = [
+                    candidate
+                    for candidate in portfolio_remaining
+                    if not portfolio_dominators[id(candidate)].intersection(
+                        portfolio_identities
+                    )
                 ]
-            )
-            ordered.extend(front)
+                if not portfolio_front:
+                    portfolio_front = [portfolio_remaining[0]]
+                portfolio_front.sort(
+                    key=lambda assessment: preference_key_by_identity[
+                        id(assessment)
+                    ]
+                )
+                ordered.extend(portfolio_front)
+                portfolio_front_ids = {
+                    id(candidate) for candidate in portfolio_front
+                }
+                portfolio_remaining = [
+                    candidate
+                    for candidate in portfolio_remaining
+                    if id(candidate) not in portfolio_front_ids
+                ]
             front_identity = {id(candidate) for candidate in front}
             remaining = [
                 candidate
@@ -2962,6 +3402,33 @@ def explain_assessment_preference(
             ),
             deciding_level=PolicyDecisionLevel.DETERMINISTIC_MILESTONES,
         )
+    portfolio_relation = _assessment_portfolio_relation(first, second)
+    if portfolio_relation in {
+        PlanPortfolioDominance.FIRST_DOMINATES,
+        PlanPortfolioDominance.SECOND_DOMINATES,
+    }:
+        preferred, alternative = (
+            (first, second)
+            if portfolio_relation == PlanPortfolioDominance.FIRST_DOMINATES
+            else (second, first)
+        )
+        return AssessmentPreferenceExplanation(
+            preferred_candidate_id=str(
+                getattr(
+                    preferred.candidate,
+                    "candidate_id",
+                    repr(preferred.candidate),
+                )
+            ),
+            alternative_candidate_id=str(
+                getattr(
+                    alternative.candidate,
+                    "candidate_id",
+                    repr(alternative.candidate),
+                )
+            ),
+            deciding_level=PolicyDecisionLevel.PLAN_PORTFOLIO,
+        )
     for (level, first_value), (other_level, second_value) in zip(
         first_components[3:],
         second_components[3:],
@@ -3010,6 +3477,7 @@ def assess_candidate(
     plans_enabled: tuple[str, ...] = (),
     plans_disabled: tuple[str, ...] = (),
     plan_impact: CandidatePlanImpact | None = None,
+    plan_portfolio: PlanPortfolioVector | None = None,
     diagnostics: tuple[str, ...] = (),
     hard_classification: HardClassification = HardClassification.NONE,
     line_outcome: LineOutcome | None = None,
@@ -3077,6 +3545,7 @@ def assess_candidate(
         plans_enabled=tuple(sorted(set(plans_enabled))),
         plans_disabled=tuple(sorted(set(plans_disabled))),
         plan_impact=plan_impact,
+        plan_portfolio=plan_portfolio,
         diagnostics=tuple(dict.fromkeys(diagnostics)),
         line_outcome=line_outcome,
     )
@@ -3101,6 +3570,11 @@ __all__ = [
     "LineOutcomeAvailability",
     "LineOutcomeClass",
     "MilestoneDominance",
+    "PLAN_PORTFOLIO_VERSION",
+    "PlanPortfolioAuthority",
+    "PlanPortfolioAxis",
+    "PlanPortfolioDominance",
+    "PlanPortfolioVector",
     "PolicyDecisionLevel",
     "RISK_POSTURE_POLICY_VERSION",
     "RiskPosture",
@@ -3111,11 +3585,13 @@ __all__ = [
     "assess_candidate",
     "assessment_preference_key",
     "build_deterministic_milestone_vector",
+    "build_plan_portfolio_vector",
     "classify_goal_transition",
     "classify_line_outcome",
     "compare_deterministic_milestones",
     "compare_assessments",
     "compare_line_outcomes",
+    "compare_plan_portfolios",
     "decide_risk_posture",
     "evaluate_leaf",
     "explain_assessment_preference",

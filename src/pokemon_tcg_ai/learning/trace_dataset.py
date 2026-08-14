@@ -258,6 +258,7 @@ _PARSER_UNCERTAINTY_CODES = {
 _STRATEGIC_UNCERTAINTY_CODES = frozenset(
     {
         "actor_deck_profile_unknown",
+        "controlled_deck_belief_unavailable",
         "controlled_profile_unknown_semantics",
         "public_knowledge_contradiction",
     }
@@ -900,10 +901,13 @@ def _context_from_strategic_state(
         root_player=state.root_player,
         decision_player=state.decision_player,
         deck_profile=state.controlled_deck_profile,
+        controlled_deck_belief=state.controlled_deck_belief,
         actor_deck_profile=state.actor_deck_profile,
         opponent_deck_profile=state.opponent_deck_profile,
         public_knowledge=state.public_knowledge,
         belief_summary=state.belief_summary,
+        opponent_scenarios=state.opponent_scenarios,
+        control_projection=state.control_projection,
         # Slots are observer-scoped: the builder fingerprints the root
         # observer's full ledger plus the redacted opponent-observer ledger,
         # never the decision-routed property view.

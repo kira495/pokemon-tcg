@@ -92,6 +92,20 @@ def test_baseline_is_deterministic_legal_and_prefers_ready_attack():
         candidate.candidate_id
         for candidate in first.retained_candidates
     }
+    selected_transition = next(
+        transition
+        for transition in first.transitions
+        if transition.candidate_id == first.selected_candidate.candidate_id
+    )
+    assert first.outgoing_intent is not None
+    assert (
+        first.outgoing_intent.parent_program_id
+        == selected_transition.program.program_id
+    )
+    assert (
+        first.outgoing_intent.parent_program_branch_ids
+        == selected_transition.program.dependent_prompt_parent_branch_ids
+    )
 
 
 def test_baseline_default_derives_typed_fail_closed_risk_posture():
@@ -140,12 +154,12 @@ def test_baseline_propagates_planner_explanations_and_retention_roles():
     assert "attack" in result.retention_report.covered_roles
     assert result.reason_codes == (
         "shared_policy_comparator_selected",
-        "policy_deciding_level:within_class_value",
+        "policy_deciding_level:plan_portfolio",
         "line_outcome_availability:not_evaluated",
     )
     assert (
         result.selection_deciding_level
-        == PolicyDecisionLevel.WITHIN_CLASS_VALUE
+        == PolicyDecisionLevel.PLAN_PORTFOLIO
     )
 
 
@@ -306,6 +320,6 @@ def test_first_deciding_level_is_stable_under_option_permutation():
     assert (
         original.selection_deciding_level
         == permuted.selection_deciding_level
-        == PolicyDecisionLevel.WITHIN_CLASS_VALUE
+        == PolicyDecisionLevel.PLAN_PORTFOLIO
     )
     assert original.reason_codes[1] == permuted.reason_codes[1]

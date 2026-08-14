@@ -34,7 +34,7 @@ from .chance import (
 )
 
 
-SEARCH_TRACE_VERSION = "search-trace.v12"
+SEARCH_TRACE_VERSION = "search-trace.v13"
 _LEGACY_SEARCH_TRACE_VERSIONS = frozenset(
     {
         "search-trace.v6",
@@ -43,6 +43,7 @@ _LEGACY_SEARCH_TRACE_VERSIONS = frozenset(
         "search-trace.v9",
         "search-trace.v10",
         "search-trace.v11",
+        "search-trace.v12",
     }
 )
 _CANDIDATE_EVIDENCE_TRACE_VERSIONS = frozenset(
@@ -52,6 +53,7 @@ _CANDIDATE_EVIDENCE_TRACE_VERSIONS = frozenset(
         "search-trace.v9",
         "search-trace.v10",
         "search-trace.v11",
+        "search-trace.v12",
         SEARCH_TRACE_VERSION,
     }
 )
@@ -61,20 +63,21 @@ _TYPED_OVERRIDE_TRACE_VERSIONS = frozenset(
         "search-trace.v9",
         "search-trace.v10",
         "search-trace.v11",
+        "search-trace.v12",
         SEARCH_TRACE_VERSION,
     }
 )
 _MILESTONE_TRACE_VERSIONS = frozenset(
-    {"search-trace.v9", "search-trace.v10", "search-trace.v11", SEARCH_TRACE_VERSION}
+    {"search-trace.v9", "search-trace.v10", "search-trace.v11", "search-trace.v12", SEARCH_TRACE_VERSION}
 )
 _MILESTONE_EVENT_FINGERPRINT_TRACE_VERSIONS = frozenset(
-    {"search-trace.v10", "search-trace.v11", SEARCH_TRACE_VERSION}
+    {"search-trace.v10", "search-trace.v11", "search-trace.v12", SEARCH_TRACE_VERSION}
 )
 _CANDIDATE_CHANCE_TRACE_VERSIONS = frozenset(
-    {"search-trace.v10", "search-trace.v11", SEARCH_TRACE_VERSION}
+    {"search-trace.v10", "search-trace.v11", "search-trace.v12", SEARCH_TRACE_VERSION}
 )
-_TRANSITION_TRACE_VERSIONS = frozenset({"search-trace.v11", SEARCH_TRACE_VERSION})
-_JOINT_PLAN_TRACE_VERSIONS = frozenset({SEARCH_TRACE_VERSION})
+_TRANSITION_TRACE_VERSIONS = frozenset({"search-trace.v11", "search-trace.v12", SEARCH_TRACE_VERSION})
+_JOINT_PLAN_TRACE_VERSIONS = frozenset({"search-trace.v12", SEARCH_TRACE_VERSION})
 
 
 def _validate_optional_mass(value: float | None, label: str) -> None:

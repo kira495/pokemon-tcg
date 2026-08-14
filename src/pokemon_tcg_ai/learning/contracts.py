@@ -16,14 +16,14 @@ from types import MappingProxyType
 from typing import Any, Mapping
 
 
-FEATURE_SCHEMA_VERSION = "shared-structural-features.v3"
+FEATURE_SCHEMA_VERSION = "shared-structural-features.v4"
 LEGACY_FEATURE_SCHEMA_VERSIONS = frozenset(
-    {"shared-structural-features.v1"}
+    {"shared-structural-features.v1", "shared-structural-features.v3"}
 )
 LEARNING_EXAMPLE_SCHEMA_VERSION = "learning-example.v1"
 DATASET_SCHEMA_VERSION = "learning-dataset.v1"
 DATASET_MANIFEST_SCHEMA_VERSION = "learning-dataset-manifest.v1"
-POLICY_PRIOR_MODEL_VERSION = "sparse-linear-policy-prior.v2"
+POLICY_PRIOR_MODEL_VERSION = "sparse-linear-policy-prior.v3"
 VALUE_MODEL_VERSION = "sparse-linear-leaf-value.v1"
 ISOTONIC_CALIBRATION_VERSION = "isotonic-pav.v1"
 MODEL_ARTIFACT_SCHEMA_VERSION = "learning-model-artifact.v1"

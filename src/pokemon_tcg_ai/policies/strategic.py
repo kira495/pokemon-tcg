@@ -11,6 +11,7 @@ from ..heuristics.baseline import (
     HeuristicBaselineResult,
     run_heuristic_baseline,
 )
+from ..heuristics.agenda import TurnAgenda
 from ..heuristics.deck_profile import build_deck_profile
 from ..heuristics.evaluator import (
     PolicyDecisionLevel,
@@ -19,6 +20,7 @@ from ..heuristics.evaluator import (
 )
 from ..heuristics.intent import IntentResolutionStatus, ResolutionIntent
 from ..heuristics.knowledge import PublicKnowledgeState
+from ..heuristics.probes import TacticalProbeAdvisor
 from ..models import CardDefinition, PlayerIndex
 from ..observation import ParsedObservation
 from .base import (
@@ -48,6 +50,7 @@ class StrategicHeuristicPolicy(Policy):
         seat: int,
         config: HeuristicBaselineConfig | None = None,
         candidate_prior: CandidatePriorAdvisor | None = None,
+        tactical_probe_advisor: TacticalProbeAdvisor | None = None,
     ) -> None:
         super().__init__(
             deck=deck,
@@ -64,6 +67,7 @@ class StrategicHeuristicPolicy(Policy):
         )
         self.config = config or HeuristicBaselineConfig()
         self.candidate_prior = candidate_prior
+        self.tactical_probe_advisor = tactical_probe_advisor
         self.public_knowledge = PublicKnowledgeState.empty(
             (
                 f"policy:{self.name}:seat:{seat}:seed:{seed}:"
@@ -71,6 +75,7 @@ class StrategicHeuristicPolicy(Policy):
             )
         )
         self.resolution_intent: ResolutionIntent | None = None
+        self.turn_agenda: TurnAgenda | None = None
         self.decision_count = 0
         self.last_result: HeuristicBaselineResult | None = None
 
@@ -180,7 +185,9 @@ class StrategicHeuristicPolicy(Policy):
                 root_player=PlayerIndex(self.seat),
                 public_knowledge=self.public_knowledge,
                 incoming_intent=self.resolution_intent,
+                incoming_agenda=self.turn_agenda,
                 candidate_prior=self.candidate_prior,
+                tactical_probe_advisor=self.tactical_probe_advisor,
                 trace_id=(
                     f"real:{self.seat}:{self.decision_count}:"
                     f"{self.deck_profile.deck_fingerprint[:12]}"
@@ -189,11 +196,13 @@ class StrategicHeuristicPolicy(Policy):
             )
         except Exception as exc:
             self.resolution_intent = None
+            self.turn_agenda = None
             self.last_result = None
             return self._fallback(parsed, exc)
 
         self.public_knowledge = result.strategic_state.public_knowledge
         self._remember_intent(result)
+        self.turn_agenda = result.outgoing_agenda
         self.last_result = result
         resolution = result.incoming_intent_resolution
         posture_decision = result.risk_posture_decision
@@ -264,6 +273,32 @@ class StrategicHeuristicPolicy(Policy):
                     resolution is not None
                     and resolution.status
                     == IntentResolutionStatus.FOLLOWED
+                ),
+                "turn_agenda_id": (
+                    result.outgoing_agenda.agenda_id
+                    if result.outgoing_agenda is not None
+                    else None
+                ),
+                "turn_agenda_status": (
+                    result.incoming_agenda_resolution.status.value
+                ),
+                "turn_agenda_invalidation_reasons": tuple(
+                    reason.value
+                    for reason in result.incoming_agenda_resolution.reasons
+                ),
+                "tactical_probe_dispositions": {
+                    item.candidate_id: item.disposition.value
+                    for item in result.tactical_probe_results
+                },
+                "heuristic_trace_fingerprint": (
+                    result.decision_trace.trace_fingerprint
+                    if result.decision_trace is not None
+                    else None
+                ),
+                "heuristic_trace_schema": (
+                    result.decision_trace.schema_version
+                    if result.decision_trace is not None
+                    else None
                 ),
             },
         )

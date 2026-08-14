@@ -48,7 +48,7 @@ from ..strategic_state import StrategicState
 from ..transitions import ActionKind, BoundStrategicTransition
 
 
-PLANNER_ANNOTATION_VERSION = "planner-annotation.v5"
+PLANNER_ANNOTATION_VERSION = "planner-annotation.v7"
 
 
 @dataclass(frozen=True, kw_only=True)

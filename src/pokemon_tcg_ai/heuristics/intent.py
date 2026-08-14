@@ -30,7 +30,7 @@ from .candidates import (
 from .transitions import BoundStrategicTransition, TransitionSurface
 
 
-RESOLUTION_INTENT_VERSION = "resolution-intent.v3"
+RESOLUTION_INTENT_VERSION = "resolution-intent.v4"
 
 
 class IntentBoundary(str, Enum):
@@ -93,6 +93,8 @@ class ResolutionIntent:
     created_turn: int | None
     created_turn_action_count: int | None
     root_transition_id: str = ""
+    parent_program_id: str = ""
+    parent_program_branch_ids: tuple[str, ...] = ()
     template_ids: tuple[str, ...] = ()
     chosen_goal_ids: tuple[str, ...] = ()
     chosen_route_ids: tuple[str, ...] = ()
@@ -116,6 +118,7 @@ class ResolutionIntent:
             "obligations_to_complete",
             "obligations_to_preserve",
             "role_targets",
+            "parent_program_branch_ids",
             "template_ids",
             "chosen_goal_ids",
             "chosen_route_ids",
@@ -131,6 +134,10 @@ class ResolutionIntent:
         ):
             raise ValueError(
                 "intent recommendations must use the intent source component"
+            )
+        if self.parent_program_branch_ids and not self.parent_program_id:
+            raise ValueError(
+                "dependent-prompt branch bindings need a parent program"
             )
         object.__setattr__(self, "confidence", float(self.confidence))
         bindings = tuple(sorted(set(self.reservation_bindings)))
@@ -243,6 +250,8 @@ def _segment_id(
     turn: int | None,
     turn_action_count: int | None,
     root_transition_id: str,
+    parent_program_id: str,
+    parent_program_branch_ids: tuple[str, ...],
     template_ids: tuple[str, ...],
 ) -> str:
     payload = {
@@ -255,6 +264,8 @@ def _segment_id(
         "turn": turn,
         "turn_action_count": turn_action_count,
         "root_transition_id": root_transition_id,
+        "parent_program_id": parent_program_id,
+        "parent_program_branch_ids": parent_program_branch_ids,
         "template_ids": template_ids,
     }
     return "segment:" + hashlib.sha256(
@@ -315,6 +326,16 @@ def create_resolution_intent(
     root_transition_id = (
         root_transition.transition_id if root_transition is not None else ""
     )
+    parent_program_id = (
+        root_transition.program.program_id
+        if root_transition is not None
+        else ""
+    )
+    parent_program_branch_ids = (
+        root_transition.program.dependent_prompt_parent_branch_ids
+        if root_transition is not None
+        else ()
+    )
     template_ids = (
         root_transition.template_ids if root_transition is not None else ()
     )
@@ -342,6 +363,8 @@ def create_resolution_intent(
             turn=turn,
             turn_action_count=turn_action_count,
             root_transition_id=root_transition_id,
+            parent_program_id=parent_program_id,
+            parent_program_branch_ids=parent_program_branch_ids,
             template_ids=template_ids,
         ),
         source_component=source_component,
@@ -357,6 +380,8 @@ def create_resolution_intent(
         created_turn=turn,
         created_turn_action_count=turn_action_count,
         root_transition_id=root_transition_id,
+        parent_program_id=parent_program_id,
+        parent_program_branch_ids=parent_program_branch_ids,
         template_ids=template_ids,
         chosen_goal_ids=tuple(chosen_goal_ids),
         chosen_route_ids=tuple(chosen_route_ids),
@@ -542,7 +567,14 @@ def resolve_resolution_intent(
             seed_candidate_ids=seed_candidates,
             seed_plan_ids=intent.chosen_plan_ids,
             seed_obligation_ids=obligations,
-            reason_codes=("visible_branch_consensus",),
+            reason_codes=(
+                "visible_branch_consensus",
+                *(
+                    ("dependent_prompt_parent_branch_bound",)
+                    if intent.parent_program_branch_ids
+                    else ()
+                ),
+            ),
             seed_goal_ids=intent.chosen_goal_ids,
             seed_route_ids=intent.chosen_route_ids,
             allocation_id=intent.allocation_id,
@@ -558,6 +590,8 @@ def resolve_resolution_intent(
         reasons.append("no_contingent_recommendation")
     elif not consensus_matches and not rejected_nonconsensus:
         reasons.append("recommendation_not_legal_now")
+    if intent.parent_program_branch_ids:
+        reasons.append("dependent_prompt_parent_branch_bound")
     return IntentResolution(
         status=IntentResolutionStatus.REPLAN,
         active_intent=intent,

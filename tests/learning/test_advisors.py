@@ -84,15 +84,21 @@ def test_shared_policy_prior_is_an_inspectable_optional_score_component():
         config=HeuristicBaselineConfig(candidate_prior_weight=0.30),
     )
 
-    assert result.selected_indices == (1,)
-    selected = result.selected_assessment
+    # The learned prior is a residual component: it can score an option but
+    # cannot override a strict authoritative plan-portfolio improvement.
+    assert result.selected_indices == (0,)
+    attach = next(
+        assessment
+        for assessment in result.assessments
+        if assessment.candidate.selected_indices == (1,)
+    )
     learned = next(
         component
-        for component in selected.components
+        for component in attach.components
         if component.code == "learned_candidate_prior"
     )
     assert learned.contribution > 0
-    assert "learned_candidate_prior_applied" in selected.reason_codes
+    assert "learned_candidate_prior_applied" in attach.reason_codes
 
 
 def test_shared_leaf_value_adapter_uses_explicit_missingness_encoding():
@@ -136,7 +142,7 @@ def test_unknown_opponent_belief_is_explicitly_missing_in_v3_context():
     encoded = SharedCandidatePriorAdvisor.encode_context(state)
 
     assert encoded.schema_version == FEATURE_SCHEMA_VERSION
-    assert FEATURE_SCHEMA_VERSION == "shared-structural-features.v3"
+    assert FEATURE_SCHEMA_VERSION == "shared-structural-features.v4"
     assert OPPONENT_BELIEF_PROFILE_FEATURE in encoded.missing
     assert OPPONENT_BELIEF_PROFILE_FIXED_FEATURES.issubset(
         encoded.missing

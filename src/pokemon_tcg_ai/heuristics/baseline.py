@@ -16,6 +16,15 @@ from typing import Protocol
 
 from ..models import CardDefinition, CardDefinitionIndex, PlayerIndex
 from ..observation import ParsedObservation
+from .agenda import (
+    AgendaResolution,
+    AgendaResolutionStatus,
+    TurnAgenda,
+    advance_turn_agenda,
+    agenda_guides_candidate,
+    create_turn_agenda,
+    resolve_turn_agenda,
+)
 from .candidates import (
     CandidateGenerationConfig,
     CandidateGenerationReport,
@@ -36,6 +45,7 @@ from .evaluator import (
     RiskPostureDecision,
     ScoreComponent,
     assess_candidate,
+    build_plan_portfolio_vector,
     decide_risk_posture,
     explain_assessment_preference,
     sort_assessments,
@@ -55,11 +65,22 @@ from .planners import (
     PlannerContext,
     annotate_candidates,
 )
+from .probes import (
+    TacticalProbeAdvisor,
+    TacticalProbeResult,
+    accepted_probe_line_outcomes,
+    probe_supplies_higher_authority_fact,
+    run_tactical_probes,
+)
 from .strategic_state import StrategicState, build_strategic_state
+from .trace import (
+    HeuristicDecisionTrace,
+    build_heuristic_decision_trace,
+)
 from .transitions import BoundStrategicTransition, bind_candidate_transitions
 
 
-HEURISTIC_BASELINE_VERSION = "heuristic-baseline.v8"
+HEURISTIC_BASELINE_VERSION = "heuristic-baseline.v11"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -70,6 +91,7 @@ class HeuristicBaselineConfig:
     retention_limit: int = 24
     planners: tuple[Planner, ...] = DEFAULT_PLANNERS
     intent_seed_bonus: float = 0.10
+    agenda_progress_bonus: float = 0.08
     candidate_prior_weight: float = 0.08
     # ``None`` is the runtime default and derives a proof-gated posture from
     # the current strategic state.  Any named posture is an explicit override.
@@ -85,6 +107,8 @@ class HeuristicBaselineConfig:
             raise ValueError("retention_limit must be a positive integer")
         if not 0.0 <= self.intent_seed_bonus <= 1.0:
             raise ValueError("intent_seed_bonus must be in [0, 1]")
+        if not 0.0 <= self.agenda_progress_bonus <= 1.0:
+            raise ValueError("agenda_progress_bonus must be in [0, 1]")
         if not 0.0 <= self.candidate_prior_weight <= 1.0:
             raise ValueError("candidate_prior_weight must be in [0, 1]")
         if self.risk_posture is not None and not isinstance(
@@ -96,6 +120,21 @@ class HeuristicBaselineConfig:
             self.planners
         ):
             raise ValueError("planner codes must be unique")
+
+
+@dataclass(frozen=True, kw_only=True)
+class HeuristicBaselineContext:
+    """Reusable pure context before intents, probes, priors, and selection."""
+
+    strategic_state: StrategicState
+    settings: HeuristicBaselineConfig
+    generated_candidates: tuple[CandidateSelection, ...]
+    annotations: tuple[PlannerAnnotation, ...]
+    transitions: tuple[BoundStrategicTransition, ...]
+    generation_report: CandidateGenerationReport
+    risk_posture: RiskPosture
+    risk_posture_decision: RiskPostureDecision
+    version: str = HEURISTIC_BASELINE_VERSION
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -112,11 +151,15 @@ class HeuristicBaselineResult:
     retention_report: CandidateRetentionReport
     incoming_intent_resolution: IntentResolution | None
     outgoing_intent: ResolutionIntent | None
+    incoming_agenda_resolution: AgendaResolution
+    outgoing_agenda: TurnAgenda | None
+    tactical_probe_results: tuple[TacticalProbeResult, ...]
     reason_codes: tuple[str, ...]
     risk_posture: RiskPosture
     risk_posture_decision: RiskPostureDecision
     selection_deciding_level: PolicyDecisionLevel
     selection_explanation: AssessmentPreferenceExplanation | None
+    decision_trace: HeuristicDecisionTrace | None = None
     version: str = HEURISTIC_BASELINE_VERSION
 
     @property
@@ -159,6 +202,8 @@ def _assessment(
     intent_seeded: bool,
     intent_followed: bool,
     intent_seed_bonus: float,
+    agenda_guided: bool,
+    agenda_progress_bonus: float,
     line_outcome: LineOutcome | None,
 ) -> HeuristicAssessment:
     values = dict(annotation.component_values)
@@ -175,10 +220,29 @@ def _assessment(
             confidences.get("resource_flexibility", 1.0),
         )
         reasons.append("incoming_resolution_intent_seed")
+    if agenda_guided:
+        values["resource_flexibility"] = min(
+            1.0,
+            values.get("resource_flexibility", 0.0)
+            + agenda_progress_bonus,
+        )
+        confidences["resource_flexibility"] = min(
+            annotation.confidence,
+            confidences.get("resource_flexibility", 1.0),
+        )
+        reasons.append("active_turn_agenda_next_step_or_reservation_preserved")
     hard = (
         HardClassification.FORCED
         if intent_followed
         else HardClassification.NONE
+    )
+    plan_portfolio = build_plan_portfolio_vector(
+        candidate.candidate_id,
+        state,
+        obligations_completed=annotation.obligations_completed,
+        plans_enabled=annotation.plans_enabled,
+        plan_impact=annotation.plan_impact,
+        line_outcome=line_outcome,
     )
     return assess_candidate(
         candidate,
@@ -193,6 +257,7 @@ def _assessment(
         plans_enabled=annotation.plans_enabled,
         plans_disabled=annotation.plans_disabled,
         plan_impact=annotation.plan_impact,
+        plan_portfolio=plan_portfolio,
         hard_classification=hard,
         line_outcome=line_outcome,
     )
@@ -246,7 +311,7 @@ def _apply_candidate_prior(
     return tuple(result)
 
 
-def run_heuristic_baseline(
+def build_heuristic_context(
     parsed: ParsedObservation,
     *,
     definitions: CardDefinitionIndex,
@@ -256,13 +321,10 @@ def run_heuristic_baseline(
     actor_deck_profile: DeckProfile | None = None,
     opponent_deck_profile: DeckProfile | None = None,
     belief_summary: object = None,
-    incoming_intent: ResolutionIntent | None = None,
-    candidate_prior: CandidatePriorAdvisor | None = None,
-    line_outcomes: Mapping[str, LineOutcome] | None = None,
-    trace_id: str | None = None,
+    opponent_belief: object = None,
     config: HeuristicBaselineConfig | None = None,
-) -> HeuristicBaselineResult:
-    """Return one validated, deterministic, explainable root selection."""
+) -> HeuristicBaselineContext:
+    """Build immutable strategic/candidate/planner context without deciding."""
 
     settings = config or HeuristicBaselineConfig()
     state = build_strategic_state(
@@ -274,13 +336,13 @@ def run_heuristic_baseline(
         actor_deck_profile=actor_deck_profile,
         opponent_deck_profile=opponent_deck_profile,
         belief_summary=belief_summary,
+        opponent_belief=opponent_belief,
     )
     risk_posture_decision = decide_risk_posture(
         state,
         explicit_override=settings.risk_posture,
     )
     risk_posture = risk_posture_decision.posture
-
     generation_config = replace(
         settings.candidate_generation,
         retention_limit=None,
@@ -298,13 +360,13 @@ def run_heuristic_baseline(
         transition_surface,
         raw_candidates,
     )
-    context = PlannerContext(
+    planner_context = PlannerContext(
         strategic_state=state,
         definitions=definitions.cards,
         bound_transitions=bound_transitions,
     )
     raw_annotations = annotate_candidates(
-        context,
+        planner_context,
         raw_candidates,
         settings.planners,
     )
@@ -319,6 +381,58 @@ def run_heuristic_baseline(
         )
         for candidate in raw_candidates
     )
+
+    return HeuristicBaselineContext(
+        strategic_state=state,
+        settings=settings,
+        generated_candidates=annotated_candidates,
+        annotations=raw_annotations,
+        transitions=bound_transitions,
+        generation_report=generated.report,
+        risk_posture=risk_posture,
+        risk_posture_decision=risk_posture_decision,
+    )
+
+
+def finalize_heuristic_decision(
+    context: HeuristicBaselineContext,
+    *,
+    incoming_intent: ResolutionIntent | None = None,
+    incoming_agenda: TurnAgenda | None = None,
+    candidate_prior: CandidatePriorAdvisor | None = None,
+    tactical_probe_advisor: TacticalProbeAdvisor | None = None,
+    line_outcomes: Mapping[str, LineOutcome] | None = None,
+    trace_id: str | None = None,
+) -> HeuristicBaselineResult:
+    """Finalize one legal choice from a previously built baseline context."""
+
+    state = context.strategic_state
+    parsed = state.observation
+    settings = context.settings
+    annotated_candidates = context.generated_candidates
+    raw_annotations = context.annotations
+    bound_transitions = context.transitions
+    risk_posture = context.risk_posture
+    risk_posture_decision = context.risk_posture_decision
+    annotation_by_id = {
+        annotation.candidate_id: annotation for annotation in raw_annotations
+    }
+    higher_authority_fact = any(
+        outcome.outcome_class
+        in {
+            LineOutcomeClass.PROVEN_AVOIDABLE_IMMEDIATE_LOSS,
+            LineOutcomeClass.PROVEN_FORCED_WIN,
+            LineOutcomeClass.PROVEN_TERMINAL_WIN,
+            LineOutcomeClass.PROVEN_TERMINAL_LOSS,
+        }
+        for outcome in (line_outcomes or {}).values()
+    )
+    agenda_resolution = resolve_turn_agenda(
+        incoming_agenda,
+        state,
+        higher_authority_fact=higher_authority_fact,
+    )
+    active_agenda = agenda_resolution.active_agenda
 
     intent_resolution = (
         resolve_resolution_intent(
@@ -360,6 +474,16 @@ def run_heuristic_baseline(
             intent_seeded=candidate.candidate_id in seeded_ids,
             intent_followed=candidate.candidate_id == followed_id,
             intent_seed_bonus=settings.intent_seed_bonus,
+            agenda_guided=agenda_guides_candidate(
+                active_agenda,
+                plans_enabled=annotation_by_id[
+                    candidate.candidate_id
+                ].plans_enabled,
+                plans_disabled=annotation_by_id[
+                    candidate.candidate_id
+                ].plans_disabled,
+            ),
+            agenda_progress_bonus=settings.agenda_progress_bonus,
             line_outcome=outcome_by_id.get(candidate.candidate_id),
         )
         for candidate in annotated_candidates
@@ -397,7 +521,7 @@ def run_heuristic_baseline(
     retained, retention_report = retain_role_diverse(
         annotated_candidates,
         limit=settings.retention_limit,
-        fallback_candidate_id=generated.report.fallback_candidate_id,
+        fallback_candidate_id=context.generation_report.fallback_candidate_id,
         score_by_candidate_id=score_by_id,
         protected_candidate_ids=protected_ids,
     )
@@ -409,6 +533,60 @@ def run_heuristic_baseline(
         for assessment in assessments
         if assessment.candidate.candidate_id in retained_ids
     )
+    preliminary_order = sort_assessments(
+        retained_assessments,
+        posture=risk_posture,
+    )
+    tactical_probe_results = run_tactical_probes(
+        tactical_probe_advisor,
+        state,
+        retained,
+        bound_transitions,
+        preliminary_order,
+    )
+    probe_outcomes = dict(
+        accepted_probe_line_outcomes(tactical_probe_results)
+    )
+    # Explicit caller-supplied complete-line facts retain precedence if the
+    # same candidate was already evaluated by a stronger outer pipeline.
+    effective_outcomes = {**probe_outcomes, **outcome_by_id}
+    if probe_supplies_higher_authority_fact(tactical_probe_results):
+        agenda_resolution = resolve_turn_agenda(
+            incoming_agenda,
+            state,
+            higher_authority_fact=True,
+        )
+        active_agenda = None
+    if probe_outcomes:
+        retained_assessments = tuple(
+            _assessment(
+                candidate,
+                annotation_by_id[candidate.candidate_id],
+                state,
+                intent_seeded=candidate.candidate_id in seeded_ids,
+                intent_followed=candidate.candidate_id == followed_id,
+                intent_seed_bonus=settings.intent_seed_bonus,
+                agenda_guided=agenda_guides_candidate(
+                    active_agenda,
+                    plans_enabled=annotation_by_id[
+                        candidate.candidate_id
+                    ].plans_enabled,
+                    plans_disabled=annotation_by_id[
+                        candidate.candidate_id
+                    ].plans_disabled,
+                ),
+                agenda_progress_bonus=settings.agenda_progress_bonus,
+                line_outcome=effective_outcomes.get(candidate.candidate_id),
+            )
+            for candidate in retained
+        )
+        retained_assessments = _apply_candidate_prior(
+            state,
+            retained,
+            retained_assessments,
+            advisor=candidate_prior,
+            weight=settings.candidate_prior_weight,
+        )
     selectable = tuple(
         assessment
         for assessment in retained_assessments
@@ -451,7 +629,7 @@ def run_heuristic_baseline(
         candidate.candidate_id: candidate
         for candidate in annotated_candidates
     }
-    fallback = candidate_by_id[generated.report.fallback_candidate_id]
+    fallback = candidate_by_id[context.generation_report.fallback_candidate_id]
     chosen_annotation = annotation_by_id[selected.candidate_id]
     graph = state.plan_graph
     enabled_plan_ids = set(chosen_annotation.plans_enabled)
@@ -518,6 +696,38 @@ def run_heuristic_baseline(
             if transition.candidate_id == selected.candidate_id
         ),
     )
+    selected_transition = next(
+        transition
+        for transition in bound_transitions
+        if transition.candidate_id == selected.candidate_id
+    )
+    if agenda_guides_candidate(
+        active_agenda,
+        plans_enabled=chosen_annotation.plans_enabled,
+        plans_disabled=chosen_annotation.plans_disabled,
+    ):
+        outgoing_agenda_resolution = advance_turn_agenda(
+            active_agenda,
+            state,
+            selected_transition,
+        )
+        outgoing_agenda = outgoing_agenda_resolution.active_agenda
+    else:
+        outgoing_agenda = create_turn_agenda(
+            state,
+            selected_plan_ids=chosen_annotation.plans_enabled,
+            selected_goal_ids=chosen_goal_ids,
+            selected_route_ids=(
+                chosen_allocation.route_ids
+                if chosen_allocation is not None
+                else ()
+            ),
+            allocation=chosen_allocation,
+            confidence=min(
+                selected.generation_confidence,
+                selected_assessment.confidence,
+            ),
+        )
     primary_reason = (
         "incoming_intent_consensus_followed"
         if followed_id == selected.candidate_id
@@ -533,7 +743,7 @@ def run_heuristic_baseline(
             f"{selected_assessment.line_outcome_availability.value}"
         ),
     )
-    return HeuristicBaselineResult(
+    result = HeuristicBaselineResult(
         strategic_state=state,
         generated_candidates=annotated_candidates,
         retained_candidates=retained,
@@ -542,15 +752,70 @@ def run_heuristic_baseline(
         assessments=retained_assessments,
         selected_candidate=selected,
         emergency_fallback=fallback,
-        generation_report=generated.report,
+        generation_report=context.generation_report,
         retention_report=retention_report,
         incoming_intent_resolution=intent_resolution,
         outgoing_intent=outgoing_intent,
+        incoming_agenda_resolution=agenda_resolution,
+        outgoing_agenda=outgoing_agenda,
+        tactical_probe_results=tactical_probe_results,
         reason_codes=reasons,
         risk_posture=risk_posture,
         risk_posture_decision=risk_posture_decision,
         selection_deciding_level=selection_deciding_level,
         selection_explanation=selection_explanation,
+    )
+    return replace(
+        result,
+        decision_trace=build_heuristic_decision_trace(
+            result,
+            trace_id=trace_id,
+            agenda_before=incoming_agenda,
+        ),
+    )
+
+
+def run_heuristic_baseline(
+    parsed: ParsedObservation,
+    *,
+    definitions: CardDefinitionIndex,
+    controlled_deck_profile: DeckProfile,
+    root_player: PlayerIndex,
+    public_knowledge: PublicKnowledgeState | None = None,
+    actor_deck_profile: DeckProfile | None = None,
+    opponent_deck_profile: DeckProfile | None = None,
+    belief_summary: object = None,
+    opponent_belief: object = None,
+    incoming_intent: ResolutionIntent | None = None,
+    incoming_agenda: TurnAgenda | None = None,
+    candidate_prior: CandidatePriorAdvisor | None = None,
+    tactical_probe_advisor: TacticalProbeAdvisor | None = None,
+    line_outcomes: Mapping[str, LineOutcome] | None = None,
+    trace_id: str | None = None,
+    config: HeuristicBaselineConfig | None = None,
+) -> HeuristicBaselineResult:
+    """Compatibility wrapper over context construction and finalization."""
+
+    context = build_heuristic_context(
+        parsed,
+        definitions=definitions,
+        controlled_deck_profile=controlled_deck_profile,
+        root_player=root_player,
+        public_knowledge=public_knowledge,
+        actor_deck_profile=actor_deck_profile,
+        opponent_deck_profile=opponent_deck_profile,
+        belief_summary=belief_summary,
+        opponent_belief=opponent_belief,
+        config=config,
+    )
+    return finalize_heuristic_decision(
+        context,
+        incoming_intent=incoming_intent,
+        incoming_agenda=incoming_agenda,
+        candidate_prior=candidate_prior,
+        tactical_probe_advisor=tactical_probe_advisor,
+        line_outcomes=line_outcomes,
+        trace_id=trace_id,
     )
 
 
@@ -558,6 +823,9 @@ __all__ = [
     "HEURISTIC_BASELINE_VERSION",
     "CandidatePriorAdvisor",
     "HeuristicBaselineConfig",
+    "HeuristicBaselineContext",
     "HeuristicBaselineResult",
+    "build_heuristic_context",
+    "finalize_heuristic_decision",
     "run_heuristic_baseline",
 ]

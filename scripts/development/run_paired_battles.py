@@ -28,6 +28,7 @@ from pokemon_tcg_ai.actions import AttackOption
 from pokemon_tcg_ai.card_db import load_card_db
 from pokemon_tcg_ai.decks import load_deck, validate_deck
 from pokemon_tcg_ai.links import build_definition_link_index
+from pokemon_tcg_ai.grind_manifest import load_heuristic_grind_manifest
 from pokemon_tcg_ai.models import CardDefinition
 from pokemon_tcg_ai.observation import parse_observation
 from pokemon_tcg_ai.policies import Decision, Policy, RUNNABLE_POLICIES
@@ -242,6 +243,7 @@ class PolicyTelemetry:
         self.candidate_chance_rejection_reasons: Counter[str] = Counter()
         self.nonterminal_attack_evaluation_attempts = 0
         self.nonterminal_attack_evaluation_successes = 0
+        self.heuristic_trace_records: list[str] = []
 
     def record_error(self, exc: Exception) -> None:
         self.callback_errors.append(
@@ -443,6 +445,10 @@ class PolicyTelemetry:
             self.override_predicate_comparisons += 1
             if decision_diagnostic_override != trace_confirms_override:
                 self.override_predicate_mismatches += 1
+        baseline_result = getattr(policy, "last_result", None)
+        heuristic_trace = getattr(baseline_result, "decision_trace", None)
+        if heuristic_trace is not None:
+            self.heuristic_trace_records.append(heuristic_trace.to_json())
 
     def to_payload(self) -> dict[str, Any]:
         opportunity_rate = _safe_rate(
@@ -479,6 +485,11 @@ class PolicyTelemetry:
             },
             "attack_selection_count": self.attack_selections,
             "decision_latency": _latency_summary(self.decision_latencies),
+            "heuristic_trace_count": len(self.heuristic_trace_records),
+            "heuristic_trace_fingerprints": [
+                json.loads(record)["trace_fingerprint"]
+                for record in self.heuristic_trace_records
+            ],
             "search": {
                 "available": self.search_applicable,
                 "decision_count": self.search_decisions,
@@ -698,6 +709,7 @@ def run_match(
     decks: Mapping[str, tuple[int, ...]],
     episode_steps: int,
     env_factory: Callable[..., Any] | None = None,
+    collect_full_heuristic_traces: bool = False,
 ) -> dict[str, Any]:
     """Execute one immutable CABT match and return auditable telemetry."""
 
@@ -815,7 +827,7 @@ def run_match(
         if rewards_are_valid
         else None
     )
-    return {
+    payload = {
         "match_id": spec.match_id,
         "matched_label": spec.matched_label,
         "candidate_arm": spec.candidate_arm,
@@ -842,6 +854,13 @@ def run_match(
         "candidate": telemetry_by_role["candidate"].to_payload(),
         "reference": telemetry_by_role["reference"].to_payload(),
     }
+    if collect_full_heuristic_traces:
+        payload["_heuristic_trace_records"] = tuple(
+            record
+            for role in ("candidate", "reference")
+            for record in telemetry_by_role[role].heuristic_trace_records
+        )
+    return payload
 
 
 def _sum_nested_policy_metrics(
@@ -1437,6 +1456,103 @@ def run_matrix(
     }
 
 
+def run_heuristic_grind_manifest(
+    manifest_path: str | Path,
+    *,
+    episode_steps: int,
+    card_db_path: str,
+    env_factory: Callable[..., Any] | None = None,
+) -> tuple[dict[str, Any], tuple[str, ...]]:
+    """Execute a versioned heuristic-only schedule and retain full traces."""
+
+    manifest = load_heuristic_grind_manifest(
+        _repo_input_path(manifest_path)
+    )
+    cards = load_card_db(_repo_input_path(card_db_path))
+    definition_index = build_definition_link_index(cards)
+    matchups = tuple(
+        (job.candidate_deck, job.reference_deck)
+        for job in manifest.jobs
+    )
+    decks = _validated_decks(matchups, cards)
+    matches: list[dict[str, Any]] = []
+    traces: list[str] = []
+    for job_index, job in enumerate(manifest.jobs):
+        spec = MatchSpec(
+            candidate_arm=job.suite,
+            candidate_policy_key=job.candidate_policy,
+            matchup_index=job.matchup_index,
+            pair_index=job.policy_seed,
+            leg=job.candidate_seat,
+            policy_seed=job.policy_seed,
+            candidate_seat=job.candidate_seat,
+            candidate_deck_path=job.candidate_deck,
+            reference_deck_path=job.reference_deck,
+        )
+        match = run_match(
+            spec,
+            reference_policy_key=job.reference_policy,
+            cards=cards,
+            definition_index=definition_index,
+            decks=decks,
+            episode_steps=episode_steps,
+            env_factory=env_factory,
+            collect_full_heuristic_traces=True,
+        )
+        traces.extend(match.pop("_heuristic_trace_records", ()))
+        match["manifest_job_id"] = job.job_id
+        match["manifest_job_index"] = job_index
+        matches.append(match)
+    candidate_decisions = sum(
+        int(match["candidate"]["decisions"]) for match in matches
+    )
+    trace_fingerprints = tuple(
+        json.loads(record)["trace_fingerprint"] for record in traces
+    )
+    report = {
+        "report_version": "heuristic-grind-report.v1",
+        "manifest_fingerprint": manifest.manifest_fingerprint,
+        "candidate_policy": manifest.candidate_policy,
+        "excluded_policies": list(manifest.excluded_policies),
+        "scheduled_games": len(manifest.jobs),
+        "completed_match_records": len(matches),
+        "episode_step_limit": episode_steps,
+        "randomness_contract": {
+            "policy_seeds_controlled": True,
+            "policy_seeds": list(manifest.policy_seeds),
+            "both_seats": True,
+            "simulator_rng_controlled": False,
+            "common_random_numbers": False,
+            "interpretation": (
+                "fixed manifest and seat balance; CABT simulator RNG is "
+                "uncontrolled"
+            ),
+        },
+        "trace_contract": {
+            "format": "heuristic-decision-trace.v2.ndjson",
+            "candidate_decision_count": candidate_decisions,
+            "full_trace_count": len(traces),
+            "complete": len(traces) == candidate_decisions,
+            "fingerprints": list(trace_fingerprints),
+        },
+        "summary": {
+            "legal_completion_count": sum(
+                bool(match["legal_completion"]) for match in matches
+            ),
+            "invalid_selection_count": sum(
+                int(match["candidate"]["invalid_selections"])
+                for match in matches
+            ),
+            "systemic_fallback_count": sum(
+                int(match["candidate"]["fallback_count"])
+                for match in matches
+            ),
+        },
+        "matches": matches,
+    }
+    return report, tuple(traces)
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
@@ -1481,6 +1597,19 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         help="optional JSON output path; stdout is always emitted",
     )
+    parser.add_argument(
+        "--heuristic-manifest",
+        type=Path,
+        help=(
+            "run a validated heuristic-only manifest; requires --out and "
+            "writes full decision traces beside the report"
+        ),
+    )
+    parser.add_argument(
+        "--trace-out",
+        type=Path,
+        help="NDJSON trace path for --heuristic-manifest",
+    )
     return parser
 
 
@@ -1490,6 +1619,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit("--pairs must be positive")
     if args.episode_steps < 1:
         raise SystemExit("--episode-steps must be positive")
+    if args.heuristic_manifest is not None:
+        if args.out is None:
+            raise SystemExit("--heuristic-manifest requires --out")
+        report, traces = run_heuristic_grind_manifest(
+            args.heuristic_manifest,
+            episode_steps=args.episode_steps,
+            card_db_path=args.card_db,
+        )
+        rendered = json.dumps(report, indent=2, sort_keys=True)
+        print(rendered)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(rendered + "\n", encoding="utf-8")
+        trace_out = args.trace_out or args.out.with_suffix(".traces.ndjson")
+        trace_out.parent.mkdir(parents=True, exist_ok=True)
+        trace_out.write_text("".join(record + "\n" for record in traces))
+        return 0
     matchups = tuple(
         (str(candidate), str(reference))
         for candidate, reference in (args.matchup or DEFAULT_MATCHUPS)

@@ -1,0 +1,50 @@
+{
+  "archive_version": "heuristic-pregrind-archive.v1",
+  "git": {
+    "annotated_tag": "heuristic-pregrind-v1",
+    "peeled_commit": "000d315ef09c26529989ef3f4d4734e947aec038",
+    "tag_message": "Freeze heuristic baseline before strategic heuristic pass"
+  },
+  "policy_fingerprints": {
+    "src/pokemon_tcg_ai/heuristics/baseline.py": "8b927527248f6d0e6f447ccac6f40fc89b4f398b640830740d55fa66dea07cc4",
+    "src/pokemon_tcg_ai/policies/strategic.py": "5313185e8015052dffde3f5a6fda5f0473b87449cd9eae1814b3fc12ec23104c"
+  },
+  "opponent_prior": {
+    "version": "opponent-prior.v4",
+    "fingerprint": "38ca01edf210881fb287fce54921858599a916ea760b39f80f85c2fce2116874",
+    "hypothesis_count": 126,
+    "open_world_prior_mass": 0.1,
+    "card_data_sha256": "5e35f8b783bee0a292e6dd163a53b584aaede8ce8ea73481534c1ab74f34790a",
+    "tournament_manifest_sha256": "533f33531d806d11e16ac5991c109909dbe68f58923b9689e7e4a8eeca83979b"
+  },
+  "deck_manifest": [
+    {
+      "path": "configs/decks/mega_lucario_ex.csv",
+      "sha256": "b4464eb525a25e6598a972d00efc5e5b5156372e77f51853f4076d8ebb34fd7d"
+    },
+    {
+      "path": "configs/decks/dragapult_ex.csv",
+      "sha256": "008816603a8ac836007f2cfc1c5b238177d7c1853eb3bbbbb931eec24cf717a7"
+    },
+    {
+      "path": "configs/decks/iono.csv",
+      "sha256": "bb264cca591df66a505b825c819557580606308dca2cee687c027164026bea55"
+    },
+    {
+      "path": "configs/decks/mega_abomasnow_ex.csv",
+      "sha256": "90f308029355e7156470175f27ba6355c831116647bc8c5c3f206d585d6aca90"
+    }
+  ],
+  "match_report": {
+    "path": "outputs/paired_battles/final_heuristic_vs_search.json",
+    "sha256": "982bf8ec96ecf5f1e6754a024b6730143048261dfdf1228ea875a79379c59e37",
+    "report_version": "paired-battle-evaluation.v2",
+    "simulator_rng_controlled": false
+  },
+  "decision_traces": {
+    "status": "unavailable_in_frozen_schema",
+    "path": null,
+    "reason": "The tagged policy predates HeuristicDecisionTrace and the archived report contains match telemetry rather than per-decision retained-candidate records. This is recorded explicitly instead of fabricating a retrospective trace.",
+    "comparison_rule": "Use the content-addressed report, or rerun the annotated tag in a clean worktree for match-level comparison. Full v2 decision traces begin with post-tag heuristic revisions."
+  }
+}

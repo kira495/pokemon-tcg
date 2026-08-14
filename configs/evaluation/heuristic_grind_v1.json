@@ -1,0 +1,20 @@
+{
+  "version": "heuristic-grind-manifest.v1",
+  "candidate_policy": "strategic",
+  "decks": [
+    "configs/decks/mega_lucario_ex.csv",
+    "configs/decks/dragapult_ex.csv",
+    "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+    "configs/decks/tournaments/086_feraligatr-tef.csv",
+    "configs/decks/tournaments/061_dudunsparce-control.csv",
+    "configs/decks/tournaments/112_iron-thorns-ex.csv",
+    "configs/decks/tournaments/055_joltik-box.csv",
+    "configs/decks/tournaments/046_mega-charizard-x-ex.csv"
+  ],
+  "policy_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "simulator_rng_controlled": false,
+  "excluded_policies": ["strategic_search"],
+  "expected_game_count": 520,
+  "trace_format": "heuristic-decision-trace.v2.ndjson",
+  "manifest_fingerprint": "b84ad8f7d18eb3a39908da5dda5ec7ce8669c200b4ab1e0817b44964631ce355"
+}

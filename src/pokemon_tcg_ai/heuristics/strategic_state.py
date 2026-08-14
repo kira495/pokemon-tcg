@@ -11,6 +11,10 @@ from typing import Any
 from ..models import CardDefinitionIndex, PlayerIndex
 from ..observation import ParsedObservation
 from .contracts import DeckProfile
+from .deck_probability import (
+    ControlledDeckBelief,
+    build_controlled_deck_belief,
+)
 from .facts import BoardSurvivalFacts, board_survival_facts
 from .knowledge import (
     PublicKnowledgeState,
@@ -24,11 +28,21 @@ from .oracles import (
     printed_attack_readiness_oracle,
     terminal_result_oracle,
 )
+from .opponent import (
+    ControlProjection,
+    OpponentScenarioSet,
+    ThreatEnvelope,
+    build_control_projection,
+    build_opponent_scenario_set,
+    build_threat_envelopes,
+)
 from .plans import (
     AttackState,
     Obligation,
     Plan,
     PrizeRoute,
+    PlanKind,
+    PlanStatus,
     build_attack_states,
     build_obligations,
     build_plans,
@@ -37,6 +51,7 @@ from .plans import (
 from .plan_graphs import (
     JointPlanGraph,
     build_joint_plan_graph,
+    find_compatibility_certificate,
     project_obligations,
     project_plans,
 )
@@ -44,7 +59,7 @@ from .redaction import redact_observation_for_opponent
 from .transitions import TransitionSurface, build_transition_surface
 
 
-STRATEGIC_STATE_VERSION = "strategic-state.v9"
+STRATEGIC_STATE_VERSION = "strategic-state.v11"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -60,10 +75,14 @@ class StrategicState:
     root_player: PlayerIndex
     decision_player: PlayerIndex
     controlled_deck_profile: DeckProfile
+    controlled_deck_belief: ControlledDeckBelief | None
     actor_deck_profile: DeckProfile | None
     opponent_deck_profile: DeckProfile | None
     public_knowledge: PublicKnowledgeState
     belief_summary: Any
+    opponent_scenarios: OpponentScenarioSet | None
+    threat_envelopes: tuple[ThreatEnvelope, ...]
+    control_projection: ControlProjection | None
     # Observer-scoped ledgers: slot i is player i's own evidence perspective.
     # The root slot is built over the full root observation plus the root's
     # exact DeckProfile.  The opponent slot is built over an opponent-
@@ -187,10 +206,13 @@ def _fingerprint(
     root_player: PlayerIndex,
     decision_player: PlayerIndex,
     deck_profile: DeckProfile,
+    controlled_deck_belief: ControlledDeckBelief | None,
     actor_deck_profile: DeckProfile | None,
     opponent_deck_profile: DeckProfile | None,
     public_knowledge: PublicKnowledgeState,
     belief_summary: Any,
+    opponent_scenarios: OpponentScenarioSet | None,
+    control_projection: ControlProjection | None,
     ledger: ResourceLedger,
     opponent_ledger: ResourceLedger,
     plans: tuple[Plan, ...],
@@ -205,6 +227,11 @@ def _fingerprint(
         "root_player": int(root_player),
         "decision_player": int(decision_player),
         "deck_profile": deck_profile.profile_fingerprint,
+        "controlled_deck_belief": (
+            controlled_deck_belief.fingerprint
+            if controlled_deck_belief is not None
+            else None
+        ),
         "actor_deck_profile": (
             actor_deck_profile.profile_fingerprint
             if actor_deck_profile is not None
@@ -218,6 +245,27 @@ def _fingerprint(
         "knowledge": public_knowledge.update_fingerprint,
         "belief_summary": _belief_summary_fingerprint_payload(
             belief_summary
+        ),
+        "opponent_scenarios": (
+            None
+            if opponent_scenarios is None
+            else {
+                "selected": tuple(
+                    item.scenario_id for item in opponent_scenarios.scenarios
+                ),
+                "selected_mass": opponent_scenarios.selected_mass,
+                "omitted_mass": opponent_scenarios.omitted_mass,
+                "open_world_mass": opponent_scenarios.open_world_mass,
+            }
+        ),
+        "control_projection": (
+            None
+            if control_projection is None
+            else {
+                "lower_bound": control_projection.control_lower_bound,
+                "confidence": control_projection.confidence,
+                "categorical": control_projection.categorical,
+            }
         ),
         "ledger": ledger.fingerprint,
         "opponent_ledger": opponent_ledger.fingerprint,
@@ -259,6 +307,7 @@ def build_strategic_state(
     actor_deck_profile: DeckProfile | None = None,
     opponent_deck_profile: DeckProfile | None = None,
     belief_summary: Any = None,
+    opponent_belief: Any = None,
 ) -> StrategicState:
     """Build one immutable strategic view without mutating canonical state."""
 
@@ -292,6 +341,15 @@ def build_strategic_state(
         deck_profiles[decision_player] = actor_deck_profile
     actor_deck_profile = deck_profiles.get(decision_player)
     opponent_deck_profile = deck_profiles.get(opponent)
+    controlled_deck_belief = (
+        build_controlled_deck_belief(
+            parsed,
+            controlled_deck_profile,
+            player=root_player,
+        )
+        if sum(controlled_deck_profile.card_counts.values()) == 60
+        else None
+    )
     transition_surface = (
         build_transition_surface(
             parsed,
@@ -367,6 +425,9 @@ def build_strategic_state(
                 and transition_surface.actor == player
                 else None
             ),
+            controlled_deck_belief=(
+                controlled_deck_belief if player == root_player else None
+            ),
         )
         for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
     }
@@ -430,6 +491,60 @@ def build_strategic_state(
             player_index=PlayerIndex.PLAYER_1,
         ),
     )
+    opponent_scenarios: OpponentScenarioSet | None = None
+    threat_envelopes: tuple[ThreatEnvelope, ...] = ()
+    control_projection: ControlProjection | None = None
+    if opponent_belief is not None and decision_player == root_player:
+        opponent_scenarios = build_opponent_scenario_set(opponent_belief)
+        opposing_player = PlayerIndex(1 - int(decision_player))
+        visible_attack_route_ids = tuple(
+            sorted(
+                {
+                    (
+                        f"visible-attack:{int(state.actor)}:"
+                        f"{state.route.board_pokemon.reference.card_id}:"
+                        f"{state.route.board_pokemon.reference.serial}:"
+                        f"{state.route.attack_id}:"
+                        f"{state.route.attack_index}"
+                    )
+                    for state in attack_states
+                    if state.actor == opposing_player and state.productive
+                }
+            )
+        )
+        opponent_cards_remaining = snapshot.players[
+            int(opposing_player)
+        ].deck_count
+        threat_envelopes = build_threat_envelopes(
+            opponent_scenarios,
+            visible_attack_route_ids=visible_attack_route_ids,
+            opponent_cards_remaining=opponent_cards_remaining,
+        )
+        actor_graph = graphs_by_actor[decision_player]
+        own_survival_route = (
+            True
+            if any(
+                goal.kind == PlanKind.SURVIVE_OPPONENT_REPLY
+                and goal.status in {PlanStatus.FEASIBLE, PlanStatus.SATISFIED}
+                and goal.confidence == 1.0
+                for goal in actor_graph.goals
+            )
+            else None
+        )
+        control_bundle = find_compatibility_certificate(
+            actor_graph,
+            PlanKind.RESOURCE_EXHAUSTION,
+            PlanKind.SURVIVE_OPPONENT_REPLY,
+        )
+        control_projection = build_control_projection(
+            decision_player,
+            opponent_scenarios,
+            threat_envelopes,
+            own_survival_route=own_survival_route,
+            control_source_persists=(
+                True if control_bundle is not None else None
+            ),
+        )
     oracles = (
         terminal_result_oracle(parsed, root_player=root_player),
         immediate_no_board_loss_oracle(
@@ -492,16 +607,30 @@ def build_strategic_state(
                 confidence=0.5,
             )
         )
+    if controlled_deck_belief is None:
+        uncertainty.append(
+            StrategicUncertainty(
+                code="controlled_deck_belief_unavailable",
+                detail=(
+                    "exact draw modeling requires a complete 60-card "
+                    "controlled DeckProfile"
+                ),
+                confidence=0.0,
+            )
+        )
 
     fingerprint = _fingerprint(
         parsed,
         root_player=root_player,
         decision_player=decision_player,
         deck_profile=controlled_deck_profile,
+        controlled_deck_belief=controlled_deck_belief,
         actor_deck_profile=actor_deck_profile,
         opponent_deck_profile=opponent_deck_profile,
         public_knowledge=updated_knowledge,
         belief_summary=belief_summary,
+        opponent_scenarios=opponent_scenarios,
+        control_projection=control_projection,
         ledger=ledger,
         opponent_ledger=opponent_ledger,
         plans=plans,
@@ -515,10 +644,14 @@ def build_strategic_state(
         root_player=root_player,
         decision_player=decision_player,
         controlled_deck_profile=controlled_deck_profile,
+        controlled_deck_belief=controlled_deck_belief,
         actor_deck_profile=actor_deck_profile,
         opponent_deck_profile=opponent_deck_profile,
         public_knowledge=updated_knowledge,
         belief_summary=belief_summary,
+        opponent_scenarios=opponent_scenarios,
+        threat_envelopes=threat_envelopes,
+        control_projection=control_projection,
         resource_ledgers=(
             observer_ledgers[PlayerIndex.PLAYER_0],
             observer_ledgers[PlayerIndex.PLAYER_1],

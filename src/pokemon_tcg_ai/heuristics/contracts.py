@@ -27,8 +27,8 @@ if TYPE_CHECKING:
     from .transitions import SemanticActionTemplate
 
 
-HEURISTIC_CONTRACTS_VERSION = "heuristic-contracts.v2"
-DECK_PROFILE_SCHEMA_VERSION = "deck-profile.v3"
+HEURISTIC_CONTRACTS_VERSION = "heuristic-contracts.v4"
+DECK_PROFILE_SCHEMA_VERSION = "deck-profile.v5"
 
 # Versions the doc's confidence-combination policy (conjunctions take the
 # minimum, independently sufficient alternatives take the maximum, values
