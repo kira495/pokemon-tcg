@@ -46,10 +46,27 @@ from pokemon_tcg_ai.decks import load_deck, validate_deck
 from pokemon_tcg_ai.policies import RUNNABLE_POLICIES
 from pokemon_tcg_ai.policies.registry import POLICY_REGISTRY
 
-# The Stage-1 participant pool: every registry policy except the two
-# strategic ones (under active development elsewhere).
-NON_STRATEGIC_V1 = tuple(
-    sorted(set(RUNNABLE_POLICIES) - {"strategic", "strategic_search"})
+# The Stage-1 participant pool, pinned explicitly: the 14 stable non-
+# strategic registry policies.  Deliberately NOT derived from the live
+# registry — policies under active development (strategic,
+# strategic_search, and any newly registered keys) must be added here by
+# hand once they are stable, so registry churn never silently changes
+# tournament composition.
+NON_STRATEGIC_V1 = (
+    "abomasnow",
+    "alakazam",
+    "archaludon",
+    "crustle",
+    "dragapult",
+    "first",
+    "garchomp",
+    "generic",
+    "iono",
+    "kiyotah_dragapult",
+    "kiyotah_lucario",
+    "library_out",
+    "lucario",
+    "random",
 )
 
 # Policies whose registry entry has no default deck need an explicit one.
