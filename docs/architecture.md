@@ -1,9 +1,11 @@
-# Representation architecture
+# System architecture
 
-This document explains the system at a high level: where data comes from, which
-layer owns each decision, and how the schema classes fit together. The
-field-by-field reference is in [schema.md](schema.md). The detailed delta from
-the last pushed `origin/labs` commit is in
+This document explains the live system at a high level: where data comes from,
+which layer owns each decision, how policies are evaluated, and how the schema
+classes fit together. The field-by-field reference is in
+[schema.md](schema.md), the test and evidence gates are in
+[testing_framework.md](testing_framework.md), and the detailed delta from the
+last pushed `origin/labs` commit is in
 [changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
 
 ## System goal
@@ -47,6 +49,15 @@ The shared consumer stack is responsible for:
 - training optional structural priors/value advisors without replacing CABT
   legality, terminal decoding, or deterministic fallback.
 
+The evaluation stack is responsible for:
+
+- synthesizing reviewable, content-fingerprinted policy artifacts for every
+  validated tournament deck;
+- running identity-pinned, seat-balanced arena schedules with strict resume
+  and append-only results;
+- extracting replay decisions with explicit `t -> t+1` action alignment; and
+- preserving checked reports separately from raw, reproducible run data.
+
 ## Evidence-authority hardening
 
 The current consumer stack is organized around the strength and perspective of
@@ -54,16 +65,19 @@ evidence, not merely around which module computed a number.
 
 ```mermaid
 flowchart LR
-    Prompt["Legal CABT prompt"] --> Ledgers["Observer-scoped ledgers"]
-    Ledgers --> Plans["Deadline + transition reachability"]
-    Plans --> Rank["Hierarchical heuristic ordering"]
-    Rank --> Belief["Hierarchical posterior + open-world reserve"]
-    Belief --> Worlds["Decision-conditioned world strata"]
-    Worlds --> Native["Actor-view CABT execution"]
-    Native --> Root["Direct terminal result or root-safe projection"]
-    Root --> Evidence["Typed chance, dependency, milestone, and mass evidence"]
+    Prompt["Legal CABT prompt"] --> Transition["Typed transition surface"]
+    Profile["Exact controlled DeckProfile"] --> Beliefs["Controlled-deck belief + opponent scenarios"]
+    Public["Observer-scoped public evidence"] --> Beliefs
+    Beliefs --> Plans["Joint plan graph + deadline reachability"]
+    Transition --> Plans
+    Plans --> Portfolio["Plan portfolio + mechanic planners"]
+    Portfolio --> Agenda["Revisable turn agenda + dependent-prompt intent"]
+    Agenda --> Probe["Narrow deterministic tactical probes"]
+    Probe --> Rank["Hierarchical heuristic ordering"]
+    Rank --> Search["Optional common-world bounded search"]
+    Search --> Evidence["Typed chance, dependency, milestone, and mass evidence"]
     Evidence --> Gate["Evidence-specific override gate"]
-    Gate --> Decision["Decision or legal heuristic fallback"]
+    Gate --> Decision["Decision + authenticated trace, or legal fallback"]
 ```
 
 Several distinctions are architectural invariants:
@@ -77,6 +91,8 @@ Several distinctions are architectural invariants:
 | Catalog support vs. opponent universe | A 10% out-of-catalog component remains explicit and may remain unresolved. |
 | Actor observation vs. root-observable leaf | Non-root leaves require the root-successor projection; actor-private terminal results are read directly without entering root features. |
 | Native chance vs. analytic candidate probability | Native leaf chance controls override authority; exact self-draw certificates are separately scoped diagnostics only. |
+| Effect intent vs. whole-turn agenda | A dependent prompt can continue one chosen effect; a turn agenda may reserve resources across multiple real decisions and must rebind or invalidate explicitly. |
+| Printed plausibility vs. executed tactical fact | Printed damage and role pressure can nominate a probe, but only a successfully executed, cleaned-up CABT probe may add a categorical `LineOutcome`. |
 
 The purpose of these seams is not to make every estimate pessimistic. It is to
 ensure that only a fact with the right source, observer, scope, and coverage can
@@ -110,6 +126,9 @@ flowchart LR
         Heuristics["Shared heuristic core"]
         Search["Search"]
         Learning["Learning"]
+        Synthesis["Per-deck policy synthesis"]
+        Arena["Arena tournament runner"]
+        Replays["Replay extraction + ladder analysis"]
     end
 
     Engine -->|"observation JSON + legal options"| Protocol
@@ -134,10 +153,20 @@ flowchart LR
     Search --> Learning
     Heuristics --> Learning
     Search -->|"selected choice indices"| Engine
+    Definitions --> Synthesis
+    Decks --> Synthesis
+    Synthesis --> Policies
+    Policies --> Arena
+    Engine --> Arena
+    Engine --> Replays
+    Arena --> Validation
+    Replays --> Validation
 ```
 
 These consumer edges exist today. The learned advisors remain optional and no
-artifact is considered promoted until its held-out, seat-balanced gate passes.
+learned artifact is considered promoted until its held-out, seat-balanced gate
+passes. Generated deck-policy artifacts are static reviewed inputs, not learned
+models, and are resolved at runtime by exact deck-content fingerprint.
 
 ## The two construction pipelines
 
@@ -213,6 +242,11 @@ flowchart TD
     SR["search/"]
     LN["learning/"]
     SP["strategic policy adapters"]
+    PS["policies/profile_synthesis.py"]
+    PF["policies/profiled.py"]
+    AR["arena/"]
+    RP["replays/"]
+    GM["grind_manifest.py"]
 
     CP --> A
     CP --> EV
@@ -251,6 +285,16 @@ flowchart TD
     SR --> SP
     LN -.->|optional advisors| SP
     PB --> SP
+    D --> PS
+    H --> PS
+    PS --> PF
+    PB --> PF
+    PR --> PF
+    PP --> AR
+    PF --> AR
+    D --> AR
+    O --> RP
+    D --> GM
 ```
 
 `effects.schema` is the runtime compiler and has no corpus I/O/reporting
@@ -264,7 +308,11 @@ canonical representation; `search` may import representation and heuristics;
 `learning` consumes frozen structures and traces from both. Representation
 never imports those packages. `heuristics/redaction.py` is the explicit seam
 that derives an opponent-observer view without changing the root
-`ParsedObservation`.
+`ParsedObservation`. `policies/profile_synthesis.py` is a policies-layer
+consumer of static deck and heuristic-profile data; it does not add named-deck
+branches to the mechanic-general heuristic core. `arena` and `replays` are
+evaluation consumers. Neither may become an alternate rules engine or feed
+private replay information into live policy features.
 
 ## Authority boundaries
 
@@ -284,8 +332,13 @@ that derives an opponent-observer view without changing the root
 | Which legal option did a retained policy choose, and why? | Policy consumer | `Decision`, `RankedOption` |
 | Is that choice legal? | CABT prompt, checked through representation | `SelectionPrompt.validate_selection()` |
 | What is the current reusable baseline move? | Shared planners and transparent evaluator | `HeuristicBaselineResult` |
+| Which whole-turn reservations remain active? | Rebound or explicitly invalidated heuristic agenda | `TurnAgenda`, `AgendaResolution` |
+| May a short tactical fact outrank the soft baseline? | Successfully executed and cleaned-up deterministic CABT probe | `TacticalProbeResult`, `LineOutcome` |
 | Does bounded CABT search justify changing it? | Common-world paired search and override gate | `SearchResult` |
 | May a learned artifact influence ranking/value? | Compatible optional advisor plus held-out promotion evidence | Learning artifact and gate contracts |
+| Which generated deck policy applies? | Exact deck-content fingerprint, never display archetype name | `ProfiledArchetypePolicy` and policy manifest |
+| Which games belong to one tournament result? | Self-fingerprinting immutable schedule plus validated result rows | `ArenaManifest`, `MatchJob` |
+| What action was taken in a replay? | The next recorded step aligned to the current prompt | `RecordedDecision` |
 
 This table is the quickest way to decide where new data belongs.
 
@@ -551,9 +604,15 @@ Independent fingerprints travel through the system:
 | Definition-link fingerprint | Canonical component/effect identity topology. |
 | Definition-content fingerprint | Complete static definition and Effect IR semantics, including schema/compiler versions. |
 | Effect-semantics manifest fingerprint | Per-effect activation/body semantics used to report exact grammar-drift card IDs. |
+| Deck-profile fingerprint | Exact controlled 60-card multiset plus the static structural profile derived from it. |
+| Strategic-state fingerprint | Root observation, observer-scoped evidence, controlled-deck belief, plans, transitions, and versioned strategic contracts for one decision. |
+| Heuristic-decision-trace fingerprint | Canonical v2 record of candidates, planner evidence, plan-portfolio fronts, probabilities, agenda/intent state, and the final comparator decision. |
+| Policy-artifact fingerprint | Generated policy profile, plan graph, analysis, and source deck/definition provenance. |
+| Arena-manifest fingerprint | Participants, exact decks, both-seat jobs, policy seeds, match conditions, and scheduling contract for one tournament. |
 
-A recorded trace can therefore prove which wire protocol, attack identity
-mapping, definition topology, and exact definition content were used.
+A recorded trace or report can therefore prove which wire protocol, attack
+identity mapping, definition topology, exact definition content, deck
+structure, strategic contract, and evaluation schedule were used.
 
 ## Composed class relationships
 
@@ -698,11 +757,14 @@ distance. Its `sample_weight`, `represented_mass`, `completed_mass`, and
 direct `validation_mass` are different quantities; none is an alias for all
 the others.
 
-`StrategicSearchPolicy` is the runnable adapter. It preserves public knowledge
-and resolution intent across real decisions, caches full opponent
-`DeckProfile` builds by exact deck fingerprint, validates the selected CABT
-tuple, exposes route/belief/world/chance diagnostics, and falls back to the
-complete heuristic policy if the pipeline itself fails.
+`StrategicSearchPolicy` retains the runnable adapter, but its registered
+runtime gate currently sets `search_enabled = False` for heuristic-first
+calibration and therefore delegates ordinary matches to the heuristic path.
+When enabled or invoked through `run_search_pipeline()` directly, it preserves
+public knowledge and resolution intent, caches full opponent `DeckProfile`
+builds by exact deck fingerprint, validates the selected CABT tuple, exposes
+route/belief/world/chance diagnostics, and falls back to the complete heuristic
+policy if the pipeline itself fails.
 
 Inside a simulated rollout, the engine keeps separate knowledge accumulators
 for each observing player and never merges them. CABT observations are actor
@@ -763,25 +825,73 @@ Shards with incompatible representation/evaluator/gate versions cannot be
 merged. Optional learned advisors use those same online encoders and never
 receive a sampled opponent profile as root-observable belief.
 
-## Validation architecture
+## Policy synthesis and evaluation evidence
+
+The runtime agent and the evaluation machinery share definitions and policy
+contracts, but they have different authority:
 
 ```mermaid
 flowchart LR
-    Unit["Unit + adversarial tests"]
-    Fixtures["Recorded Linux fixtures"]
-    Domain["validate_domain.py"]
-    EffectAudit["validation/audit_effects.py"]
-    Smoke["Live CABT smoke match"]
-    DecisionLab["Semantic decision lab + metamorphic transforms"]
-    Battle["Seat-swapped two-arm legality/telemetry matrix"]
+    DeckCorpus["Validated tournament decks"] --> Synthesis["Static policy synthesis"]
+    Definitions["Definitions + DeckProfile"] --> Synthesis
+    Synthesis --> Artifacts["Fingerprint-keyed policy + plan artifacts"]
+    Artifacts --> Profiled["ProfiledArchetypePolicy"]
+    Registry["Pinned policy registry/preset"] --> Schedule["ArenaManifest"]
+    Profiled --> Schedule
+    Schedule --> Jobs["Both-seat MatchJob schedule"]
+    Jobs --> Results["Append-only validated JSONL"]
+    Results --> Reports["Health, matchup, seat, telemetry, and strength reports"]
+    Kaggle["Recorded CABT episodes"] --> Extract["t → t+1 replay extraction"]
+    Extract --> Ladder["Partitioned episode/decision tables + ladder report"]
+    Reports --> Evidence["Checked evaluation evidence"]
+    Ladder --> Evidence
+```
 
-    Unit --> Gate["Representation confidence"]
-    Fixtures --> Gate
-    Domain --> Gate
-    EffectAudit --> Gate
-    Smoke --> Gate
-    DecisionLab --> PolicyGate["Decision safety + search differential confidence"]
-    Battle --> PolicyGate
+`policies/profile_synthesis.py` compiles a validated deck into a reviewable
+`deck-policy.v1` payload, a static plan graph, and a human-readable plan. The
+runtime `ProfiledArchetypePolicy` selects that payload by deck-content
+fingerprint. Archetype names are display provenance only; this system is a
+policies-layer way to scale reviewed opponents, not a named-deck branch in the
+shared heuristic core.
+
+`arena/` owns deterministic schedule construction, process execution,
+watchdog/retry behavior, append-only result validation, and reports. A resume
+loads the stored manifest and schedules only jobs without an authoritative
+terminal attempt. It never rebuilds a schedule from current registry state.
+Result reconciliation tolerates only the documented watchdog race and one torn
+final JSONL line; other duplicates, foreign fingerprints, or corrupt rows are
+errors.
+
+`replays/` owns external episode acquisition, storage provenance, the recorded
+decision alignment, partitioned extracts, archetype labels, and ladder
+analysis. Replay results are observational evidence; they do not establish
+counterfactual action quality and do not become live hidden-state inputs.
+
+The frozen heuristic grind manifest is a separate evaluation contract. It
+pins the `strategic` policy, eight decks, ten policy seeds, both seats, 520
+games, exclusion of `strategic_search`, and the v2 NDJSON trace format. As in
+the arena, policy RNG labels are reproducible but CABT match RNG is not
+controlled.
+
+## Validation architecture
+
+```mermaid
+flowchart TB
+    Static["Default pytest: unit, effects, audits, heuristics, policies, search, learning, scenarios, arena, replays"]
+    Drift["Domain/effect/policy-artifact drift checks"]
+    Smoke["Live CABT smoke match"]
+    Decision["Semantic decision lab + metamorphic/search differentials"]
+    Legality["Small seat-swapped legality/telemetry matrix"]
+    Grind["Frozen heuristic grind"]
+    Arena["Identity-pinned tournament"]
+    Replay["Replay/ladder analysis"]
+
+    Static --> Drift --> Smoke --> Decision --> Legality
+    Legality --> Grind
+    Legality --> Arena
+    Arena --> Evidence["Versioned checked evidence"]
+    Replay --> Evidence
+    Grind --> Evidence
 ```
 
 Each catches a different failure class:
@@ -795,6 +905,13 @@ Each catches a different failure class:
 | Live smoke match | Installed engine drift and end-to-end observation/link behavior. |
 | Semantic decision lab | Acceptable/forbidden semantic actions, candidate retention, metamorphic invariance, rescue/preservation, and zero harmful overrides. |
 | Paired battle harness | Legal completion, seat balance, fallback causes, search/chance telemetry, latency, and policy callback integrity. CABT RNG remains explicitly uncontrolled. |
+| Policy artifact check | Deterministic synthesis, plan-graph validity, exact deck binding, and checked manifest drift. |
+| Arena suite/run | Schedule identity, strict resume, worker/watchdog behavior, append-only result integrity, health, matchup, seat, telemetry, and Bradley–Terry summaries. |
+| Replay suite/pipeline | Rate limiting/retry contracts, `t -> t+1` action alignment, incremental deduplication, provenance, and ladder aggregation. |
+| Heuristic grind | Baseline-only cross-style coverage plus v2 decision traces under one frozen 520-game schedule. |
+
+Commands, ownership, promotion order, and evidence-interpretation rules are in
+[testing_framework.md](testing_framework.md).
 
 ## Extension points
 
@@ -884,3 +1001,13 @@ The short list worth memorizing:
     never submitted back to CABT.
 18. Missing or uncontrolled native chance cannot justify an override, and
     analytic candidate-chance certificates have diagnostic authority only.
+19. A whole-turn agenda is revisable state, not authority: it must rebind to
+    current public evidence and legal transitions or invalidate explicitly.
+20. Printed semantics can nominate a tactical probe, but only executed CABT
+    evidence with successful cleanup may create a categorical line outcome.
+21. Generated per-deck policies resolve by exact deck-content fingerprint;
+    archetype display names never select runtime behavior.
+22. Arena reports count only rows authenticated to the stored immutable
+    manifest, and resume never derives a new schedule from registry state.
+23. Policy seeds and schedule identities are reproducible; CABT battle RNG is
+    uncontrolled and matched labels are not common-random-number evidence.

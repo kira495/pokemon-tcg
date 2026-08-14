@@ -2,10 +2,10 @@
 
 `labs` is the current foundation for building Pokémon TCG agents. It keeps the
 stable game-data contracts and a native local simulator. A reviewed policy
-package exercises those contracts, but the previous
-monolithic training, tournament, evaluation, and submission stack is not part
-of the active architecture. The replacement learning package provides model
-and evaluation contracts, but no learned artifact has been promoted yet.
+package exercises those contracts. The previous monolithic stack is not part
+of the active architecture; it has been replaced by separate heuristic/search,
+learning-contract, arena-tournament, and replay-analysis packages. No learned
+artifact has been promoted yet.
 
 ## Active workspace
 
@@ -30,25 +30,32 @@ larger concerns have explicit packages:
   observer-scoped knowledge/redaction, strategic facts, mechanic-general
   planners, and an explainable baseline;
 - `policies/` — the strict policy contract, deterministic baselines, reviewed
-  notebook strategy ports, and their registry;
+  notebook strategy ports, generated per-deck reviewed artifacts, and their
+  registry;
 - `search/` — opponent posteriors, determinized worlds, a lifecycle-safe CABT
   wrapper, semantic horizons, and paired bounded search;
 - `learning/` — frozen structural datasets, shared policy-prior/value models,
   authenticated search-trace distillation, online advisor adapters, artifact
-  checks, held-out gates, and self-play manifests; and
+  checks, held-out gates, and self-play manifests;
+- `arena/` — fingerprinted round-robin schedules, multiprocess execution,
+  strict resume/result validation, and tournament reports;
+- `replays/` — paced acquisition, versioned episode/decision extraction, and
+  ladder analysis; and
 - `catalogs/` — checked identity, mechanic-role, and semantic snapshots.
 
 Policies consume `ParsedObservation` and return CABT choice positions. The
 reviewed notebook ports remain regression/reference agents; the project-native
 `strategic` policy is the reusable deck-conditioned heuristic baseline, while
-`strategic_search` runs the belief-conditioned bounded-search pipeline and
-retains that heuristic choice on any search fault.
+`strategic_search` retains the same adapter and fallback contract. Its runtime
+search gate is currently disabled, so registered matches delegate to the
+heuristic baseline while the bounded-search pipeline remains available to
+direct tests and experiments.
 
 ## Documentation map
 
 - [`docs/architecture.md`](docs/architecture.md) — high-level data flow,
-  subsystem boundaries, authority, identity linking, and the
-  heuristic/search/learning consumer boundary.
+  subsystem boundaries, authority, identity linking, policy synthesis, and
+  heuristic/search/learning/evaluation consumers.
 - [`docs/changes_since_origin_labs_f02b001.md`](docs/changes_since_origin_labs_f02b001.md)
   — implementation-by-implementation account of the heuristic, search,
   evidence, architecture, testing, and evaluation changes since the last
@@ -61,6 +68,9 @@ retains that heuristic choice on any search fault.
 - [`docs/heuristic_search_design.md`](docs/heuristic_search_design.md) —
   implementation design for deck profiling, plans and obligations, heuristic
   assessment, belief sampling, bounded native search, and shared learning.
+- [`docs/testing_framework.md`](docs/testing_framework.md) — test-suite
+  ownership, validation gates, heuristic grind, arena/replay evaluation, and
+  evidence-interpretation rules.
 - [`docs/strategic_agent_future_path.md`](docs/strategic_agent_future_path.md)
   — recommended benchmark, search, supervised-learning, and RL path after the
   seven implementation phases.
@@ -87,7 +97,8 @@ PYTHONPATH=src .venv/bin/python scripts/validation/validate_deck.py \
 ```
 
 The default pytest command runs unit, Effect IR, heuristic, policy, search,
-learning, and checked audit suites. Audits can also be run directly:
+learning, checked audit, scenario, arena, and replay suites. Audits can also be
+run directly:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q tests/audits
@@ -233,9 +244,10 @@ uncertainty. Complete legal candidate tuples are annotated by mechanic-general
 attack, Energy, information/draw, promotion, discard/tutor, gust, evolution,
 movement, recovery, Tool, Stadium, and disruption planners. The
 `StrategicHeuristicPolicy` converts the resulting deterministic explanation
-into the ordinary `Decision` contract. `StrategicSearchPolicy` uses the same
-baseline and persistent intent/knowledge state, then advises it with bounded
-search over a broad validated tournament-list prior.
+into the ordinary `Decision` contract. `StrategicSearchPolicy` can advise the
+same baseline with bounded search over a broad validated tournament-list prior,
+but its registered runtime gate is currently disabled during heuristic-first
+calibration.
 
 Candidate ordering is hierarchical rather than one undifferentiated score:
 exact CABT terminal/forced outcomes form a narrow outer order; transparent
@@ -273,7 +285,8 @@ cannot justify an override.
 
 `run_search_pipeline()` connects that belief state to the validated heuristic
 baseline and a world-major bounded search; the registered `strategic_search`
-policy is its runtime adapter. Search can override only on paired validated
+policy is its runtime adapter, with `search_enabled = False` at present. When
+enabled or called directly, search can override only on paired validated
 mass, effective sample size, confidence, practical margin,
 categorical-outcome, and terminal-loss gates. Deterministic milestone
 dominance is restricted to certified terminal, completed-attack, Prize-clock,

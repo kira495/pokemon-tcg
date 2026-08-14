@@ -7,7 +7,17 @@ Only commands expected to remain useful during normal development live here:
 - `development/smoke_simulator.py`: play and parse one complete local match;
 - `development/run_paired_battles.py`: run a small two-arm, seat-swapped policy
   battle matrix and emit machine-readable legality, search, chance, and latency
-  diagnostics;
+  diagnostics, or execute the frozen heuristic-only grind manifest with full
+  v2 decision traces;
+- `development/generate_deck_policies.py`: generate or drift-check the
+  fingerprinted per-deck policy and plan artifact library;
+- `arena/run_tournament.py`: build or strictly resume a fingerprinted,
+  both-seat round-robin tournament and write reports;
+- `arena/report_tournament.py`: regenerate reports from an authenticated arena
+  manifest and append-only results;
+- `replays/download_replays.py`, `replays/ingest_replays.py`, and
+  `replays/analyze_replays.py`: acquire, extract, and analyze versioned ladder
+  evidence;
 - `validation/validate_deck.py`: validate a 60-card CSV deck;
 - `validation/validate_domain.py`: validate definitions, identities, links,
   query vocabulary, and decks;
@@ -28,8 +38,11 @@ The paired-battle harness uses the registered policies and immutable CABT
 simulator directly. Every matchup runs two candidate arms against the same
 `strategic` opponent: baseline `strategic` and search `strategic_search`. Both
 arms use the same deck, seat, and policy-seed labels, and each arm runs both
-seat assignments. For a faster plumbing check, pass one matchup and override
-both candidate arms plus the common opponent with lightweight policies:
+seat assignments. The registered `strategic_search` runtime gate is currently
+disabled, so the default search-labeled arm delegates to the heuristic path;
+check the emitted search telemetry before interpreting it as a search run. For
+a faster plumbing check, pass one matchup and override both candidate arms plus
+the common opponent with lightweight policies:
 
 ```bash
 PYTHONPATH=src .venv/bin/python \

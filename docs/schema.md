@@ -1542,9 +1542,10 @@ returns a `Decision`.
 explicit deterministic baseline that obeys prompt selection counts; callers
 must not silently use it to repair an invalid policy decision.
 
-`POLICY_REGISTRY` is the trust boundary for retained agents. It contains four
-project-native baselines (`first`, `random`, `strategic`, and
-`strategic_search`) and twelve explicitly reviewed notebook policy ports.
+`POLICY_REGISTRY` is the trust boundary for retained agents. It contains five
+project-native baselines (`first`, `random`, `strategic`, `strategic_search`,
+and fingerprint-resolved `profiled`) and twelve explicitly reviewed notebook
+policy ports.
 The four Kiyotah strategies are ordinary canonical ports, not a second teacher
 runtime. Registry membership documents provenance and a valid default deck
 where one exists; it does not establish competitive strength.
@@ -1593,32 +1594,41 @@ silently changing later planner inputs.
 ## Runtime strategic and heuristic structures
 
 Sources: `heuristics/knowledge.py`, `heuristics/plans.py`,
-`heuristics/plan_graphs.py`,
+`heuristics/plan_graphs.py`, `heuristics/deck_probability.py`,
 `heuristics/oracles.py`, `heuristics/strategic_state.py`,
 `heuristics/candidates.py`, `heuristics/planners/`, `heuristics/evaluator.py`,
-`heuristics/intent.py`, `heuristics/transitions.py`,
+`heuristics/intent.py`, `heuristics/agenda.py`, `heuristics/opponent.py`,
+`heuristics/probes.py`, `heuristics/trace.py`, `heuristics/transitions.py`,
 `heuristics/redaction.py`, `heuristics/baseline.py`
 
 | Structure | Meaning |
 | --- | --- |
 | `PublicKnowledgeState` | Per-observer visible event/snapshot evidence (public plus that observer's legitimate private identities), exact known locations, shuffle epochs, redacted movements, contradictions, and a deterministic update fingerprint. It contains no posterior probabilities, and instances from different player perspectives must never be shared or merged. |
 | `ResourceLedger` / `ResourceCount` | Typed card, mechanic-role, evolution, Energy, board-presence, capacity, action-window, and printed Prize-target counts with visible/known/possible distinctions and evidence. Physical Energy cards and effective units use different query bases; observed but untyped effective units remain possible rather than becoming false zeroes. Exact board occupancy does not depend on visible identity, while printed Prize worth is not treated as an exact live award. |
+| `ControlledDeckBelief` / `DeadlineProbabilityEstimate` | Exact submitted multiset reconciled with uniquely observed physical cards, known deck positions, anonymous hidden-zone occupancy, and contradiction diagnostics; bounded multi-requirement draw probability is exact only after complete enumeration. |
+| `RelativeTurnPoint` | Actor-relative `(actor/opponent, turn_offset, phase)` point used to order current-turn, reply, and following-turn deadlines without relying on absolute CABT turn orientation. |
 | `RequirementUse`, `RequirementReachability`, `ReachabilityDependency` | Required state transition plus deadline, required/guaranteed/possible quantity, exact CABT-backed route, provider/source-zone dependency, probability interval, confidence, and evidence. Resource existence alone does not prove reachability. |
+| `TransitionProgram`, `TransitionProgramNode`, `TransitionProgramBranch` | Immutable typed action structure preserving sequence, parallelism, choice, optional, conditional, random, repeated, and opaque nodes with exactness and unresolved fields. It describes semantics but does not execute them. |
 | `TransitionSurface`, `OptionTransitionBinding` | Prompt fingerprint plus one typed semantic binding for every CABT choice index. CABT presence proves current usability only. |
-| `BoundStrategicTransition` | Candidate/selection identity and fully materialized template/binding fields, including exact/deferred targets, consumed versus closed windows, ordered timepoints, outcome nature, authority, confidence, and unresolved fields. |
+| `BoundStrategicTransition` | Candidate/selection identity, bound transition program, and fully materialized template/binding fields, including exact/deferred targets, consumed versus closed windows, ordered timepoints, outcome nature, authority, confidence, and unresolved fields. |
 | `AttackState`, `PrizeRoute`, `Plan`, `Requirement`, `Obligation` | Inspectable strategic hypotheses, transition-aware resource deadlines, alternatives, status, confidence, and failure consequences. Plans and obligations are built separately for each actor from that actor's observer ledger. |
 | `PlanGoal`, `PlanStep`, `PlanRoute`, `ResourcePool`, `ResourceClaim` | The observer-scoped route DAG and its exact/guaranteed/possible resource vocabulary. Steps carry timing and authority; claims carry consumption, scope, provider alternatives, and deadlines. |
 | `JointPlanGraph`, `JointAllocation`, `AllocationConflict` | Canonical planning state, bounded shared allocations, exact conflicts, mutual exclusions, route/resource slack, and explicit truncation diagnostics. Bounds are 16 routes per goal, 4,096 allocator states, and 64 retained allocations. |
 | `CandidatePlanImpact`, `OpportunityCost`, `PlanCompatibilityCertificate` | Candidate precommit/reallocation result, lost alternatives and obligation attribution, and exact compatibility-only proof. Compatibility is not goal achievement; `GoalCertificate` remains the CABT-backed achievement contract. |
 | `GoalCertificate` | A scoped plan proof with CABT terminal/successor/complete-line authority, semantic actions remaining, requirement slack, invalidation conditions, represented world mass, and exact reservation bindings. Ordinary feasible plans do not issue certificates. |
+| `OpponentScenarioSet`, `ThreatEnvelope`, `ControlProjection` | Bounded weighted exact-list hypotheses, structural threats across actor-relative horizons, and conservative control lower bounds. These never materialize inferred opponent hidden zones. |
 | `OracleResult` | A conservative fact labeled `proven_true`, `proven_false`, or `unknown`, including evidence and assumptions. |
-| `StrategicState` | Pure per-decision composition of observation, fixed root/actor perspectives, controlled and sampled-opponent profiles, knowledge, ledger, one canonical graph per actor/observer, legacy plan/obligation projections, oracles, belief summary, and uncertainty. Graph fingerprints participate in state authentication. |
+| `StrategicState` | Pure per-decision composition of observation, fixed root/actor perspectives, controlled-deck belief, controlled and sampled-opponent profiles, opponent scenarios/control, knowledge, transition surface, one ledger and canonical graph per actor/observer, legacy plan/obligation projections, oracles, belief summary, and uncertainty. Those structures participate in state authentication. |
 | `CandidateSelection` | One complete ordered legal CABT selection tuple tied to one prompt fingerprint, stable entity/component references, role tags, and semantic confidence. |
 | `PlannerAnnotation` / `HeuristicAssessment` | Mechanic-general role annotations and transparent normalized score components, obligation/plan impact, hard classification, confidence, reasons, and optional executed `LineOutcome`. |
 | `DeterministicMilestoneVector` | Root-relative exact terminal class plus attack, Prize-clock, catastrophe, readiness, redundancy, plan, resource, and mobility fields. Only the certified subset participates in hard Pareto dominance. |
+| `PlanPortfolioVector` / `PlanPortfolioAxis` | Positive-direction strategic axes with per-axis authority, confidence, and evidence. Pareto comparison uses only compatible known authority and leaves missing/unlike axes incomparable. |
 | `WithinClassEvaluation`, `RiskPostureDecision`, `PolicyDecisionLevel` | Floor/likely/ceiling value, proof-gated uncertainty posture, and the first hierarchical tier that decided a policy comparison. |
 | `ResolutionIntent` | Short-lived semantic continuity across dependent real prompts; it stores stable goal, route, allocation, reservation, entity, and component references plus branch-consensus advice, never a future raw choice index. |
-| `HeuristicBaselineResult` | Generated/retained candidates, annotations, assessments, legal baseline/fallback selections, intent resolution, proof-gated risk posture, first deciding level, and reports. |
+| `TurnAgenda` / `AgendaResolution` | Revisable whole-turn selected plans/routes, allocator reservations, and remaining semantic steps plus explicit rebind/advance/complete/invalidation status. This is separate from one-effect `ResolutionIntent`. |
+| `TacticalProbeRequest` / `TacticalProbeResult` | Strictly bounded deterministic one-action CABT probe contract with typed eligibility, timeout/error/cleanup disposition, and optional executed line outcome. |
+| `HeuristicDecisionTrace` | Self-authenticating v2 decision record containing state/prompt fingerprints, retained candidates, comparisons, portfolio fronts, agenda/probability/opponent/probe evidence, fallback, and selected indices. V1 is read-only compatibility data. |
+| `HeuristicBaselineResult` | Generated/retained candidates, annotations, transitions, assessments, legal baseline/fallback selections, intent/agenda resolution, tactical probes, proof-gated risk posture, first deciding level, reports, and optional authenticated trace. |
 
 `redact_observation_for_opponent()` constructs the non-root observer view used
 for the opponent ledger. It preserves public board state and anonymous
@@ -1704,6 +1714,25 @@ the same serving-context validator; the leaf advisor uses the frozen leaf
 encoder and never substitutes a sampled opponent profile for the root's
 aggregate opponent-belief encoding.
 
+## Policy synthesis, arena, and replay structures
+
+Sources: `policies/profile_synthesis.py`, `policies/profiled.py`,
+`grind_manifest.py`, `arena/`, `replays/`
+
+| Structure | Meaning |
+| --- | --- |
+| `DeckPolicyArtifact`, `DeckPlanGraph`, `DeckPlanPath` | Deterministically synthesized policies-layer analysis, static strategy routes, and `ArchetypeProfile` payload for one exact validated deck. Artifacts include definition/deck provenance and never execute a plan graph as game rules. |
+| `ProfiledArchetypePolicy` | Reviewed-policy adapter that resolves an artifact by deck-content fingerprint, validates every referenced card/attack against the controlled deck, and then reuses the canonical reviewed-policy scoring engine. |
+| `HeuristicGrindManifest`, `HeuristicGrindJob` | Frozen baseline-only 520-game schedule over eight decks, ten policy seeds, both seats, and four suite kinds. The manifest authenticates the v2 NDJSON trace contract and explicitly excludes search. |
+| `ArenaPolicy`, `MatchJob`, `ArenaManifest` | Registered participant plus exact deck, one both-seat scheduled game, and the immutable self-fingerprinting tournament schedule. Resume uses the stored manifest rather than current registry state. |
+| Arena result row / tournament report | Append-only `arena-match-result.v1` attempts authenticated to one manifest and reconciled to one authoritative row per job; `arena-tournament-report.v1` summarizes health, standings, intervals, matchup/seat effects, telemetry, and Bradley–Terry strength. |
+| `RecordedDecision` | One replay prompt at step `t` aligned with selected CABT indices from the same seat at step `t+1`, including range validity and prompt metadata. |
+| Replay episode/decision extracts | `replay-extract.v1` Parquet tables partitioned by date with episode provenance, decks, outcomes, first player, archetype labels, and aligned decision rows. |
+
+Generated policy names and replay archetype labels are descriptive provenance.
+Only exact deck fingerprints select a generated runtime policy, and replay
+labels never become live hidden-state evidence.
+
 ## Module-to-schema index
 
 | Module | Public schema/data structures |
@@ -1729,16 +1758,23 @@ aggregate opponent-belief encoding.
 | `heuristics/roles.py` | Versioned structural mechanic-role extraction |
 | `heuristics/role_manifest.py` | Checked corpus role counts and per-component evidence fingerprint |
 | `heuristics/deck_profile.py` | Validated exact-deck static analysis and fingerprints |
+| `heuristics/deck_probability.py` | Controlled-deck reconciliation and bounded deadline probability |
 | `heuristics/knowledge.py` | Observer-scoped visible evidence and typed runtime resource ledger |
 | `heuristics/redaction.py` | Conservative opponent-observer view and root-private identity scrubbing |
-| `heuristics/plans.py` | Attack readiness, Prize routes, plans, requirements, and obligations |
+| `heuristics/plans.py` | Relative turn points, attack readiness, Prize routes, plans, requirements, and obligations |
+| `heuristics/plan_graphs.py` | Alternative routes, shared allocations, plan impacts, and compatibility certificates |
+| `heuristics/transitions.py` | Typed semantic transition programs, current option surface, and candidate bindings |
+| `heuristics/opponent.py` | Exact-list scenarios, structural threats, and conservative control projection |
 | `heuristics/oracles.py` | Explicit proof-status tactical facts |
 | `heuristics/strategic_state.py` | Pure per-decision strategic composition |
 | `heuristics/candidates.py` | Complete/bounded legal candidate tuples, retention, and recall reports |
 | `heuristics/planners/` | Mechanic-general attack, Energy, information, tutor/discard, board, recovery, Tool, Stadium, and disruption annotations |
-| `heuristics/evaluator.py` | Transparent candidate and root-perspective leaf evaluation |
+| `heuristics/evaluator.py` | Hierarchical candidate, plan-portfolio, milestone, and root-perspective leaf evaluation |
 | `heuristics/intent.py` | Stable dependent-prompt continuity |
-| `heuristics/baseline.py` | Reusable deterministic heuristic pipeline |
+| `heuristics/agenda.py` | Revisable whole-turn plan and reservation continuity |
+| `heuristics/probes.py` | Bounded deterministic CABT tactical-probe contracts |
+| `heuristics/trace.py` | Authenticated v2 heuristic decision traces |
+| `heuristics/baseline.py` | Reusable deterministic v11 heuristic pipeline |
 | `search/belief.py` | Hidden multiset constraints and joint sampling primitives |
 | `search/posterior.py` | Validated-list priors and hard evidence conditioning |
 | `search/worlds.py` | Exact weighted `SearchBegin` world materialization |
@@ -1748,6 +1784,11 @@ aggregate opponent-belief encoding.
 | `learning/` | Structural datasets, authenticated trace bridge, shared models/advisors, artifacts, splits, metrics, gates, and self-play contracts |
 | `policies/base.py` | Policy lifecycle, action views, decisions, and explicit fallback |
 | `policies/registry.py` | Reviewed runnable-policy provenance and default decks |
+| `policies/profile_synthesis.py` | Static per-deck policy analysis, plan graph, artifact, and manifest construction |
+| `policies/profiled.py` | Runtime policy-artifact resolution and exact-deck validation |
+| `grind_manifest.py` | Frozen heuristic-only grind schedule and fingerprint validation |
+| `arena/` | Tournament manifests/jobs, execution, result reconciliation, reports, and statistics |
+| `replays/` | Replay access/provenance, aligned decisions, extraction, archetype labels, and ladder reports |
 
 ## Main construction and parsing entry points
 
@@ -1770,10 +1811,14 @@ aggregate opponent-belief encoding.
 | `build_action_views()` | Parsed observation and definitions | Legal options joined to runtime/static/effect context. |
 | `Policy.decide()` | Actionable `ParsedObservation` | Inspectable `Decision` containing CABT list positions. |
 | `build_deck_profile()` | Validated deck plus definitions | Immutable exact-deck structural profile. |
+| `build_controlled_deck_belief()` | Observation, controlled profile, and player | Reconciled exact own-deck belief without invented hidden positions. |
 | `redact_observation_for_opponent()` | Root-observer `ParsedObservation` and root seat | Conservative opponent-observer view. |
 | `build_strategic_state()` | Observation, controlled profile, observer knowledge, and optional belief/profile inputs | Fingerprinted observer-scoped strategic view. |
-| `run_heuristic_baseline()` | Strategic inputs and legal prompt | Candidates, assessments, selected baseline, and intent. |
+| `run_heuristic_baseline()` | Strategic inputs and legal prompt | Candidates, transitions, assessments, selected baseline, intent/agenda, probes, and optional trace. |
 | `run_search_pipeline()` | Baseline inputs, opponent prior, native arena, and budgets | Belief/world/search result with validated fallback. |
+| `synthesize_deck_policy()` | Validated deck, definitions, meta benchmarks, and provenance | Fingerprinted policy profile, static plan graph, and analysis artifact. |
+| `build_round_robin_manifest()` | Arena participants and schedule settings | Immutable both-seat tournament manifest and jobs. |
+| `iter_recorded_decisions()` | Recorded episode | Seat-correct `t -> t+1` replay decisions. |
 | `search_trace_to_shard()` | Search trace plus its exact root strategic state | Authenticated distillation dataset shard. |
 | `merge_trace_shards()` | Compatibility-identical shards | One deduplicated frozen training shard. |
 
@@ -1792,6 +1837,7 @@ When adding or changing representation:
    changes.
 8. Add recorded-fixture coverage and a live smoke path where applicable.
 9. Update this file and [architecture.md](architecture.md) if relationships
-   change.
+   change; update [testing_framework.md](testing_framework.md) when the owning
+   gate, evidence format, or promotion order changes.
 10. For strategic/search/learning changes, update the owning version tuple and
     prove observer scoping plus offline/online feature parity.

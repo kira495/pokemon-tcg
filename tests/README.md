@@ -1,5 +1,10 @@
 # Test suites
 
+The full gate ladder, live-evaluation framework, reproducibility rules, and
+arena/replay commands are documented in
+[`docs/testing_framework.md`](../docs/testing_framework.md). This file keeps
+the concise test-authoring guidance close to the suites.
+
 The default command runs tests that should stay useful during ordinary
 development:
 
@@ -11,15 +16,21 @@ The default suite is defined by `pytest.ini` and includes:
 
 - `unit/` — representation, protocol, linking, deck, and vocabulary contracts;
 - `effects/` — compiler, IR, grammar, golden, and adversarial checks;
-- `heuristics/` — roles, facts, planners, ledgers, evaluator, and baseline;
+- `heuristics/` — roles, facts, controlled-deck probabilities, transition
+  programs, plan graphs/portfolios, opponent scenarios, agendas, probes,
+  traces, planners, evaluator, and baseline;
 - `policies/` — policy lifecycle, registry, and strategic adapters;
 - `search/` — belief, worlds, native lifecycle, horizons, aggregation, and
   pipeline;
 - `learning/` — datasets, trace bridge, advisors, models, artifacts, splits,
   gates, and self-play contracts;
-- `scenarios/` — tactical, resource, retention, and search decision cases; and
+- `scenarios/` — tactical, resource, retention, and search decision cases;
 - `audits/` — checked CABT, mechanic-role, card, and Effect IR corpus
-  invariants.
+  invariants;
+- `arena/` — manifests, both-seat schedules, worker/watchdog execution, strict
+  resume/results, reports, and statistics; and
+- `replays/` — access/retry, `t -> t+1` decision alignment, ingestion,
+  deduplication, archetype labels, and ladder reports.
 
 `audits/` is part of the default run. It can also be targeted directly when
 the card CSV, Effect IR compiler/grammar, mechanic-role ontology, CABT identity
@@ -34,6 +45,7 @@ Useful focused runs are:
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q tests/heuristics tests/scenarios
 PYTHONPATH=src .venv/bin/python -m pytest -q tests/search tests/learning
+PYTHONPATH=src .venv/bin/python -m pytest -q tests/policies tests/arena tests/replays
 ```
 
 ## Decision-first policy work

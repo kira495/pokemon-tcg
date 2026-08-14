@@ -27,12 +27,26 @@ learned artifact is promoted yet: the empirical,
 seat-balanced held-out improvement criterion remains deliberately unmet until
 real evaluation evidence passes the gate.
 
+The search implementation and direct test surface remain intact, but the
+registered `StrategicSearchPolicy` currently sets `search_enabled = False`.
+Production-style arena/grind matches therefore use the heuristic path while
+the baseline is calibrated; a policy label of `strategic_search` is not current
+evidence that native search executed.
+
 The post-`f02b001` hardening work is fully cataloged in
 [changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
 The live design now treats evidence authority as a first-class dimension:
 observer perspective, transition reachability, categorical versus soft value,
 native chance control, opponent-dependency class, and posterior-mass semantics
 must agree before search may change the heuristic baseline.
+
+The current heuristic-first extension adds exact controlled-deck belief and
+deadline probabilities, actor-relative multi-turn goals, structural opponent
+scenarios and control envelopes, typed transition programs, masked plan
+portfolios, a revisable whole-turn agenda, narrow CABT tactical probes, and
+self-authenticating v2 heuristic decision traces. The complete validation and
+evaluation ladder is now centralized in
+[testing_framework.md](testing_framework.md).
 
 ## Decisions made here
 
@@ -75,6 +89,16 @@ must agree before search may change the heuristic baseline.
     separate. The latter do not reorder, aggregate, or authorize overrides.
 20. Override authority is typed as visible tactical proof, paired categorical,
     paired deterministic milestone, or paired utility evidence.
+21. A whole-turn agenda is distinct from dependent-prompt intent and must
+    rebind or invalidate against each new public observation.
+22. Plan portfolios compare only axes with compatible authority; missing axes
+    and unlike evidence never become comparable zeroes.
+23. A printed attack can nominate a tactical probe, but only an executed CABT
+    successor with successful cleanup may add a categorical line outcome.
+24. Controlled-deck probability is exact only when its bounded outcome space
+    is fully enumerated; otherwise the contract returns explicit bounds.
+25. Heuristic decisions are exported through authenticated immutable traces,
+    not by serializing mutable policy objects.
 
 ## Fallback terminology
 
@@ -188,15 +212,22 @@ src/pokemon_tcg_ai/
 │   ├── roles.py              mechanic-role ontology and extraction
 │   ├── role_manifest.py      checked corpus role counts and fingerprint
 │   ├── deck_profile.py       exact-deck static analysis
+│   ├── deck_probability.py   controlled-deck reconciliation + deadlines
 │   ├── knowledge.py          persistent public evidence and resource ledger
 │   ├── redaction.py          opponent view + root-safe successor projection
 │   ├── facts.py              belief-independent observation facts
 │   ├── strategic_state.py    per-observation derived strategic view
 │   ├── plans.py              plans + deadline/transition reachability
+│   ├── plan_graphs.py        alternative routes + shared resource allocation
+│   ├── transitions.py        typed semantic templates/programs and bindings
+│   ├── opponent.py           exact-list scenarios, threats, control horizon
 │   ├── oracles.py            proven tactical facts and explicit unknowns
 │   ├── candidates.py         legal tuple generation and role diversity
 │   ├── evaluator.py          hierarchical policy + leaf/milestone evaluation
 │   ├── intent.py             dependent-prompt semantic continuity
+│   ├── agenda.py             revisable whole-turn plan/reservation continuity
+│   ├── probes.py             bounded deterministic CABT tactical probes
+│   ├── trace.py              authenticated v2 heuristic decision records
 │   ├── baseline.py           complete reusable heuristic composition
 │   └── planners/
 │       ├── base.py           planner protocol and annotation composition
@@ -242,7 +273,9 @@ src/pokemon_tcg_ai/
 │   └── self_play.py          diverse resumable self-play manifests/results
 └── policies/
     ├── strategic.py          deterministic heuristic runtime adapter
-    └── strategic_search.py   belief/search adapter with heuristic fallback
+    ├── strategic_search.py   belief/search adapter with heuristic fallback
+    ├── profile_synthesis.py  static per-deck reviewed-policy artifacts
+    └── profiled.py           runtime artifact lookup by deck fingerprint
 ```
 
 `heuristics` may import canonical representation modules. `search` may import
@@ -2075,6 +2108,11 @@ Per-deck retraining is an optimization option, not a runtime requirement.
 
 ## Testing and evaluation
 
+This section records the design-specific assertions. The runnable suite map,
+commands, arena/replay framework, promotion order, and evidence rules are in
+[testing_framework.md](testing_framework.md); do not duplicate those operational
+instructions here.
+
 ### Contract tests
 
 - Every generated candidate validates against its prompt.
@@ -2088,9 +2126,27 @@ Per-deck retraining is an optimization option, not a runtime requirement.
   quota flag.
 - Requirement reachability preserves exact target, source zone, quantity,
   deadline, and provider identity.
+- Controlled-deck reconciliation conserves the exact submitted multiset and
+  refuses exact probability when anonymous-zone counts disagree.
+- Actor-relative deadlines remain chronologically ordered across the current
+  turn, opponent reply, and following turns.
+- Transition programs preserve branching, randomness, ordering, action-window,
+  repeatability, target-binding, and unresolved structure.
 - Plans and obligations for each actor use only that actor's observer ledger.
+- Joint allocations never double-spend physical cards, typed capacity, Bench
+  slots, Supporter windows, or manual-attachment windows.
 - Deterministic milestone dominance uses only its certified axes and is stable
   under candidate/input permutation.
+- Plan-portfolio dominance compares only equal-authority axes and treats
+  unknown/missing axes as non-comparable.
+- Turn agendas rebind only within one turn/actor and invalidate on lost routes,
+  exhausted reservations, affected graph truncation, or stronger tactical
+  evidence.
+- Tactical probes enforce candidate, step, per-candidate, and aggregate
+  budgets; timeout, malformed output, or cleanup failure cannot add a line
+  outcome.
+- Heuristic decision traces authenticate their complete payload and retain
+  legacy v1 only as a read-only compatibility wrapper.
 - Root action selection does not depend on sampled world identity.
 - Confidence composition follows the recorded policy version.
 - A dependent-prompt recommendation is reused only from actor-visible branch

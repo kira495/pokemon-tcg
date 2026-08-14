@@ -15,7 +15,10 @@ The `policies/` package still preserves reviewed notebook strategies as
 regression opponents. Separately, `StrategicHeuristicPolicy` adapts the shared
 mechanic-level baseline to the ordinary policy contract.
 `StrategicSearchPolicy` is the runnable bounded-search adapter composed through
-`search.run_search_pipeline()`.
+`search.run_search_pipeline()`, but its registered runtime search gate is
+currently disabled during heuristic-first calibration. Direct search tests and
+the pipeline contract remain active; ordinary registered matches delegate to
+the heuristic path.
 
 The goal is not to accumulate rules for individual cards. The goal is to build
 mechanic-level evaluators that cards can reuse:
@@ -42,6 +45,98 @@ irreversible action priorities.
 The implementation now makes the hard/soft/unknown distinction structural.
 The detailed post-push history and rationale are recorded in
 [changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
+The gate ladder used to change these contracts is documented in
+[testing_framework.md](testing_framework.md).
+
+### Current baseline pipeline
+
+`StrategicHeuristicPolicy` runs the versioned v11 baseline and keeps only
+public, actor-visible state between real decisions:
+
+```mermaid
+flowchart LR
+    Observation["ParsedObservation"] --> State["StrategicState v11"]
+    Profile["Exact DeckProfile"] --> OwnBelief["ControlledDeckBelief"]
+    Public["PublicKnowledgeState"] --> State
+    OwnBelief --> State
+    Posterior["Aggregate opponent belief"] --> Scenarios["Opponent scenarios + threat/control envelopes"]
+    Scenarios --> State
+    State --> Surface["TransitionSurface + bound candidate programs"]
+    Surface --> Graph["Observer-scoped joint plan graph"]
+    Graph --> Planners["Mechanic planners + plan impacts"]
+    Planners --> Portfolio["PlanPortfolioVector"]
+    Portfolio --> Agenda["Resolution intent + revisable TurnAgenda"]
+    Agenda --> Probe["Optional deterministic tactical probes"]
+    Probe --> Comparator["Hierarchical comparator"]
+    Comparator --> Decision["Legal selection + v2 decision trace"]
+```
+
+Candidate generation enumerates every legal tuple when the prompt has at most
+256 combinations and uses a reported bounded structural mode above that
+threshold; offline audits can request exhaustive enumeration up to their
+explicit limit. Role-diverse retention orders candidates and protects emergency,
+intent-following, agenda-guided, and categorical-outcome candidates; it does
+not grant legality. The final selection is always validated against the
+original CABT prompt.
+
+### Controlled-deck and opponent uncertainty
+
+The controlled player gets an exact submitted 60-card multiset, but not an
+invented hidden-zone assignment. `ControlledDeckBelief` subtracts uniquely
+observed physical cards, retains known deck positions, reconciles anonymous
+hand/deck/Prize/attachment occupancy, and reports contradictions instead of
+normalizing them away. `probability_by_deadline()` supplies exact
+hypergeometric results when the bounded requirement space is fully enumerated
+and lower/upper bounds otherwise.
+
+Opponent reasoning stops at weighted exact-list scenarios and structural
+capability summaries. It may build threat envelopes and a conservative
+control projection across actor-relative turn points, but it never turns a
+list hypothesis into an inferred hand, Prize map, deck order, or legal target.
+Selected, omitted, materialized, and open-world mass remain separate.
+
+### Transition programs and plan portfolios
+
+`TransitionSurface` is the one boundary between CABT options and strategic
+meaning. Static semantic templates compile into typed programs containing
+ordering, branching, repeatability, action-window, cost, target, and outcome
+nodes. A complete legal candidate then receives one
+`BoundStrategicTransition`. Unresolved choice, optional, random, conditional,
+loop, target, or opaque program structure remains explicit and cannot be
+treated as a deterministic state change.
+
+The plan graph projects goals, complete alternative routes, resource claims,
+deadlines, and shared allocations for the current actor. A candidate's
+`PlanPortfolioVector` compares only axes with compatible authority, including
+urgent goals preserved, current-turn progress, exact Prize progress,
+compatible route bundles, control lower bound, alternative routes, deadline
+and resource slack, and opportunity cost. Unknown or unlike-authority axes do
+not become zeros and do not dominate one another.
+
+### Turn continuity, tactical probes, and traces
+
+`ResolutionIntent` carries one selected effect through dependent CABT prompts.
+`TurnAgenda` is broader: it records chosen plans/routes, allocator bindings,
+reservations, and remaining semantic steps across decisions in the same turn.
+An agenda must rebind to the current graph or invalidate for turn changes,
+incompatible public evidence, lost transitions, exhausted reservations,
+graph truncation, or a new higher-authority tactical fact.
+
+Tactical probes are deliberately narrow. At most four retained deterministic
+attack candidates may be sent through an injected CABT clone/step backend,
+with 16 native steps, 30 ms per candidate, and 100 ms for the decision. Hidden
+dependencies, unresolved targets, random/branching/opaque programs, incomplete
+semantics, and lack of KO/Prize/loss-avoidance pressure make a candidate
+ineligible. Only accepted probes with successful cleanup can add an executed
+`LineOutcome`; printed pressure by itself remains soft.
+
+Every normal heuristic decision can emit a self-authenticating
+`heuristic-decision-trace.v2` record. It commits the strategic-state and prompt
+fingerprints, retained candidates, pairwise deciding levels, plan-portfolio
+fronts, agenda before/after state, probability estimates, opponent-scenario
+evidence, probe dispositions, fallback data, and selected CABT indices. These
+traces are the debugging and future distillation boundary; mutable policy
+objects are not training evidence.
 
 ### Resource existence is not plan reachability
 
@@ -71,11 +166,12 @@ Candidate selection uses the first deciding level in this order:
 2. exact CABT-backed line outcome;
 3. hard classification;
 4. deterministic milestone Pareto fronts;
-5. within-class value under the current risk posture;
-6. confidence;
-7. catastrophic risk;
-8. semantic action count;
-9. stable identity tie-breaks.
+5. compatible-authority plan-portfolio Pareto fronts;
+6. within-class value under the current risk posture;
+7. confidence;
+8. catastrophic risk;
+9. semantic action count;
+10. stable identity tie-breaks.
 
 The ordinary prompt-local baseline normally has no executed `LineOutcome`, so
 it uses its transparent planner score inside the unresolved class. Executed
@@ -473,17 +569,22 @@ checklist. Scenario coverage, exact live tactical proof, candidate recall,
 calibration, and held-out match evidence remain quality targets.
 
 1. Card and effect semantic ontology.
-2. Exact damage, immunity, knockout, and lethal oracle.
-3. Resource ledger and future obligations.
-4. Current- and next-attacker continuity.
-5. Prize mapper.
-6. Attack and Energy planners.
-7. Gust planner.
-8. Tutor target planner.
-9. Search-with-discard cost planner.
-10. Turn sequencing and Supporter opportunity cost.
-11. Bench, evolution, retreat, and promotion planners.
-12. Recovery, Tools, Stadiums, and disruption.
+2. Exact controlled-deck profile, controlled-deck belief, and bounded
+   deadline probability.
+3. Typed transition templates/programs bound to current legal options.
+4. Observer-scoped ledgers, relative turn points, and future obligations.
+5. Current/next-attacker, survival, Prize-route, and tactical oracles.
+6. Joint plan graphs with complete alternative routes, shared allocation,
+   compatibility certificates, and opportunity costs.
+7. Attack, Energy, bench, evolution, movement, information, tutor, discard,
+   gust, recovery, Tool, Stadium, disruption, and joint planners.
+8. Opponent exact-list scenarios, threat envelopes, and conservative control
+   projection without hidden-zone materialization.
+9. Masked plan-portfolio comparison and proof-gated risk posture.
+10. Dependent-prompt resolution intent plus revisable whole-turn agendas.
+11. Bounded deterministic CABT tactical probes for high-pressure attacks.
+12. Authenticated v2 decision traces and a frozen heuristic-only grind
+    manifest.
 
 ## Shared evaluation model
 
@@ -508,10 +609,12 @@ This is a conceptual decomposition, not a fixed linear formula. Interaction
 terms, state-dependent weights, search, and learned value models will still
 matter.
 
-The production contract therefore exposes two different evaluation shapes:
+The production contract therefore exposes three different evaluation shapes:
 
 - prompt-local `HeuristicAssessment` uses transparent planner components as a
   fallback inside its tactical class; and
+- prompt-local `PlanPortfolioVector` compares compatible-authority strategic
+  progress before scalar within-class value; and
 - an executed successor may expose a `LineOutcome` with exact categorical
   result, deterministic milestones, and a floor/likely/ceiling
   `WithinClassEvaluation`.
