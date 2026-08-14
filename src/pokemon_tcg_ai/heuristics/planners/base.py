@@ -11,13 +11,12 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
-from ...actions import ActionOption
-from ...links import OptionDefinitionLink
 from ...models import (
     CardDefinition,
     CardReference,
     PlayerIndex,
     PokemonInPlay,
+    Zone,
 )
 from ..candidates import (
     CandidateSelection,
@@ -31,12 +30,25 @@ from ..knowledge import (
     EvolutionPathQuery,
     MechanicRoleQuery,
     QuantityBasis,
+    energy_type_satisfies,
 )
-from ..plans import Obligation, Plan, PlanKind, Requirement
+from ..plans import (
+    GoalCertificate,
+    Obligation,
+    ObligationStatus,
+    Plan,
+    PlanKind,
+    PlanStatus,
+    Requirement,
+    RequirementReachability,
+    RequirementUse,
+)
+from ..plan_graphs import CandidatePlanImpact
 from ..strategic_state import StrategicState
+from ..transitions import ActionKind, BoundStrategicTransition
 
 
-PLANNER_ANNOTATION_VERSION = "planner-annotation.v2"
+PLANNER_ANNOTATION_VERSION = "planner-annotation.v5"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -81,6 +93,7 @@ class PlannerAnnotation:
     """Composable semantic assessment for exactly one candidate."""
 
     candidate_id: str
+    transition_id: str = ""
     planner_codes: tuple[str, ...] = ()
     role_tags: tuple[str, ...] = ()
     signals: tuple[PlannerSignal, ...] = ()
@@ -91,6 +104,7 @@ class PlannerAnnotation:
     obligations_damaged: tuple[str, ...] = ()
     plans_enabled: tuple[str, ...] = ()
     plans_disabled: tuple[str, ...] = ()
+    plan_impact: CandidatePlanImpact | None = None
     confidence: float = 1.0
     version: str = PLANNER_ANNOTATION_VERSION
 
@@ -147,6 +161,8 @@ class PlannerAnnotation:
 class PlannerContext:
     strategic_state: StrategicState
     definitions: Mapping[int, CardDefinition]
+    goal_certificates: tuple[GoalCertificate, ...] = ()
+    bound_transitions: tuple[BoundStrategicTransition, ...] = ()
 
     @property
     def observation(self):
@@ -168,25 +184,23 @@ class PlannerContext:
     def ledger(self):
         return self.strategic_state.resource_ledger
 
-    def selected_options(
+    def transition_for(
         self,
         candidate: CandidateSelection,
-    ) -> tuple[ActionOption, ...]:
-        prompt = self.prompt
-        if prompt is None:
-            return ()
-        return tuple(
-            prompt.options[index] for index in candidate.selected_indices
+    ) -> BoundStrategicTransition:
+        matching = tuple(
+            transition
+            for transition in self.bound_transitions
+            if transition.candidate_id == candidate.candidate_id
         )
-
-    def selected_option_links(
-        self,
-        candidate: CandidateSelection,
-    ) -> tuple[OptionDefinitionLink, ...]:
-        return tuple(
-            self.observation.definition_links.options[index]
-            for index in candidate.selected_indices
-        )
+        if len(matching) == 1:
+            return matching[0]
+        if matching:
+            raise ValueError("planner context contains duplicate transition IDs")
+        surface = self.strategic_state.transition_surface
+        if surface is None:
+            raise ValueError("planner context has no current transition surface")
+        return surface.bind_candidate(candidate)
 
     def definition(
         self,
@@ -267,6 +281,22 @@ class PlannerContext:
         return card_matches[0] if len(card_matches) == 1 else None
 
 
+@dataclass(frozen=True, kw_only=True)
+class DiscardResource:
+    """Exact source identity for one card selected by a discard prompt."""
+
+    card_id: int
+    serial: int | None
+    player_index: int | None
+    zone: Zone | None
+
+    @property
+    def provider_id(self) -> str | None:
+        if self.serial is None:
+            return None
+        return f"card:{self.card_id}:serial:{self.serial}"
+
+
 class Planner(Protocol):
     code: str
 
@@ -307,6 +337,7 @@ def annotation(
     obligations_damaged: Iterable[str] = (),
     plans_enabled: Iterable[str] = (),
     plans_disabled: Iterable[str] = (),
+    plan_impact: CandidatePlanImpact | None = None,
     confidence: float | None = None,
 ) -> PlannerAnnotation:
     contributions = tuple(signals)
@@ -332,6 +363,7 @@ def annotation(
         obligations_damaged=tuple(obligations_damaged),
         plans_enabled=tuple(plans_enabled),
         plans_disabled=tuple(plans_disabled),
+        plan_impact=plan_impact,
         confidence=resolved_confidence,
     )
 
@@ -339,12 +371,22 @@ def annotation(
 def combine_annotations(
     candidate: CandidateSelection,
     annotations: Iterable[PlannerAnnotation | None],
+    *,
+    transition_id: str = "",
+    transition_protected: bool = False,
+    transition_confidence: float = 1.0,
 ) -> PlannerAnnotation:
     present = tuple(item for item in annotations if item is not None)
     if any(item.candidate_id != candidate.candidate_id for item in present):
         raise ValueError("cannot combine annotations for different candidates")
+    impacts = tuple(
+        item.plan_impact for item in present if item.plan_impact is not None
+    )
+    if len(impacts) > 1:
+        raise ValueError("only one planner may own joint plan impact")
     return PlannerAnnotation(
         candidate_id=candidate.candidate_id,
+        transition_id=transition_id,
         planner_codes=tuple(
             code for item in present for code in item.planner_codes
         ),
@@ -361,6 +403,7 @@ def combine_annotations(
             for reason in item.reason_codes
         ),
         protected=candidate.unknown_semantics
+        or transition_protected
         or any(item.protected for item in present),
         obligations_completed=tuple(
             obligation
@@ -383,9 +426,11 @@ def combine_annotations(
         plans_disabled=tuple(
             plan for item in present for plan in item.plans_disabled
         ),
+        plan_impact=impacts[0] if impacts else None,
         confidence=min(
             (
                 candidate.generation_confidence,
+                transition_confidence,
                 *(item.confidence for item in present),
             )
         ),
@@ -409,12 +454,16 @@ def annotate_candidate(
         raise ValueError(
             "planner received a candidate bound to a different prompt"
         )
+    transition = context.transition_for(candidate)
     return combine_annotations(
         candidate,
         (
             planner.annotate(context, candidate)
             for planner in planners
         ),
+        transition_id=transition.transition_id,
+        transition_protected=transition.protected,
+        transition_confidence=transition.confidence,
     )
 
 
@@ -429,11 +478,43 @@ def annotate_candidates(
     )
 
 
-def candidate_has_role(
+def transition_has_role(
+    context: PlannerContext,
     candidate: CandidateSelection,
     *roles: MechanicRole,
 ) -> bool:
-    return any(role.value in candidate.role_tags for role in roles)
+    """Use transition-carried role summaries for mechanic discovery only."""
+
+    tags = context.transition_for(candidate).role_tags
+    return any(role.value in tags for role in roles)
+
+
+def transition_has_action(
+    context: PlannerContext,
+    candidate: CandidateSelection,
+    *kinds: ActionKind,
+) -> bool:
+    return bool(set(kinds).intersection(context.transition_for(candidate).action_kinds))
+
+
+def transition_has_code(
+    context: PlannerContext,
+    candidate: CandidateSelection,
+    *codes: str,
+) -> bool:
+    return bool(set(codes).intersection(context.transition_for(candidate).semantic_codes))
+
+
+def transition_card_references(
+    context: PlannerContext,
+    candidate: CandidateSelection,
+) -> tuple[StableEntityReference, ...]:
+    transition = context.transition_for(candidate)
+    return tuple(
+        dict.fromkeys(
+            (*transition.source_entities, *transition.target.exact_entities)
+        )
+    )
 
 
 def entity_key(
@@ -463,12 +544,6 @@ def reference_matches(
     )
 
 
-def candidate_card_references(
-    candidate: CandidateSelection,
-) -> tuple[StableEntityReference, ...]:
-    return (*candidate.subject_references, *candidate.target_references)
-
-
 def query_accepts_card(
     context: PlannerContext,
     query: object,
@@ -488,7 +563,11 @@ def query_accepts_card(
             and definition.is_energy
             and (
                 not query.energy_types
-                or definition.energy_type in query.energy_types
+                or any(
+                    energy_type_satisfies(required, definition.energy_type)
+                    is True
+                    for required in query.energy_types
+                )
             )
         )
     if isinstance(query, MechanicRoleQuery):
@@ -527,6 +606,7 @@ def _actor_obligations(
 @dataclass(frozen=True, kw_only=True)
 class ObligationImpact:
     completed: tuple[str, ...] = ()
+    advanced: tuple[str, ...] = ()
     preserved: tuple[str, ...] = ()
     damaged: tuple[str, ...] = ()
     plans_enabled: tuple[str, ...] = ()
@@ -538,46 +618,322 @@ class ObligationImpact:
 def acquisition_impact(
     context: PlannerContext,
     card_ids: Iterable[int],
+    transition: BoundStrategicTransition | None = None,
 ) -> ObligationImpact:
     """Find obligations for which selected cards are direct satisfiers."""
 
     selected = tuple(card_ids)
     completed: list[str] = []
-    plans: list[str] = []
+    advanced: list[str] = []
+    completed_by_plan: dict[str, set[str]] = {}
     confidence = 1.0
+    semantic_codes = set(transition.semantic_codes) if transition is not None else {
+        code
+        for binding in (
+            context.strategic_state.transition_surface.option_bindings
+            if context.strategic_state.transition_surface is not None
+            else ()
+        )
+        for code in binding.semantic_codes
+    }
+    destination_zone = next(
+        (
+            zone
+            for code, zone in (
+                ("context:TO_HAND", Zone.HAND),
+                ("context:TO_HAND_ENERGY", Zone.HAND),
+                ("context:TO_DECK", Zone.DECK),
+                ("context:TO_DECK_BOTTOM", Zone.DECK),
+                ("context:TO_DECK_ENERGY", Zone.DECK),
+                ("context:TO_PRIZE", Zone.PRIZE),
+            )
+            if code in semantic_codes
+        ),
+        None,
+    )
     for obligation in _actor_obligations(context):
         requirement = context.requirement_for(obligation)
         if requirement is None:
             continue
-        if any(
-            query_accepts_card(
-                context,
-                query,
-                card_id,
+        matching = max(
+            (
+                sum(
+                    query_accepts_card(context, query, card_id)
+                    for card_id in selected
+                )
+                for query in (
+                    requirement.resource_query,
+                    *requirement.alternatives,
+                )
+            ),
+            default=0,
+        )
+        requires_target_state_transition = requirement.use in {
+            RequirementUse.ATTACH_TO_POKEMON,
+            RequirementUse.EVOLVE_POKEMON,
+            RequirementUse.MOVE_TO_ACTIVE,
+        }
+        advances_target_state = (
+            requires_target_state_transition
+            and bool(
+                semantic_codes.intersection(
+                    {
+                        "context:TO_HAND",
+                        "context:TO_HAND_ENERGY",
+                        "context:ATTACH_FROM",
+                    }
+                )
             )
-            for card_id in selected
-            for query in (
-                requirement.resource_query,
-                *requirement.alternatives,
-            )
+        )
+        completes_acquisition = (
+            requirement.use == RequirementUse.ACQUIRE_TO_HAND
+            and destination_zone == Zone.HAND
+        )
+        completes_presence = (
+            requirement.use == RequirementUse.PRESENT
+            and destination_zone is not None
+            and destination_zone
+            in getattr(requirement.resource_query, "allowed_zones", ())
+        )
+        if matching > 0 and advances_target_state:
+            # Tutor/recovery selection only acquires a component.  The
+            # requirement is complete after CABT executes the attach,
+            # evolution, or movement action against its exact target.
+            advanced.append(obligation.obligation_id)
+            confidence = min(confidence, obligation.confidence)
+        elif (
+            matching >= requirement.quantity
+            and (completes_acquisition or completes_presence)
         ):
             completed.append(obligation.obligation_id)
-            plans.append(obligation.plan_id)
+            completed_by_plan.setdefault(obligation.plan_id, set()).add(
+                obligation.obligation_id
+            )
             confidence = min(confidence, obligation.confidence)
+        elif matching > 0 and (completes_acquisition or completes_presence):
+            advanced.append(obligation.obligation_id)
+            confidence = min(confidence, obligation.confidence)
+    enabled_plans = tuple(
+        sorted(
+            plan_id
+            for plan_id, newly_completed in completed_by_plan.items()
+            if newly_completed
+            and all(
+                obligation.status == ObligationStatus.SATISFIED
+                or obligation.obligation_id in newly_completed
+                for obligation in context.obligations_for_plans((plan_id,))
+            )
+        )
+    )
     return ObligationImpact(
         completed=tuple(completed),
-        plans_enabled=tuple(plans),
+        advanced=tuple(advanced),
+        plans_enabled=enabled_plans,
         confidence=confidence,
     )
 
 
+def _normalize_discard_resources(
+    resources: Iterable[
+        int | CardReference | StableEntityReference | DiscardResource
+    ],
+) -> tuple[DiscardResource, ...]:
+    """Preserve exact identity; legacy integers remain definition-only."""
+
+    normalized: list[DiscardResource] = []
+    exact_seen: set[tuple[int, int, int | None, Zone | None]] = set()
+    for resource in resources:
+        if isinstance(resource, int):
+            normalized.append(
+                DiscardResource(
+                    card_id=resource,
+                    serial=None,
+                    player_index=None,
+                    zone=None,
+                )
+            )
+            continue
+        if isinstance(resource, DiscardResource):
+            item = resource
+        else:
+            if resource.card_id is None:
+                continue
+            item = DiscardResource(
+                card_id=resource.card_id,
+                serial=resource.serial,
+                player_index=resource.player_index,
+                zone=None,
+            )
+        if item.serial is not None:
+            identity = (
+                item.card_id,
+                item.serial,
+                item.player_index,
+                item.zone,
+            )
+            if identity in exact_seen:
+                continue
+            exact_seen.add(identity)
+        normalized.append(item)
+    return tuple(normalized)
+
+
+def _query_accepts_discard_resource(
+    context: PlannerContext,
+    query: object,
+    resource: DiscardResource,
+) -> bool:
+    """Require exact source-zone evidence before subtracting a query count."""
+
+    allowed_zones = getattr(query, "allowed_zones", None)
+    if allowed_zones is not None:
+        if resource.zone is None or resource.zone not in allowed_zones:
+            return False
+    if (
+        resource.player_index is not None
+        and resource.player_index != int(context.actor)
+    ):
+        return False
+    return query_accepts_card(context, query, resource.card_id)
+
+
+def _dependency_accepts_discard_resource(
+    context: PlannerContext,
+    dependency: object,
+    resource: DiscardResource,
+) -> bool:
+    if resource.player_index != int(context.actor):
+        return False
+    if resource.provider_id != getattr(dependency, "provider_id", None):
+        return False
+    source_zone = getattr(dependency, "source_zone", None)
+    return source_zone is not None and resource.zone == source_zone
+
+
+def _reachability_loss_from_discard(
+    context: PlannerContext,
+    requirement: Requirement,
+    reachability: RequirementReachability,
+    selected: tuple[DiscardResource, ...],
+) -> tuple[int, int, bool]:
+    """Return exact represented supply removed by a discard tuple.
+
+    Direct requirement matches and typed route dependencies can identify the
+    same physical resource.  Taking the larger contribution per definition
+    avoids double-counting that card while still recognizing a tutor,
+    recovery card, or attachment provider that does not itself satisfy the
+    target query.
+    """
+
+    queries = (requirement.resource_query, *requirement.alternatives)
+
+    removed_guaranteed = 0
+    removed_possible = 0
+    affected = False
+    for resource in selected:
+        directly_matches = any(
+            _query_accepts_discard_resource(context, query, resource)
+            for query in queries
+        )
+        direct_quantity = 1 if directly_matches else 0
+        dependencies = tuple(
+            dependency
+            for dependency in reachability.route_dependencies
+            if _dependency_accepts_discard_resource(
+                context,
+                dependency,
+                resource,
+            )
+        )
+        dependency_guaranteed = max(
+            (
+                dependency.guaranteed_quantity
+                for dependency in dependencies
+            ),
+            default=0,
+        )
+        dependency_possible = max(
+            (dependency.possible_quantity for dependency in dependencies),
+            default=0,
+        )
+        if direct_quantity or dependencies:
+            affected = True
+        removed_guaranteed += max(direct_quantity, dependency_guaranteed)
+        removed_possible += max(direct_quantity, dependency_possible)
+
+    return (
+        min(reachability.guaranteed_quantity, removed_guaranteed),
+        min(reachability.possible_quantity, removed_possible),
+        affected,
+    )
+
+
+@dataclass(frozen=True, kw_only=True)
+class _ReservationHit:
+    hit_count: int
+    slack: int
+    confidence: float
+
+    @property
+    def excess(self) -> int:
+        return max(0, self.hit_count - self.slack)
+
+
+def _reservation_hits(
+    context: PlannerContext,
+    selected: tuple[DiscardResource, ...],
+) -> dict[tuple[str, str], _ReservationHit]:
+    """Find only explicit certificate reservations touched by the discard."""
+
+    selected_provider_ids = {
+        resource.provider_id
+        for resource in selected
+        if resource.provider_id is not None
+        and resource.player_index == int(context.actor)
+    }
+    candidates: dict[tuple[str, str], list[_ReservationHit]] = {}
+    for certificate in context.goal_certificates:
+        if certificate.plan.actor != context.actor:
+            continue
+        slack = dict(certificate.slack_by_requirement)
+        for requirement_id, reserved_resources in (
+            certificate.reservations_by_requirement.items()
+        ):
+            hit_count = len(
+                set(reserved_resources).intersection(selected_provider_ids)
+            )
+            candidates.setdefault(
+                (certificate.source_plan_id, requirement_id),
+                [],
+            ).append(
+                _ReservationHit(
+                    hit_count=hit_count,
+                    slack=slack.get(requirement_id, 0),
+                    confidence=certificate.confidence,
+                )
+            )
+    hits: dict[tuple[str, str], _ReservationHit] = {}
+    for key, options in candidates.items():
+        # One unaffected alternate certificate is enough to avoid charging a
+        # reservation loss for this requirement.
+        best = min(
+            options,
+            key=lambda item: (item.excess, item.hit_count, -item.slack),
+        )
+        if best.hit_count:
+            hits[key] = best
+    return hits
+
+
 def discard_obligation_impact(
     context: PlannerContext,
-    card_ids: Iterable[int],
+    card_ids: Iterable[
+        int | CardReference | StableEntityReference | DiscardResource
+    ],
 ) -> ObligationImpact:
     """Evaluate the selected discard tuple jointly against all obligations."""
 
-    selected = tuple(card_ids)
+    selected = _normalize_discard_resources(card_ids)
     completed: list[str] = []
     preserved: list[str] = []
     damaged: list[str] = []
@@ -585,10 +941,54 @@ def discard_obligation_impact(
     disabled: list[str] = []
     loss = 0.0
     confidence = 1.0
+    plan_status_factor = {
+        PlanStatus.SATISFIED: 1.0,
+        PlanStatus.FEASIBLE: 0.9,
+        PlanStatus.AT_RISK: 0.7,
+        PlanStatus.UNKNOWN: 0.5,
+        PlanStatus.IMPOSSIBLE: 0.25,
+    }
+    plan_by_id = {
+        plan.plan_id: plan
+        for plan in context.strategic_state.plans
+        if plan.actor == context.actor
+    }
+    reservation_hits = _reservation_hits(context, selected)
 
     for obligation in _actor_obligations(context):
         requirement = context.requirement_for(obligation)
         if requirement is None:
+            continue
+        reservation_hit = reservation_hits.get(
+            (obligation.plan_id, obligation.requirement_id)
+        )
+        if reservation_hit is not None:
+            confidence = min(
+                confidence,
+                obligation.confidence,
+                reservation_hit.confidence,
+            )
+            plan = plan_by_id.get(obligation.plan_id)
+            feasibility = (
+                plan_status_factor[plan.status] if plan is not None else 0.5
+            )
+            if reservation_hit.excess:
+                damaged.append(obligation.obligation_id)
+                disabled.append(obligation.plan_id)
+                loss += (
+                    obligation.failure_cost
+                    * obligation.urgency
+                    * max(0.25, obligation.completion_value)
+                    * feasibility
+                )
+            else:
+                preserved.append(obligation.obligation_id)
+                loss += (
+                    0.25
+                    * obligation.failure_cost
+                    * obligation.urgency
+                    * feasibility
+                )
             continue
         queries = (
             requirement.resource_query,
@@ -596,11 +996,75 @@ def discard_obligation_impact(
         )
         matching_by_query = tuple(
             sum(
-                query_accepts_card(context, query, card_id)
-                for card_id in selected
+                _query_accepts_discard_resource(context, query, resource)
+                for resource in selected
             )
             for query in queries
         )
+        reachability = obligation.reachability or requirement.reachability
+        if reachability is not None:
+            removed_guaranteed, removed_possible, affected = (
+                _reachability_loss_from_discard(
+                    context,
+                    requirement,
+                    reachability,
+                    selected,
+                )
+            )
+            if not affected:
+                preserved.append(obligation.obligation_id)
+                continue
+            remaining_guaranteed = max(
+                0,
+                reachability.guaranteed_quantity - removed_guaranteed,
+            )
+            remaining_possible = max(
+                0,
+                reachability.possible_quantity - removed_possible,
+            )
+            confidence = min(
+                confidence,
+                obligation.confidence,
+                reachability.confidence,
+            )
+            plan = plan_by_id.get(obligation.plan_id)
+            feasibility = (
+                plan_status_factor[plan.status] if plan is not None else 0.5
+            )
+            if remaining_guaranteed >= requirement.quantity:
+                preserved.append(obligation.obligation_id)
+                continue
+
+            lost_guarantee = (
+                reachability.guaranteed_quantity >= requirement.quantity
+                and remaining_guaranteed < requirement.quantity
+            )
+            lost_possible_supply = (
+                remaining_possible < requirement.quantity
+                or remaining_possible < reachability.possible_quantity
+            )
+            if lost_guarantee or lost_possible_supply:
+                damaged.append(obligation.obligation_id)
+                if remaining_possible < requirement.quantity:
+                    disabled.append(obligation.plan_id)
+                severity = (
+                    1.0 if remaining_possible < requirement.quantity else 0.5
+                )
+                loss += (
+                    severity
+                    * obligation.failure_cost
+                    * obligation.urgency
+                    * max(0.25, obligation.completion_value)
+                    * feasibility
+                )
+            else:
+                # Possible hidden existence is deliberately not promoted to
+                # a route proof.  The selected cards did not reduce any
+                # represented quantity, so this action itself preserves the
+                # obligation without certifying that the route is feasible.
+                preserved.append(obligation.obligation_id)
+            continue
+
         if not any(matching_by_query):
             preserved.append(obligation.obligation_id)
             continue
@@ -627,6 +1091,10 @@ def discard_obligation_impact(
             obligation.confidence,
             *(count.confidence for count in counts),
         )
+        plan = plan_by_id.get(obligation.plan_id)
+        feasibility = (
+            plan_status_factor[plan.status] if plan is not None else 0.5
+        )
         if all(
             remaining < requirement.quantity
             for remaining in remaining_possible
@@ -637,6 +1105,7 @@ def discard_obligation_impact(
                 obligation.failure_cost
                 * obligation.urgency
                 * max(0.25, obligation.completion_value)
+                * feasibility
             )
         elif all(
             remaining < requirement.quantity
@@ -644,17 +1113,22 @@ def discard_obligation_impact(
         ):
             damaged.append(obligation.obligation_id)
             disabled.append(obligation.plan_id)
-            loss += 0.5 * obligation.failure_cost * obligation.urgency
+            loss += (
+                0.5
+                * obligation.failure_cost
+                * obligation.urgency
+                * feasibility
+            )
         else:
             preserved.append(obligation.obligation_id)
-            enabled.append(obligation.plan_id)
+            # Preserving one obligation does not newly enable its whole plan.
 
     return ObligationImpact(
-        completed=tuple(completed),
-        preserved=tuple(preserved),
-        damaged=tuple(damaged),
-        plans_enabled=tuple(enabled),
-        plans_disabled=tuple(disabled),
+        completed=tuple(dict.fromkeys(completed)),
+        preserved=tuple(dict.fromkeys(preserved)),
+        damaged=tuple(dict.fromkeys(damaged)),
+        plans_enabled=tuple(dict.fromkeys(enabled)),
+        plans_disabled=tuple(dict.fromkeys(disabled)),
         unique_loss_value=min(1.0, loss),
         confidence=confidence,
     )
@@ -662,6 +1136,7 @@ def discard_obligation_impact(
 
 __all__ = [
     "PLANNER_ANNOTATION_VERSION",
+    "DiscardResource",
     "ObligationImpact",
     "Planner",
     "PlannerAnnotation",
@@ -671,12 +1146,14 @@ __all__ = [
     "annotate_candidate",
     "annotate_candidates",
     "annotation",
-    "candidate_card_references",
-    "candidate_has_role",
     "combine_annotations",
     "discard_obligation_impact",
     "entity_key",
     "query_accepts_card",
     "reference_matches",
     "signal",
+    "transition_card_references",
+    "transition_has_action",
+    "transition_has_code",
+    "transition_has_role",
 ]

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from ...actions import AttackOption
 from ..candidates import CandidateSelection
 from ..plans import ObligationStatus, PlanKind
+from ..transitions import ActionKind
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
     signal,
+    transition_has_action,
 )
 
 
@@ -21,19 +22,20 @@ class AttackPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        attack_ids = tuple(
-            option.attack_id
-            for option in context.selected_options(candidate)
-            if isinstance(option, AttackOption)
-        )
-        if not attack_ids:
+        transition = context.transition_for(candidate)
+        if not transition_has_action(context, candidate, ActionKind.ATTACK):
             return None
+        attack_ids = tuple(
+            int(code.partition(":")[2])
+            for code in transition.semantic_codes
+            if code.startswith("attack_id:")
+        )
 
         states = tuple(
             state
             for state in context.strategic_state.attack_states
             if state.actor == context.actor
-            and state.route.attack_id in attack_ids
+            and (not attack_ids or state.route.attack_id in attack_ids)
             and state.timing == "current"
         )
         matching_plans = tuple(
@@ -43,8 +45,8 @@ class AttackPlanner:
                 PlanKind.ATTACK_THIS_TURN,
             )
             if any(
-                f"attack:{attack_id}" in plan.target_entities
-                for attack_id in attack_ids
+                f"attack:{state.route.attack_id}" in plan.target_entities
+                for state in states
             )
         )
         obligations = context.obligations_for_plans(

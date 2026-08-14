@@ -22,7 +22,8 @@ from enum import Enum
 from types import MappingProxyType
 from typing import TypeAlias
 
-from ..cabt_protocol import AreaType
+from ..actions import AttackOption, AttachOption, EvolveOption, RetreatOption
+from ..cabt_protocol import AreaType, SelectContext
 from ..events import (
     AttachEvent,
     DrawEvent,
@@ -51,7 +52,7 @@ from .contracts import DeckProfile, MechanicRole
 
 
 PUBLIC_KNOWLEDGE_VERSION = "public-knowledge.v2"
-RESOURCE_LEDGER_VERSION = "resource-ledger.v3"
+RESOURCE_LEDGER_VERSION = "resource-ledger.v6"
 
 # Conservative possible-satisfier bound when a hidden zone's occupancy is
 # unknown: no zone can hold more copies than one 60-card deck supplies.
@@ -66,9 +67,11 @@ class QuantityBasis(str, Enum):
 class ActionWindow(str, Enum):
     SUPPORTER = "supporter"
     ATTACHMENT = "attachment"
+    EVOLUTION = "evolution"
     RETREAT = "retreat"
     STADIUM = "stadium"
     ABILITY = "ability"
+    ATTACK = "attack"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -375,7 +378,7 @@ class ResourceLedger:
                 ):
                     continue
                 verdicts = {
-                    _energy_type_satisfies(required, energy_type)
+                    energy_type_satisfies(required, energy_type)
                     for required in query.energy_types
                 }
                 if True in verdicts:
@@ -571,7 +574,7 @@ class ResourceLedger:
         )
 
 
-def _energy_type_satisfies(
+def energy_type_satisfies(
     required: EnergyType,
     provided: EnergyType,
 ) -> bool | None:
@@ -1430,36 +1433,178 @@ def build_resource_ledger(
                 )
 
     decision_owner = snapshot.turn_player_index
+    prompt = parsed.actionable_prompt
+    main_prompt = bool(
+        prompt is not None and prompt.context == SelectContext.MAIN
+    )
+    offered_window_types = {
+        ActionWindow.ATTACHMENT: AttachOption,
+        ActionWindow.EVOLUTION: EvolveOption,
+        ActionWindow.RETREAT: RetreatOption,
+        ActionWindow.ATTACK: AttackOption,
+    }
     for owner in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1):
         is_turn = owner == decision_owner
         usage = snapshot.turn_usage
-        availability = {
-            ActionWindow.SUPPORTER: (
-                is_turn and usage.supporter_played is not True
-            ),
-            ActionWindow.ATTACHMENT: (
-                is_turn and usage.energy_attached is not True
-            ),
-            ActionWindow.RETREAT: (
-                is_turn and usage.retreated is not True
-            ),
-            ActionWindow.STADIUM: (
-                is_turn and usage.stadium_played is not True
-            ),
-            ActionWindow.ABILITY: is_turn,
+        quota_usage = {
+            ActionWindow.SUPPORTER: usage.supporter_played,
+            ActionWindow.STADIUM: usage.stadium_played,
         }
-        for window, available_now in availability.items():
-            action_windows[(owner, window)] = ResourceCount(
-                visible_now=int(available_now),
-                unavailable=int(not available_now),
-                evidence=(
-                    ResourceEvidence(
-                        code="turn_action_window",
-                        owner=owner,
-                        detail=f"{window.value}={available_now}",
+        for window, usage_flag in quota_usage.items():
+            if not is_turn:
+                count = ResourceCount(
+                    unavailable=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_not_actor_turn",
+                            owner=owner,
+                            detail=window.value,
+                        ),
                     ),
+                )
+            elif usage_flag is True:
+                count = ResourceCount(
+                    unavailable=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_quota_used",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            elif usage_flag is False:
+                count = ResourceCount(
+                    visible_now=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_quota_unused",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            else:
+                count = ResourceCount(
+                    possible_hidden=1,
+                    confidence=0.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_usage_unknown",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            action_windows[(owner, window)] = count
+        action_windows[(owner, ActionWindow.ABILITY)] = ResourceCount(
+            visible_now=int(is_turn),
+            unavailable=int(not is_turn),
+            confidence=1.0,
+            evidence=(
+                ResourceEvidence(
+                    code=(
+                        "action_window_actor_turn"
+                        if is_turn
+                        else "action_window_not_actor_turn"
+                    ),
+                    owner=owner,
+                    detail=ActionWindow.ABILITY.value,
                 ),
+            ),
+        )
+        usage_by_window = {
+            ActionWindow.ATTACHMENT: usage.energy_attached,
+            ActionWindow.RETREAT: usage.retreated,
+        }
+        decisive_main_prompt = bool(
+            main_prompt and snapshot.decision_player_index == owner
+        )
+        for window, option_type in offered_window_types.items():
+            offered = bool(
+                decisive_main_prompt
+                and prompt is not None
+                and any(
+                    isinstance(option, option_type)
+                    for option in prompt.options
+                )
             )
+            usage_flag = usage_by_window.get(window)
+            quota_limited = window in usage_by_window
+            if not is_turn:
+                count = ResourceCount(
+                    unavailable=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_not_actor_turn",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            elif quota_limited and usage_flag is True:
+                count = ResourceCount(
+                    unavailable=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_quota_used",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            elif decisive_main_prompt and not offered:
+                count = ResourceCount(
+                    unavailable=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_not_offered_by_cabt",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            elif offered and usage_flag is not True:
+                count = ResourceCount(
+                    visible_now=1,
+                    confidence=1.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code="action_window_offered_by_cabt",
+                            owner=owner,
+                            detail=window.value,
+                        ),
+                    ),
+                )
+            else:
+                usage_known_unused = (
+                    not quota_limited or usage_flag is False
+                )
+                count = ResourceCount(
+                    possible_hidden=1,
+                    confidence=0.5 if usage_known_unused else 0.0,
+                    evidence=(
+                        ResourceEvidence(
+                            code=(
+                                "action_window_legality_unproven"
+                                if usage_known_unused
+                                else "action_window_usage_unknown"
+                            ),
+                            owner=owner,
+                            detail=(
+                                f"{window.value}:offered={offered}:"
+                                f"main={decisive_main_prompt}"
+                            ),
+                        ),
+                    ),
+                )
+            action_windows[(owner, window)] = count
 
     payload = {
         "version": RESOURCE_LEDGER_VERSION,
@@ -1662,5 +1807,6 @@ __all__ = [
     "ResourceQuery",
     "ZoneCapacityQuery",
     "build_resource_ledger",
+    "energy_type_satisfies",
     "recompute_public_knowledge_fingerprint",
 ]

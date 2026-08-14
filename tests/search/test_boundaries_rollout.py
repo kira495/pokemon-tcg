@@ -7,7 +7,10 @@ from pokemon_tcg_ai.heuristics.candidates import generate_candidates
 from pokemon_tcg_ai.heuristics.evaluator import (
     HardClassification,
     HeuristicAssessment,
+    WithinClassEvaluation,
+    classify_line_outcome,
 )
+from pokemon_tcg_ai.heuristics.oracles import OracleResult, OracleStatus
 from pokemon_tcg_ai.models import PlayerIndex
 from pokemon_tcg_ai.search.boundaries import (
     BoundaryKind,
@@ -23,7 +26,13 @@ from pokemon_tcg_ai.search.rollout import (
 import tests.heuristics.test_candidates as candidate_fixtures
 
 
-def _assessment(candidate, score: float, hard=HardClassification.NONE):
+def _assessment(
+    candidate,
+    score: float,
+    hard=HardClassification.NONE,
+    *,
+    line_outcome=None,
+):
     return HeuristicAssessment(
         candidate=candidate,
         hard_classification=hard,
@@ -33,6 +42,7 @@ def _assessment(candidate, score: float, hard=HardClassification.NONE):
         confidence=1.0,
         reason_codes=("test",),
         role_tags=candidate.role_tags,
+        line_outcome=line_outcome,
     )
 
 
@@ -140,6 +150,114 @@ class BoundaryAndRolloutTest(unittest.TestCase):
             policy_kind=ContinuationPolicyKind.TACTICAL,
         )
         self.assertEqual(forced.candidate, candidates[0])
+
+    def test_forced_candidate_outranked_by_terminal_line_is_diagnosed(
+        self,
+    ) -> None:
+        parsed = candidate_fixtures._discard_prompt(count=2)
+        generated = generate_candidates(parsed)
+        candidates = generated.candidates
+        terminal = OracleResult(
+            status=OracleStatus.PROVEN_TRUE,
+            fact="terminal_result",
+            value={"terminal": True, "outcome": "win", "utility": 1.0},
+            evidence=("cabt_continuation_terminal_win",),
+        )
+        winning_outcome = classify_line_outcome(
+            candidates[1].candidate_id,
+            within_class=WithinClassEvaluation(
+                floor_value=-1.0,
+                likely_value=-1.0,
+                ceiling_value=-1.0,
+                confidence=1.0,
+            ),
+            semantic_action_count=1,
+            terminal=terminal,
+        )
+        assessments = (
+            _assessment(
+                candidates[0],
+                100.0,
+                hard=HardClassification.FORCED,
+            ),
+            _assessment(
+                candidates[1],
+                -100.0,
+                line_outcome=winning_outcome,
+            ),
+            *(
+                _assessment(candidate, -200.0)
+                for candidate in candidates[2:]
+            ),
+        )
+
+        decision = choose_continuation(
+            parsed,
+            candidates,
+            assessments,
+            fallback_candidate_id=generated.report.fallback_candidate_id,
+            policy_kind=ContinuationPolicyKind.TACTICAL,
+        )
+
+        self.assertEqual(decision.candidate, candidates[1])
+        self.assertIn(
+            "forced_line_outranked_by_line_outcome",
+            decision.reason_codes,
+        )
+        self.assertEqual(
+            decision.diagnostics,
+            (
+                "outranked_forced_candidate_id:"
+                f"{candidates[0].candidate_id}",
+            ),
+        )
+
+    def test_continuation_uses_terminal_class_before_soft_score(self) -> None:
+        parsed = candidate_fixtures._discard_prompt(count=2)
+        generated = generate_candidates(parsed)
+        candidates = generated.candidates
+        terminal = OracleResult(
+            status=OracleStatus.PROVEN_TRUE,
+            fact="terminal_result",
+            value={"terminal": True, "outcome": "win", "utility": 1.0},
+            evidence=("cabt_continuation_terminal_win",),
+        )
+        proven = classify_line_outcome(
+            candidates[0].candidate_id,
+            within_class=WithinClassEvaluation(
+                floor_value=-1.0,
+                likely_value=-1.0,
+                ceiling_value=-1.0,
+                confidence=1.0,
+            ),
+            semantic_action_count=1,
+            terminal=terminal,
+        )
+        assessments = (
+            _assessment(candidates[0], -100.0, line_outcome=proven),
+            *(
+                _assessment(candidate, 100.0 + index)
+                for index, candidate in enumerate(candidates[1:])
+            ),
+        )
+
+        decision = choose_continuation(
+            parsed,
+            candidates,
+            assessments,
+            fallback_candidate_id=generated.report.fallback_candidate_id,
+            policy_kind=ContinuationPolicyKind.HEURISTIC,
+        )
+
+        self.assertIs(decision.candidate, candidates[0])
+        self.assertIn(
+            "policy_deciding_level:deterministic_outcome",
+            decision.reason_codes,
+        )
+        self.assertIn(
+            "line_outcome_availability:available",
+            decision.reason_codes,
+        )
 
     def test_one_opponent_reply_waits_until_control_returns_to_root(self) -> None:
         def at_turn(turn: int):

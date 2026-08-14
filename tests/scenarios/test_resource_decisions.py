@@ -33,7 +33,10 @@ def test_tutor_target_and_joint_discard_preserve_the_same_route():
     ]
     tutor_raw = phase6_fixtures._observation(
         select_type=1,
-        context=24,
+        # This selection is explicitly TO_HAND.  A LOOK prompt alone does
+        # not prove that the selected card is acquired rather than merely
+        # revealed or reordered.
+        context=7,
         hand=[],
         options=[
             {
@@ -91,7 +94,10 @@ def test_tutor_target_and_joint_discard_preserve_the_same_route():
 
     assert tutor.selected_indices == (1,)
     assert "obligation_tutor" in tutor.selected_assessment.role_tags
-    assert tutor.selected_assessment.obligations_completed
+    assert "obligation_tutor_progress" in (
+        tutor.selected_assessment.role_tags
+    )
+    assert tutor.selected_assessment.obligations_completed == ()
     prompt = tutor_parsed.actionable_prompt
     assert prompt is not None
     selected_target = prompt.options[tutor.selected_indices[0]]
@@ -102,9 +108,23 @@ def test_tutor_target_and_joint_discard_preserve_the_same_route():
     assert "obligation_preserving_discard" in (
         discard.selected_assessment.role_tags
     )
-    assert not discard.selected_assessment.obligations_damaged
-    assert set(tutor.selected_assessment.obligations_completed).intersection(
-        discard.selected_assessment.obligations_preserved
+    assert discard.selected_assessment.obligations_preserved
+    # Both Energy cards are the remaining supply for a separate, uncertain
+    # bench route.  Discarding them can damage that route, but must preserve
+    # the already-satisfied evolution route selected by the tutor.
+    assert discard.selected_assessment.obligations_damaged
+    evolution_discard = next(
+        assessment
+        for assessment in discard.assessments
+        if 0 in assessment.candidate.selected_indices
+    )
+    assert evolution_discard.plan_impact is not None
+    assert evolution_discard.plan_impact.opportunity_costs
+    assert evolution_discard.plan_impact.resource_slack_delta is not None
+    assert evolution_discard.plan_impact.resource_slack_delta < 0
+    assert any(
+        conflict.code == "guaranteed_resource_slack_reduced"
+        for conflict in evolution_discard.plan_impact.conflicts
     )
     assert arena.step_calls == [
         (root.world_id, (1,)),
@@ -194,7 +214,9 @@ def test_safe_draw_is_taken_before_specific_search():
                     for index in range(2)
                 ],
                 select_type=1,
-                context=24,
+                # Selecting from the looked-at zone is only a routed
+                # acquisition when CABT identifies the destination as hand.
+                context=7,
             )
             return lookup_raw
         return terminal_raw(0)
@@ -471,9 +493,13 @@ def test_recovery_is_declined_when_it_cannot_restore_an_active_plan():
     )
 
     assert useful.selected_indices == (0,)
-    assert "obligation_recovery" in useful.selected_assessment.role_tags
-    assert useful.selected_assessment.obligations_completed
-    assert useful.selected_assessment.plans_enabled
+        # Recovery to hand advances the attack route; the separate evolution
+        # transition is still required before the obligation is complete.
+    assert "obligation_recovery_progress" in (
+        useful.selected_assessment.role_tags
+    )
+    assert useful.selected_assessment.obligations_completed == ()
+    assert useful.selected_assessment.plans_enabled == ()
 
 
 def test_concrete_self_deck_out_draw_is_rejected():

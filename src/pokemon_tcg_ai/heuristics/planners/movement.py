@@ -2,30 +2,29 @@
 
 from __future__ import annotations
 
-from ...actions import CardOption, RetreatOption
-from ...cabt_protocol import SelectContext
 from ...models import Zone
 from ..candidates import CandidateSelection
 from ..contracts import MechanicRole
 from ..plans import PlanKind
+from ..transitions import ActionKind
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_card_references,
-    candidate_has_role,
     reference_matches,
     signal,
+    transition_card_references,
+    transition_has_action,
+    transition_has_code,
+    transition_has_role,
 )
 
 
-_MOVEMENT_CONTEXTS = frozenset(
-    {
-        SelectContext.SWITCH,
-        SelectContext.TO_ACTIVE,
-        SelectContext.TO_BENCH,
-        SelectContext.TO_FIELD,
-    }
+_MOVEMENT_CODES = (
+    "context:SWITCH",
+    "context:TO_ACTIVE",
+    "context:TO_BENCH",
+    "context:TO_FIELD",
 )
 
 
@@ -37,23 +36,23 @@ class MovementPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        prompt = context.prompt
-        if prompt is None:
-            return None
-        options = context.selected_options(candidate)
-        references = candidate_card_references(candidate)
+        references = transition_card_references(context, candidate)
         own_references = tuple(
             reference
             for reference in references
             if reference.player_index == int(context.actor)
         )
-        retreating = any(isinstance(option, RetreatOption) for option in options)
+        retreating = transition_has_action(
+            context,
+            candidate,
+            ActionKind.RETREAT,
+        )
         switching = (
-            prompt.context in _MOVEMENT_CONTEXTS
-            and any(isinstance(option, CardOption) for option in options)
+            transition_has_code(context, candidate, *_MOVEMENT_CODES)
             and bool(own_references)
         )
-        semantic_switch = candidate_has_role(
+        semantic_switch = transition_has_role(
+            context,
             candidate,
             MechanicRole.SWITCH_SELF,
             MechanicRole.RETREAT_SUPPORT,

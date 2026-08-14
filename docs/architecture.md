@@ -2,7 +2,9 @@
 
 This document explains the system at a high level: where data comes from, which
 layer owns each decision, and how the schema classes fit together. The
-field-by-field reference is in [schema.md](schema.md).
+field-by-field reference is in [schema.md](schema.md). The detailed delta from
+the last pushed `origin/labs` commit is in
+[changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
 
 ## System goal
 
@@ -44,6 +46,41 @@ The shared consumer stack is responsible for:
 - overriding the legal heuristic baseline only behind paired evidence gates;
 - training optional structural priors/value advisors without replacing CABT
   legality, terminal decoding, or deterministic fallback.
+
+## Evidence-authority hardening
+
+The current consumer stack is organized around the strength and perspective of
+evidence, not merely around which module computed a number.
+
+```mermaid
+flowchart LR
+    Prompt["Legal CABT prompt"] --> Ledgers["Observer-scoped ledgers"]
+    Ledgers --> Plans["Deadline + transition reachability"]
+    Plans --> Rank["Hierarchical heuristic ordering"]
+    Rank --> Belief["Hierarchical posterior + open-world reserve"]
+    Belief --> Worlds["Decision-conditioned world strata"]
+    Worlds --> Native["Actor-view CABT execution"]
+    Native --> Root["Direct terminal result or root-safe projection"]
+    Root --> Evidence["Typed chance, dependency, milestone, and mass evidence"]
+    Evidence --> Gate["Evidence-specific override gate"]
+    Gate --> Decision["Decision or legal heuristic fallback"]
+```
+
+Several distinctions are architectural invariants:
+
+| Distinction | Consequence |
+| --- | --- |
+| Resource existence vs. transition reachability | A card count cannot prove that the exact target can be attached, evolved, moved, tutored, or recovered before a deadline. |
+| Prompt-local value vs. exact line outcome | Soft score magnitude cannot cross terminal/safety classes. |
+| Deterministic observation vs. deterministic strategic proof | Only executed attacks, certified Prize-clock progress, and catastrophic failure currently participate in hard milestone dominance. |
+| Sample weight vs. evidence coverage | Represented, completed, validated, paired-validated, and agreement mass remain separate. |
+| Catalog support vs. opponent universe | A 10% out-of-catalog component remains explicit and may remain unresolved. |
+| Actor observation vs. root-observable leaf | Non-root leaves require the root-successor projection; actor-private terminal results are read directly without entering root features. |
+| Native chance vs. analytic candidate probability | Native leaf chance controls override authority; exact self-draw certificates are separately scoped diagnostics only. |
+
+The purpose of these seams is not to make every estimate pessimistic. It is to
+ensure that only a fact with the right source, observer, scope, and coverage can
+exercise the corresponding decision authority.
 
 ## System context
 
@@ -594,6 +631,12 @@ Likewise, observation issues carry `INFO`, `WARNING`, or `ERROR` severity so
 expected terminal protocol artifacts remain inspectable without failing live
 representation smoke checks.
 
+Runtime `ERROR` severity is search-specific and narrow: player shape/index,
+turn orientation, root token, unparseable current state, and result
+contradictions can make native search unsafe. Other malformed, unknown, or
+semantically incomplete values remain warnings/unknowns and do not disable the
+already legal heuristic fallback globally.
+
 ```mermaid
 flowchart TD
     Input["Input value"] --> Known{"Known and well-formed?"}
@@ -641,15 +684,35 @@ those outputs belong above the representation boundary.
 
 `run_search_pipeline()` is the integration seam. It updates
 `PublicKnowledgeState`, conditions an `OpponentPrior`, builds the heuristic
-baseline with only a redacted `BeliefSummary`, samples one common
-`WorldBatch`, and calls `SearchEngine`. Concrete particles never flow back
-into root heuristic features. `StrategicSearchPolicy` is the runnable adapter:
-it preserves public knowledge and resolution intent across real decisions,
-validates the selected CABT tuple, and falls back to the complete heuristic
-policy if the pipeline itself fails. Inside a simulated rollout, the search
-engine keeps a separate knowledge accumulator for each observing player and
-never merges them; an opponent-view private identity therefore cannot leak
-into a later root continuation.
+baseline with only an aggregate `BeliefSummary`, derives a
+`WorldSelectionContext`, samples one common `WorldBatch`, builds optional
+diagnostic candidate-chance certificates, and calls `SearchEngine`. Concrete
+particles never flow back into root heuristic features.
+
+Opponent conditioning is hierarchical rather than closed-world. Exact-list
+atoms, family/archetype groups, capability intervals, materialized repair
+witnesses, and unresolved open-world probability are reported separately.
+The world sampler reserves major archetypes, a materializable open-world
+witness, and decision-relevant capability tails before filling by structural
+distance. Its `sample_weight`, `represented_mass`, `completed_mass`, and
+direct `validation_mass` are different quantities; none is an alias for all
+the others.
+
+`StrategicSearchPolicy` is the runnable adapter. It preserves public knowledge
+and resolution intent across real decisions, caches full opponent
+`DeckProfile` builds by exact deck fingerprint, validates the selected CABT
+tuple, exposes route/belief/world/chance diagnostics, and falls back to the
+complete heuristic policy if the pipeline itself fails.
+
+Inside a simulated rollout, the engine keeps separate knowledge accumulators
+for each observing player and never merges them. CABT observations are actor
+scoped. When a nonterminal semantic boundary is reached in the non-root
+actor's view, `project_successor_for_root()` retains only public successor
+facts and root hidden identities whose zones are proven unchanged. The
+projection is unbeginable and exists only for heuristic evaluation; it is
+never sent to CABT. A terminal result is public and exact, so an actor-view
+terminal leaf is decoded directly without ingesting actor-private state into
+root knowledge or features.
 
 `StrategicState.resource_ledgers` applies the same boundary before a rollout:
 the root slot uses the real root observation and exact controlled profile,
@@ -659,6 +722,38 @@ occupancy, but removes the root prompt, derived facts, definition links, raw
 payloads, looked-at identities, root hidden-zone identities, and diagnostic
 raw values. Identity-bearing hidden-zone events are downgraded to redacted
 forms. The root's exact profile is never supplied to the opponent slot.
+
+Plans and obligations follow the same observer boundary. Each actor now owns
+one canonical `JointPlanGraph`, built from that actor's redacted/real
+observation and ledger. Goals retain complete ordered routes; every route
+claims physical cards, typed capacity, Bench space, and turn-scoped action
+windows from one shared allocator. Exact exhaustive allocations may issue
+compatibility or mutual-exclusion evidence. Possible supply, symbolic steps,
+or any exhausted route/allocation bound stays `UNKNOWN`. The legacy `Plan`
+and `Obligation` tuples are deterministic projections of this graph. A
+`RequirementReachability` may claim a guaranteed route only when the current
+CABT `TransitionSurface` proves the source, target, action window, quantity, and
+deadline. Profile residuals and mechanic roles remain possible/unknown
+evidence until a concrete transition route exists.
+
+`heuristics/transitions.py` is the single semantic transition boundary.
+Printed definitions and Effect IR compile into immutable
+`SemanticActionTemplate` records in `DeckProfile`; every current CABT option
+then receives one typed binding, and every complete candidate receives one
+`BoundStrategicTransition`. Planners query these transitions instead of
+redispatching on raw option classes or prompt contexts. Targets, outcome
+nature, timing, and unresolved knowledge are typed explicitly, while state
+changes remain descriptive until a CABT successor supplies executed evidence.
+
+Search aggregation then distinguishes public, profile-dependent,
+exact-list-dependent, and unresolved leaf evidence, together with
+deterministic, uncontrolled, unknown, or exhaustively covered native chance.
+The four override bases—visible tactical proof, paired categorical, paired
+milestone, and paired utility—apply evidence appropriate to their authority.
+The narrow analytic fixed-draw certificates in `search/chance.py` remain
+diagnostic-only and cannot reorder candidates or authorize an override. They
+also require one allocation-fixed urgent graph route; alternatives,
+overlapping claims, unresolved bindings, and truncated allocation fail closed.
 
 Training data cannot bypass this perspective boundary. The trace-to-dataset
 bridge requires the exact root `StrategicState`, recomputes its prompt,
@@ -677,12 +772,16 @@ flowchart LR
     Domain["validate_domain.py"]
     EffectAudit["validation/audit_effects.py"]
     Smoke["Live CABT smoke match"]
+    DecisionLab["Semantic decision lab + metamorphic transforms"]
+    Battle["Seat-swapped two-arm legality/telemetry matrix"]
 
     Unit --> Gate["Representation confidence"]
     Fixtures --> Gate
     Domain --> Gate
     EffectAudit --> Gate
     Smoke --> Gate
+    DecisionLab --> PolicyGate["Decision safety + search differential confidence"]
+    Battle --> PolicyGate
 ```
 
 Each catches a different failure class:
@@ -694,6 +793,8 @@ Each catches a different failure class:
 | Domain validation | Identity/CSV coverage, component/effect counts, and deck references. |
 | Effect audit | Semantic coverage, opaque fragments, duplicate/conflicting parses. |
 | Live smoke match | Installed engine drift and end-to-end observation/link behavior. |
+| Semantic decision lab | Acceptable/forbidden semantic actions, candidate retention, metamorphic invariance, rescue/preservation, and zero harmful overrides. |
+| Paired battle harness | Legal completion, seat balance, fallback causes, search/chance telemetry, latency, and policy callback integrity. CABT RNG remains explicitly uncontrolled. |
 
 ## Extension points
 
@@ -772,3 +873,14 @@ The short list worth memorizing:
     observer-scoped; private evidence is never merged across perspectives.
 13. Search training examples authenticate the exact root strategic state and
     share the same feature vocabulary as online advisors.
+14. Resource presence and deadline reachability are different facts; only the
+    current CABT option surface can prove a present legal transition route.
+15. Sample weight, represented mass, completed mass, validated mass, and
+    paired agreement are never interchangeable coverage claims.
+16. The opponent-list catalog is not closed-world; unresolved out-of-catalog
+    probability stays explicit and cannot inherit rejected catalog mass.
+17. Non-root native observations cannot become root feature input without a
+    successful root-safe projection; synthetic projected observations are
+    never submitted back to CABT.
+18. Missing or uncontrolled native chance cannot justify an override, and
+    analytic candidate-chance certificates have diagnostic authority only.

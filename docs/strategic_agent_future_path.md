@@ -33,6 +33,17 @@ bridge re-authenticates that state and rejects identity/teacher leakage, and
 optional prior/value advisors share the exact frozen online feature
 vocabulary. These are tested contracts, not evidence of playing strength.
 
+The post-`f02b001` hardening work goes further: transition-aware requirement
+reachability, hierarchical heuristic ordering, proof-gated risk posture,
+catalog-family/open-world belief conditioning, representative capability
+strata, explicit sample-versus-validation mass, root-safe non-root leaf
+projection, typed native chance/dependency evidence, trace v10, and
+evidence-specific override paths are implemented. The semantic decision lab
+and a seat-swapped two-arm battle/telemetry harness now provide the scaffolding
+for the empirical cycle. See
+[changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md)
+for the complete delta and design rationale.
+
 The best next move is therefore not another architecture phase. It is a
 measurement-and-improvement cycle over the architecture that now exists.
 
@@ -120,6 +131,13 @@ Record more than overall win rate:
 Freeze the first benchmark manifest before tuning. Otherwise improvements can
 be created accidentally by changing opponents, seeds, budgets, or deck mixes.
 
+Use `scripts/development/run_paired_battles.py` for the first legality and
+telemetry matrix, but preserve its statistical disclaimer: CABT exposes no
+simulator seed through the battle ABI, so seat-swapped and policy-label-matched
+legs are not common-random-number pairs. Battle win differentials are
+diagnostic. Counterfactual rescue and harmful-override rates belong to the
+semantic decision lab, whose acceptance target is zero harmful overrides.
+
 **Exit gate:** a repeatable benchmark report exists for both the heuristic and
 search policies, with enough games to expose broad failure categories.
 
@@ -188,8 +206,11 @@ Run controlled ablations over one variable at a time:
 - complete-effect, complete-turn, and opponent-reply horizons;
 - world count and candidate width;
 - prompt classes that trigger search;
+- adaptive current-effect/own-turn/opponent-reply routing gates;
 - heuristic versus mixture opponent continuations;
 - mean versus risk-sensitive aggregation;
+- representative-stratum allocation and validated-mass thresholds;
+- native chance rejection and diagnostic analytic-chance coverage;
 - time allocation by decision type;
 - learned versus transparent leaf evaluation.
 
@@ -273,10 +294,13 @@ weakening hard safety behavior.
 
 ### Milestone A — Benchmark and observability
 
-- Freeze deck/opponent/seed/seat manifests.
-- Run heuristic and search baselines.
-- Produce matchup, latency, confidence, override, and failure reports.
-- Save replayable critical decisions.
+- Freeze the deck/opponent/policy-seed/seat manifest around the implemented
+  two-arm harness.
+- Run heuristic and search arms and archive the machine-readable report.
+- Produce matchup, latency, route, mass, chance, override, fallback, and
+  telemetry-integrity summaries without claiming simulator RNG control.
+- Save replayable semantic critical decisions and classify harmful overrides
+  through the decision lab.
 
 ### Milestone B — Correctness and recall
 
@@ -320,8 +344,10 @@ weakening hard safety behavior.
 
 ## Immediate recommendation
 
-The next concrete project should be **Milestone A: Benchmark and
-Observability**.
+The next concrete project should be **executing and freezing Milestone A:
+Benchmark and Observability**. The decision-case contracts and battle harness
+now exist; the missing evidence is the archived, reproducible result set and
+its failure taxonomy.
 
 The architecture is sufficiently complete. The highest-value information now
 comes from running it systematically and discovering where decision quality is

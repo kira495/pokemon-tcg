@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
-from ...actions import AbilityOption, PlayOption
-from ...cabt_protocol import AreaType
+from ...models import Zone
 from ..candidates import CandidateSelection
 from ..contracts import MechanicRole
+from ..transitions import ActionKind
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_card_references,
-    candidate_has_role,
     signal,
+    transition_card_references,
+    transition_has_action,
+    transition_has_role,
 )
 
 
@@ -24,25 +25,30 @@ class StadiumPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        options = context.selected_options(candidate)
+        transition = context.transition_for(candidate)
         definitions = tuple(
             definition
-            for reference in candidate_card_references(candidate)
+            for reference in transition_card_references(context, candidate)
             for definition in (context.definition(reference),)
             if definition is not None
         )
-        stadium_play = any(
-            isinstance(option, PlayOption) for option in options
+        stadium_play = transition_has_action(
+            context,
+            candidate,
+            ActionKind.PLAY_CARD,
         ) and any(definition.is_stadium for definition in definitions)
-        stadium_activation = any(
-            isinstance(option, AbilityOption)
-            and option.area == AreaType.STADIUM
-            for option in options
+        stadium_activation = (
+            transition_has_action(context, candidate, ActionKind.ABILITY)
+            and Zone.STADIUM in transition.source_zones
         )
         if not (
             stadium_play
             or stadium_activation
-            or candidate_has_role(candidate, MechanicRole.STADIUM_SUPPORT)
+            or transition_has_role(
+                context,
+                candidate,
+                MechanicRole.STADIUM_SUPPORT,
+            )
         ):
             return None
 
@@ -75,7 +81,8 @@ class StadiumPlanner:
                 )
             )
             reasons.append("existing_stadium_replaced")
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.ENERGY_ACCELERATION,
             MechanicRole.DRAW,
@@ -90,7 +97,8 @@ class StadiumPlanner:
                     "stadium_supports_resource_engine",
                 )
             )
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.RESOURCE_DENIAL,
             MechanicRole.ABILITY_LOCK,

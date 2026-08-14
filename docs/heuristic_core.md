@@ -37,6 +37,72 @@ Every heuristic should distinguish:
 Prefer scores, confidence, reason codes, and component breakdowns over
 irreversible action priorities.
 
+## Current evidence and ordering model
+
+The implementation now makes the hard/soft/unknown distinction structural.
+The detailed post-push history and rationale are recorded in
+[changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
+
+### Resource existence is not plan reachability
+
+A `Requirement` names both the resource and the transition it must support:
+presence, acquisition to hand, attachment to one exact Pokémon, evolution of
+one exact Pokémon, or movement of one exact Pokémon to Active. Its
+`RequirementReachability` records the deadline, required/guaranteed/possible
+quantity, route, exact provider/source-zone dependencies, probability interval
+when one exists, confidence, and evidence.
+
+Only current CABT options can prove attachment, tutor, recovery, evolution,
+retreat, or switch routes. An exact-profile residual, a face-up Prize card, an
+Energy-acceleration role, or an unused quota may show possible supply without
+proving that the plan can legally consume it before its deadline. Current-turn
+plans also respect the number of attachment/action windows; one manual window
+does not satisfy two missing Energy units.
+
+Every actor's plans and obligations are built from that actor's observer view
+and ledger. The opponent never receives the root prompt, root hidden identity,
+or root exact deck profile as planning agency.
+
+### Policy comparison is hierarchical
+
+Candidate selection uses the first deciding level in this order:
+
+1. hard safety;
+2. exact CABT-backed line outcome;
+3. hard classification;
+4. deterministic milestone Pareto fronts;
+5. within-class value under the current risk posture;
+6. confidence;
+7. catastrophic risk;
+8. semantic action count;
+9. stable identity tie-breaks.
+
+The ordinary prompt-local baseline normally has no executed `LineOutcome`, so
+it uses its transparent planner score inside the unresolved class. Executed
+search successors can add exact terminal facts and typed deterministic
+milestones. Goal-certificate APIs require CABT terminal/successor/complete-line
+authority and are not manufactured from feasible printed plans.
+
+The deterministic vector records more diagnostics than it may use as proof.
+Only completed root attacks, a certified Prize-clock lower bound, and exact
+catastrophic failure participate in hard Pareto dominance. Next-attacker
+readiness, redundancy, backup plans, resource use, and mobility remain soft
+features.
+
+### Risk preference cannot cross a tactical class
+
+`RiskPostureDecision` is Conservative, Balanced, or Pressing. It is derived
+only from exact Prize clocks and categorical route evidence unless the caller
+records an explicit override. The posture chooses how uncertainty inside one
+class uses floor/likely/ceiling value; it never reverses an exact terminal or
+hard-safety class.
+
+Confidence represents epistemic support. Catastrophic risk is a separate
+probability-like input that pulls every posture toward the floor. Automatic
+Conservative posture also requires one compatible attack-and-survival route;
+separate route witnesses are not assumed to share resources. Until planners
+produce that joint certificate, production normally fails closed to Balanced.
+
 ## Tier 1: tactical facts
 
 These modules can approach rule-engine quality and should be shared by
@@ -441,6 +507,18 @@ terminal outcome
 This is a conceptual decomposition, not a fixed linear formula. Interaction
 terms, state-dependent weights, search, and learned value models will still
 matter.
+
+The production contract therefore exposes two different evaluation shapes:
+
+- prompt-local `HeuristicAssessment` uses transparent planner components as a
+  fallback inside its tactical class; and
+- an executed successor may expose a `LineOutcome` with exact categorical
+  result, deterministic milestones, and a floor/likely/ceiling
+  `WithinClassEvaluation`.
+
+Do not copy the leaf feature sum into an outer outcome class. Do not use an
+exact observation of a heuristic quantity to promote it automatically into a
+hard milestone. The comparator—not the raw score—owns the policy hierarchy.
 
 For every action, ask:
 

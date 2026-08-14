@@ -3,6 +3,7 @@
 from .attack import AttackPlanner
 from .base import (
     PLANNER_ANNOTATION_VERSION,
+    DiscardResource,
     ObligationImpact,
     Planner,
     PlannerAnnotation,
@@ -21,6 +22,7 @@ from .energy import EnergyPlanner
 from .evolution import EvolutionPlanner
 from .gust import GustPlanner
 from .information import InformationPlanner
+from .joint import JointPlanPlanner
 from .movement import MovementPlanner
 from .recovery import RecoveryPlanner
 from .stadium import StadiumPlanner
@@ -51,6 +53,7 @@ PHASE6_PLANNERS: tuple[Planner, ...] = (
 )
 
 DEFAULT_PLANNERS: tuple[Planner, ...] = (
+    JointPlanPlanner(),
     AttackPlanner(),
     EnergyPlanner(),
     InformationPlanner(),
@@ -76,12 +79,14 @@ __all__ = [
     "AttackPlanner",
     "BenchPlanner",
     "DiscardPlanner",
+    "DiscardResource",
     "DisruptionPlanner",
     "EndTurnPlanner",
     "EnergyPlanner",
     "EvolutionPlanner",
     "GustPlanner",
     "InformationPlanner",
+    "JointPlanPlanner",
     "MovementPlanner",
     "ObligationImpact",
     "Planner",

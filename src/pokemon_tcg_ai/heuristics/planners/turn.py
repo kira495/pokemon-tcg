@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
-from ...actions import EndOption
 from ..candidates import CandidateSelection
 from ..plans import PlanKind
-from .base import PlannerAnnotation, PlannerContext, annotation, signal
+from ..transitions import ActionKind
+from .base import (
+    PlannerAnnotation,
+    PlannerContext,
+    annotation,
+    signal,
+    transition_has_action,
+)
 
 
 class EndTurnPlanner:
@@ -16,9 +22,10 @@ class EndTurnPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        if not any(
-            isinstance(option, EndOption)
-            for option in context.selected_options(candidate)
+        if not transition_has_action(
+            context,
+            candidate,
+            ActionKind.END_TURN,
         ):
             return None
 

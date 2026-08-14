@@ -10,13 +10,18 @@ from ..heuristics.baseline import (
     HeuristicBaselineConfig,
 )
 from ..heuristics.evaluator import LeafValueAdvisor
+from ..heuristics.contracts import DeckProfile
 from ..models import CardDefinition, PlayerIndex
 from ..observation import ParsedObservation
 from ..search.engine import SearchEngineConfig
 from ..search.native import CtypesNativeSearchBackend, NativeSearchArena
 from ..heuristics.candidates import prompt_fingerprint
 from ..search.pipeline import SearchPipelineResult, run_search_pipeline
-from ..search.trace import FallbackTraceRecord, SearchOutcome
+from ..search.trace import (
+    FallbackTraceRecord,
+    SearchDisposition,
+    SearchOutcome,
+)
 from ..search.posterior import (
     OpponentPrior,
     build_opponent_prior,
@@ -44,6 +49,10 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
     """
 
     name = "strategic_search"
+    # Temporarily keep runtime decisions on the heuristic baseline while the
+    # baseline is being improved.  The search path below remains intact so it
+    # can be re-enabled later with a one-line change.
+    search_enabled = False
 
     def __init__(
         self,
@@ -86,6 +95,13 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
             self.arena_factory = arena_factory
         self.search_config = search_config or SearchEngineConfig(seed=seed)
         self.learned_value_advisor = learned_value_advisor
+        # DeckProfile compilation dominates repeated world sampling.  This
+        # cache is scoped to the policy's immutable definition index and is
+        # never shared across matches or card catalogs.
+        self.opponent_profile_cache: dict[
+            str,
+            tuple[DeckProfile | None, tuple[str, ...]],
+        ] = {}
         self.last_pipeline_result: SearchPipelineResult | None = None
         self.last_fallback_trace: FallbackTraceRecord | None = None
 
@@ -109,6 +125,7 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
         return build_opponent_prior(
             unknown_library=library,
             unknown_mass=1.0,
+            definitions=cards,
         )
 
     def _heuristic_after_search_fault(
@@ -155,55 +172,69 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
 
     def decide(self, parsed: ParsedObservation) -> Decision:
         self.decision_count += 1
-        try:
-            result = run_search_pipeline(
-                parsed,
-                definitions=self.definition_index,
-                own_deck=self.deck,
-                controlled_deck_profile=self.deck_profile,
-                root_player=PlayerIndex(self.seat),
-                opponent_prior=self.opponent_prior,
-                arena_factory=self.arena_factory,
-                public_knowledge=self.public_knowledge,
-                incoming_intent=self.resolution_intent,
-                baseline_config=self.config,
-                search_config=self.search_config,
-                candidate_prior=self.candidate_prior,
-                learned_value_advisor=self.learned_value_advisor,
-                world_seed=(
-                    self.seed * 2
-                    + self.seat
-                    + self.decision_count * 104_729
-                ),
-                trace_id=(
-                    f"search:{self.seat}:{self.decision_count}:"
-                    f"{self.deck_profile.deck_fingerprint[:12]}"
-                ),
+        if not self.search_enabled:
+            self.last_pipeline_result = None
+            self.last_fallback_trace = None
+            heuristic = super()._decide_heuristic(parsed)
+            diagnostics = dict(heuristic.diagnostics)
+            diagnostics["search_enabled"] = False
+            return Decision(
+                selected_indices=heuristic.selected_indices,
+                ranked_options=heuristic.ranked_options,
+                diagnostics=diagnostics,
             )
-            prompt = parsed.actionable_prompt
-            if prompt is None:
-                raise PolicyError(
-                    "strategic search requires an actionable prompt"
-                )
-            issues = prompt.validate_selection(result.selected_indices)
-            if issues:
-                raise PolicyError(
-                    "strategic search returned an invalid selection: "
-                    + ", ".join(issue.code for issue in issues)
-                )
+        try:
+            return self._decide_with_search(parsed)
         except Exception as exc:
             self.last_pipeline_result = None
             return self._heuristic_after_search_fault(parsed, exc)
 
-        self.public_knowledge = result.public_knowledge
-        self._remember_search_intent(result)
-        self.last_result = result.baseline
-        self.last_pipeline_result = result
-        self.last_fallback_trace = None
+    def _decide_with_search(self, parsed: ParsedObservation) -> Decision:
+        result = run_search_pipeline(
+            parsed,
+            definitions=self.definition_index,
+            own_deck=self.deck,
+            controlled_deck_profile=self.deck_profile,
+            root_player=PlayerIndex(self.seat),
+            opponent_prior=self.opponent_prior,
+            arena_factory=self.arena_factory,
+            public_knowledge=self.public_knowledge,
+            incoming_intent=self.resolution_intent,
+            baseline_config=self.config,
+            search_config=self.search_config,
+            candidate_prior=self.candidate_prior,
+            learned_value_advisor=self.learned_value_advisor,
+            opponent_profile_cache=self.opponent_profile_cache,
+            world_seed=(
+                self.seed * 2
+                + self.seat
+                + self.decision_count * 104_729
+            ),
+            trace_id=(
+                f"search:{self.seat}:{self.decision_count}:"
+                f"{self.deck_profile.deck_fingerprint[:12]}"
+            ),
+        )
+        prompt = parsed.actionable_prompt
+        if prompt is None:
+            raise PolicyError("strategic search requires an actionable prompt")
+        issues = prompt.validate_selection(result.selected_indices)
+        if issues:
+            raise PolicyError(
+                "strategic search returned an invalid selection: "
+                + ", ".join(issue.code for issue in issues)
+            )
+
         baseline = result.baseline
         search = result.search
+        chance = search.trace.candidate_chance_analysis
+        if chance is None:
+            raise PolicyError(
+                "strategic search trace omitted candidate chance analysis"
+            )
+        belief_summary = result.belief.summary
         resolution = baseline.incoming_intent_resolution
-        return Decision(
+        decision = Decision(
             selected_indices=result.selected_indices,
             ranked_options=self._ranked_options(baseline),
             diagnostics={
@@ -222,10 +253,80 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
                     != search.heuristic_baseline.candidate_id
                 ),
                 "search_gate_reasons": search.gate.reason_codes,
+                "search_requested_horizon": (
+                    search.route.requested_horizon.value
+                ),
+                "search_effective_horizon": (
+                    search.route.effective_horizon.value
+                ),
+                "search_mode": search.route.mode.value,
+                "search_route_reasons": search.route.reason_codes,
                 "search_trace_fingerprint": search.trace.fingerprint,
+                "analytic_chance_attempted": chance.attempted_count,
+                "analytic_chance_succeeded": chance.certificate_count,
+                "analytic_chance_rejected": chance.rejected_count,
+                "analytic_chance_reordered_candidates": (
+                    chance.reordered_candidate_count
+                ),
+                "analytic_chance_comparable_pairs": (
+                    chance.comparable_pair_count
+                ),
+                "analytic_chance_dominance_pairs": (
+                    chance.dominance_pair_count
+                ),
+                "analytic_chance_missing_certificate_barriers": (
+                    chance.missing_certificate_barrier_count
+                ),
+                "analytic_chance_scope_mismatch_barriers": (
+                    chance.scope_mismatch_barrier_count
+                ),
+                "analytic_chance_reason_codes": chance.reason_codes,
+                "analytic_chance_rejection_reasons": tuple(
+                    code
+                    for candidate in chance.candidates
+                    if candidate.disposition == SearchDisposition.NOT_EVALUATED
+                    for code in candidate.reason_codes
+                ),
+                "analytic_chance_native_leaf_authority": (
+                    chance.native_leaf_evidence_authority
+                ),
+                "analytic_chance_override_authority": (
+                    chance.override_authority
+                ),
                 "belief_supported": result.belief.is_supported,
-                "belief_confidence": result.belief.summary.confidence,
+                "belief_confidence": belief_summary.confidence,
+                "belief_health": belief_summary.belief_health,
+                "belief_open_world_probability": (
+                    belief_summary.open_world_probability
+                ),
+                "belief_exact_list_concentration": (
+                    belief_summary.exact_list_concentration
+                ),
+                "belief_family_concentration": (
+                    belief_summary.family_concentration
+                ),
+                "belief_archetype_concentration": (
+                    belief_summary.archetype_concentration
+                ),
+                "belief_unresolved_open_world_probability": (
+                    belief_summary.unresolved_open_world_probability
+                ),
+                "belief_normalized_entropy": (
+                    belief_summary.normalized_entropy
+                ),
                 "sampled_worlds": len(result.worlds.worlds),
+                "world_sample_weight": result.worlds.sample_weight,
+                "world_represented_mass": result.worlds.represented_mass,
+                "world_completed_mass": result.worlds.completed_mass,
+                "world_validatable_mass": sum(
+                    world.validation_mass for world in result.worlds.worlds
+                ),
+                "sampled_capability_concentration": (
+                    result.worlds.capability_concentration
+                ),
+                "world_profile_validated_mass": (
+                    result.worlds.opponent_profile_validated_mass
+                ),
                 "knowledge_fingerprint": (
                     result.public_knowledge.update_fingerprint
                 ),
@@ -237,6 +338,12 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
                 "reason_codes": baseline.reason_codes,
             },
         )
+        self.public_knowledge = result.public_knowledge
+        self._remember_search_intent(result)
+        self.last_result = baseline
+        self.last_pipeline_result = result
+        self.last_fallback_trace = None
+        return decision
 
 
 __all__ = ["StrategicSearchPolicy"]

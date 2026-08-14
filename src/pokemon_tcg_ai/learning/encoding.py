@@ -671,6 +671,13 @@ def encode_search_candidate(
     unknown_semantics: bool,
     roles: Iterable[object],
     context: SparseFeatures,
+    joint_routes_lost: int = 0,
+    joint_plans_disabled: int = 0,
+    joint_opportunity_cost_count: int = 0,
+    joint_conflict_count: int = 0,
+    joint_resource_slack_delta: int | None = None,
+    joint_deadline_slack_delta: int | None = None,
+    joint_categorical: bool = False,
 ) -> CandidateFeatures:
     """Encode the candidate fields frozen in both search traces and serving.
 
@@ -685,6 +692,13 @@ def encode_search_candidate(
             "heuristic_confidence": heuristic_confidence,
             "selection_count": selection_count,
             "unknown_semantics": float(unknown_semantics),
+            "joint_routes_lost": joint_routes_lost,
+            "joint_plans_disabled": joint_plans_disabled,
+            "joint_opportunity_cost_count": joint_opportunity_cost_count,
+            "joint_conflict_count": joint_conflict_count,
+            "joint_resource_slack_delta": joint_resource_slack_delta,
+            "joint_deadline_slack_delta": joint_deadline_slack_delta,
+            "joint_categorical": float(joint_categorical),
         },
         roles=roles,
         context=context,

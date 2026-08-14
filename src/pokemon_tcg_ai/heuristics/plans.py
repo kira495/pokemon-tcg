@@ -11,10 +11,13 @@ import hashlib
 import itertools
 import json
 import math
-from dataclasses import dataclass
+from collections import Counter
+from collections.abc import Mapping
+from dataclasses import dataclass, fields, is_dataclass, replace
 from enum import Enum
 
 from ..models import (
+    CardDefinition,
     CardDefinitionIndex,
     CardReference,
     EnergyType,
@@ -24,7 +27,7 @@ from ..models import (
     Zone,
 )
 from ..observation import ParsedObservation
-from .contracts import DeckProfile
+from .contracts import DeckProfile, MechanicRole
 from .facts import AttackerRoute, attacker_routes, board_survival_facts
 from .knowledge import (
     ActionWindow,
@@ -33,15 +36,23 @@ from .knowledge import (
     CardSetQuery,
     EnergyResourceQuery,
     EvolutionPathQuery,
+    MechanicRoleQuery,
     PrizeTarget,
     QuantityBasis,
     ResourceLedger,
     ResourceQuery,
     ZoneCapacityQuery,
+    energy_type_satisfies,
+)
+from .transitions import (
+    ActionKind,
+    TargetBindingStatus,
+    TransitionSurface,
+    build_transition_surface,
 )
 
 
-PLANNER_VERSION = "strategic-plans.v2"
+PLANNER_VERSION = "strategic-plans.v5"
 
 
 class PlanKind(str, Enum):
@@ -87,6 +98,212 @@ class ObligationStatus(str, Enum):
     UNKNOWN = "unknown"
 
 
+class RequirementUse(str, Enum):
+    """The state transition a resource must support.
+
+    A zone count alone cannot prove most strategic requirements.  In
+    particular, owning an Energy card is different from being able to attach
+    it to one specific Pokémon before an attack.
+    """
+
+    PRESENT = "present"
+    ACQUIRE_TO_HAND = "acquire_to_hand"
+    ATTACH_TO_POKEMON = "attach_to_pokemon"
+    EVOLVE_POKEMON = "evolve_pokemon"
+    MOVE_TO_ACTIVE = "move_to_active"
+
+
+class ReachabilityStatus(str, Enum):
+    AVAILABLE_NOW = "available_now"
+    GUARANTEED_BY_DEADLINE = "guaranteed_by_deadline"
+    PROBABILISTIC_BY_DEADLINE = "probabilistic_by_deadline"
+    POSSIBLY_EXISTS = "possibly_exists"
+    EXISTS_WITHOUT_ROUTE = "exists_without_route"
+    UNREACHABLE_BY_DEADLINE = "unreachable_by_deadline"
+    UNKNOWN = "unknown"
+
+
+# Selection must choose one alternative even when all proofs are incomplete;
+# an unknown route is therefore preferable to a resource proven to exist with
+# no usable route.  Goal-transition proof is stricter: UNKNOWN remains
+# incomparable and can never become categorical merely through a numeric
+# rank.  The two helpers below make that intentional distinction explicit.
+_REACHABILITY_SELECTION_ORDER = (
+    ReachabilityStatus.UNREACHABLE_BY_DEADLINE,
+    ReachabilityStatus.EXISTS_WITHOUT_ROUTE,
+    ReachabilityStatus.UNKNOWN,
+    ReachabilityStatus.POSSIBLY_EXISTS,
+    ReachabilityStatus.PROBABILISTIC_BY_DEADLINE,
+    ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+    ReachabilityStatus.AVAILABLE_NOW,
+)
+
+
+def reachability_selection_strength(status: ReachabilityStatus) -> int:
+    """Rank alternatives while retaining UNKNOWN's possible-route option."""
+
+    return _REACHABILITY_SELECTION_ORDER.index(ReachabilityStatus(status))
+
+
+def goal_transition_reachability_strength(
+    status: ReachabilityStatus,
+) -> int | None:
+    """Rank supported goal evidence; keep UNKNOWN explicitly incomparable."""
+
+    normalized = ReachabilityStatus(status)
+    if normalized == ReachabilityStatus.UNKNOWN:
+        return None
+    selection_rank = reachability_selection_strength(normalized)
+    return selection_rank - int(
+        selection_rank
+        > reachability_selection_strength(ReachabilityStatus.UNKNOWN)
+    )
+
+
+class ReachabilityRoute(str, Enum):
+    CURRENT_STATE = "current_state"
+    MANUAL_ATTACHMENT = "manual_attachment"
+    TUTOR_SELECTION = "tutor_selection"
+    RECOVERY_SELECTION = "recovery_selection"
+    EVOLUTION_OPTION = "evolution_option"
+    RETREAT_OPTION = "retreat_option"
+    SWITCH_SELECTION = "switch_selection"
+
+
+@dataclass(frozen=True, kw_only=True)
+class ReachabilityDependency:
+    """An exact physical resource used by one supported route.
+
+    Entries in one reachability result are independent contributions: summing
+    the quantities of surviving entries is therefore conservative.  When
+    multiple legal cards are alternatives behind a one-card CABT selection,
+    only the deterministic witness used by this proof is recorded.
+    """
+
+    provider_id: str
+    route: ReachabilityRoute
+    guaranteed_quantity: int
+    possible_quantity: int
+    source_zone: Zone | None = None
+
+    def __post_init__(self) -> None:
+        if not self.provider_id:
+            raise ValueError("reachability provider_id must not be empty")
+        if not 0 <= self.guaranteed_quantity <= self.possible_quantity:
+            raise ValueError("dependency quantities are inconsistent")
+
+
+@dataclass(frozen=True, kw_only=True)
+class RequirementReachability:
+    """Conservative, inspectable proof for one symbolic deadline."""
+
+    status: ReachabilityStatus
+    deadline: SemanticDeadline
+    required_quantity: int
+    guaranteed_quantity: int
+    possible_quantity: int
+    routes: tuple[ReachabilityRoute, ...] = ()
+    route_dependencies: tuple[ReachabilityDependency, ...] = ()
+    dependencies: tuple[str, ...] = ()
+    evidence: tuple[str, ...] = ()
+    probability: tuple[float, float] | None = None
+    confidence: float = 1.0
+
+    def __post_init__(self) -> None:
+        if self.required_quantity < 0:
+            raise ValueError("required reachability quantity must be non-negative")
+        if not 0 <= self.guaranteed_quantity <= self.possible_quantity:
+            raise ValueError(
+                "reachability quantities require 0 <= guaranteed <= possible"
+            )
+        if not 0.0 <= self.confidence <= 1.0:
+            raise ValueError("reachability confidence must be in [0, 1]")
+        if self.probability is not None:
+            lower, upper = self.probability
+            if not 0.0 <= lower <= upper <= 1.0:
+                raise ValueError("reachability probability must be in [0, 1]")
+        if (
+            self.status
+            in {
+                ReachabilityStatus.AVAILABLE_NOW,
+                ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+            }
+            and self.guaranteed_quantity < self.required_quantity
+        ):
+            raise ValueError("guaranteed status must satisfy the requirement")
+        if (
+            self.status == ReachabilityStatus.PROBABILISTIC_BY_DEADLINE
+            and self.probability is None
+        ):
+            raise ValueError("probabilistic reachability needs a probability bound")
+        if (
+            self.status == ReachabilityStatus.POSSIBLY_EXISTS
+            and self.guaranteed_quantity
+        ):
+            raise ValueError("possibly-exists cannot claim guaranteed quantity")
+        if (
+            self.status == ReachabilityStatus.UNREACHABLE_BY_DEADLINE
+            and self.possible_quantity >= self.required_quantity
+            and self.required_quantity > 0
+        ):
+            raise ValueError("unreachable status cannot claim enough reachable supply")
+        object.__setattr__(self, "routes", tuple(dict.fromkeys(self.routes)))
+        object.__setattr__(
+            self,
+            "route_dependencies",
+            tuple(
+                sorted(
+                    set(self.route_dependencies),
+                    key=lambda dependency: (
+                        dependency.route.value,
+                        dependency.provider_id,
+                        dependency.guaranteed_quantity,
+                        dependency.possible_quantity,
+                        (
+                            dependency.source_zone.value
+                            if dependency.source_zone is not None
+                            else ""
+                        ),
+                    ),
+                )
+            ),
+        )
+        object.__setattr__(
+            self,
+            "dependencies",
+            tuple(dict.fromkeys(self.dependencies)),
+        )
+        object.__setattr__(self, "evidence", tuple(dict.fromkeys(self.evidence)))
+
+    @property
+    def is_categorical(self) -> bool:
+        return (
+            self.confidence == 1.0
+            and bool(self.evidence)
+            and self.status
+            not in {
+                ReachabilityStatus.UNKNOWN,
+                ReachabilityStatus.POSSIBLY_EXISTS,
+                ReachabilityStatus.PROBABILISTIC_BY_DEADLINE,
+            }
+        )
+
+
+class GoalProofAuthority(str, Enum):
+    """Exact authority behind a tactical goal certificate.
+
+    Merely deriving a :class:`Plan` from printed card data is intentionally
+    absent from this enum.  A caller may create a certificate only after
+    CABT has executed the relevant transition/line, or after CABT has
+    exposed a terminal result.  This keeps heuristic feasibility evidence
+    from accidentally becoming a hard policy priority.
+    """
+
+    CABT_TERMINAL = "cabt_terminal"
+    CABT_SUCCESSOR = "cabt_successor"
+    CABT_COMPLETE_LINE = "cabt_complete_line"
+
+
 @dataclass(frozen=True, kw_only=True)
 class Requirement:
     requirement_id: str
@@ -97,12 +314,33 @@ class Requirement:
     alternatives: tuple[ResourceQuery, ...] = ()
     reusable_or_consumed: Consumption = Consumption.CONSUMED
     confidence: float = 1.0
+    use: RequirementUse = RequirementUse.PRESENT
+    target: CardReference | None = None
+    reachability: RequirementReachability | None = None
 
     def __post_init__(self) -> None:
         if self.quantity < 0:
             raise ValueError("requirement quantity must be non-negative")
         if not 0.0 <= self.confidence <= 1.0:
             raise ValueError("requirement confidence must be in [0, 1]")
+        if self.use in {
+            RequirementUse.ATTACH_TO_POKEMON,
+            RequirementUse.EVOLVE_POKEMON,
+            RequirementUse.MOVE_TO_ACTIVE,
+        } and self.target is None:
+            raise ValueError(f"{self.use.value} requirement needs an exact target")
+        if self.use == RequirementUse.MOVE_TO_ACTIVE and self.quantity > 1:
+            raise ValueError("move-to-active is a boolean target-state requirement")
+        if (
+            self.reachability is not None
+            and self.reachability.deadline != self.deadline
+        ):
+            raise ValueError("reachability and requirement deadlines differ")
+        if (
+            self.reachability is not None
+            and self.reachability.required_quantity != self.quantity
+        ):
+            raise ValueError("reachability and requirement quantities differ")
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -135,6 +373,292 @@ class Obligation:
     competing_plans: tuple[str, ...]
     evidence: tuple[str, ...]
     confidence: float
+    reachability: RequirementReachability | None = None
+
+
+def _normalize_reservations(
+    consumed_requirement_ids: tuple[str, ...],
+    reserved_resource_ids: tuple[str, ...],
+    reservation_bindings: tuple[tuple[str, str], ...],
+) -> tuple[tuple[str, ...], tuple[tuple[str, str], ...]]:
+    consumed = tuple(sorted(set(consumed_requirement_ids)))
+    reserved = tuple(sorted(set(reserved_resource_ids)))
+    bindings = tuple(sorted(set(reservation_bindings)))
+    if any(
+        not requirement_id or not resource_id
+        for requirement_id, resource_id in bindings
+    ):
+        raise ValueError("reservation bindings require nonempty identities")
+    requirements_by_resource: dict[str, set[str]] = {}
+    for requirement_id, resource_id in bindings:
+        requirements_by_resource.setdefault(resource_id, set()).add(
+            requirement_id
+        )
+    if any(
+        len(requirement_ids) > 1
+        for requirement_ids in requirements_by_resource.values()
+    ):
+        raise ValueError(
+            "one consumed resource cannot be reserved by multiple requirements"
+        )
+    bound_resources = tuple(sorted({resource_id for _, resource_id in bindings}))
+    if bindings:
+        if reserved and reserved != bound_resources:
+            raise ValueError(
+                "flat reserved resources must equal the binding resource union"
+            )
+        reserved = bound_resources
+    elif reserved:
+        if len(consumed) != 1:
+            raise ValueError(
+                "flat reservations require exactly one consumed requirement"
+            )
+        bindings = tuple((consumed[0], resource_id) for resource_id in reserved)
+    return reserved, bindings
+
+
+@dataclass(frozen=True, kw_only=True)
+class GoalCertificate:
+    """A scoped CABT proof layered over an existing plan and obligations."""
+
+    certificate_id: str
+    goal_id: str
+    plan: Plan
+    obligations: tuple[Obligation, ...]
+    authority: GoalProofAuthority
+    semantic_actions_remaining: int
+    achieved: bool
+    slack_by_requirement: tuple[tuple[str, int], ...]
+    invalidation_conditions: tuple[str, ...]
+    evidence: tuple[str, ...]
+    confidence: float
+    world_ids: tuple[str, ...] = ()
+    represented_world_mass: float | None = None
+    consumed_requirement_ids: tuple[str, ...] = ()
+    reserved_resource_ids: tuple[str, ...] = ()
+    reservation_bindings: tuple[tuple[str, str], ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.certificate_id:
+            raise ValueError("certificate_id must not be empty")
+        if not self.goal_id:
+            raise ValueError("goal_id must not be empty")
+        if self.semantic_actions_remaining < 0:
+            raise ValueError("semantic_actions_remaining must be non-negative")
+        if not isinstance(self.authority, GoalProofAuthority):
+            raise ValueError("certificate authority must be CABT-backed")
+        if not 0.0 <= self.confidence <= 1.0:
+            raise ValueError("goal-certificate confidence must be in [0, 1]")
+        if (
+            self.represented_world_mass is not None
+            and not 0.0 <= self.represented_world_mass <= 1.0
+        ):
+            raise ValueError("represented_world_mass must be in [0, 1]")
+        if not self.evidence:
+            raise ValueError("a goal certificate requires proof evidence")
+        requirement_ids = {
+            requirement.requirement_id for requirement in self.plan.requirements
+        }
+        if any(
+            obligation.plan_id != self.plan.plan_id
+            or obligation.requirement_id not in requirement_ids
+            for obligation in self.obligations
+        ):
+            raise ValueError("certificate obligations do not belong to its plan")
+        slack = dict(self.slack_by_requirement)
+        if set(slack).difference(requirement_ids) or any(
+            value < 0 for value in slack.values()
+        ):
+            raise ValueError("certificate slack must name plan requirements")
+        consumed = tuple(sorted(set(self.consumed_requirement_ids)))
+        requirements_by_id = {
+            requirement.requirement_id: requirement
+            for requirement in self.plan.requirements
+        }
+        if set(consumed).difference(requirement_ids):
+            raise ValueError("consumed requirements do not belong to the plan")
+        if any(
+            requirements_by_id[requirement_id].reusable_or_consumed
+            != Consumption.CONSUMED
+            for requirement_id in consumed
+        ):
+            raise ValueError("a reusable requirement cannot be marked consumed")
+        reserved, bindings = _normalize_reservations(
+            consumed,
+            self.reserved_resource_ids,
+            self.reservation_bindings,
+        )
+        if any(requirement_id not in consumed for requirement_id, _ in bindings):
+            raise ValueError(
+                "reservation bindings must name consumed requirements"
+            )
+        object.__setattr__(
+            self,
+            "obligations",
+            tuple(sorted(self.obligations, key=lambda item: item.obligation_id)),
+        )
+        object.__setattr__(self, "slack_by_requirement", tuple(sorted(slack.items())))
+        object.__setattr__(
+            self,
+            "invalidation_conditions",
+            tuple(dict.fromkeys(self.invalidation_conditions)),
+        )
+        object.__setattr__(
+            self,
+            "evidence",
+            tuple(dict.fromkeys(self.evidence)),
+        )
+        object.__setattr__(
+            self,
+            "world_ids",
+            tuple(sorted(set(self.world_ids))),
+        )
+        object.__setattr__(self, "consumed_requirement_ids", consumed)
+        object.__setattr__(self, "reserved_resource_ids", reserved)
+        object.__setattr__(self, "reservation_bindings", bindings)
+
+    @property
+    def source_plan_id(self) -> str:
+        return self.plan.plan_id
+
+    @property
+    def kind(self) -> PlanKind:
+        return self.plan.kind
+
+    @property
+    def resource_slack(self) -> Mapping[str, int]:
+        """Known slack keyed by a stable semantic resource identity."""
+
+        slack = dict(self.slack_by_requirement)
+        return {
+            _stable_id(
+                "goal-resource",
+                {
+                    "requirement": requirement.requirement_id,
+                },
+            ): slack[requirement.requirement_id]
+            for requirement in self.plan.requirements
+            if requirement.requirement_id in slack
+        }
+
+    @property
+    def reserved_resources(self) -> tuple[str, ...]:
+        """Resources explicitly consumed by the CABT-proven line."""
+
+        return self.reserved_resource_ids
+
+    @property
+    def reservations_by_requirement(self) -> Mapping[str, tuple[str, ...]]:
+        return {
+            requirement_id: tuple(
+                resource_id
+                for candidate, resource_id in self.reservation_bindings
+                if candidate == requirement_id
+            )
+            for requirement_id in self.consumed_requirement_ids
+        }
+
+    @property
+    def is_categorical(self) -> bool:
+        """Whether this proof may participate in strict outer ordering."""
+
+        if self.confidence != 1.0:
+            return False
+        if self.world_ids:
+            # A named hidden-world sample is not the concrete live state and
+            # must declare the posterior mass it represents.
+            return self.represented_world_mass == 1.0
+        return self.represented_world_mass in {None, 1.0}
+
+
+def create_goal_certificate(
+    plan: Plan,
+    obligations: tuple[Obligation, ...],
+    *,
+    authority: GoalProofAuthority,
+    semantic_actions_remaining: int,
+    evidence: tuple[str, ...],
+    achieved: bool = False,
+    invalidation_conditions: tuple[str, ...] = (),
+    confidence: float = 1.0,
+    world_ids: tuple[str, ...] = (),
+    represented_world_mass: float | None = None,
+    slack_by_requirement: Mapping[str, int] | None = None,
+    consumed_requirement_ids: tuple[str, ...] = (),
+    reserved_resource_ids: tuple[str, ...] = (),
+    reservation_bindings: tuple[tuple[str, str], ...] = (),
+) -> GoalCertificate:
+    """Bind a structural plan to explicit simulator proof evidence.
+
+    This function does *not* infer proof from ``plan.status`` or obligation
+    status.  The caller supplies a CABT authority and the evidence obtained
+    from the executed successor or complete line.  Existing obligations are
+    reused only to describe which resources the proof reserves.
+    """
+
+    if semantic_actions_remaining < 0:
+        raise ValueError("semantic_actions_remaining must be non-negative")
+    if not evidence:
+        raise ValueError("certificate proof evidence must not be empty")
+    relevant = tuple(
+        obligation
+        for obligation in obligations
+        if obligation.plan_id == plan.plan_id
+    )
+    supplied_slack = dict(slack_by_requirement or {})
+    unknown_slack_ids = set(supplied_slack).difference(
+        requirement.requirement_id for requirement in plan.requirements
+    )
+    if unknown_slack_ids:
+        raise ValueError(
+            "slack supplied for unknown plan requirements: "
+            + ", ".join(sorted(unknown_slack_ids))
+        )
+    normalized_reserved, normalized_bindings = _normalize_reservations(
+        tuple(sorted(set(consumed_requirement_ids))),
+        reserved_resource_ids,
+        reservation_bindings,
+    )
+    goal_payload = {
+        "kind": plan.kind.value,
+        "actor": int(plan.actor),
+        "targets": tuple(sorted(plan.target_entities)),
+        "goal": plan.goal_predicate,
+        "deadline": plan.deadline.value,
+    }
+    goal_id = _stable_id("goal", goal_payload)
+    certificate_payload = {
+        "goal_id": goal_id,
+        "plan_id": plan.plan_id,
+        "authority": authority.value,
+        "actions_remaining": semantic_actions_remaining,
+        "achieved": achieved,
+        "world_ids": tuple(sorted(set(world_ids))),
+        "represented_world_mass": represented_world_mass,
+        "slack": tuple(sorted(supplied_slack.items())),
+        "consumed_requirements": tuple(sorted(set(consumed_requirement_ids))),
+        "reserved_resources": normalized_reserved,
+        "reservation_bindings": normalized_bindings,
+        "evidence": tuple(evidence),
+    }
+    return GoalCertificate(
+        certificate_id=_stable_id("goal-certificate", certificate_payload),
+        goal_id=goal_id,
+        plan=plan,
+        obligations=relevant,
+        authority=authority,
+        semantic_actions_remaining=semantic_actions_remaining,
+        achieved=achieved,
+        slack_by_requirement=tuple(sorted(supplied_slack.items())),
+        invalidation_conditions=invalidation_conditions,
+        evidence=evidence,
+        confidence=confidence,
+        world_ids=world_ids,
+        represented_world_mass=represented_world_mass,
+        consumed_requirement_ids=consumed_requirement_ids,
+        reserved_resource_ids=normalized_reserved,
+        reservation_bindings=normalized_bindings,
+    )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -181,6 +705,44 @@ def _stable_id(prefix: str, payload: object) -> str:
     return f"{prefix}:{digest}"
 
 
+def _canonical_identity(value: object) -> object:
+    """Return process-stable JSON for frozen semantic identities."""
+
+    if isinstance(value, Enum):
+        return {
+            "enum": f"{type(value).__module__}.{type(value).__qualname__}",
+            "value": value.value,
+        }
+    if is_dataclass(value) and not isinstance(value, type):
+        return {
+            "type": f"{type(value).__module__}.{type(value).__qualname__}",
+            "fields": {
+                item.name: _canonical_identity(getattr(value, item.name))
+                for item in fields(value)
+            },
+        }
+    if isinstance(value, Mapping):
+        return {
+            str(key): _canonical_identity(item)
+            for key, item in sorted(value.items(), key=lambda pair: str(pair[0]))
+        }
+    if isinstance(value, (set, frozenset)):
+        items = [_canonical_identity(item) for item in value]
+        return sorted(
+            items,
+            key=lambda item: json.dumps(
+                item,
+                sort_keys=True,
+                separators=(",", ":"),
+            ),
+        )
+    if isinstance(value, (tuple, list)):
+        return [_canonical_identity(item) for item in value]
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    raise TypeError(f"unsupported stable-identity value: {type(value).__name__}")
+
+
 def _player_index(
     parsed: ParsedObservation,
     value: WirePlayerIndex | None,
@@ -201,6 +763,7 @@ def build_attack_states(
     *,
     deck_profile: DeckProfile | None,
     player_index: WirePlayerIndex | None = None,
+    transition_surface: TransitionSurface | None = None,
 ) -> tuple[AttackState, ...]:
     actor = _player_index(parsed, player_index)
     if actor is None:
@@ -223,9 +786,21 @@ def build_attack_states(
         # conservative ("next").
         and snapshot.turn_player_index == actor
     )
-    movement_window_open = (
-        snapshot is not None
-        and snapshot.turn_usage.retreated is not True
+    movement_window_open = bool(
+        transition_surface is not None
+        and transition_surface.actor == actor
+        and any(
+            binding.action_kind
+            in {ActionKind.RETREAT, ActionKind.SELECT_TARGET}
+            and (
+                binding.action_kind == ActionKind.RETREAT
+                or bool(
+                    {"context:SETUP_ACTIVE_POKEMON", "context:SWITCH", "context:TO_ACTIVE"}
+                    & set(binding.semantic_codes)
+                )
+            )
+            for binding in transition_surface.option_bindings
+        )
     )
     states: list[AttackState] = []
     for route in routes:
@@ -444,6 +1019,1110 @@ def build_prize_routes(
     return tuple(routes)
 
 
+def _reachability(
+    requirement: Requirement,
+    status: ReachabilityStatus,
+    *,
+    guaranteed: int = 0,
+    possible: int = 0,
+    routes: tuple[ReachabilityRoute, ...] = (),
+    route_dependencies: tuple[ReachabilityDependency, ...] = (),
+    dependencies: tuple[str, ...] = (),
+    evidence: tuple[str, ...] = (),
+    probability: tuple[float, float] | None = None,
+    confidence: float = 1.0,
+) -> RequirementReachability:
+    return RequirementReachability(
+        status=status,
+        deadline=requirement.deadline,
+        required_quantity=requirement.quantity,
+        guaranteed_quantity=guaranteed,
+        possible_quantity=max(guaranteed, possible),
+        routes=routes,
+        route_dependencies=route_dependencies,
+        dependencies=dependencies,
+        evidence=evidence,
+        probability=probability,
+        confidence=confidence,
+    )
+
+
+def _definition_mapping(
+    definitions: CardDefinitionIndex | Mapping[int, CardDefinition] | None,
+) -> Mapping[int, CardDefinition]:
+    if definitions is None:
+        return {}
+    return (
+        definitions.cards
+        if isinstance(definitions, CardDefinitionIndex)
+        else definitions
+    )
+
+
+def _exact_owner(reference: CardReference | None, owner: PlayerIndex) -> bool:
+    return reference is not None and reference.player_index == owner
+
+
+def _same_target(
+    reference: CardReference | None,
+    target: CardReference | None,
+    owner: PlayerIndex,
+) -> bool:
+    if reference is None or target is None or target.serial is None:
+        return False
+    return (
+        reference.serial == target.serial
+        and reference.card_id == target.card_id
+        and _exact_owner(reference, owner)
+    )
+
+
+def _provider_id(reference: CardReference) -> str:
+    return f"card:{reference.card_id}:serial:{reference.serial}"
+
+
+def _bound_provider_id(reference: object) -> str | None:
+    card_id = getattr(reference, "card_id", None)
+    serial = getattr(reference, "serial", None)
+    if card_id is None or serial is None:
+        return None
+    return f"card:{card_id}:serial:{serial}"
+
+
+def _bound_matches_target(
+    reference: object,
+    target: CardReference | None,
+    owner: PlayerIndex,
+) -> bool:
+    if target is None or target.serial is None:
+        return False
+    return (
+        getattr(reference, "serial", None) == target.serial
+        and getattr(reference, "card_id", None) == target.card_id
+        and getattr(reference, "player_index", None) == int(owner)
+    )
+
+
+def _query_owner(query: ResourceQuery) -> PlayerIndex:
+    return query.owner
+
+
+def _card_satisfies_query(
+    card_id: int | None,
+    query: ResourceQuery,
+    definitions: Mapping[int, CardDefinition],
+) -> bool:
+    if card_id is None:
+        return False
+    if isinstance(query, CardSetQuery):
+        return card_id in query.card_ids
+    if isinstance(query, EvolutionPathQuery):
+        return card_id in query.target_card_ids
+    if isinstance(query, EnergyResourceQuery):
+        if query.quantity_basis != QuantityBasis.PHYSICAL_CARDS:
+            return False
+        definition = definitions.get(card_id)
+        if definition is None or not definition.is_energy:
+            return False
+        return any(
+            energy_type_satisfies(required, definition.energy_type) is True
+            for required in query.energy_types
+        )
+    return False
+
+
+def _direct_acquisition(
+    requirement: Requirement,
+    surface: TransitionSurface,
+    definitions: Mapping[int, CardDefinition],
+) -> RequirementReachability | None:
+    if not any(
+        {"context:TO_HAND", "context:TO_HAND_ENERGY"}
+        & set(binding.semantic_codes)
+        for binding in surface.option_bindings
+    ):
+        return None
+    query = requirement.resource_query
+    if not isinstance(query, (CardSetQuery, EvolutionPathQuery, EnergyResourceQuery)):
+        return None
+    if surface.actor != query.owner:
+        return None
+    matching: list[tuple[Zone, str, object]] = []
+    for binding in surface.option_bindings:
+        if binding.action_kind != ActionKind.SELECT_RESOURCE:
+            continue
+        zones = set(binding.source_zones) & {Zone.DECK, Zone.DISCARD}
+        if not zones:
+            continue
+        selected_entities = (
+            binding.source_entities
+            if binding.source_entities
+            else binding.target.exact_entities
+        )
+        for reference in selected_entities:
+            if (
+                reference.player_index != int(query.owner)
+                or not _card_satisfies_query(
+                    reference.card_id,
+                    query,
+                    definitions,
+                )
+            ):
+                continue
+            identity = (
+                f"serial:{reference.serial}"
+                if reference.serial is not None
+                else f"choice:{binding.choice_index}"
+            )
+            matching.append((next(iter(zones)), identity, reference))
+    distinct = tuple(
+        sorted(
+            {(zone, identity, reference) for zone, identity, reference in matching},
+            key=lambda item: (
+                item[0].value,
+                getattr(item[2], "card_id", None) or -1,
+                getattr(item[2], "serial", None) or -1,
+                item[1],
+            ),
+        )
+    )
+    maximum = surface.maximum_selections
+    guaranteed = min(len(distinct), maximum)
+    if guaranteed < requirement.quantity:
+        return None
+    routes = tuple(
+        route
+        for zone, route in (
+            (Zone.DECK, ReachabilityRoute.TUTOR_SELECTION),
+            (Zone.DISCARD, ReachabilityRoute.RECOVERY_SELECTION),
+        )
+        if any(source == zone for source, _, _ in distinct)
+    )
+    witnesses = distinct[:guaranteed]
+    return _reachability(
+        requirement,
+        ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+        guaranteed=guaranteed,
+        possible=guaranteed,
+        routes=routes,
+        route_dependencies=tuple(
+            ReachabilityDependency(
+                provider_id=_bound_provider_id(reference) or identity,
+                route=(
+                    ReachabilityRoute.TUTOR_SELECTION
+                    if zone == Zone.DECK
+                    else ReachabilityRoute.RECOVERY_SELECTION
+                ),
+                guaranteed_quantity=1,
+                possible_quantity=1,
+                source_zone=zone,
+            )
+            for zone, identity, reference in witnesses
+        ),
+        evidence=("matching_current_cabt_to_hand_options",),
+    )
+
+
+def _partial_acquisition_route(
+    requirement: Requirement,
+    surface: TransitionSurface,
+    definitions: Mapping[int, CardDefinition],
+) -> tuple[
+    int,
+    tuple[ReachabilityRoute, ...],
+    tuple[ReachabilityDependency, ...],
+] | None:
+    """Return exact current acquisition progress toward a later target state.
+
+    Moving a card to hand is not proof that it can subsequently be attached
+    or evolved.  Dependencies are therefore possible contributions only.
+    """
+
+    query = requirement.resource_query
+    if not isinstance(query, (CardSetQuery, EvolutionPathQuery, EnergyResourceQuery)):
+        return None
+    direct = _direct_acquisition(
+        replace(
+            requirement,
+            resource_query=replace(
+                query,
+                allowed_zones=(
+                    query.allowed_zones | frozenset({Zone.DECK, Zone.DISCARD})
+                ),
+            ),
+            quantity=1,
+            use=RequirementUse.ACQUIRE_TO_HAND,
+            target=None,
+            reachability=None,
+        ),
+        surface,
+        definitions,
+    )
+    if direct is None:
+        return None
+    quantity = min(requirement.quantity, direct.guaranteed_quantity)
+    dependencies = tuple(
+        replace(
+            dependency,
+            guaranteed_quantity=0,
+        )
+        for dependency in direct.route_dependencies[:quantity]
+    )
+    return quantity, direct.routes, dependencies
+
+
+def _manual_attachment_count(
+    requirement: Requirement,
+    surface: TransitionSurface,
+    ledger: ResourceLedger,
+    definitions: Mapping[int, CardDefinition],
+) -> tuple[int, tuple[ReachabilityDependency, ...]]:
+    target = requirement.target
+    if target is None:
+        return 0, ()
+    owner = _query_owner(requirement.resource_query)
+    if surface.actor != owner:
+        return 0, ()
+    window = ledger.query(
+        ActionWindowQuery(
+            window=ActionWindow.ATTACHMENT,
+            owner=_query_owner(requirement.resource_query),
+        )
+    )
+    if window.confidence != 1.0 or window.proven_available < 1:
+        return 0, ()
+    for binding in surface.option_bindings:
+        if (
+            binding.action_kind != ActionKind.ATTACH
+            or Zone.HAND not in binding.source_zones
+            or binding.target.status != TargetBindingStatus.EXACT
+            or not any(
+                _bound_matches_target(reference, target, owner)
+                for reference in binding.target.exact_entities
+            )
+        ):
+            continue
+        for source in binding.source_entities:
+            if source.player_index != int(owner):
+                continue
+            query = requirement.resource_query
+            if isinstance(query, ActionWindowQuery):
+                definition = definitions.get(source.card_id or -1)
+                accepted = definition is not None and definition.is_energy
+            else:
+                accepted = (
+                    not isinstance(
+                        query,
+                        (CardSetQuery, EvolutionPathQuery, EnergyResourceQuery),
+                    )
+                    or Zone.HAND in query.allowed_zones
+                    and _card_satisfies_query(source.card_id, query, definitions)
+                )
+            provider_id = _bound_provider_id(source)
+            if accepted and provider_id is not None:
+                return 1, (
+                    ReachabilityDependency(
+                        provider_id=provider_id,
+                        route=ReachabilityRoute.MANUAL_ATTACHMENT,
+                        guaranteed_quantity=1,
+                        possible_quantity=1,
+                        source_zone=Zone.HAND,
+                    ),
+                )
+    return 0, ()
+
+
+def _direct_evolution_count(
+    requirement: Requirement,
+    surface: TransitionSurface,
+    ledger: ResourceLedger,
+    definitions: Mapping[int, CardDefinition],
+) -> tuple[int, tuple[ReachabilityDependency, ...]]:
+    target = requirement.target
+    query = requirement.resource_query
+    if (
+        target is None
+        or not isinstance(query, EvolutionPathQuery)
+    ):
+        return 0, ()
+    if Zone.HAND not in query.allowed_zones:
+        return 0, ()
+    if (
+        surface.actor != query.owner
+    ):
+        return 0, ()
+    window = ledger.query(
+        ActionWindowQuery(window=ActionWindow.EVOLUTION, owner=query.owner)
+    )
+    if window.confidence != 1.0 or window.proven_available < 1:
+        return 0, ()
+    for binding in surface.option_bindings:
+        if (
+            binding.action_kind != ActionKind.EVOLVE
+            or Zone.HAND not in binding.source_zones
+            or binding.target.status != TargetBindingStatus.EXACT
+            or not any(
+                _bound_matches_target(reference, target, query.owner)
+                for reference in binding.target.exact_entities
+            )
+        ):
+            continue
+        for reference in binding.source_entities:
+            provider_id = _bound_provider_id(reference)
+            if (
+                reference.player_index == int(query.owner)
+                and _card_satisfies_query(reference.card_id, query, definitions)
+                and provider_id is not None
+            ):
+                return 1, (
+                    ReachabilityDependency(
+                        provider_id=provider_id,
+                        route=ReachabilityRoute.EVOLUTION_OPTION,
+                        guaranteed_quantity=1,
+                        possible_quantity=1,
+                        source_zone=Zone.HAND,
+                    ),
+                )
+    return 0, ()
+
+
+def _target_on_board(
+    parsed: ParsedObservation,
+    target: CardReference,
+    owner: PlayerIndex,
+    zone: Zone,
+) -> bool:
+    if parsed.snapshot is None:
+        return False
+    player = parsed.snapshot.player(owner)
+    candidates = (
+        (player.active,) if zone == Zone.ACTIVE else player.visible_bench
+    )
+    return any(
+        pokemon is not None
+        and _same_target(
+            CardReference(
+                card_id=pokemon.card_id,
+                serial=pokemon.serial,
+                player_index=pokemon.player_index,
+            ),
+            target,
+            owner,
+        )
+        for pokemon in candidates
+    )
+
+
+def _target_effective_energy_count(
+    parsed: ParsedObservation,
+    target: CardReference,
+    owner: PlayerIndex,
+    required_types: frozenset[EnergyType],
+) -> int:
+    if parsed.snapshot is None:
+        return 0
+    player = parsed.snapshot.player(owner)
+    pokemon = next(
+        (
+            candidate
+            for candidate in (player.active, *player.visible_bench)
+            if candidate is not None
+            and _same_target(
+                CardReference(
+                    card_id=candidate.card_id,
+                    serial=candidate.serial,
+                    player_index=candidate.player_index,
+                ),
+                target,
+                owner,
+            )
+        ),
+        None,
+    )
+    if pokemon is None:
+        return 0
+    return sum(
+        isinstance(provided, EnergyType)
+        and any(
+            energy_type_satisfies(required, provided) is True
+            for required in required_types
+        )
+        for provided in pokemon.energy_units
+    )
+
+
+def _direct_movement(
+    requirement: Requirement,
+    parsed: ParsedObservation,
+    ledger: ResourceLedger,
+    surface: TransitionSurface | None,
+) -> RequirementReachability | None:
+    target = requirement.target
+    query = requirement.resource_query
+    if target is None:
+        return None
+    owner = _query_owner(query)
+    if (
+        parsed.snapshot is None
+        or parsed.snapshot.decision_player_index != owner
+    ):
+        return None
+    if _target_on_board(parsed, target, owner, Zone.ACTIVE):
+        return _reachability(
+            requirement,
+            ReachabilityStatus.AVAILABLE_NOW,
+            guaranteed=requirement.quantity,
+            possible=requirement.quantity,
+            routes=(ReachabilityRoute.CURRENT_STATE,),
+            evidence=("target_is_current_active",),
+        )
+    if surface is None or not _target_on_board(parsed, target, owner, Zone.BENCH):
+        return None
+    for binding in surface.option_bindings:
+        if (
+            binding.action_kind == ActionKind.SELECT_TARGET
+            and {"context:SWITCH", "context:TO_ACTIVE"}
+            & set(binding.semantic_codes)
+            and binding.target.status == TargetBindingStatus.EXACT
+            and any(
+                _bound_matches_target(reference, target, owner)
+                for reference in binding.target.exact_entities
+            )
+        ):
+            return _reachability(
+                requirement,
+                ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+                guaranteed=requirement.quantity,
+                possible=requirement.quantity,
+                routes=(ReachabilityRoute.SWITCH_SELECTION,),
+                evidence=("matching_current_transition_switch_target",),
+            )
+    retreat = ledger.query(
+        ActionWindowQuery(window=ActionWindow.RETREAT, owner=owner)
+    )
+    if (
+        retreat.confidence == 1.0
+        and retreat.proven_available >= 1
+        and any(
+            binding.action_kind == ActionKind.RETREAT
+            for binding in surface.option_bindings
+        )
+    ):
+        return _reachability(
+            requirement,
+            ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+            guaranteed=requirement.quantity,
+            possible=requirement.quantity,
+            routes=(ReachabilityRoute.RETREAT_OPTION,),
+            evidence=("current_cabt_retreat_option_and_visible_bench_target",),
+        )
+    return None
+
+
+def _role_acceleration_is_possible(
+    requirement: Requirement,
+    ledger: ResourceLedger,
+) -> tuple[bool, bool]:
+    owner = _query_owner(requirement.resource_query)
+    count = ledger.query(
+        MechanicRoleQuery(
+            role=MechanicRole.ENERGY_ACCELERATION,
+            owner=owner,
+            allowed_zones=frozenset({Zone.HAND, Zone.ACTIVE, Zone.BENCH}),
+        )
+    )
+    return count.possibly_available > 0, count.confidence == 1.0
+
+
+def _deadline_is_current(deadline: SemanticDeadline) -> bool:
+    return deadline in {
+        SemanticDeadline.NOW,
+        SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        SemanticDeadline.BY_END_OF_CURRENT_TURN,
+    }
+
+
+def _already_available_now(
+    requirement: Requirement,
+    ledger: ResourceLedger,
+    *,
+    parsed: ParsedObservation | None,
+) -> RequirementReachability | None:
+    """Recognize target states requiring no further CABT transition."""
+
+    count = ledger.query(requirement.resource_query)
+    proven = count.proven_available
+    possible = count.possibly_available
+    if (
+        requirement.use == RequirementUse.PRESENT
+        and count.confidence == 1.0
+        and proven >= requirement.quantity
+    ):
+        return _reachability(
+            requirement,
+            ReachabilityStatus.AVAILABLE_NOW,
+            guaranteed=proven,
+            possible=possible,
+            routes=(ReachabilityRoute.CURRENT_STATE,),
+            evidence=("resource_query_proven_available_now",),
+        )
+    if requirement.use == RequirementUse.ACQUIRE_TO_HAND:
+        query = requirement.resource_query
+        if isinstance(query, (CardSetQuery, EvolutionPathQuery, EnergyResourceQuery)):
+            hand = ledger.query(
+                replace(query, allowed_zones=frozenset({Zone.HAND}))
+            )
+            if (
+                hand.confidence == 1.0
+                and hand.proven_available >= requirement.quantity
+            ):
+                return _reachability(
+                    requirement,
+                    ReachabilityStatus.AVAILABLE_NOW,
+                    guaranteed=hand.proven_available,
+                    possible=hand.possibly_available,
+                    routes=(ReachabilityRoute.CURRENT_STATE,),
+                    evidence=("matching_resource_already_in_hand",),
+                )
+    if (
+        requirement.use == RequirementUse.ATTACH_TO_POKEMON
+        and isinstance(requirement.resource_query, EnergyResourceQuery)
+        and requirement.resource_query.quantity_basis
+        == QuantityBasis.EFFECTIVE_UNITS
+        and parsed is not None
+        and requirement.target is not None
+    ):
+        attached = _target_effective_energy_count(
+            parsed,
+            requirement.target,
+            requirement.resource_query.owner,
+            requirement.resource_query.energy_types,
+        )
+        if attached >= requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.AVAILABLE_NOW,
+                guaranteed=attached,
+                possible=attached,
+                routes=(ReachabilityRoute.CURRENT_STATE,),
+                evidence=("compatible_effective_energy_already_attached",),
+            )
+    if (
+        requirement.use == RequirementUse.MOVE_TO_ACTIVE
+        and parsed is not None
+        and requirement.target is not None
+        and _target_on_board(
+            parsed,
+            requirement.target,
+            _query_owner(requirement.resource_query),
+            Zone.ACTIVE,
+        )
+    ):
+        return _reachability(
+            requirement,
+            ReachabilityStatus.AVAILABLE_NOW,
+            guaranteed=requirement.quantity,
+            possible=requirement.quantity,
+            routes=(ReachabilityRoute.CURRENT_STATE,),
+            evidence=("target_is_current_active",),
+        )
+    return None
+
+
+def _assess_single_query(
+    requirement: Requirement,
+    ledger: ResourceLedger,
+    *,
+    parsed: ParsedObservation | None,
+    definitions: Mapping[int, CardDefinition],
+    deck_profile: DeckProfile | None,
+    transition_surface: TransitionSurface | None,
+) -> RequirementReachability:
+    if requirement.quantity == 0:
+        return _reachability(
+            requirement,
+            ReachabilityStatus.AVAILABLE_NOW,
+            routes=(ReachabilityRoute.CURRENT_STATE,),
+            evidence=("zero_quantity_requirement",),
+        )
+    count = ledger.query(requirement.resource_query)
+    proven = count.proven_available
+    possible = count.possibly_available
+    if requirement.confidence < 1.0:
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("requirement_semantics_are_not_exact",),
+            confidence=min(requirement.confidence, count.confidence),
+        )
+    available_now = _already_available_now(
+        requirement,
+        ledger,
+        parsed=parsed,
+    )
+    if available_now is not None:
+        return available_now
+    if requirement.deadline == SemanticDeadline.BEFORE_PLAN_TERMINAL:
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("static_assessor_has_no_complete_line_proof",),
+            confidence=min(requirement.confidence, count.confidence, 0.5),
+        )
+    transitions_allowed = requirement.deadline != SemanticDeadline.NOW
+
+    if (
+        requirement.use == RequirementUse.ACQUIRE_TO_HAND
+        and transition_surface is not None
+        and transitions_allowed
+    ):
+        direct = _direct_acquisition(requirement, transition_surface, definitions)
+        if direct is not None:
+            return direct
+    if requirement.use == RequirementUse.ACQUIRE_TO_HAND:
+        if possible >= requirement.quantity and proven < requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.POSSIBLY_EXISTS,
+                possible=possible,
+                evidence=("possible_source_supply_without_proven_acquisition",),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        if proven >= requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.EXISTS_WITHOUT_ROUTE,
+                possible=possible,
+                evidence=(
+                    "source_resource_exists_without_supported_acquisition_route",
+                    "static_provider_ir_route_evaluation_unsupported",
+                ),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        if count.confidence < 1.0:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNKNOWN,
+                possible=possible,
+                evidence=("acquisition_source_population_is_unbounded",),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        if _deadline_is_current(requirement.deadline):
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNREACHABLE_BY_DEADLINE,
+                possible=possible,
+                evidence=("no_supported_acquisition_route_or_source",),
+            )
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("future_acquisition_route_is_not_proven",),
+            confidence=0.5,
+        )
+
+    if requirement.use == RequirementUse.ATTACH_TO_POKEMON:
+        partial_acquisition = (
+            _partial_acquisition_route(requirement, transition_surface, definitions)
+            if transition_surface is not None
+            and transitions_allowed
+            and isinstance(
+                requirement.resource_query,
+                (CardSetQuery, EvolutionPathQuery, EnergyResourceQuery),
+            )
+            else None
+        )
+        acquired = partial_acquisition[0] if partial_acquisition is not None else 0
+        acquisition_routes = (
+            partial_acquisition[1] if partial_acquisition is not None else ()
+        )
+        acquisition_dependencies = (
+            partial_acquisition[2] if partial_acquisition is not None else ()
+        )
+        manual, manual_dependencies = (
+            _manual_attachment_count(
+                requirement,
+                transition_surface,
+                ledger,
+                definitions,
+            )
+            if transition_surface is not None and transitions_allowed
+            else (0, ())
+        )
+        if manual >= requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+                guaranteed=manual,
+                possible=manual,
+                routes=(ReachabilityRoute.MANUAL_ATTACHMENT,),
+                route_dependencies=manual_dependencies,
+                dependencies=("unused_attachment_window",),
+                evidence=("matching_current_cabt_attach_option",),
+            )
+        acceleration_possible, acceleration_count_exact = (
+            _role_acceleration_is_possible(requirement, ledger)
+        )
+        acceleration_absence_proven = (
+            deck_profile is not None
+            and deck_profile.semantics_complete
+            and acceleration_count_exact
+            and not acceleration_possible
+        )
+        attachment_window = ledger.query(
+            ActionWindowQuery(
+                window=ActionWindow.ATTACHMENT,
+                owner=_query_owner(requirement.resource_query),
+            )
+        )
+        compatible_hand_supply = 0
+        if isinstance(requirement.resource_query, EnergyResourceQuery):
+            compatible_hand_supply = ledger.query(
+                replace(
+                    requirement.resource_query,
+                    allowed_zones=frozenset({Zone.HAND}),
+                )
+            ).proven_available
+        manual_quota_spent = any(
+            evidence.code == "action_window_quota_used"
+            for evidence in attachment_window.evidence
+        )
+        if acceleration_possible:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNKNOWN,
+                guaranteed=manual,
+                possible=max(possible, manual, acquired),
+                routes=tuple(
+                    dict.fromkeys(
+                        (
+                            *(
+                                (ReachabilityRoute.MANUAL_ATTACHMENT,)
+                                if manual
+                                else ()
+                            ),
+                            *acquisition_routes,
+                        )
+                    )
+                ),
+                route_dependencies=(
+                    *manual_dependencies,
+                    *acquisition_dependencies,
+                ),
+                evidence=(
+                    "generic_acceleration_role_is_not_a_route_proof",
+                    "static_provider_ir_route_evaluation_unsupported",
+                ),
+                confidence=min(requirement.confidence, count.confidence, 0.5),
+            )
+        if (
+            acceleration_absence_proven
+            and _deadline_is_current(requirement.deadline)
+            and (
+                requirement.quantity > 1
+                or compatible_hand_supply >= requirement.quantity
+                or manual_quota_spent
+            )
+        ):
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNREACHABLE_BY_DEADLINE,
+                guaranteed=manual,
+                possible=manual,
+                routes=(
+                    (ReachabilityRoute.MANUAL_ATTACHMENT,)
+                    if manual
+                    else ()
+                ),
+                route_dependencies=manual_dependencies,
+                evidence=(
+                    "manual_attachment_capacity_below_requirement",
+                    "complete_profile_proves_no_acceleration_provider",
+                ),
+            )
+        if partial_acquisition is not None:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.EXISTS_WITHOUT_ROUTE,
+                guaranteed=manual,
+                possible=max(possible, manual, acquired),
+                routes=tuple(
+                    dict.fromkeys(
+                        (
+                            *(
+                                (ReachabilityRoute.MANUAL_ATTACHMENT,)
+                                if manual
+                                else ()
+                            ),
+                            *acquisition_routes,
+                        )
+                    )
+                ),
+                route_dependencies=(
+                    *manual_dependencies,
+                    *acquisition_dependencies,
+                ),
+                evidence=(
+                    "exact_acquisition_is_only_partial_attachment_progress",
+                    "successor_attach_option_not_proven",
+                ),
+            )
+        if possible >= requirement.quantity and proven < requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.POSSIBLY_EXISTS,
+                possible=possible,
+                evidence=(
+                    "possible_hidden_supply_has_no_proven_legal_route",
+                    "prize_blind_residual_is_not_deck_proof",
+                ),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        if proven > 0:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.EXISTS_WITHOUT_ROUTE,
+                possible=max(proven, possible),
+                evidence=(
+                    "resource_exists_but_supported_attachment_route_is_missing",
+                    "static_provider_ir_route_evaluation_unsupported",
+                ),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            guaranteed=manual,
+            possible=max(manual, possible),
+            evidence=("future_attachment_or_provider_semantics_unbounded",),
+            confidence=min(requirement.confidence, count.confidence, 0.5),
+        )
+
+    if requirement.use == RequirementUse.EVOLVE_POKEMON:
+        partial_acquisition = (
+            _partial_acquisition_route(requirement, transition_surface, definitions)
+            if transition_surface is not None and transitions_allowed
+            else None
+        )
+        direct, direct_dependencies = (
+            _direct_evolution_count(
+                requirement,
+                transition_surface,
+                ledger,
+                definitions,
+            )
+            if transition_surface is not None and transitions_allowed
+            else (0, ())
+        )
+        if direct >= requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+                guaranteed=direct,
+                possible=direct,
+                routes=(ReachabilityRoute.EVOLUTION_OPTION,),
+                route_dependencies=direct_dependencies,
+                evidence=("matching_current_cabt_evolve_option",),
+            )
+        if partial_acquisition is not None:
+            acquired, acquisition_routes, acquisition_dependencies = (
+                partial_acquisition
+            )
+            return _reachability(
+                requirement,
+                ReachabilityStatus.EXISTS_WITHOUT_ROUTE,
+                possible=max(possible, acquired),
+                routes=acquisition_routes,
+                route_dependencies=acquisition_dependencies,
+                evidence=(
+                    "exact_acquisition_is_only_partial_evolution_progress",
+                    "successor_evolve_option_not_proven",
+                ),
+            )
+        if possible >= requirement.quantity and proven < requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.POSSIBLY_EXISTS,
+                possible=possible,
+                evidence=("evolution_identity_or_location_is_not_proven",),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        if proven >= requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.EXISTS_WITHOUT_ROUTE,
+                possible=possible,
+                evidence=("evolution_cards_exist_without_matching_cabt_option",),
+                confidence=min(requirement.confidence, count.confidence),
+            )
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("future_evolution_route_is_not_currently_proven",),
+            confidence=min(requirement.confidence, count.confidence, 0.5),
+        )
+
+    if requirement.use == RequirementUse.MOVE_TO_ACTIVE and parsed is not None:
+        direct = _direct_movement(
+            requirement,
+            parsed,
+            ledger,
+            transition_surface,
+        )
+        if direct is not None and (
+            transitions_allowed
+            or direct.status == ReachabilityStatus.AVAILABLE_NOW
+        ):
+            return direct
+        if _deadline_is_current(requirement.deadline) and count.confidence == 1.0:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNREACHABLE_BY_DEADLINE,
+                evidence=("no_matching_current_cabt_movement_option",),
+            )
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("future_movement_route_is_not_currently_proven",),
+            confidence=min(requirement.confidence, count.confidence, 0.5),
+        )
+
+    if isinstance(requirement.resource_query, ActionWindowQuery):
+        if count.confidence == 1.0 and proven >= requirement.quantity:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.AVAILABLE_NOW,
+                guaranteed=proven,
+                possible=possible,
+                routes=(ReachabilityRoute.CURRENT_STATE,),
+                evidence=("action_window_proven_open",),
+            )
+        if count.confidence < 1.0:
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNKNOWN,
+                possible=possible,
+                evidence=("action_window_state_unknown",),
+                confidence=count.confidence,
+            )
+        if _deadline_is_current(requirement.deadline):
+            return _reachability(
+                requirement,
+                ReachabilityStatus.UNREACHABLE_BY_DEADLINE,
+                possible=possible,
+                evidence=("action_window_proven_closed",),
+            )
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("future_action_window_reset_not_proven",),
+            confidence=0.5,
+        )
+
+    if possible >= requirement.quantity:
+        return _reachability(
+            requirement,
+            ReachabilityStatus.POSSIBLY_EXISTS,
+            possible=possible,
+            evidence=(
+                "resource_identity_or_hidden_location_is_not_proven",
+                "prize_blind_residual_is_not_deck_proof",
+            ),
+            confidence=count.confidence,
+        )
+    if count.confidence < 1.0:
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNKNOWN,
+            possible=possible,
+            evidence=("resource_population_is_not_bounded",),
+            confidence=count.confidence,
+        )
+    if _deadline_is_current(requirement.deadline):
+        return _reachability(
+            requirement,
+            ReachabilityStatus.UNREACHABLE_BY_DEADLINE,
+            possible=possible,
+            evidence=("exact_resource_count_below_requirement",),
+        )
+    return _reachability(
+        requirement,
+        ReachabilityStatus.UNKNOWN,
+        possible=possible,
+        evidence=("future_acquisition_routes_not_proven",),
+        confidence=0.5,
+    )
+
+
+def assess_requirement_reachability(
+    requirement: Requirement,
+    ledger: ResourceLedger,
+    *,
+    parsed: ParsedObservation | None = None,
+    definitions: CardDefinitionIndex | Mapping[int, CardDefinition] | None = None,
+    deck_profile: DeckProfile | None = None,
+    transition_surface: TransitionSurface | None = None,
+) -> RequirementReachability:
+    """Project current evidence onto a symbolic deadline without simulating.
+
+    Only concrete current CABT options create route guarantees.  Printed role
+    tags and exact-profile residual counts remain uncertainty evidence until a
+    control-flow-aware provider evaluator exists.
+    """
+
+    cards = _definition_mapping(definitions)
+    if (
+        transition_surface is None
+        and parsed is not None
+        and parsed.actionable_prompt is not None
+    ):
+        transition_surface = build_transition_surface(
+            parsed,
+            deck_profile=deck_profile,
+        )
+    candidates = [
+        _assess_single_query(
+            replace(requirement, alternatives=(), reachability=None),
+            ledger,
+            parsed=parsed,
+            definitions=cards,
+            deck_profile=deck_profile,
+            transition_surface=transition_surface,
+        )
+    ]
+    for alternative in requirement.alternatives:
+        candidates.append(
+            _assess_single_query(
+                replace(
+                    requirement,
+                    resource_query=alternative,
+                    alternatives=(),
+                    reachability=None,
+                ),
+                ledger,
+                parsed=parsed,
+                definitions=cards,
+                deck_profile=deck_profile,
+                transition_surface=transition_surface,
+            )
+        )
+    return max(
+        candidates,
+        key=lambda item: (
+            reachability_selection_strength(item.status),
+            item.guaranteed_quantity,
+            item.possible_quantity,
+            item.confidence,
+        ),
+    )
+
+
 def _requirement(
     *,
     prefix: str,
@@ -453,12 +2132,16 @@ def _requirement(
     deadline: SemanticDeadline,
     consumed: bool = True,
     confidence: float = 1.0,
+    use: RequirementUse = RequirementUse.PRESENT,
+    target: CardReference | None = None,
 ) -> Requirement:
     payload = {
-        "query": repr(query),
+        "query": _canonical_identity(query),
         "quantity": quantity,
         "constraint": constraint,
         "deadline": deadline.value,
+        "use": use.value,
+        "target": _canonical_identity(target) if target is not None else None,
     }
     return Requirement(
         requirement_id=_stable_id(prefix, payload),
@@ -470,6 +2153,8 @@ def _requirement(
             Consumption.CONSUMED if consumed else Consumption.REUSABLE
         ),
         confidence=confidence,
+        use=use,
+        target=target,
     )
 
 
@@ -519,6 +2204,9 @@ def build_plans(
     prize_routes: tuple[PrizeRoute, ...],
     ledger: ResourceLedger,
     actor: PlayerIndex,
+    deck_profile: DeckProfile | None = None,
+    definitions: CardDefinitionIndex | Mapping[int, CardDefinition] | None = None,
+    transition_surface: TransitionSurface | None = None,
 ) -> tuple[Plan, ...]:
     plans: list[Plan] = []
     actor_route = next(
@@ -530,6 +2218,7 @@ def build_plans(
     for state in attack_states:
         if state.actor != actor:
             continue
+        target = state.route.board_pokemon.reference
         requirements: list[Requirement] = []
         missing = state.missing_energy_units
         if missing is None:
@@ -545,50 +2234,97 @@ def build_plans(
                         else SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
                     ),
                     confidence=0.5,
+                    use=RequirementUse.ATTACH_TO_POKEMON,
+                    target=target,
                 )
             )
         elif missing > 0:
-            physical_types = frozenset(
+            unmet_units = state.route.energy.unmet_units
+            typed_counts = Counter(
                 unit
-                for unit in state.route.energy.required_units
+                for unit in (unmet_units or ())
                 if isinstance(unit, EnergyType)
-            ) or frozenset(EnergyType)
-            requirements.append(
-                _requirement(
-                    prefix="energy-card",
-                    query=EnergyResourceQuery(
-                        energy_types=physical_types,
-                        quantity_basis=QuantityBasis.PHYSICAL_CARDS,
-                        owner=actor,
-                        # A face-up Prize card cannot pay a cost due before
-                        # the current attack; it only becomes accessible
-                        # after a knockout.  Hidden copies stay reachable
-                        # through the UNKNOWN residual either way.
-                        allowed_zones=(
-                            frozenset({Zone.HAND, Zone.DECK, Zone.UNKNOWN})
-                            if state.timing == "current"
-                            else frozenset(
-                                {
-                                    Zone.HAND,
-                                    Zone.DECK,
-                                    Zone.PRIZE,
-                                    Zone.UNKNOWN,
-                                }
-                            )
-                        ),
-                    ),
-                    quantity=missing,
-                    constraint=(
-                        f"attach {missing} compatible unit(s) to "
-                        f"{state.route.board_pokemon.reference}"
-                    ),
-                    deadline=(
-                        SemanticDeadline.BEFORE_CURRENT_ATTACK
-                        if state.timing == "current"
-                        else SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
-                    ),
-                )
             )
+            energy_groups = (
+                tuple(
+                    sorted(
+                        typed_counts.items(),
+                        key=lambda item: item[0].value,
+                    )
+                )
+                if typed_counts and sum(typed_counts.values()) == missing
+                else ((None, missing),)
+            )
+            for required_type, required_count in energy_groups:
+                required_label = (
+                    required_type.name
+                    if required_type is not None
+                    else "compatible"
+                )
+                requirements.append(
+                    _requirement(
+                        prefix="energy-card",
+                        query=EnergyResourceQuery(
+                            energy_types=(
+                                frozenset({required_type})
+                                if required_type is not None
+                                else frozenset(EnergyType)
+                            ),
+                            quantity_basis=QuantityBasis.PHYSICAL_CARDS,
+                            owner=actor,
+                            # A face-up Prize card cannot pay a cost due before
+                            # the current attack; it only becomes accessible
+                            # after a knockout.
+                            allowed_zones=(
+                                frozenset({Zone.HAND, Zone.DECK, Zone.UNKNOWN})
+                                if state.timing == "current"
+                                else frozenset(
+                                    {
+                                        Zone.HAND,
+                                        Zone.DECK,
+                                        Zone.PRIZE,
+                                        Zone.UNKNOWN,
+                                    }
+                                )
+                            ),
+                        ),
+                        quantity=required_count,
+                        constraint=(
+                            f"attach {required_count} "
+                            f"{required_label} "
+                            "unit(s) to "
+                            f"{state.route.board_pokemon.reference}"
+                        ),
+                        deadline=(
+                            SemanticDeadline.BEFORE_CURRENT_ATTACK
+                            if state.timing == "current"
+                            else SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
+                        ),
+                        confidence=(1.0 if required_type is not None else 0.5),
+                        use=RequirementUse.ATTACH_TO_POKEMON,
+                        target=target,
+                    )
+                )
+            multiple_current_units = state.timing == "current" and missing > 1
+            acceleration_possible = False
+            acceleration_absence_proven = False
+            if multiple_current_units:
+                acceleration = ledger.query(
+                    MechanicRoleQuery(
+                        role=MechanicRole.ENERGY_ACCELERATION,
+                        owner=actor,
+                        allowed_zones=frozenset(
+                            {Zone.HAND, Zone.ACTIVE, Zone.BENCH}
+                        ),
+                    )
+                )
+                acceleration_possible = acceleration.possibly_available > 0
+                acceleration_absence_proven = (
+                    deck_profile is not None
+                    and deck_profile.semantics_complete
+                    and acceleration.confidence == 1.0
+                    and not acceleration_possible
+                )
             requirements.append(
                 _requirement(
                     prefix="attach-window",
@@ -596,13 +2332,32 @@ def build_plans(
                         window=ActionWindow.ATTACHMENT,
                         owner=actor,
                     ),
-                    quantity=min(1, missing),
-                    constraint="manual attachment window remains available",
+                    quantity=(
+                        missing if state.timing == "current" else min(1, missing)
+                    ),
+                    constraint=(
+                        "multiple current-turn Energy units require exact "
+                        "acceleration proof"
+                        if multiple_current_units
+                        else "manual attachment window remains available"
+                    ),
                     deadline=(
                         SemanticDeadline.BEFORE_CURRENT_ATTACK
                         if state.timing == "current"
                         else SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
                     ),
+                    # Role evidence can show that acceleration might exist,
+                    # but it does not prove the number/timing of attachments.
+                    # Keep such a plan UNKNOWN; without even that evidence,
+                    # one manual window cannot satisfy multiple units.
+                    confidence=(
+                        1.0
+                        if not multiple_current_units
+                        or acceleration_absence_proven
+                        else 0.5
+                    ),
+                    use=RequirementUse.ATTACH_TO_POKEMON,
+                    target=target,
                 )
             )
         if state.required_evolution_cards:
@@ -622,6 +2377,8 @@ def build_plans(
                     quantity=len(state.required_evolution_cards),
                     constraint="compatible evolution path remains accessible",
                     deadline=SemanticDeadline.BY_START_OF_OUR_NEXT_TURN,
+                    use=RequirementUse.EVOLVE_POKEMON,
+                    target=target,
                 )
             )
         if state.route.requires_promotion:
@@ -639,6 +2396,8 @@ def build_plans(
                         if state.timing == "current"
                         else SemanticDeadline.BY_START_OF_OUR_NEXT_TURN
                     ),
+                    use=RequirementUse.MOVE_TO_ACTIVE,
+                    target=target,
                 )
             )
 
@@ -647,8 +2406,20 @@ def build_plans(
             if state.timing == "current"
             else PlanKind.PREPARE_NEXT_ATTACKER
         )
-        plan_requirements = tuple(requirements)
-        target = state.route.board_pokemon.reference
+        plan_requirements = tuple(
+            replace(
+                requirement,
+                reachability=assess_requirement_reachability(
+                    requirement,
+                    ledger,
+                    parsed=parsed,
+                    definitions=definitions,
+                    deck_profile=deck_profile,
+                    transition_surface=transition_surface,
+                ),
+            )
+            for requirement in requirements
+        )
         payload = {
             "kind": plan_kind.value,
             "actor": int(actor),
@@ -788,7 +2559,19 @@ def build_plans(
         survival_requirements = (
             ()
             if survival.bench_occupied > 0
-            else (survival_requirement,)
+            else (
+                replace(
+                    survival_requirement,
+                    reachability=assess_requirement_reachability(
+                        survival_requirement,
+                        ledger,
+                        parsed=parsed,
+                        definitions=definitions,
+                        deck_profile=deck_profile,
+                        transition_surface=transition_surface,
+                    ),
+                ),
+            )
         )
         plans.append(
             Plan(
@@ -846,6 +2629,18 @@ def _obligation_status(
     requirement: Requirement,
     ledger: ResourceLedger,
 ) -> ObligationStatus:
+    if requirement.reachability is not None:
+        return {
+            ReachabilityStatus.AVAILABLE_NOW: ObligationStatus.SATISFIED,
+            ReachabilityStatus.GUARANTEED_BY_DEADLINE: ObligationStatus.MISSING,
+            ReachabilityStatus.PROBABILISTIC_BY_DEADLINE: ObligationStatus.AT_RISK,
+            ReachabilityStatus.POSSIBLY_EXISTS: ObligationStatus.UNKNOWN,
+            ReachabilityStatus.EXISTS_WITHOUT_ROUTE: ObligationStatus.UNKNOWN,
+            ReachabilityStatus.UNREACHABLE_BY_DEADLINE: ObligationStatus.IMPOSSIBLE,
+            ReachabilityStatus.UNKNOWN: ObligationStatus.UNKNOWN,
+        }[requirement.reachability.status]
+    if requirement.confidence < 1.0:
+        return ObligationStatus.UNKNOWN
     primary = ledger.query(requirement.resource_query)
     alternatives = tuple(ledger.query(query) for query in requirement.alternatives)
     counts = (primary, *alternatives)
@@ -855,8 +2650,6 @@ def _obligation_status(
         for count in counts
     ):
         return ObligationStatus.SATISFIED
-    if requirement.confidence < 1.0:
-        return ObligationStatus.UNKNOWN
     if any(
         count.confidence < 1.0
         and count.possibly_available >= requirement.quantity
@@ -909,6 +2702,14 @@ def build_obligations(
                             else evidence.code
                         )
                         for evidence in count.evidence
+                    } |
+                    {
+                        dependency.provider_id
+                        for dependency in (
+                            requirement.reachability.route_dependencies
+                            if requirement.reachability is not None
+                            else ()
+                        )
                     }
                 )
             )
@@ -951,9 +2752,27 @@ def build_obligations(
                         if candidate != plan.plan_id
                     ),
                     evidence=tuple(
-                        evidence.code for evidence in count.evidence
+                        dict.fromkeys(
+                            (
+                                *(evidence.code for evidence in count.evidence),
+                                *(
+                                    requirement.reachability.evidence
+                                    if requirement.reachability is not None
+                                    else ()
+                                ),
+                            )
+                        )
                     ),
-                    confidence=min(requirement.confidence, count.confidence),
+                    confidence=min(
+                        requirement.confidence,
+                        count.confidence,
+                        (
+                            requirement.reachability.confidence
+                            if requirement.reachability is not None
+                            else 1.0
+                        ),
+                    ),
+                    reachability=requirement.reachability,
                 )
             )
     return tuple(obligations)
@@ -962,6 +2781,8 @@ def build_obligations(
 __all__ = [
     "AttackState",
     "Consumption",
+    "GoalCertificate",
+    "GoalProofAuthority",
     "Obligation",
     "ObligationStatus",
     "PLANNER_VERSION",
@@ -970,10 +2791,19 @@ __all__ = [
     "PlanStatus",
     "PrizeRoute",
     "PrizeRouteStep",
+    "ReachabilityDependency",
+    "ReachabilityRoute",
+    "ReachabilityStatus",
     "Requirement",
+    "RequirementReachability",
+    "RequirementUse",
     "SemanticDeadline",
+    "assess_requirement_reachability",
     "build_attack_states",
     "build_obligations",
     "build_plans",
     "build_prize_routes",
+    "create_goal_certificate",
+    "goal_transition_reachability_strength",
+    "reachability_selection_strength",
 ]

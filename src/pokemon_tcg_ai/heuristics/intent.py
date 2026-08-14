@@ -27,9 +27,10 @@ from .candidates import (
     prompt_fingerprint,
     references_match,
 )
+from .transitions import BoundStrategicTransition, TransitionSurface
 
 
-RESOLUTION_INTENT_VERSION = "resolution-intent.v1"
+RESOLUTION_INTENT_VERSION = "resolution-intent.v3"
 
 
 class IntentBoundary(str, Enum):
@@ -91,6 +92,12 @@ class ResolutionIntent:
     confidence: float
     created_turn: int | None
     created_turn_action_count: int | None
+    root_transition_id: str = ""
+    template_ids: tuple[str, ...] = ()
+    chosen_goal_ids: tuple[str, ...] = ()
+    chosen_route_ids: tuple[str, ...] = ()
+    allocation_id: str = ""
+    reservation_bindings: tuple[tuple[str, str], ...] = ()
     version: str = RESOLUTION_INTENT_VERSION
 
     def __post_init__(self) -> None:
@@ -109,6 +116,9 @@ class ResolutionIntent:
             "obligations_to_complete",
             "obligations_to_preserve",
             "role_targets",
+            "template_ids",
+            "chosen_goal_ids",
+            "chosen_route_ids",
         ):
             object.__setattr__(
                 self,
@@ -123,6 +133,10 @@ class ResolutionIntent:
                 "intent recommendations must use the intent source component"
             )
         object.__setattr__(self, "confidence", float(self.confidence))
+        bindings = tuple(sorted(set(self.reservation_bindings)))
+        if any(not claim_id or not resource_id for claim_id, resource_id in bindings):
+            raise ValueError("intent reservation bindings require stable IDs")
+        object.__setattr__(self, "reservation_bindings", bindings)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -134,6 +148,10 @@ class IntentResolution:
     seed_plan_ids: tuple[str, ...]
     seed_obligation_ids: tuple[str, ...]
     reason_codes: tuple[str, ...]
+    seed_goal_ids: tuple[str, ...] = ()
+    seed_route_ids: tuple[str, ...] = ()
+    allocation_id: str = ""
+    reservation_bindings: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -146,15 +164,25 @@ class IntentResolution:
             "seed_plan_ids",
             tuple(sorted(set(self.seed_plan_ids))),
         )
-        object.__setattr__(
-            self,
+        for name in (
             "seed_obligation_ids",
-            tuple(sorted(set(self.seed_obligation_ids))),
-        )
+            "seed_goal_ids",
+            "seed_route_ids",
+        ):
+            object.__setattr__(
+                self,
+                name,
+                tuple(sorted(set(getattr(self, name)))),
+            )
         object.__setattr__(
             self,
             "reason_codes",
             tuple(sorted(set(self.reason_codes))),
+        )
+        object.__setattr__(
+            self,
+            "reservation_bindings",
+            tuple(sorted(set(self.reservation_bindings))),
         )
 
 
@@ -214,6 +242,8 @@ def _segment_id(
     root_trace_id: str,
     turn: int | None,
     turn_action_count: int | None,
+    root_transition_id: str,
+    template_ids: tuple[str, ...],
 ) -> str:
     payload = {
         "version": RESOLUTION_INTENT_VERSION,
@@ -224,6 +254,8 @@ def _segment_id(
         "root_trace_id": root_trace_id,
         "turn": turn,
         "turn_action_count": turn_action_count,
+        "root_transition_id": root_transition_id,
+        "template_ids": template_ids,
     }
     return "segment:" + hashlib.sha256(
         canonical_json(payload).encode("utf-8")
@@ -239,11 +271,16 @@ def create_resolution_intent(
     obligations_to_complete: Iterable[str] = (),
     obligations_to_preserve: Iterable[str] = (),
     role_targets: Iterable[str] = (),
+    chosen_goal_ids: Iterable[str] = (),
+    chosen_route_ids: Iterable[str] = (),
+    allocation_id: str = "",
+    reservation_bindings: Iterable[tuple[str, str]] = (),
     contingent_recommendations: Iterable[
         ContingentRecommendation
     ] = (),
     expires_at_boundary: IntentBoundary = IntentBoundary.RETURN_TO_MAIN,
     confidence: float | None = None,
+    root_transition: BoundStrategicTransition | None = None,
 ) -> ResolutionIntent | None:
     """Create intent only when the root source is uniquely identifiable."""
 
@@ -275,6 +312,17 @@ def create_resolution_intent(
         else None
     )
     trace_id = root_trace_id or root_candidate.candidate_id
+    root_transition_id = (
+        root_transition.transition_id if root_transition is not None else ""
+    )
+    template_ids = (
+        root_transition.template_ids if root_transition is not None else ()
+    )
+    if (
+        root_transition is not None
+        and root_transition.candidate_id != root_candidate.candidate_id
+    ):
+        return None
     recommendations = tuple(contingent_recommendations)
     if any(
         recommendation.source_component != source_component
@@ -293,6 +341,8 @@ def create_resolution_intent(
             root_trace_id=trace_id,
             turn=turn,
             turn_action_count=turn_action_count,
+            root_transition_id=root_transition_id,
+            template_ids=template_ids,
         ),
         source_component=source_component,
         source_entity=source_entity,
@@ -306,6 +356,12 @@ def create_resolution_intent(
         confidence=intent_confidence,
         created_turn=turn,
         created_turn_action_count=turn_action_count,
+        root_transition_id=root_transition_id,
+        template_ids=template_ids,
+        chosen_goal_ids=tuple(chosen_goal_ids),
+        chosen_route_ids=tuple(chosen_route_ids),
+        allocation_id=allocation_id,
+        reservation_bindings=tuple(reservation_bindings),
     )
 
 
@@ -363,6 +419,8 @@ def _expired(
         seed_plan_ids=(),
         seed_obligation_ids=(),
         reason_codes=(reason,),
+        seed_goal_ids=(),
+        seed_route_ids=(),
     )
 
 
@@ -380,6 +438,7 @@ def resolve_resolution_intent(
     intent: ResolutionIntent,
     parsed: ParsedObservation,
     candidates: Sequence[CandidateSelection],
+    transition_surface: TransitionSurface | None = None,
 ) -> IntentResolution:
     """Resolve or expire intent using only the actor-visible current prompt."""
 
@@ -445,6 +504,15 @@ def resolve_resolution_intent(
         candidate.candidate_id
         for candidate in candidates
         if set(intent.role_targets).intersection(candidate.role_tags)
+        and (
+            not intent.template_ids
+            or transition_surface is None
+            or bool(
+                set(intent.template_ids).intersection(
+                    transition_surface.bind_candidate(candidate).template_ids
+                )
+            )
+        )
     )
     consensus_matches: set[str] = set()
     rejected_nonconsensus = False
@@ -475,6 +543,10 @@ def resolve_resolution_intent(
             seed_plan_ids=intent.chosen_plan_ids,
             seed_obligation_ids=obligations,
             reason_codes=("visible_branch_consensus",),
+            seed_goal_ids=intent.chosen_goal_ids,
+            seed_route_ids=intent.chosen_route_ids,
+            allocation_id=intent.allocation_id,
+            reservation_bindings=intent.reservation_bindings,
         )
 
     reasons = ["heuristic_replan"]
@@ -494,6 +566,10 @@ def resolve_resolution_intent(
         seed_plan_ids=intent.chosen_plan_ids,
         seed_obligation_ids=obligations,
         reason_codes=tuple(reasons),
+        seed_goal_ids=intent.chosen_goal_ids,
+        seed_route_ids=intent.chosen_route_ids,
+        allocation_id=intent.allocation_id,
+        reservation_bindings=intent.reservation_bindings,
     )
 
 

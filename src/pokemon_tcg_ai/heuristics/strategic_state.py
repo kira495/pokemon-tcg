@@ -34,10 +34,17 @@ from .plans import (
     build_plans,
     build_prize_routes,
 )
+from .plan_graphs import (
+    JointPlanGraph,
+    build_joint_plan_graph,
+    project_obligations,
+    project_plans,
+)
 from .redaction import redact_observation_for_opponent
+from .transitions import TransitionSurface, build_transition_surface
 
 
-STRATEGIC_STATE_VERSION = "strategic-state.v5"
+STRATEGIC_STATE_VERSION = "strategic-state.v9"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -67,12 +74,14 @@ class StrategicState:
     # rebuilds the state from that actor's own observation and knowledge
     # (see search.engine's continuation path).
     resource_ledgers: tuple[ResourceLedger, ResourceLedger]
+    transition_surface: TransitionSurface | None
     attack_states: tuple[AttackState, ...]
     prize_routes: tuple[PrizeRoute, ...]
     survival_states: tuple[
         BoardSurvivalFacts | None,
         BoardSurvivalFacts | None,
     ]
+    plan_graphs: tuple[JointPlanGraph, JointPlanGraph]
     plans: tuple[Plan, ...]
     obligations: tuple[Obligation, ...]
     oracles: tuple[OracleResult, ...]
@@ -90,6 +99,12 @@ class StrategicState:
         root-private hand/deck/Prize identity.
         """
         return self.resource_ledgers[int(self.decision_player)]
+
+    @property
+    def plan_graph(self) -> JointPlanGraph:
+        """The decision actor's observer-scoped joint plan graph."""
+
+        return self.plan_graphs[int(self.decision_player)]
 
 
 def _jsonable(value: Any) -> Any:
@@ -135,6 +150,31 @@ def _belief_summary_fingerprint_payload(
             "unknown_component_weight",
             None,
         ),
+        "exact_list_concentration": getattr(
+            belief_summary,
+            "exact_list_concentration",
+            None,
+        ),
+        "belief_health": getattr(
+            belief_summary,
+            "belief_health",
+            None,
+        ),
+        "open_world_probability": getattr(
+            belief_summary,
+            "open_world_probability",
+            None,
+        ),
+        "posterior_entropy": getattr(
+            belief_summary,
+            "posterior_entropy",
+            None,
+        ),
+        "normalized_entropy": getattr(
+            belief_summary,
+            "normalized_entropy",
+            None,
+        ),
         "diagnostic_count": (
             None if diagnostics is None else len(tuple(diagnostics))
         ),
@@ -155,7 +195,9 @@ def _fingerprint(
     opponent_ledger: ResourceLedger,
     plans: tuple[Plan, ...],
     obligations: tuple[Obligation, ...],
+    plan_graphs: tuple[JointPlanGraph, JointPlanGraph],
     uncertainty: tuple[StrategicUncertainty, ...],
+    transition_surface: TransitionSurface | None = None,
 ) -> str:
     payload = {
         "version": STRATEGIC_STATE_VERSION,
@@ -179,6 +221,11 @@ def _fingerprint(
         ),
         "ledger": ledger.fingerprint,
         "opponent_ledger": opponent_ledger.fingerprint,
+        "transition_surface": (
+            transition_surface.fingerprint
+            if transition_surface is not None
+            else None
+        ),
         "plans": [
             {
                 "plan_id": plan.plan_id,
@@ -190,6 +237,7 @@ def _fingerprint(
         "obligations": [
             obligation.plan_id for obligation in obligations
         ],
+        "plan_graphs": [graph.fingerprint for graph in plan_graphs],
         "uncertainty_codes": [
             item.code for item in uncertainty
         ],
@@ -244,6 +292,14 @@ def build_strategic_state(
         deck_profiles[decision_player] = actor_deck_profile
     actor_deck_profile = deck_profiles.get(decision_player)
     opponent_deck_profile = deck_profiles.get(opponent)
+    transition_surface = (
+        build_transition_surface(
+            parsed,
+            deck_profile=actor_deck_profile,
+        )
+        if parsed.actionable_prompt is not None
+        else None
+    )
     ledger = build_resource_ledger(
         parsed,
         definitions=definitions.cards,
@@ -271,6 +327,7 @@ def build_strategic_state(
         ),
     )
     observer_ledgers = {root_player: ledger, opponent: opponent_ledger}
+    observer_views = {root_player: parsed, opponent: opponent_view}
     attack_states = tuple(
         state
         for player in (
@@ -282,6 +339,12 @@ def build_strategic_state(
             definitions,
             deck_profile=deck_profiles.get(player),
             player_index=player,
+            transition_surface=(
+                transition_surface
+                if transition_surface is not None
+                and transition_surface.actor == player
+                else None
+            ),
         )
     )
     prize_routes = build_prize_routes(
@@ -289,21 +352,74 @@ def build_strategic_state(
         attack_states=attack_states,
         ledger=ledger,
     )
-    plans = tuple(
-        plan
-        for player in (
-            PlayerIndex.PLAYER_0,
-            PlayerIndex.PLAYER_1,
-        )
-        for plan in build_plans(
-            parsed,
+    seed_plans_by_actor = {
+        player: build_plans(
+            observer_views[player],
             attack_states=attack_states,
             prize_routes=prize_routes,
-            ledger=ledger,
+            ledger=observer_ledgers[player],
             actor=player,
+            deck_profile=deck_profiles.get(player),
+            definitions=definitions,
+            transition_surface=(
+                transition_surface
+                if transition_surface is not None
+                and transition_surface.actor == player
+                else None
+            ),
         )
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+    }
+    seed_obligations_by_actor = {
+        player: build_obligations(
+            seed_plans_by_actor[player],
+            observer_ledgers[player],
+        )
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+    }
+    graphs_by_actor = {
+        player: build_joint_plan_graph(
+            observer_views[player],
+            plans=seed_plans_by_actor[player],
+            obligations=seed_obligations_by_actor[player],
+            ledger=observer_ledgers[player],
+            actor=player,
+            definitions=definitions.cards,
+            deck_profile=deck_profiles.get(player),
+            transition_surface=(
+                transition_surface
+                if transition_surface is not None
+                and transition_surface.actor == player
+                else None
+            ),
+        )
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+    }
+    plan_graphs = (
+        graphs_by_actor[PlayerIndex.PLAYER_0],
+        graphs_by_actor[PlayerIndex.PLAYER_1],
     )
-    obligations = build_obligations(plans, ledger)
+    plans_by_actor = {
+        player: project_plans(graphs_by_actor[player])
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+    }
+    obligations_by_actor = {
+        player: project_obligations(
+            graphs_by_actor[player],
+            observer_ledgers[player],
+        )
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+    }
+    plans = tuple(
+        plan
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+        for plan in plans_by_actor[player]
+    )
+    obligations = tuple(
+        obligation
+        for player in (PlayerIndex.PLAYER_0, PlayerIndex.PLAYER_1)
+        for obligation in obligations_by_actor[player]
+    )
     survival_states = (
         board_survival_facts(
             parsed,
@@ -390,7 +506,9 @@ def build_strategic_state(
         opponent_ledger=opponent_ledger,
         plans=plans,
         obligations=obligations,
+        plan_graphs=plan_graphs,
         uncertainty=tuple(uncertainty),
+        transition_surface=transition_surface,
     )
     return StrategicState(
         observation=parsed,
@@ -405,9 +523,11 @@ def build_strategic_state(
             observer_ledgers[PlayerIndex.PLAYER_0],
             observer_ledgers[PlayerIndex.PLAYER_1],
         ),
+        transition_surface=transition_surface,
         attack_states=attack_states,
         prize_routes=prize_routes,
         survival_states=survival_states,
+        plan_graphs=plan_graphs,
         plans=plans,
         obligations=obligations,
         oracles=oracles,

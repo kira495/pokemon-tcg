@@ -49,6 +49,10 @@ retains that heuristic choice on any search fault.
 - [`docs/architecture.md`](docs/architecture.md) — high-level data flow,
   subsystem boundaries, authority, identity linking, and the
   heuristic/search/learning consumer boundary.
+- [`docs/changes_since_origin_labs_f02b001.md`](docs/changes_since_origin_labs_f02b001.md)
+  — implementation-by-implementation account of the heuristic, search,
+  evidence, architecture, testing, and evaluation changes since the last
+  pushed `origin/labs` commit, including the design reasons behind them.
 - [`docs/schema.md`](docs/schema.md) — detailed reference for the wire enums,
   static definitions, runtime snapshots, legal options, events, Effect IR,
   links, diagnostics, policy contracts, and relevant dataclasses.
@@ -201,9 +205,17 @@ snapshot.
 mapping/index. It produces an immutable, inspectable `DeckProfile` containing
 the card multiset, in-deck evolution paths, attack blueprints, capability
 sources, Energy supply, search/recovery access, Prize liabilities, and
-component diagnostics. Its cache identity includes the order-independent deck
+versioned `SemanticActionTemplate` records. Its cache identity includes the order-independent deck
 multiset, full definition content, mechanic-ontology version, and profile
 schema version. No archetype or named-deck dispatch is used.
+
+At runtime, `StrategicState` binds every legal CABT option to exactly one
+`OptionTransitionBinding`. Complete candidate tuples become immutable
+`BoundStrategicTransition` objects carrying prerequisites, exact/deferred
+targets, requirements and costs, descriptive state changes, window use,
+ordering, repeatability, outcome nature, and timing. CABT remains the sole
+legality and execution authority; Effect IR fields never claim that a change
+has already happened.
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q \
@@ -225,17 +237,70 @@ into the ordinary `Decision` contract. `StrategicSearchPolicy` uses the same
 baseline and persistent intent/knowledge state, then advises it with bounded
 search over a broad validated tournament-list prior.
 
-The search layer hard-conditions validated opponent-list mixtures on public
-evidence, samples common weighted hidden worlds, and materializes exact
-`SearchBegin` arrays through a typed native arena. `run_search_pipeline()`
-connects that belief state to the validated heuristic baseline and a
-world-major bounded search; the registered `strategic_search` policy is its
-runtime adapter. Search can override only on paired coverage,
-effective sample size, confidence, practical margin, and terminal-loss gates;
-timeouts, malformed native output, unsupported evidence, and cleanup faults
-retain the legal heuristic baseline.
+Candidate ordering is hierarchical rather than one undifferentiated score:
+exact CABT terminal/forced outcomes form a narrow outer order; transparent
+floor/likely/ceiling value, confidence, catastrophe risk, and line length break
+ties inside a class. Scoped goal-certificate APIs remain tested infrastructure,
+but the normal production baseline does not construct them; ordinary plans,
+obligations, Prize routes, and resources therefore remain within-class values.
+Prompt-local heuristics remain the fallback when no executed line has earned
+an exact certificate.
 
-Phase 7 supplies deterministic search-trace datasets, sparse shared
+The search layer conditions validated opponent-list mixtures on public
+evidence without pretending that the library is closed-world. Contradicted
+catalog atoms receive zero likelihood and disappear through Bayesian
+normalization; they never donate probability to open-world repairs. The
+separate 10% out-of-catalog component receives a named document-frequency
+likelihood; common staples are neutral rather than repeatedly multiplied as
+independent evidence. Only that component can fund low-confidence residual
+witnesses, and only after all exact catalog lists have been contradicted. With
+ordinary catalog-compatible evidence the reserve stays unresolved instead of
+relabeling an unchanged catalog deck as an open-world witness;
+belief health, entropy, exact-list/family/archetype concentration, capability
+intervals, and unresolved open-world mass remain separate diagnostics. The
+default prior reserves 10% for compatible but out-of-catalog decks instead of
+waiting for a hard contradiction. Common
+weighted worlds reserve major archetypes, materializable open-world witnesses,
+and decision-relevant capability tails before filling by capability distance.
+The unresolved out-of-catalog reserve remains explicitly unrepresented. A
+world's quadrature weight, represented posterior region, completed mass, and
+directly validated exact-list mass are reported separately. The production
+simulator is treated as an immutable actor-view oracle. Search keeps the latest
+trusted root view and may evaluate a non-root handoff through a deterministic,
+unbeginable root-safe projection containing only facts the root can know.
+Direct actor-private terminal results remain exact; uncontrolled native chance
+cannot justify an override.
+
+`run_search_pipeline()` connects that belief state to the validated heuristic
+baseline and a world-major bounded search; the registered `strategic_search`
+policy is its runtime adapter. Search can override only on paired validated
+mass, effective sample size, confidence, practical margin,
+categorical-outcome, and terminal-loss gates. Deterministic milestone
+dominance is restricted to certified terminal, completed-attack, Prize-clock,
+and catastrophic-failure facts; softer board and backup estimates stay within
+class. A narrow exception admits a fully typed, dependency-checked
+deterministic proof across the required opponent evidence; soft utility still
+requires paired validated exact-list mass. Timeouts, malformed native output,
+unsupported evidence, uncontrolled chance, and cleanup faults retain the legal
+heuristic baseline. Risk posture is derived only from exact Prize clocks and
+categorical route evidence and otherwise remains balanced; it never changes an
+outer tactical class. In particular, automatic Conservative posture also
+requires one joint attack-and-survival compatibility certificate. The graph
+allocator issues that certificate only for an exact, exhaustive shared
+allocation; uncertain or truncated alternatives fail closed to Balanced.
+
+Pure-Python chance analysis is deliberately narrower than native search. It
+can certify fixed, unconditional self-draw probabilities from an exact
+exchangeable controlled-deck belief and an individually accounted urgent plan.
+Those candidate-local certificates are recorded in trace v12 as diagnostic
+evidence only: implicit action-cost equivalence is not yet proven, so they do
+not reorder candidates, alter native leaf chance status, enter aggregation, or
+authorize an override. Finite weighted enumeration is available as an exact
+primitive, but CABT coin branching and seeded native sampling are not claimed.
+These improvements require no model training.
+
+The separate optional learning layer supplies deterministic search-trace
+datasets, sparse shared
 candidate-prior and calibrated leaf-value training, content-addressed model
 artifacts, held-out deck/card/mechanic splits, seat-balanced metrics, strict
 promotion gates, and diverse self-play manifests. The trace bridge accepts

@@ -295,6 +295,63 @@ class ObserverScopedLedgerTest(unittest.TestCase):
         # but the differing marker must not expose what changed.
         self.assertNotEqual(view_a.raw, view_b.raw)
 
+    def test_joint_graph_hides_irrelevant_private_identity_changes(self) -> None:
+        first = self._state(_raw_observation())
+        changed = _raw_observation()
+        changed["current"]["players"][0]["hand"][0].update(
+            {"id": 76, "serial": 9999}
+        )
+        second = self._state(changed)
+
+        opponent_graph = first.plan_graphs[int(PlayerIndex.PLAYER_1)]
+        self.assertTrue(
+            all(pool.actor == PlayerIndex.PLAYER_1 for pool in opponent_graph.pools)
+        )
+        self.assertEqual(
+            opponent_graph.fingerprint,
+            second.plan_graphs[int(PlayerIndex.PLAYER_1)].fingerprint,
+        )
+
+    def test_joint_graph_fingerprint_ignores_physical_serial_renumbering(
+        self,
+    ) -> None:
+        first = self._state(_raw_observation())
+        renumbered = _raw_observation()
+        players = renumbered["current"]["players"]
+        references = (
+            players[0]["active"][0],
+            players[0]["active"][0]["energyCards"][0],
+            players[0]["bench"][0],
+            *players[0]["hand"],
+            *players[0]["deck"],
+            *players[0]["prize"],
+            players[1]["active"][0],
+        )
+        for reference in references:
+            reference["serial"] += 1000
+        second = self._state(renumbered)
+
+        self.assertEqual(
+            first.plan_graph.fingerprint,
+            second.plan_graph.fingerprint,
+        )
+        self.assertEqual(
+            tuple(goal.goal_id for goal in first.plan_graph.goals),
+            tuple(goal.goal_id for goal in second.plan_graph.goals),
+        )
+        self.assertEqual(
+            tuple(route.route_id for route in first.plan_graph.routes),
+            tuple(route.route_id for route in second.plan_graph.routes),
+        )
+        self.assertEqual(
+            tuple(item.allocation_id for item in first.plan_graph.allocations),
+            tuple(item.allocation_id for item in second.plan_graph.allocations),
+        )
+        self.assertEqual(
+            first.plan_graphs[int(PlayerIndex.PLAYER_1)].fingerprint,
+            second.plan_graphs[int(PlayerIndex.PLAYER_1)].fingerprint,
+        )
+
     def test_redaction_downgrades_root_identity_events(self) -> None:
         parsed = self._parse(_raw_observation())
         root_draw = DrawEvent(
@@ -336,10 +393,10 @@ class ObserverScopedLedgerTest(unittest.TestCase):
             player_index=None,
             card=CardReference(card_id=76, serial=107, player_index=None),
         )
-        # An event's player_index is the ACTING player, never the moved
-        # card's owner: an opponent-attributed effect can tuck a ROOT card
-        # into a hidden zone, so hidden-destination moves are redacted
-        # regardless of attribution.
+        # CABT's player_index is the owner whose zone changes.  Projection
+        # still redacts every hidden destination because the cross-observer
+        # payload may not retain enough reference ownership to transport an
+        # identity safely.
         opponent_tucks_root_card = MoveCardEvent(
             sequence_index=5,
             log_type=LogType.MOVE_CARD,

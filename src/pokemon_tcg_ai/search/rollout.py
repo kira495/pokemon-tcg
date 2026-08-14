@@ -13,11 +13,14 @@ from ..heuristics.candidates import CandidateSelection
 from ..heuristics.evaluator import (
     HardClassification,
     HeuristicAssessment,
+    RiskPosture,
+    explain_assessment_preference,
+    sort_assessments,
 )
 from ..observation import ParsedObservation
 
 
-ROLLOUT_POLICY_VERSION = "continuation-policy.v2"
+ROLLOUT_POLICY_VERSION = "continuation-policy.v4"
 
 
 class ContinuationPolicyKind(str, Enum):
@@ -77,32 +80,71 @@ def _assessment_map(
     }
 
 
+def _assessment_for_candidate(
+    candidate: CandidateSelection,
+    by_id: Mapping[str, HeuristicAssessment],
+) -> HeuristicAssessment:
+    assessment = by_id.get(candidate.candidate_id)
+    if assessment is not None:
+        return assessment
+    return HeuristicAssessment(
+        candidate=candidate,
+        hard_classification=HardClassification.UNKNOWN,
+        total_score=0.0,
+        score_scale="missing",
+        components=(),
+        confidence=0.0,
+        reason_codes=("continuation_assessment_missing",),
+        role_tags=candidate.role_tags,
+    )
+
+
 def _ranked(
     candidates: Sequence[CandidateSelection],
     assessments: Sequence[HeuristicAssessment],
+    *,
+    posture: RiskPosture,
 ) -> tuple[CandidateSelection, ...]:
     by_id = _assessment_map(assessments)
+    ordered_assessments = sort_assessments(
+        tuple(
+            _assessment_for_candidate(candidate, by_id)
+            for candidate in candidates
+        ),
+        posture=posture,
+    )
+    candidate_by_id = {
+        candidate.candidate_id: candidate for candidate in candidates
+    }
     return tuple(
-        sorted(
-            candidates,
-            key=lambda candidate: (
-                -by_id.get(
-                    candidate.candidate_id,
-                    HeuristicAssessment(
-                        candidate=candidate,
-                        hard_classification=HardClassification.UNKNOWN,
-                        total_score=0.0,
-                        score_scale="missing",
-                        components=(),
-                        confidence=0.0,
-                        reason_codes=(),
-                        role_tags=candidate.role_tags,
-                    ),
-                ).total_score,
-                candidate.selected_indices,
-                candidate.candidate_id,
-            ),
+        candidate_by_id[assessment.candidate.candidate_id]
+        for assessment in ordered_assessments
+        if assessment.candidate.candidate_id in candidate_by_id
+    )
+
+
+def _ranking_reason_codes(
+    ranked: Sequence[CandidateSelection],
+    by_id: Mapping[str, HeuristicAssessment],
+    *,
+    posture: RiskPosture,
+) -> tuple[str, ...]:
+    selected = _assessment_for_candidate(ranked[0], by_id)
+    if len(ranked) > 1:
+        explanation = explain_assessment_preference(
+            selected,
+            _assessment_for_candidate(ranked[1], by_id),
+            posture=posture,
         )
+        deciding_reason = explanation.reason_code
+    else:
+        deciding_reason = "policy_deciding_level:only_legal_candidate"
+    return (
+        deciding_reason,
+        (
+            "line_outcome_availability:"
+            f"{selected.line_outcome_availability.value}"
+        ),
     )
 
 
@@ -115,6 +157,7 @@ def choose_continuation(
     policy_kind: ContinuationPolicyKind,
     seed: int = 0,
     opponent_mixture: OpponentMixtureConfig | None = None,
+    risk_posture: RiskPosture = RiskPosture.BALANCED,
 ) -> ContinuationDecision:
     """Choose using only actor-visible candidates and assessments."""
 
@@ -153,34 +196,56 @@ def choose_continuation(
         )
 
     assessment_by_id = _assessment_map(assessments)
-    forced = tuple(
-        candidate
-        for candidate in candidates
-        if assessment_by_id.get(candidate.candidate_id) is not None
-        and assessment_by_id[candidate.candidate_id].hard_classification
-        == HardClassification.FORCED
+    ranked = _ranked(
+        candidates,
+        assessments,
+        posture=risk_posture,
     )
-    if forced:
-        chosen = min(
-            forced,
-            key=lambda candidate: (
-                -assessment_by_id[candidate.candidate_id].confidence,
-                candidate.selected_indices,
-            ),
-        )
-        return ContinuationDecision(
-            candidate=chosen,
-            policy_kind=ContinuationPolicyKind.TACTICAL,
-            reason_codes=("hard_oracle_forced",),
-            confidence=assessment_by_id[chosen.candidate_id].confidence,
-        )
-    ranked = _ranked(candidates, assessments)
     best = ranked[0]
+    best_assessment = _assessment_for_candidate(best, assessment_by_id)
+    ranking_reasons = _ranking_reason_codes(
+        ranked,
+        assessment_by_id,
+        posture=risk_posture,
+    )
+    if best_assessment.hard_classification == HardClassification.FORCED:
+        return ContinuationDecision(
+            candidate=best,
+            policy_kind=ContinuationPolicyKind.TACTICAL,
+            reason_codes=("hard_oracle_forced", *ranking_reasons),
+            confidence=best_assessment.confidence,
+        )
     if policy_kind in {
         ContinuationPolicyKind.TACTICAL,
         ContinuationPolicyKind.HEURISTIC,
     }:
         assessment = assessment_by_id.get(best.candidate_id)
+        outranked_forced_ids = tuple(
+            sorted(
+                candidate.candidate_id
+                for candidate in candidates
+                if _assessment_for_candidate(
+                    candidate,
+                    assessment_by_id,
+                ).hard_classification
+                == HardClassification.FORCED
+                and candidate.candidate_id != best.candidate_id
+            )
+        )
+        if outranked_forced_ids:
+            selection_reason = (
+                "forced_line_outranked_by_line_outcome"
+                if ranking_reasons
+                and ranking_reasons[0]
+                == "policy_deciding_level:deterministic_outcome"
+                else "forced_line_outranked_by_higher_policy_tier"
+            )
+        else:
+            selection_reason = (
+                "heuristic_continuation"
+                if policy_kind == ContinuationPolicyKind.HEURISTIC
+                else "tactical_no_forced_line_used_heuristic"
+            )
         return ContinuationDecision(
             candidate=best,
             policy_kind=(
@@ -189,14 +254,17 @@ def choose_continuation(
                 else ContinuationPolicyKind.TACTICAL
             ),
             reason_codes=(
-                "heuristic_continuation"
-                if policy_kind == ContinuationPolicyKind.HEURISTIC
-                else "tactical_no_forced_line_used_heuristic"
-            ,),
+                selection_reason,
+                *ranking_reasons,
+            ),
             confidence=(
                 assessment.confidence
                 if assessment is not None
                 else best.generation_confidence
+            ),
+            diagnostics=tuple(
+                f"outranked_forced_candidate_id:{candidate_id}"
+                for candidate_id in outranked_forced_ids
             ),
         )
 
@@ -244,7 +312,11 @@ def choose_continuation(
     return ContinuationDecision(
         candidate=chosen,
         policy_kind=ContinuationPolicyKind.OPPONENT_MIXTURE,
-        reason_codes=("seeded_actor_visible_opponent_mixture",),
+        reason_codes=(
+            "seeded_actor_visible_opponent_mixture",
+            "shared_policy_comparator_ranked_mixture_pool",
+            *ranking_reasons,
+        ),
         confidence=(
             assessment.confidence
             if assessment is not None

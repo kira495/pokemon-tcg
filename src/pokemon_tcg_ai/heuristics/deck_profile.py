@@ -10,19 +10,11 @@ from __future__ import annotations
 import hashlib
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
-from typing import Iterable
 
 from ..card_db import build_card_definition_index
 from ..component_identity import ComponentKind, ComponentReference
 from ..decks import validate_deck
-from ..effects.ir import (
-    ConditionalNode,
-    InvokeReferencedEffectNode,
-    SampleRandomNode,
-    SemanticEffect,
-    canonical_json,
-    walk_nodes,
-)
+from ..effects.ir import canonical_json
 from ..links import DefinitionLinkIndex
 from ..models import CardDefinition, CardDefinitionIndex, PokemonStage
 from .contracts import (
@@ -43,6 +35,7 @@ from .contracts import (
     SemanticSupport,
 )
 from .roles import MECHANIC_ONTOLOGY_VERSION, extract_card_roles
+from .transitions import SemanticActionTemplate, compile_action_templates
 
 
 class DeckProfileBuildError(ValueError):
@@ -96,32 +89,6 @@ def _evidence_sort_key(
         evidence.parameters,
         evidence.unresolved_parameters,
     )
-
-
-def _effects_by_component(
-    cards: Iterable[CardDefinition],
-) -> dict[ComponentReference, tuple[SemanticEffect, ...]]:
-    grouped: dict[ComponentReference, list[SemanticEffect]] = defaultdict(list)
-    for card in cards:
-        effects = list(card.semantic_effects)
-        for skill in card.skills:
-            effects.extend(skill.semantic_effects)
-        for attack in card.attacks:
-            effects.extend(attack.semantic_effects)
-        for effect in effects:
-            reference = effect.source.component_reference or ComponentReference(
-                card_id=effect.source.card_id,
-                kind=ComponentKind.UNKNOWN,
-                component_index=effect.source.component_index,
-                attack_id=effect.source.attack_id,
-            )
-            grouped[reference].append(effect)
-    return {
-        reference: tuple(
-            sorted(component_effects, key=lambda effect: effect.effect_id)
-        )
-        for reference, component_effects in grouped.items()
-    }
 
 
 def _build_evolution_graph(
@@ -286,46 +253,34 @@ def _build_evolution_graph(
 
 
 def _setup_requirements(
-    effects: tuple[SemanticEffect, ...],
+    templates: tuple[SemanticActionTemplate, ...],
 ) -> tuple[str, ...]:
     hints: set[str] = set()
-    for effect in effects:
-        activation = effect.activation
-        hints.add(f"trigger:{activation.trigger.value}")
-        if activation.prerequisites is not None:
-            hints.add(
-                "prerequisite:"
-                + canonical_json(activation.prerequisites)
-            )
-        if activation.activation_costs:
+    for template in templates:
+        hints.update(
+            f"trigger:{trigger.value}"
+            for trigger in template.activation_triggers
+        )
+        for requirement in template.prerequisites:
+            prefix = "condition" if requirement.code == "condition" else "prerequisite"
+            hints.add(prefix + ":" + canonical_json(requirement.predicate))
+        if template.resource_costs:
             hints.add(
                 "activation_costs:"
-                + canonical_json(activation.activation_costs)
+                + canonical_json(template.resource_costs)
             )
-        if activation.usage_limit is not None:
+        if template.repeatability.maximum_uses is not None:
             hints.add(
                 "usage_limit:"
-                f"{activation.usage_limit.count}/"
-                f"{activation.usage_limit.reset_window.value}/"
-                f"{activation.usage_limit.scope.value}"
+                f"{template.repeatability.maximum_uses}/"
+                f"{template.repeatability.reset_window}/"
+                f"{template.repeatability.scope}"
             )
-        for node in walk_nodes(effect.body):
-            if isinstance(node, ConditionalNode):
-                hints.add("condition:" + canonical_json(node.predicate))
-            elif isinstance(node, SampleRandomNode):
-                hints.add(
-                    "random:"
-                    + node.experiment
-                    + ":"
-                    + canonical_json(node.parameters)
-                )
-            elif isinstance(node, InvokeReferencedEffectNode):
-                hints.add(
-                    "referenced_effect:"
-                    + node.mode
-                    + ":"
-                    + node.cost_policy
-                )
+        hints.update(
+            item
+            for item in template.provenance
+            if item.startswith(("random:", "referenced_effect:"))
+        )
     return tuple(sorted(hints))
 
 
@@ -337,9 +292,9 @@ def _build_attack_blueprints(
         ComponentReference,
         tuple[MechanicRoleEvidence, ...],
     ],
-    effects_by_component: Mapping[
+    templates_by_component: Mapping[
         ComponentReference,
-        tuple[SemanticEffect, ...],
+        tuple[SemanticActionTemplate, ...],
     ],
 ) -> tuple[AttackBlueprint, ...]:
     result: list[AttackBlueprint] = []
@@ -354,7 +309,10 @@ def _build_attack_blueprints(
                     attack_id=attack.attack_id,
                 )
             evidence = evidence_by_component.get(reference, ())
-            has_unknown = any(item.is_unknown for item in evidence)
+            templates = templates_by_component.get(reference, ())
+            has_unknown = any(
+                template.unresolved_fields for template in templates
+            ) or any(item.is_unknown for item in evidence)
             known_confidences = tuple(
                 item.confidence for item in evidence if not item.is_unknown
             )
@@ -380,12 +338,15 @@ def _build_attack_blueprints(
                     base_damage=attack.base_damage,
                     role_evidence=evidence,
                     setup_requirements=_setup_requirements(
-                        effects_by_component.get(reference, ())
+                        templates_by_component.get(reference, ())
                     ),
                     self_costs=tuple(
                         item
                         for item in evidence
                         if item.polarity == RolePolarity.SELF_COST
+                        and any(
+                            template.resource_costs for template in templates
+                        )
                     ),
                     prize_worth_when_exposed=card.prize_worth,
                     semantic_confidence=semantic_confidence,
@@ -403,9 +364,9 @@ def _build_attack_blueprints(
 def _build_capability_sources(
     role_evidence: tuple[MechanicRoleEvidence, ...],
     card_counts: Mapping[int, int],
-    effects_by_component: Mapping[
+    templates_by_component: Mapping[
         ComponentReference,
-        tuple[SemanticEffect, ...],
+        tuple[SemanticActionTemplate, ...],
     ],
 ) -> tuple[CapabilitySource, ...]:
     grouped: dict[
@@ -428,19 +389,23 @@ def _build_capability_sources(
 
     result: list[CapabilitySource] = []
     for (role, reference, polarity), evidence_group in grouped.items():
-        effects = effects_by_component.get(reference, ())
+        templates = templates_by_component.get(reference, ())
         activation_windows = tuple(
             sorted(
-                {effect.activation.trigger for effect in effects},
+                {
+                    trigger
+                    for template in templates
+                    for trigger in template.activation_triggers
+                },
                 key=lambda trigger: trigger.value,
             )
         )
         usage_scopes = tuple(
             sorted(
                 {
-                    effect.activation.usage_limit.scope.value
-                    for effect in effects
-                    if effect.activation.usage_limit is not None
+                    template.repeatability.scope
+                    for template in templates
+                    if template.repeatability.maximum_uses is not None
                 }
             )
         )
@@ -448,9 +413,10 @@ def _build_capability_sources(
         inferred_cost_roles = tuple(
             sorted(
                 {
-                    item.role
-                    for item in component_evidence
-                    if item.polarity == RolePolarity.SELF_COST
+                    MechanicRole.DISCARD_COST
+                    for template in templates
+                    for cost in template.resource_costs
+                    if "discard" in cost.code
                 },
                 key=lambda item: item.value,
             )
@@ -458,6 +424,11 @@ def _build_capability_sources(
         target_constraints = tuple(
             sorted(
                 {
+                    "target_spec=" + canonical_json(specification)
+                    for template in templates
+                    for specification in template.target.specifications
+                }
+                | {
                     f"{key}={value}"
                     for evidence in evidence_group
                     for key, value in evidence.parameters
@@ -480,8 +451,8 @@ def _build_capability_sources(
                     sorted(
                         {
                             effect_id
-                            for evidence in evidence_group
-                            for effect_id in evidence.effect_ids
+                            for template in templates
+                            for effect_id in template.effect_ids
                         }
                     )
                 ),
@@ -494,9 +465,8 @@ def _build_capability_sources(
                 ),
                 polarity=polarity,
                 has_unknown_semantics=any(
-                    evidence.is_unknown
-                    for evidence in component_evidence
-                ),
+                    template.unresolved_fields for template in templates
+                ) or any(evidence.is_unknown for evidence in component_evidence),
             )
         )
     return tuple(
@@ -565,6 +535,7 @@ def deck_profile_fingerprint_payload(
         "recovery_access": profile.recovery_access,
         "prize_liabilities": profile.prize_liabilities,
         "unknown_capabilities": profile.unknown_capabilities,
+        "action_templates": profile.action_templates,
         "diagnostics": profile.diagnostics,
     }
 
@@ -634,19 +605,39 @@ def build_deck_profile(
     for reference, evidence_group in grouped_evidence.items():
         evidence_by_component[reference] = tuple(evidence_group)
 
-    effects_by_component = _effects_by_component(cards)
+    action_templates = compile_action_templates(
+        cards,
+        role_tags_by_component={
+            reference: tuple(evidence.role.value for evidence in evidence_group)
+            for reference, evidence_group in evidence_by_component.items()
+        },
+    )
+
+    templates_by_component: dict[
+        ComponentReference,
+        tuple[SemanticActionTemplate, ...],
+    ] = {}
+    grouped_templates: dict[
+        ComponentReference,
+        list[SemanticActionTemplate],
+    ] = defaultdict(list)
+    for template in action_templates:
+        if template.source_component is not None:
+            grouped_templates[template.source_component].append(template)
+    for reference, template_group in grouped_templates.items():
+        templates_by_component[reference] = tuple(template_group)
     evolution_graph, evolution_diagnostics = _build_evolution_graph(cards)
     attack_blueprints = _build_attack_blueprints(
         cards,
         card_counts,
         evolution_graph,
         evidence_by_component,
-        effects_by_component,
+        templates_by_component,
     )
     capability_sources = _build_capability_sources(
         role_evidence,
         card_counts,
-        effects_by_component,
+        templates_by_component,
     )
     unknown_capabilities = tuple(
         evidence for evidence in role_evidence if evidence.is_unknown
@@ -754,6 +745,7 @@ def build_deck_profile(
         "recovery_access": recovery_access,
         "prize_liabilities": prize_liabilities,
         "unknown_capabilities": unknown_capabilities,
+        "action_templates": action_templates,
         "diagnostics": tuple(diagnostics),
     }
     return DeckProfile(
@@ -773,6 +765,7 @@ def build_deck_profile(
         recovery_access=recovery_access,
         prize_liabilities=prize_liabilities,
         unknown_capabilities=unknown_capabilities,
+        action_templates=action_templates,
         diagnostics=tuple(diagnostics),
     )
 

@@ -55,9 +55,9 @@ from .encoding import (
 from .prior import policy_example_from_teacher_values
 
 
-TRACE_DATASET_BRIDGE_VERSION = "search-trace-dataset-bridge.v5"
-TRACE_DATASET_SHARD_VERSION = "search-trace-dataset-shard.v5"
-TRACE_CONTEXT_DERIVATION_VERSION = "strategic-state-context.v3"
+TRACE_DATASET_BRIDGE_VERSION = "search-trace-dataset-bridge.v6"
+TRACE_DATASET_SHARD_VERSION = "search-trace-dataset-shard.v6"
+TRACE_CONTEXT_DERIVATION_VERSION = "strategic-state-context.v4"
 _FORBIDDEN_SERVING_FEATURE_FRAGMENTS = (
     "archetype_id",
     ".card.",
@@ -132,6 +132,13 @@ _CONTEXT_NUMERIC_FEATURES = frozenset(
         "state.active_plan_count",
         "state.obligation_count",
         "state.uncertainty_count",
+        "state.joint_goal_count",
+        "state.joint_route_count",
+        "state.compatible_allocation_count",
+        "state.mutually_exclusive_plan_pair_count",
+        "state.minimum_joint_resource_slack",
+        "state.minimum_joint_deadline_slack",
+        "state.joint_graph_truncated",
     }
 )
 _CONTEXT_CATEGORICAL_FEATURES = frozenset(
@@ -880,6 +887,14 @@ def _context_from_strategic_state(
         raise TraceDatasetError(
             "strategic state uses an unsupported schema version"
         )
+    if any(
+        candidate.joint_plan_graph_fingerprint
+        != state.plan_graph.fingerprint
+        for candidate in trace.candidates
+    ):
+        raise TraceDatasetError(
+            "trace candidate joint-plan graph does not match root state"
+        )
     recomputed_state_fingerprint = recompute_strategic_state_fingerprint(
         state.observation,
         root_player=state.root_player,
@@ -896,7 +911,9 @@ def _context_from_strategic_state(
         opponent_ledger=state.resource_ledgers[1 - int(state.root_player)],
         plans=state.plans,
         obligations=state.obligations,
+        plan_graphs=state.plan_graphs,
         uncertainty=state.uncertainty,
+        transition_surface=state.transition_surface,
     )
     for label, profile in (
         ("controlled", state.controlled_deck_profile),
@@ -1361,6 +1378,19 @@ def _candidate_features(
             unknown_semantics=candidate.unknown_semantics,
             roles=candidate.role_tags,
             context=context,
+            joint_routes_lost=len(candidate.joint_plan_routes_lost),
+            joint_plans_disabled=len(candidate.joint_plan_plans_disabled),
+            joint_opportunity_cost_count=(
+                candidate.joint_plan_opportunity_cost_count
+            ),
+            joint_conflict_count=candidate.joint_plan_conflict_count,
+            joint_resource_slack_delta=(
+                candidate.joint_plan_resource_slack_delta
+            ),
+            joint_deadline_slack_delta=(
+                candidate.joint_plan_deadline_slack_delta
+            ),
+            joint_categorical=candidate.joint_plan_categorical,
         )
         result.append(generated)
     return tuple(result)

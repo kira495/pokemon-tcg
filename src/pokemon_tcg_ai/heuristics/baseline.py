@@ -26,10 +26,19 @@ from .candidates import (
 )
 from .contracts import DeckProfile
 from .evaluator import (
+    AssessmentPreferenceExplanation,
     HardClassification,
     HeuristicAssessment,
+    LineOutcome,
+    LineOutcomeClass,
+    PolicyDecisionLevel,
+    RiskPosture,
+    RiskPostureDecision,
     ScoreComponent,
     assess_candidate,
+    decide_risk_posture,
+    explain_assessment_preference,
+    sort_assessments,
 )
 from .intent import (
     IntentResolution,
@@ -47,9 +56,10 @@ from .planners import (
     annotate_candidates,
 )
 from .strategic_state import StrategicState, build_strategic_state
+from .transitions import BoundStrategicTransition, bind_candidate_transitions
 
 
-HEURISTIC_BASELINE_VERSION = "heuristic-baseline.v2"
+HEURISTIC_BASELINE_VERSION = "heuristic-baseline.v8"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -61,6 +71,9 @@ class HeuristicBaselineConfig:
     planners: tuple[Planner, ...] = DEFAULT_PLANNERS
     intent_seed_bonus: float = 0.10
     candidate_prior_weight: float = 0.08
+    # ``None`` is the runtime default and derives a proof-gated posture from
+    # the current strategic state.  Any named posture is an explicit override.
+    risk_posture: RiskPosture | None = None
     version: str = HEURISTIC_BASELINE_VERSION
 
     def __post_init__(self) -> None:
@@ -74,6 +87,11 @@ class HeuristicBaselineConfig:
             raise ValueError("intent_seed_bonus must be in [0, 1]")
         if not 0.0 <= self.candidate_prior_weight <= 1.0:
             raise ValueError("candidate_prior_weight must be in [0, 1]")
+        if self.risk_posture is not None and not isinstance(
+            self.risk_posture,
+            RiskPosture,
+        ):
+            raise ValueError("risk_posture must be a RiskPosture or None")
         if len({planner.code for planner in self.planners}) != len(
             self.planners
         ):
@@ -86,6 +104,7 @@ class HeuristicBaselineResult:
     generated_candidates: tuple[CandidateSelection, ...]
     retained_candidates: tuple[CandidateSelection, ...]
     annotations: tuple[PlannerAnnotation, ...]
+    transitions: tuple[BoundStrategicTransition, ...]
     assessments: tuple[HeuristicAssessment, ...]
     selected_candidate: CandidateSelection
     emergency_fallback: CandidateSelection
@@ -94,6 +113,10 @@ class HeuristicBaselineResult:
     incoming_intent_resolution: IntentResolution | None
     outgoing_intent: ResolutionIntent | None
     reason_codes: tuple[str, ...]
+    risk_posture: RiskPosture
+    risk_posture_decision: RiskPostureDecision
+    selection_deciding_level: PolicyDecisionLevel
+    selection_explanation: AssessmentPreferenceExplanation | None
     version: str = HEURISTIC_BASELINE_VERSION
 
     @property
@@ -136,6 +159,7 @@ def _assessment(
     intent_seeded: bool,
     intent_followed: bool,
     intent_seed_bonus: float,
+    line_outcome: LineOutcome | None,
 ) -> HeuristicAssessment:
     values = dict(annotation.component_values)
     confidences = dict(annotation.component_confidence)
@@ -168,19 +192,9 @@ def _assessment(
         obligations_damaged=annotation.obligations_damaged,
         plans_enabled=annotation.plans_enabled,
         plans_disabled=annotation.plans_disabled,
+        plan_impact=annotation.plan_impact,
         hard_classification=hard,
-    )
-
-
-def _selection_order(
-    assessment: HeuristicAssessment,
-) -> tuple[float, float, tuple[int, ...], str]:
-    candidate = assessment.candidate
-    return (
-        -assessment.total_score,
-        -assessment.confidence,
-        candidate.selected_indices,
-        candidate.candidate_id,
+        line_outcome=line_outcome,
     )
 
 
@@ -244,6 +258,7 @@ def run_heuristic_baseline(
     belief_summary: object = None,
     incoming_intent: ResolutionIntent | None = None,
     candidate_prior: CandidatePriorAdvisor | None = None,
+    line_outcomes: Mapping[str, LineOutcome] | None = None,
     trace_id: str | None = None,
     config: HeuristicBaselineConfig | None = None,
 ) -> HeuristicBaselineResult:
@@ -260,6 +275,11 @@ def run_heuristic_baseline(
         opponent_deck_profile=opponent_deck_profile,
         belief_summary=belief_summary,
     )
+    risk_posture_decision = decide_risk_posture(
+        state,
+        explicit_override=settings.risk_posture,
+    )
+    risk_posture = risk_posture_decision.posture
 
     generation_config = replace(
         settings.candidate_generation,
@@ -271,9 +291,17 @@ def run_heuristic_baseline(
         config=generation_config,
     )
     raw_candidates = generated.candidates
+    transition_surface = state.transition_surface
+    if transition_surface is None:
+        raise ValueError("heuristic baseline requires a current transition surface")
+    bound_transitions = bind_candidate_transitions(
+        transition_surface,
+        raw_candidates,
+    )
     context = PlannerContext(
         strategic_state=state,
         definitions=definitions.cards,
+        bound_transitions=bound_transitions,
     )
     raw_annotations = annotate_candidates(
         context,
@@ -297,6 +325,7 @@ def run_heuristic_baseline(
             incoming_intent,
             parsed,
             annotated_candidates,
+            state.transition_surface,
         )
         if incoming_intent is not None
         else None
@@ -313,6 +342,15 @@ def run_heuristic_baseline(
         and intent_resolution.active_intent is not None
         else frozenset()
     )
+    outcome_by_id = dict(line_outcomes or {})
+    unknown_outcome_ids = set(outcome_by_id).difference(
+        candidate.candidate_id for candidate in annotated_candidates
+    )
+    if unknown_outcome_ids:
+        raise ValueError(
+            "line outcomes refer to unknown candidate IDs: "
+            + ", ".join(sorted(unknown_outcome_ids))
+        )
 
     assessments = tuple(
         _assessment(
@@ -322,6 +360,7 @@ def run_heuristic_baseline(
             intent_seeded=candidate.candidate_id in seeded_ids,
             intent_followed=candidate.candidate_id == followed_id,
             intent_seed_bonus=settings.intent_seed_bonus,
+            line_outcome=outcome_by_id.get(candidate.candidate_id),
         )
         for candidate in annotated_candidates
     )
@@ -342,6 +381,16 @@ def run_heuristic_baseline(
         if annotation.protected
     }
     protected_ids.update(seeded_ids)
+    protected_ids.update(
+        candidate_id
+        for candidate_id, outcome in outcome_by_id.items()
+        if outcome.outcome_class
+        in {
+            LineOutcomeClass.PROVEN_TERMINAL_DRAW,
+            LineOutcomeClass.PROVEN_FORCED_WIN,
+            LineOutcomeClass.PROVEN_TERMINAL_WIN,
+        }
+    )
     if followed_id is not None:
         protected_ids.add(followed_id)
 
@@ -368,15 +417,31 @@ def run_heuristic_baseline(
     )
     if not selectable:
         raise ValueError("all retained heuristic candidates are forbidden")
-    forced = tuple(
-        assessment
-        for assessment in selectable
-        if assessment.hard_classification == HardClassification.FORCED
+    ordered_selectable = sort_assessments(
+        selectable,
+        posture=risk_posture,
     )
-    selected_assessment = min(
-        forced or selectable,
-        key=_selection_order,
+    selected_assessment = ordered_selectable[0]
+    selection_explanation = (
+        explain_assessment_preference(
+            selected_assessment,
+            ordered_selectable[1],
+            posture=risk_posture,
+        )
+        if len(ordered_selectable) > 1
+        else None
     )
+    selection_deciding_level = (
+        selection_explanation.deciding_level
+        if selection_explanation is not None
+        else PolicyDecisionLevel.ONLY_LEGAL
+    )
+    if (
+        selection_explanation is not None
+        and selection_explanation.preferred_candidate_id
+        != selected_assessment.candidate.candidate_id
+    ):
+        raise AssertionError("shared comparator explanation disagrees with rank")
     selected = selected_assessment.candidate
     prompt = parsed.actionable_prompt
     if prompt is None or prompt.validate_selection(selected.selected_indices):
@@ -388,6 +453,37 @@ def run_heuristic_baseline(
     }
     fallback = candidate_by_id[generated.report.fallback_candidate_id]
     chosen_annotation = annotation_by_id[selected.candidate_id]
+    graph = state.plan_graph
+    enabled_plan_ids = set(chosen_annotation.plans_enabled)
+    compatible_allocations = tuple(
+        allocation
+        for allocation in graph.allocations
+        if set(allocation.plan_ids).issubset(enabled_plan_ids)
+        and allocation.status.value in {"exact", "possible"}
+    )
+    chosen_allocation = next(
+        iter(
+            sorted(
+                compatible_allocations,
+                key=lambda allocation: (
+                    -len(allocation.plan_ids),
+                    allocation.status.value != "exact",
+                    allocation.allocation_id,
+                ),
+            )
+        ),
+        None,
+    )
+    chosen_goal_ids = tuple(
+        goal.goal_id
+        for goal in graph.goals
+        if goal.source_plan_id
+        in (
+            chosen_allocation.plan_ids
+            if chosen_allocation is not None
+            else enabled_plan_ids
+        )
+    )
     outgoing_intent = create_resolution_intent(
         parsed,
         selected,
@@ -396,23 +492,53 @@ def run_heuristic_baseline(
         obligations_to_complete=chosen_annotation.obligations_completed,
         obligations_to_preserve=chosen_annotation.obligations_preserved,
         role_targets=chosen_annotation.role_tags,
+        chosen_goal_ids=chosen_goal_ids,
+        chosen_route_ids=(
+            chosen_allocation.route_ids
+            if chosen_allocation is not None
+            else ()
+        ),
+        allocation_id=(
+            chosen_allocation.allocation_id
+            if chosen_allocation is not None
+            else ""
+        ),
+        reservation_bindings=(
+            chosen_allocation.bindings
+            if chosen_allocation is not None
+            else ()
+        ),
         confidence=min(
             selected.generation_confidence,
             selected_assessment.confidence,
         ),
+        root_transition=next(
+            transition
+            for transition in bound_transitions
+            if transition.candidate_id == selected.candidate_id
+        ),
+    )
+    primary_reason = (
+        "incoming_intent_consensus_followed"
+        if followed_id == selected.candidate_id
+        else "only_legal_candidate"
+        if len(selectable) == 1
+        else "shared_policy_comparator_selected"
     )
     reasons = (
-        ("incoming_intent_consensus_followed",)
-        if followed_id == selected.candidate_id
-        else ("only_legal_candidate",)
-        if len(retained) == 1
-        else ("highest_transparent_heuristic_score",)
+        primary_reason,
+        f"policy_deciding_level:{selection_deciding_level.value}",
+        (
+            "line_outcome_availability:"
+            f"{selected_assessment.line_outcome_availability.value}"
+        ),
     )
     return HeuristicBaselineResult(
         strategic_state=state,
         generated_candidates=annotated_candidates,
         retained_candidates=retained,
         annotations=raw_annotations,
+        transitions=bound_transitions,
         assessments=retained_assessments,
         selected_candidate=selected,
         emergency_fallback=fallback,
@@ -421,6 +547,10 @@ def run_heuristic_baseline(
         incoming_intent_resolution=intent_resolution,
         outgoing_intent=outgoing_intent,
         reason_codes=reasons,
+        risk_posture=risk_posture,
+        risk_posture_decision=risk_posture_decision,
+        selection_deciding_level=selection_deciding_level,
+        selection_explanation=selection_explanation,
     )
 
 

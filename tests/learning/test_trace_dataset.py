@@ -31,10 +31,18 @@ from pokemon_tcg_ai.learning import (
     validate_serving_context,
 )
 from pokemon_tcg_ai.models import CardReference, PlayerIndex, Zone
+from pokemon_tcg_ai.search.aggregate import (
+    ChanceStatus,
+    OpponentDependencyClass,
+    OverrideBasis,
+    SearchEvidenceClass,
+)
 from pokemon_tcg_ai.search.posterior import BeliefSummary
 from pokemon_tcg_ai.search.trace import (
     BudgetConfig,
     BudgetUsage,
+    CandidateRetentionTrace,
+    CandidateSelectionStageTrace,
     CandidateTrace,
     EstimateTrace,
     LeafTrace,
@@ -102,6 +110,9 @@ def _trace(
             heuristic_confidence=1.0,
             unknown_semantics=False,
             reason_codes=("ready",),
+            joint_plan_graph_fingerprint=(
+                strategic_state.plan_graph.fingerprint
+            ),
         ),
         CandidateTrace(
             candidate_id="end",
@@ -111,6 +122,9 @@ def _trace(
             heuristic_confidence=0.9,
             unknown_semantics=False,
             reason_codes=("fallback",),
+            joint_plan_graph_fingerprint=(
+                strategic_state.plan_graph.fingerprint
+            ),
         ),
     )
     estimates = (
@@ -126,6 +140,13 @@ def _trace(
             paired_terminal_loss_rate=0.0,
             paired_baseline_terminal_loss_rate=0.0,
             paired_leaf_confidence=1.0,
+            paired_chance_status=ChanceStatus.DETERMINISTIC,
+            paired_chance_coverage=1.0,
+            paired_dependency_class=OpponentDependencyClass.EXACT_LIST,
+            paired_evidence_class=(
+                SearchEvidenceClass.EXACT_LIST_DEPENDENT
+            ),
+            pairing_schedule_ids=("common:world-1", "common:world-2"),
         ),
         EstimateTrace(
             candidate_id="end",
@@ -139,6 +160,13 @@ def _trace(
             paired_terminal_loss_rate=0.0,
             paired_baseline_terminal_loss_rate=0.0,
             paired_leaf_confidence=0.8,
+            paired_chance_status=ChanceStatus.DETERMINISTIC,
+            paired_chance_coverage=1.0,
+            paired_dependency_class=OpponentDependencyClass.EXACT_LIST,
+            paired_evidence_class=(
+                SearchEvidenceClass.EXACT_LIST_DEPENDENT
+            ),
+            pairing_schedule_ids=("common:world-1", "common:world-2"),
         ),
     )
     if not complete_estimates:
@@ -151,6 +179,10 @@ def _trace(
             confidence=1.0,
             terminal_result=None,
             evaluator_version=EVALUATOR_VERSION,
+            chance_status=ChanceStatus.DETERMINISTIC,
+            chance_coverage=1.0,
+            opponent_dependency=OpponentDependencyClass.EXACT_LIST,
+            evidence_class=SearchEvidenceClass.EXACT_LIST_DEPENDENT,
         ),
         LeafTrace(
             world_id="world-1",
@@ -159,6 +191,10 @@ def _trace(
             confidence=0.8,
             terminal_result=None,
             evaluator_version=EVALUATOR_VERSION,
+            chance_status=ChanceStatus.DETERMINISTIC,
+            chance_coverage=1.0,
+            opponent_dependency=OpponentDependencyClass.EXACT_LIST,
+            evidence_class=SearchEvidenceClass.EXACT_LIST_DEPENDENT,
         ),
         LeafTrace(
             world_id="world-2",
@@ -167,6 +203,10 @@ def _trace(
             confidence=1.0,
             terminal_result=None,
             evaluator_version=EVALUATOR_VERSION,
+            chance_status=ChanceStatus.DETERMINISTIC,
+            chance_coverage=1.0,
+            opponent_dependency=OpponentDependencyClass.EXACT_LIST,
+            evidence_class=SearchEvidenceClass.EXACT_LIST_DEPENDENT,
         ),
         LeafTrace(
             world_id="world-2",
@@ -175,7 +215,32 @@ def _trace(
             confidence=0.8,
             terminal_result=None,
             evaluator_version=EVALUATOR_VERSION,
+            chance_status=ChanceStatus.DETERMINISTIC,
+            chance_coverage=1.0,
+            opponent_dependency=OpponentDependencyClass.EXACT_LIST,
+            evidence_class=SearchEvidenceClass.EXACT_LIST_DEPENDENT,
         ),
+    )
+    retention = CandidateRetentionTrace(
+        input_count=2,
+        retained_candidate_ids=("attack", "end"),
+        protected_candidate_ids=("attack", "end"),
+        covered_roles=("attack", "end_turn"),
+        dropped=(),
+        requested_limit=2,
+        effective_count=2,
+    )
+    selection = CandidateSelectionStageTrace(
+        candidate_limit=2,
+        input_candidate_ids=("attack", "end"),
+        protected_candidate_ids=("attack", "end"),
+        mandatory_candidate_ids=("attack", "end"),
+        role_representative_candidate_ids=(),
+        ranked_fill_candidate_ids=(),
+        selected_candidate_ids=("attack", "end"),
+        dropped_candidate_ids=(),
+        overflow=False,
+        retention_report=retention,
     )
     return SearchTrace(
         root_observation_fingerprint=prompt_fingerprint(
@@ -234,7 +299,12 @@ def _trace(
             ),
         ),
         native_failures=(),
-        random_event_summaries=(),
+        random_event_summaries=(
+            ("world-1:attack", 0),
+            ("world-1:end", 0),
+            ("world-2:attack", 0),
+            ("world-2:end", 0),
+        ),
         leaf_evaluations=leaves,
         candidate_estimates=estimates,
         chosen_candidate="attack",
@@ -256,6 +326,10 @@ def _trace(
             strategic_boundaries=2,
         ),
         elapsed_seconds=0.05,
+        baseline_candidate_retention=retention,
+        candidate_selection=selection,
+        override_basis=OverrideBasis.PAIRED_UTILITY,
+        override_evidence_class=SearchEvidenceClass.EXACT_LIST_DEPENDENT,
     )
 
 
@@ -761,6 +835,8 @@ class TraceDatasetBridgeTest(unittest.TestCase):
         timed_out = replace(
             _trace(),
             outcome=SearchOutcome.SEARCH_TIMEOUT,
+            override_basis=OverrideBasis.NONE,
+            override_evidence_class=SearchEvidenceClass.UNRESOLVED,
             fingerprint="",
         )
         with self.assertRaisesRegex(
@@ -773,9 +849,10 @@ class TraceDatasetBridgeTest(unittest.TestCase):
             candidate_estimates=tuple(
                 replace(
                     estimate,
-                    paired_worlds=0,
+                    paired_worlds=1,
                     paired_weight_covered=0.0,
                     paired_effective_sample_size=0.0,
+                    pairing_schedule_ids=("common:world-1",),
                 )
                 for estimate in _trace().candidate_estimates
             ),

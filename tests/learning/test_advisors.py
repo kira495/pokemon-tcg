@@ -124,7 +124,7 @@ def test_shared_leaf_value_adapter_uses_explicit_missingness_encoding():
     assert prediction.calibrated_win_probability is None
 
 
-def test_unknown_opponent_belief_is_explicitly_missing_in_v2_context():
+def test_unknown_opponent_belief_is_explicitly_missing_in_v3_context():
     _, definitions, parsed, profile = _baseline_inputs()
     state = build_strategic_state(
         parsed,
@@ -136,7 +136,7 @@ def test_unknown_opponent_belief_is_explicitly_missing_in_v2_context():
     encoded = SharedCandidatePriorAdvisor.encode_context(state)
 
     assert encoded.schema_version == FEATURE_SCHEMA_VERSION
-    assert FEATURE_SCHEMA_VERSION == "shared-structural-features.v2"
+    assert FEATURE_SCHEMA_VERSION == "shared-structural-features.v3"
     assert OPPONENT_BELIEF_PROFILE_FEATURE in encoded.missing
     assert OPPONENT_BELIEF_PROFILE_FIXED_FEATURES.issubset(
         encoded.missing
@@ -222,19 +222,22 @@ def test_belief_encoder_rejects_invalid_numeric_types_and_domains(
     changes,
     message,
 ):
-    summary = BeliefSummary(
-        evidence_fingerprint="evidence",
-        prior_version="prior",
+    # BeliefSummary now enforces these invariants at construction.  Keep this
+    # boundary test focused on malformed summary-shaped objects supplied by an
+    # external caller, which the serving encoder must still reject cleanly.
+    summary = SimpleNamespace(
         hypothesis_count=4,
         effective_hypothesis_count=2.0,
         unknown_component_weight=0.25,
         confidence=0.5,
+        diagnostics=(),
     )
+    malformed = SimpleNamespace(**{**vars(summary), **changes})
 
     with pytest.raises(LearningContractError, match=message):
         encode_opponent_belief(
             None,
-            belief_summary=replace(summary, **changes),
+            belief_summary=malformed,
         )
 
 

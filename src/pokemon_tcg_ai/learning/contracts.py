@@ -16,7 +16,7 @@ from types import MappingProxyType
 from typing import Any, Mapping
 
 
-FEATURE_SCHEMA_VERSION = "shared-structural-features.v2"
+FEATURE_SCHEMA_VERSION = "shared-structural-features.v3"
 LEGACY_FEATURE_SCHEMA_VERSIONS = frozenset(
     {"shared-structural-features.v1"}
 )

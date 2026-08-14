@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 
 from pokemon_tcg_ai.card_db import (
     build_card_definition_index,
@@ -182,6 +183,43 @@ class StrategicPhaseTwoTest(unittest.TestCase):
     def _parse(self, raw: dict):
         return parse_observation(raw, definition_index=self.link_index)
 
+    def test_belief_health_fields_participate_in_state_fingerprint(self) -> None:
+        parsed = self._parse(_raw_observation())
+        common = dict(
+            confidence=0.2,
+            hypothesis_count=8,
+            effective_hypothesis_count=6.0,
+            unknown_component_weight=0.5,
+            exact_list_concentration=0.2,
+            posterior_entropy=1.0,
+            normalized_entropy=0.5,
+            diagnostics=(),
+        )
+        healthy = build_strategic_state(
+            parsed,
+            definitions=self.card_index,
+            controlled_deck_profile=self.profile,
+            root_player=PlayerIndex.PLAYER_0,
+            belief_summary=SimpleNamespace(
+                **common,
+                belief_health=0.9,
+                open_world_probability=0.1,
+            ),
+        )
+        residual = build_strategic_state(
+            parsed,
+            definitions=self.card_index,
+            controlled_deck_profile=self.profile,
+            root_player=PlayerIndex.PLAYER_0,
+            belief_summary=SimpleNamespace(
+                **common,
+                belief_health=0.1,
+                open_world_probability=0.9,
+            ),
+        )
+
+        self.assertNotEqual(healthy.fingerprint, residual.fingerprint)
+
     def test_colorless_requirement_is_satisfiable_by_any_energy(self) -> None:
         """A Colorless cost accepts any Energy; it must not count zero."""
         parsed = self._parse(_raw_observation())
@@ -325,7 +363,10 @@ class StrategicPhaseTwoTest(unittest.TestCase):
                 owner=PlayerIndex.PLAYER_0,
             )
         )
-        self.assertEqual(attachment.proven_available, 1)
+        # An unused quota outside an authoritative MAIN prompt does not prove
+        # that CABT would currently offer a legal attachment.
+        self.assertEqual(attachment.proven_available, 0)
+        self.assertEqual(attachment.possibly_available, 1)
 
     def test_sampled_actor_profile_conditions_both_players_ledgers(
         self,
@@ -496,13 +537,13 @@ class StrategicPhaseTwoTest(unittest.TestCase):
             if plan.actor == PlayerIndex.PLAYER_0
             and plan.kind == PlanKind.SURVIVE_OPPONENT_REPLY
         )
-        self.assertEqual(survival.status, PlanStatus.FEASIBLE)
+        self.assertEqual(survival.status, PlanStatus.UNKNOWN)
         obligation = next(
             item
             for item in state.obligations
             if item.plan_id == survival.plan_id
         )
-        self.assertEqual(obligation.status, ObligationStatus.MISSING)
+        self.assertEqual(obligation.status, ObligationStatus.UNKNOWN)
         self.assertIsInstance(
             survival.requirements[0].resource_query,
             BoardPresenceQuery,

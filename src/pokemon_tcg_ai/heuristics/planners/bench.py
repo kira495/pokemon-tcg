@@ -2,33 +2,30 @@
 
 from __future__ import annotations
 
-from ...actions import CardOption, PlayOption
-from ...cabt_protocol import SelectContext
 from ..candidates import CandidateSelection
 from ..plans import PlanKind
+from ..transitions import ActionKind
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_card_references,
     reference_matches,
     signal,
+    transition_card_references,
+    transition_has_action,
+    transition_has_code,
 )
 
 
-_PROMOTION_CONTEXTS = frozenset(
-    {
-        SelectContext.SETUP_ACTIVE_POKEMON,
-        SelectContext.SWITCH,
-        SelectContext.TO_ACTIVE,
-    }
+_PROMOTION_CODES = (
+    "context:SETUP_ACTIVE_POKEMON",
+    "context:SWITCH",
+    "context:TO_ACTIVE",
 )
-_BENCH_CONTEXTS = frozenset(
-    {
-        SelectContext.SETUP_BENCH_POKEMON,
-        SelectContext.TO_BENCH,
-        SelectContext.TO_FIELD,
-    }
+_BENCH_CODES = (
+    "context:SETUP_BENCH_POKEMON",
+    "context:TO_BENCH",
+    "context:TO_FIELD",
 )
 
 
@@ -40,11 +37,7 @@ class BenchPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        prompt = context.prompt
-        if prompt is None:
-            return None
-        options = context.selected_options(candidate)
-        references = candidate_card_references(candidate)
+        references = transition_card_references(context, candidate)
         own_references = tuple(
             reference
             for reference in references
@@ -56,15 +49,20 @@ class BenchPlanner:
             for definition in (context.definition(reference),)
             if definition is not None
         )
-        playing_basic = any(
-            isinstance(option, PlayOption) for option in options
+        playing_basic = transition_has_action(
+            context,
+            candidate,
+            ActionKind.PLAY_CARD,
+            ActionKind.BENCH,
         ) and any(definition.is_basic_pokemon for definition in definitions)
         promoting = (
-            prompt.context in _PROMOTION_CONTEXTS
-            and any(isinstance(option, CardOption) for option in options)
+            transition_has_code(context, candidate, *_PROMOTION_CODES)
             and bool(own_references)
         )
-        placing_on_bench = prompt.context in _BENCH_CONTEXTS or playing_basic
+        placing_on_bench = (
+            transition_has_code(context, candidate, *_BENCH_CODES)
+            or playing_basic
+        )
         if not (promoting or placing_on_bench):
             return None
 

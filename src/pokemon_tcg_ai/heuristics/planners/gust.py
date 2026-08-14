@@ -2,26 +2,23 @@
 
 from __future__ import annotations
 
-from ...actions import CardOption
-from ...cabt_protocol import SelectContext
 from ..candidates import CandidateSelection
 from ..contracts import MechanicRole
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_card_references,
-    candidate_has_role,
     reference_matches,
     signal,
+    transition_card_references,
+    transition_has_code,
+    transition_has_role,
 )
 
 
-_GUST_CONTEXTS = frozenset(
-    {
-        SelectContext.SWITCH,
-        SelectContext.TO_ACTIVE,
-    }
+_GUST_CODES = (
+    "context:SWITCH",
+    "context:TO_ACTIVE",
 )
 
 
@@ -33,24 +30,17 @@ class GustPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        prompt = context.prompt
-        if prompt is None:
-            return None
-        references = candidate_card_references(candidate)
+        references = transition_card_references(context, candidate)
         targets_opponent = any(
             reference.player_index is not None
             and reference.player_index != int(context.actor)
             for reference in references
         )
         if not (
-            candidate_has_role(candidate, MechanicRole.GUST)
+            transition_has_role(context, candidate, MechanicRole.GUST)
             or (
-                prompt.context in _GUST_CONTEXTS
+                transition_has_code(context, candidate, *_GUST_CODES)
                 and targets_opponent
-                and any(
-                    isinstance(option, CardOption)
-                    for option in context.selected_options(candidate)
-                )
             )
         ):
             return None

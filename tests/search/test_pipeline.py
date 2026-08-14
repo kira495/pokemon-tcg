@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 from pokemon_tcg_ai.decks import load_deck
 from pokemon_tcg_ai.models import PlayerIndex
 from pokemon_tcg_ai.observation import parse_observation
@@ -120,6 +122,7 @@ def test_pipeline_composes_common_world_search_and_updates_knowledge_once():
         known_hypotheses=((fire, 1.0, "known", "fire"),),
         unknown_library=((fire, 1.0, "library", "fire"),),
         unknown_mass=0.25,
+        open_world_prior_mass=0.0,
     )
     arena = _TerminalArena(phase2.StrategicPhaseTwoTest.link_index)
 
@@ -139,13 +142,18 @@ def test_pipeline_composes_common_world_search_and_updates_knowledge_once():
     assert result.selected_indices == (1,)
     assert result.search.trace.outcome == SearchOutcome.SEARCH_OVERRIDE
     assert result.worlds.is_usable
-    assert len(result.worlds.worlds) == 4
+    # This board-only decision does not depend on hidden order, so one exact
+    # representative is sufficient even though the budget permits four.
+    assert len(result.worlds.worlds) == 1
+    assert result.worlds.sample_weight == 1.0
+    assert result.worlds.represented_mass == 1.0
+    assert result.worlds.completed_mass == 1.0
     assert len(result.public_knowledge.processed_observation_fingerprints) == 1
     assert arena.closed
     assert arena.live_node_count == 0
 
 
-def test_pipeline_retains_baseline_when_validated_library_cannot_explain_state():
+def test_pipeline_residual_world_cannot_authorize_an_override():
     parsed = _actionable()
     fire = tuple(
         load_deck(ROOT / "configs" / "decks" / "fire_test.csv")
@@ -158,8 +166,7 @@ def test_pipeline_retains_baseline_when_validated_library_cannot_explain_state()
         unknown_mass=1.0,
     )
 
-    def should_not_open():
-        raise AssertionError("unusable belief must skip native search")
+    arena = _TerminalArena(phase2.StrategicPhaseTwoTest.link_index)
 
     result = run_search_pipeline(
         parsed,
@@ -168,12 +175,21 @@ def test_pipeline_retains_baseline_when_validated_library_cannot_explain_state()
         controlled_deck_profile=phase2.StrategicPhaseTwoTest.profile,
         root_player=PlayerIndex.PLAYER_0,
         opponent_prior=prior,
-        arena_factory=should_not_open,
+        arena_factory=lambda: arena,
         search_config=_config(),
     )
 
-    assert not result.belief.is_supported
-    assert not result.worlds.is_usable
+    assert result.belief.is_supported
+    assert math.isclose(
+        result.belief.summary.open_world_probability,
+        1.0,
+        abs_tol=1e-12,
+    )
+    assert result.belief.summary.belief_health == 0.0
+    assert result.worlds.is_usable
+    assert result.worlds.represented_mass < 1.0
+    assert result.worlds.completed_mass == result.worlds.represented_mass
+    assert sum(world.validation_mass for world in result.worlds.worlds) == 0.0
+    assert result.search.trace.outcome == SearchOutcome.HEURISTIC_RETAINED
     assert result.selected_indices == result.baseline.selected_indices
-    assert result.search.trace.outcome == SearchOutcome.SEARCH_SKIPPED
-    assert "world_batch_unusable" in result.search.gate.reason_codes
+    assert arena.closed

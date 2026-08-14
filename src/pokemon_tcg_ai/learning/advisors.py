@@ -18,7 +18,7 @@ from .prior import SparseLinearPolicyPrior
 from .value import SparseLinearLeafValue
 
 
-LEARNING_ADVISOR_VERSION = "shared-learning-advisors.v4"
+LEARNING_ADVISOR_VERSION = "shared-learning-advisors.v5"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -60,6 +60,22 @@ class SharedCandidatePriorAdvisor:
                 or actor == state.root_player
             )
         )
+        graph = state.plan_graphs[int(actor)]
+        viable_allocations = tuple(
+            allocation
+            for allocation in graph.allocations
+            if allocation.status.value in {"exact", "possible"}
+        )
+        resource_slack = tuple(
+            allocation.minimum_resource_slack
+            for allocation in viable_allocations
+            if allocation.minimum_resource_slack is not None
+        )
+        deadline_slack = tuple(
+            allocation.minimum_deadline_phase_slack
+            for allocation in viable_allocations
+            if allocation.minimum_deadline_phase_slack is not None
+        )
         numeric = {
             "turn": snapshot.turn if snapshot is not None else None,
             "turn_action_count": (
@@ -82,6 +98,19 @@ class SharedCandidatePriorAdvisor:
             "active_plan_count": len(actor_plans),
             "obligation_count": len(actor_obligations),
             "uncertainty_count": len(actor_uncertainty),
+            "joint_goal_count": len(graph.goals),
+            "joint_route_count": len(graph.routes),
+            "compatible_allocation_count": len(viable_allocations),
+            "mutually_exclusive_plan_pair_count": len(
+                graph.mutually_exclusive_plan_pairs
+            ),
+            "minimum_joint_resource_slack": (
+                min(resource_slack) if resource_slack else None
+            ),
+            "minimum_joint_deadline_slack": (
+                min(deadline_slack) if deadline_slack else None
+            ),
+            "joint_graph_truncated": float(graph.truncated),
         }
         categorical = {
             "prompt_context": (
@@ -154,6 +183,7 @@ class SharedCandidatePriorAdvisor:
         encoded: list[CandidateFeatures] = []
         for candidate in candidates:
             assessment = assessment_by_id.get(candidate.candidate_id)
+            impact = assessment.plan_impact if assessment is not None else None
             encoded.append(
                 encode_search_candidate(
                     candidate.candidate_id,
@@ -171,6 +201,27 @@ class SharedCandidatePriorAdvisor:
                     unknown_semantics=candidate.unknown_semantics,
                     roles=candidate.role_tags,
                     context=context,
+                    joint_routes_lost=(
+                        len(impact.routes_lost) if impact is not None else 0
+                    ),
+                    joint_plans_disabled=(
+                        len(impact.plans_disabled) if impact is not None else 0
+                    ),
+                    joint_opportunity_cost_count=(
+                        len(impact.opportunity_costs) if impact is not None else 0
+                    ),
+                    joint_conflict_count=(
+                        len(impact.conflicts) if impact is not None else 0
+                    ),
+                    joint_resource_slack_delta=(
+                        impact.resource_slack_delta if impact is not None else None
+                    ),
+                    joint_deadline_slack_delta=(
+                        impact.deadline_slack_delta if impact is not None else None
+                    ),
+                    joint_categorical=(
+                        impact.categorical if impact is not None else False
+                    ),
                 )
             )
         prediction = self.model.predict(context, encoded)

@@ -2,27 +2,26 @@
 
 from __future__ import annotations
 
-from ...actions import EvolveOption
-from ...cabt_protocol import SelectContext
 from ...models import CardReference, Zone
 from ..candidates import CandidateSelection
 from ..knowledge import EvolutionPathQuery
+from ..transitions import ActionKind
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_card_references,
     reference_matches,
     signal,
+    transition_card_references,
+    transition_has_action,
+    transition_has_code,
 )
 
 
-_EVOLUTION_CONTEXTS = frozenset(
-    {
-        SelectContext.EVOLVES_FROM,
-        SelectContext.EVOLVES_TO,
-        SelectContext.EVOLVE,
-    }
+_EVOLUTION_CODES = (
+    "context:EVOLVES_FROM",
+    "context:EVOLVES_TO",
+    "context:EVOLVE",
 )
 
 
@@ -34,26 +33,21 @@ class EvolutionPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        prompt = context.prompt
-        if prompt is None:
-            return None
         if not (
-            any(
-                isinstance(option, EvolveOption)
-                for option in context.selected_options(candidate)
-            )
-            or prompt.context in _EVOLUTION_CONTEXTS
+            transition_has_action(context, candidate, ActionKind.EVOLVE)
+            or transition_has_code(context, candidate, *_EVOLUTION_CODES)
         ):
             return None
 
+        transition = context.transition_for(candidate)
         card_ids = tuple(
             reference.card_id
-            for reference in candidate_card_references(candidate)
+            for reference in transition_card_references(context, candidate)
             if reference.card_id is not None
         )
         evolution_card_ids = tuple(
             reference.card_id
-            for reference in candidate.subject_references
+            for reference in transition.source_entities
             for definition in (context.definition(reference),)
             if (
                 reference.card_id is not None
@@ -64,7 +58,7 @@ class EvolutionPlanner:
         )
         own_targets = tuple(
             reference
-            for reference in candidate.target_references
+            for reference in transition.target.exact_entities
             if reference.player_index == int(context.actor)
         )
         enabled: set[str] = set()

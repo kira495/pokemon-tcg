@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from types import MappingProxyType
-from typing import Mapping
+from typing import TYPE_CHECKING, Mapping
 
 from ..component_identity import ComponentReference
 from ..effects.ir import TriggerKind
@@ -23,8 +23,12 @@ from ..models import (
 )
 
 
-HEURISTIC_CONTRACTS_VERSION = "heuristic-contracts.v1"
-DECK_PROFILE_SCHEMA_VERSION = "deck-profile.v2"
+if TYPE_CHECKING:
+    from .transitions import SemanticActionTemplate
+
+
+HEURISTIC_CONTRACTS_VERSION = "heuristic-contracts.v2"
+DECK_PROFILE_SCHEMA_VERSION = "deck-profile.v3"
 
 # Versions the doc's confidence-combination policy (conjunctions take the
 # minimum, independently sufficient alternatives take the maximum, values
@@ -289,6 +293,7 @@ class DeckProfile:
     recovery_access: tuple[CapabilityAccess, ...]
     prize_liabilities: tuple[PrizeLiability, ...]
     unknown_capabilities: tuple[MechanicRoleEvidence, ...]
+    action_templates: tuple[SemanticActionTemplate, ...] = ()
     diagnostics: tuple[DeckProfileDiagnostic, ...] = ()
     contracts_version: str = HEURISTIC_CONTRACTS_VERSION
 

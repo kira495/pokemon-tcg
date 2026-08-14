@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
-from ...actions import PlayOption, ToolCardOption
 from ..candidates import CandidateSelection
 from ..contracts import MechanicRole
+from ..transitions import ActionKind
 from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_card_references,
-    candidate_has_role,
     signal,
+    transition_card_references,
+    transition_has_action,
+    transition_has_code,
+    transition_has_role,
 )
 
 
@@ -23,21 +25,17 @@ class ToolPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        options = context.selected_options(candidate)
         definitions = tuple(
             definition
-            for reference in candidate_card_references(candidate)
+            for reference in transition_card_references(context, candidate)
             for definition in (context.definition(reference),)
             if definition is not None
         )
         if not (
-            candidate_has_role(candidate, MechanicRole.TOOL_SUPPORT)
+            transition_has_role(context, candidate, MechanicRole.TOOL_SUPPORT)
             or any(definition.is_tool for definition in definitions)
-            or any(isinstance(option, ToolCardOption) for option in options)
-            or any(
-                isinstance(option, PlayOption)
-                for option in options
-            )
+            or transition_has_code(context, candidate, "option:TOOL_CARD")
+            or transition_has_action(context, candidate, ActionKind.PLAY_CARD)
             and any(definition.is_tool for definition in definitions)
         ):
             return None
@@ -52,7 +50,8 @@ class ToolPlanner:
                 "tool_adds_persistent_capability",
             )
         ]
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.RETREAT_SUPPORT,
             MechanicRole.SWITCH_SELF,
@@ -66,7 +65,8 @@ class ToolPlanner:
                     "tool_supports_movement",
                 )
             )
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.DAMAGE_MODIFICATION,
             MechanicRole.DAMAGE_PREVENTION,
@@ -81,7 +81,8 @@ class ToolPlanner:
                     "tool_supports_damage_or_survival",
                 )
             )
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.ATTACK_DAMAGE,
             MechanicRole.ATTACK_SCALING,

@@ -27,6 +27,13 @@ learned artifact is promoted yet: the empirical,
 seat-balanced held-out improvement criterion remains deliberately unmet until
 real evaluation evidence passes the gate.
 
+The post-`f02b001` hardening work is fully cataloged in
+[changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
+The live design now treats evidence authority as a first-class dimension:
+observer perspective, transition reachability, categorical versus soft value,
+native chance control, opponent-dependency class, and posterior-mass semantics
+must agree before search may change the heuristic baseline.
+
 ## Decisions made here
 
 1. There is one shared agent, not one policy implementation per deck.
@@ -54,6 +61,20 @@ real evaluation evidence passes the gate.
     deck ID may be diagnostic metadata but must not be the only conditioning
     input.
 14. Hard tactical invariants and the legal fallback remain outside learning.
+15. A resource count does not prove a transition; exact source, target, CABT
+    option, action window, quantity, and deadline belong to requirement
+    reachability.
+16. The opponent-list catalog is not closed-world. A fixed out-of-catalog
+    component remains explicit, and rejected catalog mass is never donated to
+    it.
+17. Sample weight, represented mass, completed mass, validated mass,
+    paired-validated mass, and agreement mass have different meanings.
+18. A non-root actor observation is not a root leaf. Nonterminal evaluation
+    requires root-safe projection; terminal results are decoded directly.
+19. Native chance evidence and analytic candidate-chance diagnostics are
+    separate. The latter do not reorder, aggregate, or authorize overrides.
+20. Override authority is typed as visible tactical proof, paired categorical,
+    paired deterministic milestone, or paired utility evidence.
 
 ## Fallback terminology
 
@@ -168,13 +189,13 @@ src/pokemon_tcg_ai/
 │   ├── role_manifest.py      checked corpus role counts and fingerprint
 │   ├── deck_profile.py       exact-deck static analysis
 │   ├── knowledge.py          persistent public evidence and resource ledger
-│   ├── redaction.py          conservative opponent-observer view
+│   ├── redaction.py          opponent view + root-safe successor projection
 │   ├── facts.py              belief-independent observation facts
 │   ├── strategic_state.py    per-observation derived strategic view
-│   ├── plans.py              Prize, attack, survival, and continuity plans
+│   ├── plans.py              plans + deadline/transition reachability
 │   ├── oracles.py            proven tactical facts and explicit unknowns
 │   ├── candidates.py         legal tuple generation and role diversity
-│   ├── evaluator.py          transparent state/leaf feature evaluation
+│   ├── evaluator.py          hierarchical policy + leaf/milestone evaluation
 │   ├── intent.py             dependent-prompt semantic continuity
 │   ├── baseline.py           complete reusable heuristic composition
 │   └── planners/
@@ -196,14 +217,16 @@ src/pokemon_tcg_ai/
 ├── search/
 │   ├── native.py             typed CABT search adapter and arena lifecycle
 │   ├── belief.py             hidden-zone constraints and joint allocation
-│   ├── posterior.py          validated-list prior and hard conditioning
-│   ├── worlds.py             weighted exact SearchBegin materialization
+│   ├── deck_profiles.py      lightweight opponent hierarchy/capabilities
+│   ├── posterior.py          hierarchical exact-list/open-world conditioning
+│   ├── worlds.py             contextual strata + exact SearchBegin worlds
 │   ├── boundaries.py         effect/turn/reply stopping conditions
 │   ├── rollout.py            contingent continuation policies
-│   ├── engine.py             budgeted search orchestration
-│   ├── aggregate.py          paired estimates and override policy
-│   ├── trace.py              stable, serializable search evidence
-│   └── pipeline.py           knowledge→belief→baseline→worlds→search seam
+│   ├── chance.py             exact scoped chance primitives/certificates
+│   ├── engine.py             routed, projection-safe search orchestration
+│   ├── aggregate.py          paired typed evidence and override policy
+│   ├── trace.py              authenticated v10 search evidence
+│   └── pipeline.py           knowledge→belief→baseline→chance/worlds→search
 ├── learning/
 │   ├── contracts.py          examples, sparse features, and model schemas
 │   ├── dataset.py            frozen grouped datasets and manifests
@@ -372,8 +395,9 @@ The initial combination policy is:
   input;
 - one of several independently sufficient alternatives may use the
   highest-confidence supported alternative;
-- weighted world aggregation reports posterior coverage and sampling
-  uncertainty separately from semantic confidence;
+- weighted world aggregation reports sample, represented, completed,
+  validated, and paired mass plus sampling uncertainty separately from
+  semantic confidence;
 - a hard proof requires every required premise to be exact and carries its
   premises explicitly;
 - missing inputs remain masked and lower downstream confidence.
@@ -422,6 +446,7 @@ DeckProfile
   evolution_graph
   attack_blueprints[]
   capability_sources[]            role -> source components/cards
+  action_templates[]              versioned strategic-transition semantics
   energy_supply
   search_access
   recovery_access
@@ -502,6 +527,25 @@ An archetype prediction may be an explanatory feature or opponent-belief
 component, but behavior must be expressible through profile capabilities,
 runtime state, and learned shared parameters.
 
+### Lightweight opponent catalog profiles
+
+The opponent library uses a second, cheaper static shape in
+`search/deck_profiles.py`. `DeckVariantProfile` does not replace the rich
+runtime `DeckProfile`; it makes a large list catalog cheap enough to organize
+before a concrete world needs full compilation.
+
+It records family/archetype IDs, strategic-core and backup attackers,
+committed evolution lines, support packages, Energy supply, Prize structure,
+setup floor, damage band, and bounded capability strengths. Families follow a
+supported attack plan rather than every one-copy tech. Archetypes are more
+specific, while package IDs preserve decision-relevant response engines.
+
+Catalog Energy acceleration uses a stricter semantic filter than the general
+runtime role ontology. Ordinary Energy supply, attack-cost reduction,
+ambiguous attachment movement, and opponent-owned movement do not become an
+acceleration package. Catalog profiles make structural grouping claims only;
+they never claim a capability is currently legal or reachable.
+
 ## Persistent public knowledge and beliefs
 
 ### Separate three kinds of state
@@ -581,14 +625,29 @@ BeliefState
   own_hidden_zone_constraints
   opponent_hidden_zone_constraints
   unsupported_evidence[]
-  effective_hypothesis_count
+  materialized_effective_hypothesis_count
+  total_component_effective_sample_size
+  hierarchy + capability profiles
+  likelihood factors and terms
+  unresolved_open_world_probability
+  repair_assessments[]
   sampler_version
   diagnostics[]
 ```
 
 The posterior is reproducible from the evidence fingerprint, priors, and belief
-version. Heuristics receive only an immutable summary needed for expected
-resource features; search owns concrete particles and hidden allocations.
+version. Heuristics receive only an immutable `BeliefSummary`; search owns
+concrete particles and hidden allocations. The summary keeps materialized and
+total-component ESS, entropy, exact-list/family/archetype concentration,
+capability probability intervals, belief health, total open-world probability,
+and unresolved open-world probability separate.
+
+The prior reserves 10% for compatible out-of-catalog decks. Exact catalog
+lists and that component are conditioned separately. Contradicted catalog
+atoms receive zero likelihood and disappear during normalization; their mass
+is not transferred to the open-world reserve. Common reveals use catalog
+document frequency and are approximately neutral, while signature and setup
+evidence is tempered and recorded as named likelihood terms.
 
 ### Own deck versus opponent deck
 
@@ -601,24 +660,24 @@ For the controlled player:
 
 For the opponent:
 
-- the prior is a distribution over complete legal decklists or constrained
-  archetype/list templates;
+- the prior is a distribution over complete validated catalog decklists plus
+  a separately weighted open-world component;
 - revealed cards update that distribution;
 - each sampled list must allocate cards consistently to visible zones, hand,
   deck, and Prizes.
 
-An "unknown opponent" component must remain in the mixture so that all
-probability mass is not forced onto a known but incompatible archetype. It
-still must materialize a complete validated 60-card list before `SearchBegin`.
-The initial implementation samples this component from a broad library of
-validated format-legal lists, conditioned on revealed cards. It does not fill
-the remainder with arbitrary individually legal cards.
+The open-world component may stay unresolved. Only after all exact catalog
+lists are contradicted can it fund a bounded set of repaired 60-card witness
+decks. Each repair records edit count, core/Energy/evolution damage,
+materialization quality, and unresolved remainder. A witness cap never makes
+omitted reserve mass disappear.
 
-If no library hypothesis can explain the observations, the belief records
-unsupported evidence and native search that requires those hidden arrays is
-reduced or skipped. A future generative deck-completion model is possible, but
-is outside the first belief implementation. Search must not invent an invalid
-or strategically incoherent opponent list merely to satisfy the native API's
+If no materialized hypothesis can safely explain the observations, the belief
+records unsupported or unresolved evidence and native search that requires
+those hidden arrays is reduced or skipped. A richer generative
+deck-completion model is possible, but it must still emit validated lists and
+disclose its mass semantics. Search must not invent an invalid or
+strategically incoherent opponent list merely to satisfy the native API's
 array lengths.
 
 ## Runtime `StrategicState`
@@ -738,7 +797,7 @@ ZoneCapacityQuery
   owner
 
 ActionWindowQuery
-  supporter / attachment / retreat / stadium / ability
+  supporter / attachment / evolution / retreat / stadium / ability
   owner
 
 BoardPresenceQuery
@@ -779,6 +838,13 @@ ResourceCount
 Unknown is not zero. Expected counts are belief estimates and must not be used
 as hard availability.
 
+Turn-usage flags and legal action windows are also different facts. Supporter
+and Stadium flags can prove a quota used/unused when CABT supplies them.
+Attachment, evolution, and retreat are proven available only when the current
+decisive CABT `MAIN` prompt offers the corresponding option. A known-unused
+quota outside that prompt remains possible availability because the exact
+target or legality may still be absent.
+
 ### Physical cards versus effective units
 
 Energy planners preserve the representation distinction:
@@ -797,8 +863,10 @@ A plan is an inspectable strategic hypothesis:
 
 > achieve a goal by satisfying these requirements before these deadlines.
 
-It is not a promise that the requirements can be executed through handwritten
-transitions. CABT search tests concrete lines.
+The plan builder does not execute handwritten transitions, but it now records
+which transition would satisfy every requirement and whether that transition
+is reachable from the current CABT option surface. Search remains the authority
+for executing concrete lines.
 
 ### Initial plan kinds
 
@@ -869,6 +937,9 @@ Requirement
   deadline
   alternatives[]
   reusable_or_consumed
+  use                    present / acquire / attach / evolve / move-active
+  target                 exact CardReference when the transition needs one
+  reachability
   confidence
 ```
 
@@ -879,6 +950,32 @@ Requirements describe needed strategic facts such as:
 - two Fire units must be attached before attacking;
 - one Bench slot must remain open;
 - the only gust provider must remain unspent for the final Prize target.
+
+`RequirementReachability` keeps existence separate from a usable route:
+
+```text
+RequirementReachability
+  status                 available_now / guaranteed_by_deadline /
+                         probabilistic_by_deadline / possibly_exists /
+                         exists_without_route / unreachable / unknown
+  deadline
+  required_quantity
+  guaranteed_quantity
+  possible_quantity
+  routes[]               current / attach / tutor / recovery / evolve /
+                         retreat / switch
+  route_dependencies[]   provider identity + source zone + quantities
+  probability            optional lower/upper bound
+  confidence
+  evidence[]
+```
+
+Only an exact current CABT option can prove a transition route. A profile
+residual, printed role, hidden-zone count, or look prompt may support
+`possibly_exists` or `unknown`, but cannot become guaranteed acquisition,
+attachment, evolution, or movement. Alternative selection may prefer unknown
+over a resource proven to have no route; goal-transition proof keeps unknown
+incomparable rather than assigning it a categorical numeric rank.
 
 ### `Obligation`
 
@@ -916,6 +1013,20 @@ Plan C: promote a wall and prepare a two-turn attacker
 
 Heuristics generate role-diverse candidates that preserve these alternatives.
 Search decides which concrete line performs best.
+
+### Executed goal certificates
+
+`GoalCertificate` is a stronger, optional layer over a plan and its
+obligations. It requires explicit CABT terminal, successor, or complete-line
+authority and can bind consumed requirements to exact reserved physical
+providers. A feasible plan or satisfied obligation cannot issue a certificate
+by itself.
+
+Certificates are scoped to one goal. They do not prove global
+irreplaceability, and a sampled-world certificate is categorical only when it
+declares complete represented mass. Production prompt-local baseline
+construction intentionally does not create certificates; the APIs remain for
+executed-line evaluation and tests.
 
 ## Candidate contract
 
@@ -1011,6 +1122,8 @@ HeuristicAssessment
   plans_enabled[]
   plans_disabled[]
   diagnostics[]
+  line_outcome              optional executed-line evidence
+  line_outcome_availability evaluated / not_evaluated
 ```
 
 `forbidden` here means strategically forbidden by a proven invariant, not
@@ -1055,6 +1168,32 @@ action_window_cost
 Scores are comparable among candidates for the same prompt and evaluation
 version. Until calibrated, they are not probabilities and must not be compared
 across evaluator versions as if units were stable.
+
+### Hierarchical policy order
+
+A collection is not sorted by `total_score` alone. The current comparator
+applies hard safety, exact line outcome, hard classification, deterministic
+milestone nondominated fronts, risk-adjusted within-class value, confidence,
+catastrophic risk, semantic line length, and stable identity in that order.
+`PolicyDecisionLevel` records the first tier that decided a comparison.
+
+`LineOutcome` supplies a narrow categorical class plus
+`WithinClassEvaluation(floor, likely, ceiling, confidence,
+catastrophic_risk)`. Exact terminal win/loss and proven avoidable immediate
+loss form the narrow outer hierarchy. A draw, generic goal survival, board
+strength, flexibility, and Prize tempo remain within class unless an executed
+CABT proof supplies stronger authority.
+
+`DeterministicMilestoneVector` records terminal and strategic diagnostics, but
+only completed root attacks, certified Prize-clock lower bound, and exact
+catastrophic failure participate in Pareto dominance. Nondominated fronts are
+extracted deterministically because a partial Pareto relation cannot be safely
+encoded by a pairwise scalar comparator.
+
+`RiskPostureDecision` changes only within-class uncertainty. Automatic
+Conservative/Pressing posture requires exact Prize clocks and categorical
+route evidence; otherwise it remains Balanced. Confidence and catastrophic
+risk stay separate.
 
 ### Confidence
 
@@ -1263,10 +1402,14 @@ aborts search and selects the validated heuristic baseline.
 ```text
 DeterminizedWorld
   world_id
-  posterior_weight
+  sample_weight                 quadrature weight, not coverage
+  represented_mass
+  validation_mass
+  atomic_hypothesis_mass
   own_deck_order[]
   own_prize_assignment[]
   opponent_deck_profile
+  opponent_deck_fingerprint
   opponent_deck_order[]
   opponent_prize_assignment[]
   opponent_hand[]
@@ -1274,6 +1417,13 @@ DeterminizedWorld
   evidence_fingerprint
   sampler_version
   evaluation_schedule_group
+  capability_stratum
+  archetype_id
+  stratum_id + stratum_members[]
+  selection_kind + selection_reason
+  open_world_witness
+  stress_tail
+  representation_is_certified
   diagnostics[]
 ```
 
@@ -1283,6 +1433,12 @@ satisfied. Lists that CABT does not request for a particular root, such as the
 selecting player's deck while exposed deck candidates are already materialized,
 are marked not applicable rather than populated speculatively.
 
+`sample_weight` is an estimator weight. `represented_mass` is the posterior
+region assigned to this representative. `validation_mass` is the portion
+directly validated by the exact evaluated list. A shared archetype/capability
+signature can justify representative quadrature, but not exact-list
+validation.
+
 ### Sampling principles
 
 - Sample without replacement from a complete candidate multiset.
@@ -1291,6 +1447,16 @@ are marked not applicable rather than populated speculatively.
 - Use weighted particles when opponent list hypotheses have unequal posterior
   probability.
 - Compare every root candidate over the same accepted world batch.
+- Group exact catalog atoms by exact-list identity, archetype, capability,
+  structural response key, and decision context without merging open-world
+  witnesses into exact-list strata.
+- Reserve major archetypes, a materializable open-world witness, and a
+  decision-relevant capability stress tail before weighted farthest-first
+  diverse fill.
+- Repeat a selected stratum for hidden allocation variance only when the
+  current decision actually depends on a hidden zone.
+- Keep unresolved open-world mass unrepresented instead of relabeling it as a
+  sampled catalog world.
 - Use a separate batch for evaluation experiments when tuning the sampler.
 - Store only hashes or redacted summaries in traces intended for public use.
 
@@ -1366,9 +1532,11 @@ complete_one_opponent_reply
 complete_next_forced_tactical_response
 ```
 
-The default search configuration uses `complete_own_turn`. One bounded
-opponent reply is available as an ablation, not assumed automatically
-superior.
+The production default is `complete_current_effect`. `complete_own_turn` is
+available only for a well-formed root turn and uses the root-safe projection
+at a non-root handoff. A bounded opponent reply is evidence-gated by belief
+health, capability concentration, completed/validated mass, open-world mass,
+and decision impact; it is a policy rollout, not minimax proof.
 
 ## Continuation policies
 
@@ -1450,11 +1618,9 @@ sub-decisions.
 ### Chance prompts
 
 The default first search uses CABT's normal random stream with
-`manual_coin=False`. If `manual_coin=True` is enabled for an experiment,
-coin-result prompts are chance nodes with the engine-defined outcome
-probabilities. They are never sent to a player policy as actions to maximize.
-All candidate generation, traces, and node counts must distinguish chance
-branches from player selections.
+`manual_coin=False`. `manual_coin=True` is rejected by `SearchEngineConfig`:
+explicit native chance-node branching is not implemented, and accepting the
+flag would turn every reached coin prompt into a silent all-world failure.
 
 The current native search states share the search agent's RNG rather than
 cloning an independent random stream into every branch. Consequently, using
@@ -1463,12 +1629,28 @@ branch execution order and different numbers of random operations can change
 which outcomes a candidate receives. World pairing controls hidden allocation,
 not all chance noise.
 
-Every rollout records observed coin/random-event counts and its execution
-ordinal. Candidate order is counterbalanced across worlds rather than always
-giving one candidate the first portion of the shared stream. Coin-sensitive
-decisions may use explicit `manual_coin=True` chance branching or repeated
-rollouts. Any future native change that supplies per-branch controllable RNG
-state requires its own semantic and reproducibility audit.
+Every rollout records typed chance status, observed random-event counts,
+coverage, method, sample count, and uncertainty. Candidate order is
+counterbalanced across worlds rather than always giving one candidate the
+first portion of the shared stream. A draw/coin/shuffle without exhaustive
+control is `uncontrolled`; missing proof is `unknown`. Neither may authorize
+an override. Any future native change that supplies per-branch controllable
+RNG state requires its own semantic and reproducibility audit.
+
+Pure-Python analytic chance is a separate diagnostic path. The pipeline can
+prove exact hypergeometric success for a fixed unconditional self-draw from an
+exact exchangeable controlled-deck belief and one fully decomposed urgent
+plan. Each certificate binds the candidate, state, belief, plan,
+requirements, deadline, draw count, population, and exact method. Optional or
+conditional effects, fixed deck positions, ambiguous plans, overlapping
+consumed requirements, and reused attachment windows fail closed.
+
+These candidate-local certificates can be compared only within an identical
+question scope and tactical class. They currently do not reorder candidates,
+change native leaf chance, enter aggregation, or authorize an override because
+equivalent implicit action-cost/window footprints have not been proved.
+Finite weighted enumeration exists as a pure exact primitive, not as a claim
+that CABT runtime coin branching is complete.
 
 ## First search algorithm
 
@@ -1484,8 +1666,13 @@ For one real actionable prompt:
    baseline.
 6. Decide whether the position deserves search based on impact, uncertainty,
    branching, and remaining budget.
-7. Sample one shared batch of determinized worlds.
-8. Evaluate world-major. For each world, evaluate every currently surviving
+7. Build a decision-specific world-selection context, sample one shared batch
+   of representative strata, and keep sample/represented/validated mass
+   separate.
+8. Build optional analytic candidate-chance diagnostics over only the retained
+   and search-capped candidates.
+9. Route to the deepest evidence-supported semantic horizon.
+10. Evaluate world-major. For each world, evaluate every currently surviving
    root candidate, including the heuristic baseline, before advancing to the
    next world:
    - create a native root;
@@ -1493,13 +1680,16 @@ For one real actionable prompt:
    - run the immediate-successor oracle on the executed CABT child;
    - resolve the effect contingently;
    - continue to the configured strategic boundary;
-   - evaluate the leaf from the real root perspective;
+   - decode terminal CABT results directly or project a non-root nonterminal
+     boundary into a conservative root-safe evaluator view;
+   - type chance, opponent dependency, categorical outcome, milestone, and
+     mass evidence;
    - release all nodes as soon as they are no longer needed.
-9. Aggregate paired candidate results over worlds.
-10. Override the heuristic baseline only when the paired evidence passes the
+11. Aggregate paired candidate results over complete common-world rounds.
+12. Override the heuristic baseline only when one typed evidence path passes
     override gate.
-11. Return only the selected root tuple and a complete trace summary.
-12. Close the native arena in all cases.
+13. Return only the selected root tuple and a complete trace summary.
+14. Close the native arena in all cases.
 
 This is a root-batched bounded search. Beam widening or a deeper internal tree
 can be added behind the same contracts after the first experiment identifies
@@ -1521,11 +1711,16 @@ comparing it with incumbents, budget permitting.
 ```text
 CandidateEstimate
   candidate_id
+  intended_worlds
   completed_worlds
   failed_worlds
-  posterior_weight_covered
+  sample_mass
+  represented_mass
+  completed_mass
+  validated_mass
+  paired_validated_mass
+  agreement_mass
   paired_worlds
-  paired_posterior_weight_covered
   paired_effective_sample_size
   weighted_mean
   weighted_variance
@@ -1538,6 +1733,11 @@ CandidateEstimate
   paired_baseline_terminal_loss_rate
   paired_leaf_confidence
   paired_delta
+  paired_root_outcomes + rank deltas
+  paired_chance_status/methods/coverage/uncertainty
+  paired_dependency + evidence class
+  required/completed/paired/missing/losing strata
+  paired deterministic milestones + certificate
   random_event_counts
   latency
 
@@ -1582,9 +1782,10 @@ For paired world weights \(w_i\), effective sample size is:
 \frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}
 \]
 
-The gate uses paired posterior coverage and paired ESS, not raw completed-world
-count alone. A large number of negligible-weight particles is not strong
-evidence.
+The utility gate uses paired **validated** mass and paired ESS, not raw
+completed-world count, quadrature sample weight, or represented region. A
+large number of negligible-weight particles is not strong evidence, and an
+archetype representative is not direct validation of a different exact list.
 
 The initial gate requires:
 
@@ -1594,6 +1795,26 @@ The initial gate requires:
 - a conservative uncertainty bound above the override threshold;
 - no materially higher terminal-loss rate on the paired worlds;
 - adequate paired candidate-and-baseline leaf confidence.
+
+Those conditions describe the paired soft-utility path. The complete gate has
+four typed override bases:
+
+1. `visible_tactical_proof`: a root-visible deterministic terminal win may
+   bypass opponent-list coverage because the action is certified independent
+   of hidden opponent information;
+2. `paired_categorical`: consistent categorical improvement across every
+   required scheduled stratum;
+3. `paired_milestone`: typed deterministic Pareto improvement with a resolved
+   opponent-dependency class and no missing/losing required stratum; and
+4. `paired_utility`: the validated-mass/ESS/margin/uncertainty/loss/confidence
+   path above, restricted to exact-list-dependent soft evidence.
+
+Every leaf separately records native chance status and opponent dependency.
+Unknown or uncontrolled chance cannot drive an override. Profile-dependent
+categorical or milestone evidence must cover the complete common stratum
+schedule; it cannot cherry-pick favorable worlds. Open-world witnesses cannot
+claim profile/exact-list authority. Analytic candidate-draw vectors are
+post-chance diagnostics and never enter the deterministic-milestone path.
 
 If the heuristic baseline fails to produce valid leaves above its required
 coverage/ESS threshold, search is inconclusive and cannot override it. The real
@@ -1629,7 +1850,16 @@ Search can be skipped when:
 - there is only one legal candidate;
 - all non-fallback candidates are proven dominated;
 - representation health is below the search threshold;
+- the heuristic margin is wide and the decision is neither irreversible,
+  Prize-relevant, nor opponent-dependent;
 - remaining match time is below the protected fallback reserve.
+
+Search applicability and horizon routing are independent. Once search is
+applicable, an opponent-reply horizon still requires belief health,
+capability concentration, completed/validatable/profile-backed mass, bounded
+open-world probability, and an impactful opponent-dependent decision. Failed
+reply gates deterministically downgrade to current-effect/tactical search
+instead of aborting the safe local search.
 
 Budget records:
 
@@ -1695,21 +1925,23 @@ SearchTrace
   aggregation_config
   override_gate_config
   confidence_policy_version
-  evaluation_schedule
+  requested/effective horizon + route reasons
+  evaluation_schedule + stratum identity
   heuristic_baseline
   emergency_legal_fallback
   incoming_resolution_intent
-  candidates[]
-  sampled_world_summaries[]
+  candidates[] + retention/search-cap stages
+  candidate_chance_analysis
+  sampled_world_summaries[]       selection kind + explicit masses
   native_failures[]
   random_event_summaries[]
-  leaf_evaluations[]
-  candidate_estimates[]
+  leaf_evaluations[]              chance/dependency/outcome/milestones
+  candidate_estimates[]           paired masses/strata/evidence
   chosen_candidate
   outgoing_resolution_intent
   continuation_status
-  override_reason
-  fallback_reason
+  override_basis + evidence_class + reason
+  structured fallback reasons + dispositions
   elapsed
 ```
 
@@ -1728,6 +1960,13 @@ that field. Traces must distinguish:
 
 These traces are the source evidence for supervised examples, debugging
 artifacts, and promotion evidence.
+
+The current writer is `search-trace.v12`. The reader keeps frozen v6-v11
+payloads loadable, but legacy data cannot acquire new authority by omission:
+missing joint-plan, transition, chance, milestone, mass, or dependency fields remain unresolved, and
+forged types are rejected rather than coerced. The content fingerprint excludes
+observed wall-clock duration but binds the semantic evidence, state/profile
+identity, schedule, and gate versions.
 
 ## Learning interface
 
@@ -1845,6 +2084,13 @@ Per-deck retraining is an optimization option, not a runtime requirement.
 - No profile/planner dispatches on a named deck.
 - Role extraction respects Effect IR confidence.
 - Physical Energy and effective units never share a count field.
+- A current action window is proven by CABT legality, not merely by an unused
+  quota flag.
+- Requirement reachability preserves exact target, source zone, quantity,
+  deadline, and provider identity.
+- Plans and obligations for each actor use only that actor's observer ledger.
+- Deterministic milestone dominance uses only its certified axes and is stable
+  under candidate/input permutation.
 - Root action selection does not depend on sampled world identity.
 - Confidence composition follows the recorded policy version.
 - A dependent-prompt recommendation is reused only from actor-visible branch
@@ -1869,10 +2115,20 @@ Per-deck retraining is an optimization option, not a runtime requirement.
   override statistics.
 - Candidate-order counterbalancing prevents a permanent first/last execution
   position under the shared native RNG.
+- Non-root nonterminal boundaries are either root-safely projected or fail as
+  candidate-scoped evidence gaps; actor-private mutations cannot perturb the
+  projected root view.
+- Public event replays across independent actor/root cursors are counted once,
+  while genuinely repeated identical chance events remain distinct.
+- Sample, represented, completed, validated, paired, and agreement masses
+  never substitute for one another.
+- Unknown/uncontrolled chance and incomplete profile-stratum schedules cannot
+  authorize an override.
 
 ### Scenario suites
 
-The first suite should cover:
+The initial decision lab contains 23 hand-audited semantic cases across 15
+design anchors, including:
 
 - guaranteed lethal versus additional setup;
 - productive attack versus `END`;
@@ -1890,6 +2146,15 @@ The first suite should cover:
 - robust versus brittle choices across hidden worlds;
 - opaque-effect candidate retention.
 
+Cases state acceptable and forbidden semantic actions, partial pairwise
+preferences, and must-retain candidates rather than freezing transient prompt
+indices. Generic metamorphic transforms permute prompt options, swap seats,
+renumber physical serials, change irrelevant opponent hidden identity, insert
+an irrelevant legal action, and re-evaluate identical input. Search
+differentials report rescue, preservation, harmful override, fallback, and
+the closed failure stages `candidate_retention`, `root_projection`,
+`chance_certificate`, `native`, and `aggregation`.
+
 ### Metrics
 
 Heuristics:
@@ -1904,6 +2169,11 @@ Search:
 
 - paired value improvement over the heuristic baseline;
 - decision changes that improve/worsen exhaustive scenario value;
+- rescue rate per searched incorrect baseline, preservation rate per searched
+  correct baseline, and harmful-override rate per override;
+- sample/represented/completed/validated/paired/agreement mass separately;
+- native chance status/method/coverage and diagnostic analytic-certificate
+  acceptance/rejection separately;
 - determinization sensitivity;
 - wrapper/fallback failure rate;
 - nodes and latency by prompt class;
@@ -1919,7 +2189,12 @@ Learning:
 - search nodes saved at equal decision quality.
 
 Match win rate remains necessary but is too noisy and indirect to replace these
-diagnostics.
+diagnostics. `scripts/development/run_paired_battles.py` runs baseline and
+search candidate arms over seat-swapped, policy-label-matched schedules and
+records legality, fallback, latency, search, world, and chance telemetry. CABT
+does not expose a simulator seed through the battle ABI, so the harness
+explicitly reports no common-random-number control; cross-arm win
+differentials are diagnostic rather than causal paired estimates.
 
 ## Implementation sequence
 
@@ -1961,9 +2236,10 @@ prompts with a measured scenario baseline.
 
 1. Implement the typed native wrapper and strict arena lifecycle.
 2. Begin with known-deck/perfect-information test worlds.
-3. Force root candidates and resolve to `complete_own_turn`.
-4. Evaluate world-major with paired intersections, posterior coverage, ESS,
-   and a versioned override gate.
+3. Force root candidates and resolve to the current effect by default, with
+   evidence-gated own-turn/reply horizons and root-safe non-root projection.
+4. Evaluate world-major with paired intersections, explicit mass/chance/
+   dependency evidence, ESS, and a versioned override gate.
 5. Populate strategy-fusion-safe continuation recommendations.
 6. Add fault injection and memory-lifecycle tests.
 7. Expose the search-advised `strategic_search` policy with full heuristic
@@ -1976,10 +2252,11 @@ small deterministic scenario suite and always cleans up.
 
 1. Persist public event knowledge.
 2. Build own hidden-zone sampling.
-3. Add opponent decklist mixture, the validated-list unknown component, and
-   constrained allocation.
-4. Compare candidates over common worlds.
-5. Add risk and uncertainty aggregation.
+3. Add an exact-list catalog hierarchy, a separate 10% open-world component,
+   bounded repair witnesses, and constrained hidden allocation.
+4. Compare candidates over decision-conditioned common representative strata.
+5. Keep sample/represented/validated mass, posterior entropy/ESS, risk, and
+   uncertainty separate.
 
 Exit criterion: hidden-world scenario results are reproducible, evidence
 consistent, and free of root strategy fusion.

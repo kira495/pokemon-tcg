@@ -8,10 +8,16 @@ from pokemon_tcg_ai.card_db import load_card_db
 from pokemon_tcg_ai.decks import load_deck
 from pokemon_tcg_ai.effects.schema import RawEffectRecord, compile_effect
 from pokemon_tcg_ai.heuristics import (
+    ActionKind,
     DeckProfileBuildError,
     MechanicRole,
+    OutcomeNature,
+    ResourceConsumption,
+    SemanticTimepoint,
     build_deck_profile,
+    compile_intrinsic_action_templates,
 )
+from pokemon_tcg_ai.heuristics.knowledge import ActionWindow
 from pokemon_tcg_ai.links import build_definition_link_index
 from pokemon_tcg_ai.models import AttackDefinition, CardDefinition
 
@@ -268,6 +274,58 @@ class DeckProfileTest(unittest.TestCase):
         self.assertIn(
             MechanicRole.ATTACK_SCALING,
             blueprint.mechanic_roles,
+        )
+
+        template = next(
+            template
+            for template in profile.action_templates
+            if template.source_component == blueprint.source_component
+        )
+        self.assertEqual(template.action_kind, ActionKind.ATTACK)
+        self.assertEqual(template.outcome.nature, OutcomeNature.STOCHASTIC)
+        self.assertEqual(template.outcome.branch_coverage, 1.0)
+        self.assertTrue(
+            all(
+                branch.probability is not None
+                and branch.probability.is_exact
+                for branch in template.outcome.branches
+            )
+        )
+        self.assertTrue(
+            any(
+                requirement.code == "attached_attack_energy"
+                and requirement.consumption == ResourceConsumption.REUSABLE
+                for requirement in template.prerequisites
+            )
+        )
+        self.assertIn(ActionWindow.ATTACK, template.window_footprint.consumed)
+        self.assertEqual(
+            template.timing.earliest,
+            SemanticTimepoint.ATTACK_RESOLUTION,
+        )
+        self.assertEqual(template.timing.latest, template.timing.earliest)
+
+    def test_intrinsic_rule_templates_cover_cabt_action_families(self) -> None:
+        by_kind = {
+            template.action_kind: template
+            for template in compile_intrinsic_action_templates()
+        }
+        for kind in (
+            ActionKind.ATTACH,
+            ActionKind.EVOLVE,
+            ActionKind.RETREAT,
+            ActionKind.BENCH,
+            ActionKind.ATTACK,
+            ActionKind.SELECT_TARGET,
+            ActionKind.SELECT_RESOURCE,
+            ActionKind.PAY_COST,
+            ActionKind.END_TURN,
+            ActionKind.UNKNOWN,
+        ):
+            self.assertIn(kind, by_kind)
+        self.assertEqual(
+            by_kind[ActionKind.UNKNOWN].outcome.nature,
+            OutcomeNature.UNKNOWN,
         )
 
     def test_pokemon_item_is_a_valid_evolution_root_and_prize_liability(

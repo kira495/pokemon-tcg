@@ -12,6 +12,11 @@ from ..heuristics.baseline import (
     run_heuristic_baseline,
 )
 from ..heuristics.deck_profile import build_deck_profile
+from ..heuristics.evaluator import (
+    PolicyDecisionLevel,
+    explain_assessment_preference,
+    sort_assessments,
+)
 from ..heuristics.intent import IntentResolutionStatus, ResolutionIntent
 from ..heuristics.knowledge import PublicKnowledgeState
 from ..models import CardDefinition, PlayerIndex
@@ -23,6 +28,9 @@ from .base import (
     RankedOption,
     legal_fallback,
 )
+
+
+POLICY_RANK_SCORE_SCALE = "shared_policy_rank.v1"
 
 
 class StrategicHeuristicPolicy(Policy):
@@ -70,24 +78,44 @@ class StrategicHeuristicPolicy(Policy):
     def _ranked_options(
         result: HeuristicBaselineResult,
     ) -> tuple[RankedOption, ...]:
-        by_index: dict[int, tuple[float, str]] = {}
-        for assessment in result.assessments:
+        ordered = sort_assessments(
+            result.assessments,
+            posture=result.risk_posture,
+        )
+        by_index: dict[int, tuple[float, str, PolicyDecisionLevel]] = {}
+        for rank, assessment in enumerate(ordered):
             candidate = assessment.candidate
-            for index in candidate.selected_indices:
-                current = by_index.get(index)
-                proposal = (
-                    assessment.total_score,
-                    candidate.candidate_id,
+            if rank == 0:
+                deciding_level = result.selection_deciding_level
+            else:
+                explanation = explain_assessment_preference(
+                    ordered[rank - 1],
+                    assessment,
+                    posture=result.risk_posture,
                 )
-                if current is None or proposal > current:
-                    by_index[index] = proposal
+                deciding_level = explanation.deciding_level
+            public_score = float(len(ordered) - rank)
+            for index in candidate.selected_indices:
+                # Ordered assessments are strongest first, so the first
+                # complete candidate containing an option is its public rank.
+                by_index.setdefault(
+                    index,
+                    (
+                        public_score,
+                        candidate.candidate_id,
+                        deciding_level,
+                    ),
+                )
         return tuple(
             RankedOption(
                 choice_index=index,
                 score=score,
-                reason=f"best_complete_candidate:{candidate_id}",
+                reason=(
+                    f"best_complete_candidate:{candidate_id}:"
+                    f"policy_deciding_level:{deciding_level.value}"
+                ),
             )
-            for index, (score, candidate_id) in sorted(
+            for index, (score, candidate_id, deciding_level) in sorted(
                 by_index.items(),
                 key=lambda item: (
                     -item[1][0],
@@ -168,6 +196,10 @@ class StrategicHeuristicPolicy(Policy):
         self._remember_intent(result)
         self.last_result = result
         resolution = result.incoming_intent_resolution
+        posture_decision = result.risk_posture_decision
+        conservative_preservation = (
+            posture_decision.conservative_routes_preserve_plausible_win
+        )
         return Decision(
             selected_indices=result.selected_indices,
             ranked_options=self._ranked_options(result),
@@ -178,6 +210,42 @@ class StrategicHeuristicPolicy(Policy):
                     result.selected_candidate.candidate_id
                 ),
                 "selected_score": result.selected_assessment.total_score,
+                "selected_score_scale": (
+                    result.selected_assessment.score_scale
+                ),
+                "ranked_option_score_scale": POLICY_RANK_SCORE_SCALE,
+                "policy_deciding_level": (
+                    result.selection_deciding_level.value
+                ),
+                "line_outcome_availability": (
+                    result.selected_assessment.line_outcome_availability.value
+                ),
+                "line_outcome_class": (
+                    result.selected_assessment.line_outcome.outcome_class.value
+                    if result.selected_assessment.line_outcome is not None
+                    else None
+                ),
+                "risk_posture": result.risk_posture.value,
+                "risk_posture_decision": {
+                    "version": posture_decision.version,
+                    "explicit_override": (
+                        posture_decision.explicit_override
+                    ),
+                    "own_prize_clock": posture_decision.own_prize_clock,
+                    "opponent_prize_clock": (
+                        posture_decision.opponent_prize_clock
+                    ),
+                    "clock_delta": posture_decision.clock_delta,
+                    "low_risk_route_viable": (
+                        posture_decision.low_risk_route_viable
+                    ),
+                    "conservative_routes_preserve_plausible_win": (
+                        conservative_preservation
+                    ),
+                    "reason_codes": posture_decision.reason_codes,
+                    "proof_gaps": posture_decision.proof_gaps,
+                    "evidence": posture_decision.evidence,
+                },
                 "selected_confidence": (
                     result.selected_assessment.confidence
                 ),

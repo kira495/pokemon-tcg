@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from ...actions import CardOption
-from ...cabt_protocol import SelectContext
+from ...models import Zone
 from ..candidates import CandidateSelection
 from ..contracts import MechanicRole
 from .base import (
@@ -11,17 +10,20 @@ from .base import (
     PlannerContext,
     acquisition_impact,
     annotation,
-    candidate_card_references,
-    candidate_has_role,
     signal,
+    transition_card_references,
+    transition_has_code,
+    transition_has_role,
 )
 
 
-_TUTOR_CONTEXTS = frozenset(
-    {
-        SelectContext.LOOK,
-        SelectContext.EVOLVES_TO,
-    }
+_TUTOR_CODES = (
+    "context:LOOK",
+    "context:EVOLVES_TO",
+)
+_TUTOR_ACQUISITION_CODES = (
+    "context:TO_HAND",
+    "context:TO_HAND_ENERGY",
 )
 
 
@@ -33,28 +35,32 @@ class TutorPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        prompt = context.prompt
-        if prompt is None:
-            return None
+        transition = context.transition_for(candidate)
         if not (
-            candidate_has_role(candidate, MechanicRole.TUTOR)
+            transition_has_role(context, candidate, MechanicRole.TUTOR)
+            or transition_has_code(context, candidate, *_TUTOR_CODES)
             or (
-                prompt.context in _TUTOR_CONTEXTS
-                and any(
-                    isinstance(option, CardOption)
-                    for option in context.selected_options(candidate)
+                transition_has_code(
+                    context,
+                    candidate,
+                    *_TUTOR_ACQUISITION_CODES,
+                )
+                and bool(
+                    {Zone.DECK, Zone.LOOKING}.intersection(
+                        transition.source_zones
+                    )
                 )
             )
         ):
             return None
 
-        references = candidate_card_references(candidate)
+        references = transition_card_references(context, candidate)
         card_ids = tuple(
             reference.card_id
             for reference in references
             if reference.card_id is not None
         )
-        impact = acquisition_impact(context, card_ids)
+        impact = acquisition_impact(context, card_ids, transition)
         tags = ["tutor_target"]
         reasons = ["candidate_is_semantic_tutor_target"]
         signals = []
@@ -78,6 +84,18 @@ class TutorPlanner:
                         "tutor_enables_plan",
                         f"plans={len(impact.plans_enabled)}",
                     ),
+                )
+            )
+        elif impact.advanced:
+            tags.extend(("obligation_tutor", "obligation_tutor_progress"))
+            reasons.append("tutor_advances_multi_resource_obligation")
+            signals.append(
+                signal(
+                    "resource_sufficiency",
+                    min(0.5, 0.2 + 0.1 * len(impact.advanced)),
+                    impact.confidence,
+                    "tutor_partially_satisfies_obligation",
+                    f"obligations={len(impact.advanced)}",
                 )
             )
         else:

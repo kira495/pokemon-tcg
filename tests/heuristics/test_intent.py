@@ -250,6 +250,12 @@ def _intent(*, with_recommendation: bool = False):
         obligations_to_complete=("obligation:take-prize",),
         obligations_to_preserve=("obligation:keep-energy",),
         role_targets=("context:damage",),
+        chosen_goal_ids=("goal:attack-now",),
+        chosen_route_ids=("route:attack-now",),
+        allocation_id="allocation:attack-now",
+        reservation_bindings=(
+            ("claim:attack-energy", "card:energy:instance:0"),
+        ),
         contingent_recommendations=recommendations,
     )
     assert intent is not None
@@ -281,6 +287,12 @@ def test_unique_visible_consensus_recommendation_is_followed():
     )
     assert resolution.active_intent == intent
     assert resolution.seed_plan_ids == ("plan:attack-now",)
+    assert resolution.seed_goal_ids == ("goal:attack-now",)
+    assert resolution.seed_route_ids == ("route:attack-now",)
+    assert resolution.allocation_id == "allocation:attack-now"
+    assert resolution.reservation_bindings == (
+        ("claim:attack-energy", "card:energy:instance:0"),
+    )
     assert set(resolution.seed_obligation_ids) == {
         "obligation:keep-energy",
         "obligation:take-prize",

@@ -8,8 +8,8 @@ from .base import (
     PlannerAnnotation,
     PlannerContext,
     annotation,
-    candidate_has_role,
     signal,
+    transition_has_role,
 )
 
 
@@ -32,7 +32,7 @@ class DisruptionPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        if not candidate_has_role(candidate, *_DISRUPTION_ROLES):
+        if not transition_has_role(context, candidate, *_DISRUPTION_ROLES):
             return None
 
         profile = (
@@ -79,14 +79,16 @@ class DisruptionPlanner:
             tags.append("symmetric_disruption")
             reasons.append("disruption_affects_both_players")
             confidence = min(confidence, 0.65)
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.RESOURCE_DENIAL,
             MechanicRole.HAND_DISRUPTION,
             MechanicRole.DECK_DISRUPTION,
         ):
             tags.append("resource_denial")
-        if candidate_has_role(
+        if transition_has_role(
+            context,
             candidate,
             MechanicRole.ATTACK_LOCK,
             MechanicRole.ABILITY_LOCK,

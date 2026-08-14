@@ -176,7 +176,10 @@ def _world(
 ) -> DeterminizedWorld:
     return DeterminizedWorld(
         world_id=f"world-seat-{seat}",
-        posterior_weight=1.0,
+        sample_weight=1.0,
+        represented_mass=1.0,
+        validation_mass=1.0,
+        atomic_hypothesis_mass=1.0,
         controlled_player=PlayerIndex(seat),
         own_deck_order=own_deck,
         own_prize_assignment=(12,),
@@ -189,6 +192,7 @@ def _world(
         evidence_fingerprint="test-evidence",
         sampler_version="test-sampler",
         evaluation_schedule_group="test-group",
+        representation_is_certified=True,
     )
 
 

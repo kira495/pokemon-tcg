@@ -10,9 +10,14 @@ from pokemon_tcg_ai.heuristics.contracts import (
     DeckProfile,
     MechanicRole,
 )
-from pokemon_tcg_ai.heuristics.knowledge import CardSetQuery
+from pokemon_tcg_ai.heuristics.knowledge import (
+    CardSetQuery,
+    EnergyResourceQuery,
+    QuantityBasis,
+)
 from pokemon_tcg_ai.heuristics.planners import (
     DEFAULT_PLANNERS,
+    DiscardResource,
     DiscardPlanner,
     PlannerContext,
     acquisition_impact,
@@ -21,12 +26,20 @@ from pokemon_tcg_ai.heuristics.planners import (
 )
 from pokemon_tcg_ai.heuristics.plans import (
     Consumption,
+    GoalProofAuthority,
+    ObligationStatus,
     Plan,
     PlanKind,
     PlanStatus,
+    ReachabilityDependency,
+    ReachabilityRoute,
+    ReachabilityStatus,
     Requirement,
+    RequirementReachability,
+    RequirementUse,
     SemanticDeadline,
     build_obligations,
+    create_goal_certificate,
 )
 from pokemon_tcg_ai.heuristics.strategic_state import build_strategic_state
 from pokemon_tcg_ai.links import build_definition_link_index
@@ -312,6 +325,395 @@ def _tagged(candidate, *roles: MechanicRole):
     )
 
 
+def _discard_resource(
+    card_id: int,
+    serial: int,
+    *,
+    zone: Zone = Zone.HAND,
+) -> DiscardResource:
+    return DiscardResource(
+        card_id=card_id,
+        serial=serial,
+        player_index=0,
+        zone=zone,
+    )
+
+
+def _route_discard_context(
+    provider_serials: tuple[int, ...],
+    *,
+    reserved_serials: tuple[int, ...] | None = None,
+    reservation_slack: int = 0,
+):
+    raw = _observation(
+        select_type=1,
+        context=8,
+        hand=[_card(500, serial) for serial in provider_serials],
+        options=[
+            {
+                "type": 3,
+                "area": 2,
+                "index": index,
+                "playerIndex": 0,
+            }
+            for index, _ in enumerate(provider_serials)
+        ],
+    )
+    _, base = _context(raw)
+    dependencies = tuple(
+        ReachabilityDependency(
+            provider_id=f"card:500:serial:{serial}",
+            route=ReachabilityRoute.TUTOR_SELECTION,
+            source_zone=Zone.HAND,
+            guaranteed_quantity=1,
+            possible_quantity=1,
+        )
+        for serial in provider_serials
+    )
+    requirement = Requirement(
+        requirement_id="requirement:routed-target",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({400}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DECK}),
+        ),
+        quantity=1,
+        location_or_state_constraint="acquire the target through an exact route",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+        reachability=RequirementReachability(
+            status=ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+            deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+            required_quantity=1,
+            guaranteed_quantity=len(dependencies),
+            possible_quantity=len(dependencies),
+            routes=(ReachabilityRoute.TUTOR_SELECTION,),
+            route_dependencies=dependencies,
+            evidence=("exact_tutor_provider",),
+        ),
+    )
+    plan = Plan(
+        plan_id="plan:routed-target",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="acquire a routed target",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(requirement,),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="target route fails",
+        confidence=1.0,
+        evidence=("test",),
+        status=PlanStatus.FEASIBLE,
+    )
+    obligations = build_obligations((plan,), base.ledger)
+    certificates = ()
+    if reserved_serials is not None:
+        certificates = (
+            create_goal_certificate(
+                plan,
+                obligations,
+                authority=GoalProofAuthority.CABT_COMPLETE_LINE,
+                semantic_actions_remaining=1,
+                evidence=("cabt_complete_line",),
+                slack_by_requirement={
+                    requirement.requirement_id: reservation_slack
+                },
+                consumed_requirement_ids=(requirement.requirement_id,),
+                reserved_resource_ids=tuple(
+                    f"card:500:serial:{serial}"
+                    for serial in reserved_serials
+                ),
+            ),
+        )
+    return (
+        PlannerContext(
+            strategic_state=replace(
+                base.strategic_state,
+                plans=(plan,),
+                obligations=obligations,
+            ),
+            definitions=base.definitions,
+            goal_certificates=certificates,
+        ),
+        obligations[0],
+        plan,
+    )
+
+
+def test_discarding_sole_exact_route_provider_damages_obligation():
+    context, obligation, plan = _route_discard_context((10,))
+
+    impact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 10),),
+    )
+
+    assert impact.damaged == (obligation.obligation_id,)
+    assert impact.preserved == ()
+    assert impact.plans_disabled == (plan.plan_id,)
+
+
+def test_redundant_exact_route_provider_preserves_obligation():
+    context, obligation, _ = _route_discard_context((10, 11))
+
+    impact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 10),),
+    )
+
+    assert impact.preserved == (obligation.obligation_id,)
+    assert impact.damaged == ()
+    assert impact.plans_disabled == ()
+
+
+def test_discard_honors_only_explicit_goal_certificate_reservations():
+    reserved, obligation, plan = _route_discard_context(
+        (10, 11),
+        reserved_serials=(10,),
+    )
+    unreserved, _, _ = _route_discard_context(
+        (10, 11),
+        reserved_serials=(),
+    )
+
+    reserved_impact = discard_obligation_impact(
+        reserved,
+        (_discard_resource(500, 10),),
+    )
+    unreserved_impact = discard_obligation_impact(
+        unreserved,
+        (_discard_resource(500, 10),),
+    )
+
+    assert reserved_impact.damaged == (obligation.obligation_id,)
+    assert reserved_impact.plans_disabled == (plan.plan_id,)
+    assert unreserved_impact.preserved == (obligation.obligation_id,)
+    assert unreserved_impact.damaged == ()
+
+
+def test_same_definition_different_serial_does_not_hit_reservation():
+    context, obligation, _ = _route_discard_context(
+        (10, 11),
+        reserved_serials=(10,),
+    )
+
+    impact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 11),),
+    )
+
+    assert impact.preserved == (obligation.obligation_id,)
+    assert impact.damaged == ()
+    assert impact.plans_disabled == ()
+
+
+def test_dependency_source_zone_must_match_exact_discard_source():
+    context, obligation, _ = _route_discard_context((10,))
+
+    impact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 10, zone=Zone.DECK),),
+    )
+
+    assert impact.preserved == (obligation.obligation_id,)
+    assert impact.damaged == ()
+
+
+def test_hand_discard_does_not_subtract_deck_only_resource_count():
+    raw = _observation(
+        select_type=1,
+        context=8,
+        hand=[_card(500, 10)],
+        options=[
+            {"type": 3, "area": 2, "index": 0, "playerIndex": 0}
+        ],
+    )
+    _, base = _context(raw)
+    requirement = Requirement(
+        requirement_id="requirement:deck-only",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({500}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DECK}),
+        ),
+        quantity=1,
+        location_or_state_constraint="retain the deck copy",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+    )
+    plan = Plan(
+        plan_id="plan:deck-only",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="retain a deck-only target",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(requirement,),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="deck target disappears",
+        confidence=1.0,
+        evidence=("test",),
+        status=PlanStatus.FEASIBLE,
+    )
+    obligations = build_obligations((plan,), base.ledger)
+    context = PlannerContext(
+        strategic_state=replace(
+            base.strategic_state,
+            plans=(plan,),
+            obligations=obligations,
+        ),
+        definitions=base.definitions,
+    )
+
+    exact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 10, zone=Zone.HAND),),
+    )
+    legacy_definition_only = discard_obligation_impact(context, (500,))
+
+    assert exact.preserved == (obligations[0].obligation_id,)
+    assert exact.damaged == ()
+    assert legacy_definition_only.preserved == (
+        obligations[0].obligation_id,
+    )
+
+
+def test_explicit_reservation_hit_within_slack_only_reduces_flexibility():
+    context, obligation, _ = _route_discard_context(
+        (10, 11),
+        reserved_serials=(10,),
+        reservation_slack=1,
+    )
+
+    impact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 10),),
+    )
+
+    assert impact.preserved == (obligation.obligation_id,)
+    assert impact.damaged == ()
+    assert impact.plans_disabled == ()
+    assert impact.unique_loss_value > 0.0
+
+
+def test_multi_requirement_reservation_binding_damages_only_bound_obligation():
+    raw = _observation(
+        select_type=1,
+        context=8,
+        hand=[_card(500, 10), _card(401, 20)],
+        options=[
+            {"type": 3, "area": 2, "index": 0, "playerIndex": 0},
+            {"type": 3, "area": 2, "index": 1, "playerIndex": 0},
+        ],
+    )
+    _, base = _context(raw)
+
+    def requirement(
+        requirement_id: str,
+        target_card_id: int,
+        provider_card_id: int,
+        serial: int,
+    ) -> Requirement:
+        return Requirement(
+            requirement_id=requirement_id,
+            resource_query=CardSetQuery(
+                card_ids=frozenset({target_card_id}),
+                owner=PlayerIndex.PLAYER_0,
+                allowed_zones=frozenset({Zone.DECK}),
+            ),
+            quantity=1,
+            location_or_state_constraint="use one exact provider",
+            deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+            reusable_or_consumed=Consumption.CONSUMED,
+            reachability=RequirementReachability(
+                status=ReachabilityStatus.GUARANTEED_BY_DEADLINE,
+                deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+                required_quantity=1,
+                guaranteed_quantity=1,
+                possible_quantity=1,
+                routes=(ReachabilityRoute.TUTOR_SELECTION,),
+                route_dependencies=(
+                    ReachabilityDependency(
+                        provider_id=(
+                            f"card:{provider_card_id}:serial:{serial}"
+                        ),
+                        route=ReachabilityRoute.TUTOR_SELECTION,
+                        source_zone=Zone.HAND,
+                        guaranteed_quantity=1,
+                        possible_quantity=1,
+                    ),
+                ),
+                evidence=("exact_provider",),
+            ),
+        )
+
+    first = requirement("requirement:first", 400, 500, 10)
+    second = requirement("requirement:second", 402, 401, 20)
+    plan = Plan(
+        plan_id="plan:two-bound-reservations",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="satisfy two separately bound requirements",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(first, second),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="the route fails",
+        confidence=1.0,
+        evidence=("test",),
+        status=PlanStatus.FEASIBLE,
+    )
+    obligations = build_obligations((plan,), base.ledger)
+    certificate = create_goal_certificate(
+        plan,
+        obligations,
+        authority=GoalProofAuthority.CABT_COMPLETE_LINE,
+        semantic_actions_remaining=1,
+        evidence=("cabt_complete_line",),
+        consumed_requirement_ids=(
+            first.requirement_id,
+            second.requirement_id,
+        ),
+        reservation_bindings=(
+            (first.requirement_id, "card:500:serial:10"),
+            (second.requirement_id, "card:401:serial:20"),
+        ),
+    )
+    context = PlannerContext(
+        strategic_state=replace(
+            base.strategic_state,
+            plans=(plan,),
+            obligations=obligations,
+        ),
+        definitions=base.definitions,
+        goal_certificates=(certificate,),
+    )
+
+    impact = discard_obligation_impact(
+        context,
+        (_discard_resource(500, 10),),
+    )
+    first_obligation = next(
+        item
+        for item in obligations
+        if item.requirement_id == first.requirement_id
+    )
+    second_obligation = next(
+        item
+        for item in obligations
+        if item.requirement_id == second.requirement_id
+    )
+
+    assert impact.damaged == (first_obligation.obligation_id,)
+    assert impact.preserved == (second_obligation.obligation_id,)
+    assert second_obligation.obligation_id not in impact.damaged
+    assert impact.plans_disabled == (plan.plan_id,)
+
+
 def test_joint_discard_protects_unique_obligation_satisfier():
     raw = _observation(
         select_type=1,
@@ -416,7 +818,7 @@ def test_joint_discard_protects_unique_obligation_satisfier():
 def test_root_card_choices_ignore_opponent_only_obligations():
     raw = _observation(
         select_type=1,
-        context=24,
+        context=7,
         hand=[_card(500, 10)],
         options=[
             {
@@ -439,6 +841,7 @@ def test_root_card_choices_ignore_opponent_only_obligations():
         location_or_state_constraint="opponent route",
         deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
         reusable_or_consumed=Consumption.CONSUMED,
+        use=RequirementUse.ACQUIRE_TO_HAND,
     )
     opponent_plan = Plan(
         plan_id="plan:opponent-only",
@@ -478,6 +881,269 @@ def test_root_card_choices_ignore_opponent_only_obligations():
     assert discarded.damaged == ()
     assert discarded.plans_enabled == ()
     assert discarded.plans_disabled == ()
+
+
+def test_acquisition_requires_the_full_requirement_quantity():
+    raw = _observation(
+        select_type=1,
+        context=7,
+        hand=[_card(500, 10), _card(500, 11)],
+        options=[
+            {
+                "type": 3,
+                "area": 2,
+                "index": index,
+                "playerIndex": 0,
+            }
+            for index in range(2)
+        ],
+    )
+    _, context = _context(raw)
+    requirement = Requirement(
+        requirement_id="requirement:two-copies",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({500}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.HAND, Zone.DECK}),
+        ),
+        quantity=2,
+        location_or_state_constraint="acquire two route components",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+        use=RequirementUse.ACQUIRE_TO_HAND,
+    )
+    plan = Plan(
+        plan_id="plan:two-copies",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="acquire two route components",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(requirement,),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="route remains incomplete",
+        confidence=1.0,
+        evidence=("test",),
+        status=PlanStatus.FEASIBLE,
+    )
+    obligations = build_obligations(
+        (plan,),
+        context.strategic_state.resource_ledger,
+    )
+    context = PlannerContext(
+        strategic_state=replace(
+            context.strategic_state,
+            plans=(plan,),
+            obligations=obligations,
+        ),
+        definitions=context.definitions,
+    )
+
+    partial = acquisition_impact(context, (500,))
+    complete = acquisition_impact(context, (500, 500))
+
+    assert partial.completed == ()
+    assert partial.advanced == (obligations[0].obligation_id,)
+    assert partial.plans_enabled == ()
+    assert complete.completed == (obligations[0].obligation_id,)
+    assert complete.advanced == ()
+    assert complete.plans_enabled == (plan.plan_id,)
+
+
+def test_low_confidence_requirement_stays_unknown_with_visible_supply():
+    raw = _observation(
+        select_type=1,
+        context=24,
+        hand=[_card(500, 10)],
+        options=[
+            {
+                "type": 3,
+                "area": 2,
+                "index": 0,
+                "playerIndex": 0,
+            }
+        ],
+    )
+    _, context = _context(raw)
+    requirement = Requirement(
+        requirement_id="requirement:uncertain-visible",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({500}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.HAND}),
+        ),
+        quantity=1,
+        location_or_state_constraint="semantics remain uncertain",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+        confidence=0.5,
+    )
+    plan = Plan(
+        plan_id="plan:uncertain-visible",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="use uncertain resource",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(requirement,),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="uncertain route fails",
+        confidence=0.5,
+        evidence=("test",),
+        status=PlanStatus.UNKNOWN,
+    )
+
+    obligations = build_obligations(
+        (plan,),
+        context.strategic_state.resource_ledger,
+    )
+
+    assert obligations[0].status == ObligationStatus.UNKNOWN
+    assert obligations[0].confidence == 0.5
+
+
+def test_one_completed_requirement_does_not_enable_incomplete_plan():
+    raw = _observation(
+        select_type=1,
+        context=7,
+        hand=[_card(500, 10)],
+        options=[
+            {
+                "type": 3,
+                "area": 2,
+                "index": 0,
+                "playerIndex": 0,
+            }
+        ],
+    )
+    _, context = _context(raw)
+    acquired_requirement = Requirement(
+        requirement_id="requirement:acquired",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({500}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DECK}),
+        ),
+        quantity=1,
+        location_or_state_constraint="acquire the route card",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+        use=RequirementUse.ACQUIRE_TO_HAND,
+    )
+    remaining_requirement = Requirement(
+        requirement_id="requirement:still-missing",
+        resource_query=CardSetQuery(
+            card_ids=frozenset({400}),
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DISCARD}),
+        ),
+        quantity=1,
+        location_or_state_constraint="another route card remains missing",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+    )
+    plan = Plan(
+        plan_id="plan:two-distinct-requirements",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="complete both route requirements",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(acquired_requirement, remaining_requirement),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="route remains incomplete",
+        confidence=1.0,
+        evidence=("test",),
+        status=PlanStatus.FEASIBLE,
+    )
+    obligations = build_obligations(
+        (plan,),
+        context.strategic_state.resource_ledger,
+    )
+    context = PlannerContext(
+        strategic_state=replace(
+            context.strategic_state,
+            plans=(plan,),
+            obligations=obligations,
+        ),
+        definitions=context.definitions,
+    )
+
+    impact = acquisition_impact(context, (500,))
+
+    acquired_obligation = next(
+        obligation
+        for obligation in obligations
+        if obligation.requirement_id == acquired_requirement.requirement_id
+    )
+    assert impact.completed == (acquired_obligation.obligation_id,)
+    assert impact.plans_enabled == ()
+
+
+def test_colorless_energy_query_accepts_typed_energy_acquisition():
+    raw = _observation(
+        select_type=1,
+        context=7,
+        hand=[_card(300, 10)],
+        options=[
+            {
+                "type": 3,
+                "area": 2,
+                "index": 0,
+                "playerIndex": 0,
+            }
+        ],
+    )
+    _, context = _context(raw)
+    requirement = Requirement(
+        requirement_id="requirement:any-energy-for-colorless",
+        resource_query=EnergyResourceQuery(
+            energy_types=frozenset({EnergyType.COLORLESS}),
+            quantity_basis=QuantityBasis.PHYSICAL_CARDS,
+            owner=PlayerIndex.PLAYER_0,
+            allowed_zones=frozenset({Zone.DECK}),
+        ),
+        quantity=1,
+        location_or_state_constraint="pay one Colorless unit",
+        deadline=SemanticDeadline.BEFORE_CURRENT_ATTACK,
+        reusable_or_consumed=Consumption.CONSUMED,
+        use=RequirementUse.ACQUIRE_TO_HAND,
+    )
+    plan = Plan(
+        plan_id="plan:colorless-energy",
+        kind=PlanKind.ATTACK_THIS_TURN,
+        actor=PlayerIndex.PLAYER_0,
+        target_entities=("own_board",),
+        goal_predicate="supply one Colorless unit",
+        deadline=SemanticDeadline.BY_END_OF_CURRENT_TURN,
+        requirements=(requirement,),
+        alternative_groups=(),
+        expected_prizes=1,
+        failure_consequence="attack remains unpaid",
+        confidence=1.0,
+        evidence=("test",),
+        status=PlanStatus.FEASIBLE,
+    )
+    obligations = build_obligations(
+        (plan,),
+        context.strategic_state.resource_ledger,
+    )
+    context = PlannerContext(
+        strategic_state=replace(
+            context.strategic_state,
+            plans=(plan,),
+            obligations=obligations,
+        ),
+        definitions=context.definitions,
+    )
+
+    impact = acquisition_impact(context, (300,))
+
+    assert impact.completed == (obligations[0].obligation_id,)
+    assert impact.plans_enabled == (plan.plan_id,)
 
 
 def test_tutor_and_gust_expose_obligation_and_prize_route_roles():

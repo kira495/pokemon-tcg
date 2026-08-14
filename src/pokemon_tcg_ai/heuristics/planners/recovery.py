@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-from ...actions import CardOption
-from ...cabt_protocol import AreaType, SelectContext
+from ...models import Zone
 from ..candidates import CandidateSelection
 from ..contracts import MechanicRole
 from .base import (
@@ -11,9 +10,10 @@ from .base import (
     PlannerContext,
     acquisition_impact,
     annotation,
-    candidate_card_references,
-    candidate_has_role,
     signal,
+    transition_card_references,
+    transition_has_code,
+    transition_has_role,
 )
 
 
@@ -24,12 +24,10 @@ _RECOVERY_ROLES = (
     MechanicRole.STATUS_RECOVERY,
     MechanicRole.HEAL,
 )
-_RECOVERY_CONTEXTS = frozenset(
-    {
-        SelectContext.HEAL,
-        SelectContext.REMOVE_DAMAGE_COUNTER,
-        SelectContext.RECOVER_SPECIAL_CONDITION,
-    }
+_RECOVERY_CODES = (
+    "context:HEAL",
+    "context:REMOVE_DAMAGE_COUNTER",
+    "context:RECOVER_SPECIAL_CONDITION",
 )
 
 
@@ -41,34 +39,32 @@ class RecoveryPlanner:
         context: PlannerContext,
         candidate: CandidateSelection,
     ) -> PlannerAnnotation | None:
-        prompt = context.prompt
-        if prompt is None:
-            return None
-        options = context.selected_options(candidate)
-        discard_to_live_zone = any(
-            isinstance(option, CardOption)
-            and option.area == AreaType.DISCARD
-            for option in options
-        ) and prompt.context in {
-            SelectContext.TO_HAND,
-            SelectContext.TO_DECK,
-            SelectContext.TO_DECK_BOTTOM,
-            SelectContext.ATTACH_FROM,
-        }
+        transition = context.transition_for(candidate)
+        discard_to_live_zone = (
+            Zone.DISCARD in transition.source_zones
+            and transition_has_code(
+                context,
+                candidate,
+                "context:TO_HAND",
+                "context:TO_DECK",
+                "context:TO_DECK_BOTTOM",
+                "context:ATTACH_FROM",
+            )
+        )
         if not (
-            candidate_has_role(candidate, *_RECOVERY_ROLES)
-            or prompt.context in _RECOVERY_CONTEXTS
+            transition_has_role(context, candidate, *_RECOVERY_ROLES)
+            or transition_has_code(context, candidate, *_RECOVERY_CODES)
             or discard_to_live_zone
         ):
             return None
 
-        references = candidate_card_references(candidate)
+        references = transition_card_references(context, candidate)
         card_ids = tuple(
             reference.card_id
             for reference in references
             if reference.card_id is not None
         )
-        impact = acquisition_impact(context, card_ids)
+        impact = acquisition_impact(context, card_ids, transition)
         tags = ["recovery"]
         reasons = ["candidate_restores_spent_or_damaged_resource"]
         signals = []
@@ -77,10 +73,12 @@ class RecoveryPlanner:
             impact.confidence,
         )
 
-        if prompt.context in {
-            SelectContext.HEAL,
-            SelectContext.REMOVE_DAMAGE_COUNTER,
-        } or candidate_has_role(candidate, MechanicRole.HEAL):
+        if transition_has_code(
+            context,
+            candidate,
+            "context:HEAL",
+            "context:REMOVE_DAMAGE_COUNTER",
+        ) or transition_has_role(context, candidate, MechanicRole.HEAL):
             damage = max(
                 (
                     pokemon.damage or 0
@@ -101,8 +99,13 @@ class RecoveryPlanner:
                 )
             )
         if (
-            prompt.context == SelectContext.RECOVER_SPECIAL_CONDITION
-            or candidate_has_role(
+            transition_has_code(
+                context,
+                candidate,
+                "context:RECOVER_SPECIAL_CONDITION",
+            )
+            or transition_has_role(
+                context,
                 candidate,
                 MechanicRole.STATUS_RECOVERY,
             )
@@ -118,8 +121,10 @@ class RecoveryPlanner:
             )
 
         optional_without_use = (
-            prompt.min_count == 0
+            context.strategic_state.transition_surface is not None
+            and context.strategic_state.transition_surface.minimum_selections == 0
             and not impact.completed
+            and not impact.advanced
         )
         if impact.completed:
             tags.append("obligation_recovery")
@@ -130,6 +135,17 @@ class RecoveryPlanner:
                     min(1.0, 0.4 + 0.2 * len(impact.completed)),
                     impact.confidence,
                     "recovery_restores_obligation_satisfier",
+                )
+            )
+        elif impact.advanced:
+            tags.append("obligation_recovery_progress")
+            reasons.append("recovery_advances_multi_resource_obligation")
+            signals.append(
+                signal(
+                    "resource_sufficiency",
+                    min(0.5, 0.2 + 0.1 * len(impact.advanced)),
+                    impact.confidence,
+                    "recovery_partially_satisfies_obligation",
                 )
             )
         elif optional_without_use:

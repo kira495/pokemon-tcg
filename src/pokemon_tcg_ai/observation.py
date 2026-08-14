@@ -46,6 +46,33 @@ class ObservationIssueSeverity(str, Enum):
     ERROR = "error"
 
 
+# Only structural contradictions that make a search token, player orientation,
+# or terminal result unsafe are fatal.  Unknown card semantics and ordinary
+# forward-compatibility diagnostics deliberately remain warnings so the legal
+# heuristic fallback can still operate.
+_SEARCH_FATAL_ISSUES = frozenset(
+    {
+        ("snapshot", "invalid_player_count"),
+        ("snapshot", "invalid_player_index"),
+        ("snapshot", "invalid_player_shape"),
+        ("snapshot", "invalid_active_slot_count"),
+        ("snapshot", "invalid_turn_player_override"),
+        ("snapshot", "turn_player_conflict"),
+        ("snapshot", "unparseable_current"),
+        ("observation", "invalid_search_begin_input"),
+        ("observation", "result_conflict"),
+    }
+)
+
+
+def _issue_severity(layer: str, code: str) -> ObservationIssueSeverity:
+    if code == "internal_or_unobserved_area_on_wire":
+        return ObservationIssueSeverity.INFO
+    if (layer, code) in _SEARCH_FATAL_ISSUES:
+        return ObservationIssueSeverity.ERROR
+    return ObservationIssueSeverity.WARNING
+
+
 @dataclass(frozen=True, kw_only=True)
 class ObservationIssue:
     """A diagnostic with its representation layer made explicit."""
@@ -117,18 +144,13 @@ def _lift_issue(
     issue: ProtocolIssue | SnapshotIssue | EventIssue | LinkIssue,
     layer: str,
 ) -> ObservationIssue:
-    severity = (
-        ObservationIssueSeverity.INFO
-        if issue.code == "internal_or_unobserved_area_on_wire"
-        else ObservationIssueSeverity.WARNING
-    )
     return ObservationIssue(
         layer=layer,
         code=issue.code,
         message=issue.message,
         path=issue.path,
         raw_value=issue.raw_value,
-        severity=severity,
+        severity=_issue_severity(layer, issue.code),
     )
 
 
@@ -180,6 +202,7 @@ def _cross_layer_issues(
                     ),
                     "snapshot_result": int(snapshot.result),
                 },
+                severity=_issue_severity("observation", "result_conflict"),
             )
         )
     return issues
@@ -275,6 +298,7 @@ def parse_observation(
                 ),
                 path=("current",),
                 raw_value=raw.get("current"),
+                severity=_issue_severity("snapshot", "unparseable_current"),
             )
         )
     if prompt is not None:
@@ -304,6 +328,10 @@ def parse_observation(
                 message="CABT search_begin_input must be a string or null",
                 path=("search_begin_input",),
                 raw_value=search_token_value,
+                severity=_issue_severity(
+                    "observation",
+                    "invalid_search_begin_input",
+                ),
             )
         )
 

@@ -595,6 +595,26 @@ class ParsedObservationTest(unittest.TestCase):
             "unparseable_current",
             {issue.code for issue in parsed.issues},
         )
+        issue = next(
+            item for item in parsed.issues if item.code == "unparseable_current"
+        )
+        self.assertEqual(issue.severity, ObservationIssueSeverity.ERROR)
+
+    def test_invalid_search_token_is_a_search_fatal_issue(self) -> None:
+        parsed = parse_observation(
+            {
+                "select": None,
+                "logs": [],
+                "current": None,
+                "search_begin_input": 123,
+            }
+        )
+        issue = next(
+            item
+            for item in parsed.issues
+            if item.code == "invalid_search_begin_input"
+        )
+        self.assertEqual(issue.severity, ObservationIssueSeverity.ERROR)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,9 @@
 This document is the detailed map of the data structures in
 `src/pokemon_tcg_ai`. It describes the implementation that exists today, not a
 future search or policy design. For the system-level view, read
-[architecture.md](architecture.md).
+[architecture.md](architecture.md). For the detailed implementation delta from
+the last pushed `origin/labs` commit, read
+[changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md).
 
 The representation has four major families:
 
@@ -966,6 +968,13 @@ layer, code, message, path, raw_value, severity
 The `layer` tells consumers whether the issue came from `prompt`, `snapshot`,
 `event`, `link`, or cross-layer `observation` validation.
 
+`ERROR` is deliberately restricted to structural conditions that make search
+orientation or native continuation unsafe: invalid player count/index/shape,
+invalid Active-slot shape, turn-player conflicts/overrides, an unparseable
+`current`, an invalid `search_begin_input`, or a contradictory result. Unknown
+semantics and ordinary forward-compatibility diagnostics remain `WARNING` so
+the legal heuristic fallback can still operate.
+
 ### `DerivedFact`
 
 Contains `kind`, `value`, human-readable `source`, and
@@ -1543,7 +1552,8 @@ where one exists; it does not establish competitive strength.
 ## Static mechanic roles and deck profiles
 
 Sources: `heuristics/contracts.py`, `heuristics/roles.py`,
-`heuristics/role_manifest.py`, `heuristics/deck_profile.py`
+`heuristics/role_manifest.py`, `heuristics/deck_profile.py`,
+`heuristics/transitions.py`, `search/deck_profiles.py`
 
 The Phase 1 strategic schema is static and immutable. It interprets
 definitions but does not execute Effect IR, establish runtime legality, choose
@@ -1555,7 +1565,10 @@ a preferred line, or infer hidden-zone contents.
 | `DeckEvolutionGraph` | `edges`, `paths_by_target` | Compatible in-deck definition edges and complete included paths. |
 | `AttackBlueprint` | source identity, copies, paths, printed cost/damage, roles, setup requirements, self-costs, Prize worth, confidence, unknown-semantics flag | A possible attack construction target, not a readiness claim. |
 | `CapabilitySource` | role/component/card, copies, activation windows, usage scopes, costs, targets, confidence, polarity, unknown flag | One deck resource that may supply a mechanic role. |
-| `DeckProfile` | fingerprints, card counts, definitions, evolution graph, attacks, capabilities, Energy, access summaries, liabilities, unknowns, diagnostics | Exact-deck static conditioning shared by later heuristics, search, and learning. |
+| `SemanticActionTemplate` | stable source/effect identity, action kind, prerequisites, target spec/status, costs, state changes, windows, ordering, repeatability, outcome, timing, support, confidence, provenance, unresolved fields | Reusable definition-level semantics. It describes intent and never claims execution. |
+| `DeckProfile` | fingerprints, card counts, definitions, evolution graph, attacks, capabilities, action templates, Energy, access summaries, liabilities, unknowns, diagnostics | Exact-deck static conditioning shared by later heuristics, search, and learning. |
+| `DeckVariantProfile` | family/archetype IDs, strategic-core/backup attackers, committed evolution lines, support packages, Energy/Prize/setup/damage structure, capability strengths | Cheap catalog-level opponent hierarchy. It is not a runtime reachability or legality claim. |
+| `CatalogProfileIndex` | unique profiles, family/archetype membership, per-card document frequency, catalog fingerprint | Deterministic index used by likelihood conditioning and world stratification. |
 
 `RolePolarity` separates beneficial and opponent-pressure capabilities from
 self-costs, symmetric effects, and unknown meaning. This prevents a
@@ -1580,21 +1593,32 @@ silently changing later planner inputs.
 ## Runtime strategic and heuristic structures
 
 Sources: `heuristics/knowledge.py`, `heuristics/plans.py`,
+`heuristics/plan_graphs.py`,
 `heuristics/oracles.py`, `heuristics/strategic_state.py`,
 `heuristics/candidates.py`, `heuristics/planners/`, `heuristics/evaluator.py`,
-`heuristics/intent.py`, `heuristics/redaction.py`, `heuristics/baseline.py`
+`heuristics/intent.py`, `heuristics/transitions.py`,
+`heuristics/redaction.py`, `heuristics/baseline.py`
 
 | Structure | Meaning |
 | --- | --- |
 | `PublicKnowledgeState` | Per-observer visible event/snapshot evidence (public plus that observer's legitimate private identities), exact known locations, shuffle epochs, redacted movements, contradictions, and a deterministic update fingerprint. It contains no posterior probabilities, and instances from different player perspectives must never be shared or merged. |
 | `ResourceLedger` / `ResourceCount` | Typed card, mechanic-role, evolution, Energy, board-presence, capacity, action-window, and printed Prize-target counts with visible/known/possible distinctions and evidence. Physical Energy cards and effective units use different query bases; observed but untyped effective units remain possible rather than becoming false zeroes. Exact board occupancy does not depend on visible identity, while printed Prize worth is not treated as an exact live award. |
-| `AttackState`, `PrizeRoute`, `Plan`, `Requirement`, `Obligation` | Inspectable strategic hypotheses, resource deadlines, alternatives, status, confidence, and failure consequences. |
+| `RequirementUse`, `RequirementReachability`, `ReachabilityDependency` | Required state transition plus deadline, required/guaranteed/possible quantity, exact CABT-backed route, provider/source-zone dependency, probability interval, confidence, and evidence. Resource existence alone does not prove reachability. |
+| `TransitionSurface`, `OptionTransitionBinding` | Prompt fingerprint plus one typed semantic binding for every CABT choice index. CABT presence proves current usability only. |
+| `BoundStrategicTransition` | Candidate/selection identity and fully materialized template/binding fields, including exact/deferred targets, consumed versus closed windows, ordered timepoints, outcome nature, authority, confidence, and unresolved fields. |
+| `AttackState`, `PrizeRoute`, `Plan`, `Requirement`, `Obligation` | Inspectable strategic hypotheses, transition-aware resource deadlines, alternatives, status, confidence, and failure consequences. Plans and obligations are built separately for each actor from that actor's observer ledger. |
+| `PlanGoal`, `PlanStep`, `PlanRoute`, `ResourcePool`, `ResourceClaim` | The observer-scoped route DAG and its exact/guaranteed/possible resource vocabulary. Steps carry timing and authority; claims carry consumption, scope, provider alternatives, and deadlines. |
+| `JointPlanGraph`, `JointAllocation`, `AllocationConflict` | Canonical planning state, bounded shared allocations, exact conflicts, mutual exclusions, route/resource slack, and explicit truncation diagnostics. Bounds are 16 routes per goal, 4,096 allocator states, and 64 retained allocations. |
+| `CandidatePlanImpact`, `OpportunityCost`, `PlanCompatibilityCertificate` | Candidate precommit/reallocation result, lost alternatives and obligation attribution, and exact compatibility-only proof. Compatibility is not goal achievement; `GoalCertificate` remains the CABT-backed achievement contract. |
+| `GoalCertificate` | A scoped plan proof with CABT terminal/successor/complete-line authority, semantic actions remaining, requirement slack, invalidation conditions, represented world mass, and exact reservation bindings. Ordinary feasible plans do not issue certificates. |
 | `OracleResult` | A conservative fact labeled `proven_true`, `proven_false`, or `unknown`, including evidence and assumptions. |
-| `StrategicState` | Pure per-decision composition of observation, fixed root/actor perspectives, controlled and sampled-opponent profiles, knowledge, ledger, both-player plans/obligations, oracles, belief summary, and uncertainty. |
+| `StrategicState` | Pure per-decision composition of observation, fixed root/actor perspectives, controlled and sampled-opponent profiles, knowledge, ledger, one canonical graph per actor/observer, legacy plan/obligation projections, oracles, belief summary, and uncertainty. Graph fingerprints participate in state authentication. |
 | `CandidateSelection` | One complete ordered legal CABT selection tuple tied to one prompt fingerprint, stable entity/component references, role tags, and semantic confidence. |
-| `PlannerAnnotation` / `HeuristicAssessment` | Mechanic-general role annotations and transparent normalized score components, obligation/plan impact, hard classification, confidence, and reasons. |
-| `ResolutionIntent` | Short-lived semantic continuity across dependent real prompts; it stores stable references and branch-consensus advice, never a future raw choice index. |
-| `HeuristicBaselineResult` | Generated/retained candidates, annotations, assessments, legal baseline/fallback selections, intent resolution, and reports. |
+| `PlannerAnnotation` / `HeuristicAssessment` | Mechanic-general role annotations and transparent normalized score components, obligation/plan impact, hard classification, confidence, reasons, and optional executed `LineOutcome`. |
+| `DeterministicMilestoneVector` | Root-relative exact terminal class plus attack, Prize-clock, catastrophe, readiness, redundancy, plan, resource, and mobility fields. Only the certified subset participates in hard Pareto dominance. |
+| `WithinClassEvaluation`, `RiskPostureDecision`, `PolicyDecisionLevel` | Floor/likely/ceiling value, proof-gated uncertainty posture, and the first hierarchical tier that decided a policy comparison. |
+| `ResolutionIntent` | Short-lived semantic continuity across dependent real prompts; it stores stable goal, route, allocation, reservation, entity, and component references plus branch-consensus advice, never a future raw choice index. |
+| `HeuristicBaselineResult` | Generated/retained candidates, annotations, assessments, legal baseline/fallback selections, intent resolution, proof-gated risk posture, first deciding level, and reports. |
 
 `redact_observation_for_opponent()` constructs the non-root observer view used
 for the opponent ledger. It preserves public board state and anonymous
@@ -1605,27 +1629,45 @@ downgraded to redacted event variants. `resource_ledgers[i]` therefore means
 player `i`'s own observer evidence, not two player summaries computed from the
 root's private view.
 
+`project_successor_for_root()` is a separate non-root leaf adapter. It retains
+public successor state, removes actor-private identity/raw payloads, and
+restores root hand/deck/Prize identities only for zones proven stable by
+counts, events, and public serials. The result is marked unbeginable and may be
+used only for root heuristic evaluation; it is never a native search state.
+
 ## Belief and bounded-search structures
 
-Sources: `search/belief.py`, `search/posterior.py`, `search/worlds.py`,
+Sources: `search/belief.py`, `search/deck_profiles.py`,
+`search/posterior.py`, `search/worlds.py`,
 `search/native.py`, `search/boundaries.py`, `search/rollout.py`,
-`search/aggregate.py`, `search/trace.py`, `search/engine.py`,
+`search/chance.py`, `search/aggregate.py`, `search/trace.py`, `search/engine.py`,
 `search/pipeline.py`
 
 | Structure | Meaning |
 | --- | --- |
 | `HiddenZoneBelief` / `HiddenWorld` | Joint without-replacement hidden-zone constraints and sampled allocations under an explicit exchangeability assumption. |
-| `OpponentPrior`, `DeckHypothesis`, `BeliefState` | Versioned complete-list mixture, hard evidence conditioning, rejected hypotheses, posterior weights/ESS, own/opponent hidden constraints, and unsupported evidence. |
-| `DeterminizedWorld` / `WorldBatch` | Exact native hidden arrays with posterior weights, common evaluation group, evidence/sampler fingerprints, and redacted summaries. |
+| `OpponentPrior`, `DeckHypothesis`, `BeliefState` | Versioned exact-list mixture plus separate open-world mass, named likelihood terms, bounded repair witnesses, hierarchy/capability profiles, materialized and total-component ESS, own/opponent hidden constraints, unresolved mass, and unsupported evidence. |
+| `BeliefSummary`, `CapabilityProbability` | Root-safe aggregate belief health: entropy, exact-list/family/archetype concentration, capability intervals, materialized/total ESS, and total/unresolved open-world probability. |
+| `WorldSelectionContext`, `DeterminizedWorld`, `WorldBatch` | Decision-conditioned representative strata and exact native hidden arrays. Sample weight, represented/completed/validation/atomic mass, selection kind, certification, and capability coverage remain separate. |
 | `NativeSearchNode` / `NativeSearchArena` | Typed CABT `SearchBegin`/`SearchStep` boundary with strict shape, root-token, parent, generation, release, and arena-lifecycle validation. |
-| `BoundaryTracker` / `ContinuationDecision` | Semantic horizon detection and actor-visible prompt-by-prompt rollout policy. |
-| `CandidateEstimate`, `PairedDeltaEstimate`, `OverrideDecision` | Common-world weighted results, paired coverage/ESS/uncertainty, and conservative override outcome. |
-| `SearchTrace` / `SearchResult` | Frozen operational evidence (including a content-bound root strategic-state fingerprint and executed-successor tactical oracle facts) and the selected root tuple; no live native node or hidden card identities escape. |
-| `SearchPipelineResult` | End-to-end public-knowledge, belief-summary, common-world, heuristic-fallback, and bounded-search composition. |
+| `BoundaryTracker`, `SearchRouteDecision`, `ContinuationDecision` | Semantic horizon detection, evidence-gated requested/effective routing, and actor-visible prompt-by-prompt rollout policy. |
+| `ProbabilityBound`, `CardRequirement`, `ExactRequirementAnalysis`, `CandidateChanceCertificate`, `StochasticMilestoneVector` | Narrow exact analytic chance evidence bound to one state/belief/plan/question scope. Runtime candidate certificates are diagnostic-only. |
+| `CandidateWorldResult`, `WorldEvaluationRound` | One typed leaf/round with chance status/method, opponent dependency, categorical outcome, root-safe milestone certificate, event fingerprint, and explicit mass fields. |
+| `CandidateEstimate`, `PairedDeltaEstimate`, `OverrideDecision` | Common-world paired intersections, validated mass/ESS/uncertainty, required-stratum agreement, typed evidence class, and an override basis of visible proof, paired categorical, paired milestone, or paired utility. |
+| `SearchTrace` / `SearchResult` | Trace v10 authenticated operational evidence, including retention/cap stages, route, world masses/strata, chance analysis, leaf certificates, estimates, and the selected root tuple; no live native node or hidden identities escape. |
+| `SearchPipelineResult` | End-to-end public-knowledge, hierarchical belief, decision-conditioned common worlds, analytic diagnostics, heuristic fallback, and bounded-search composition. |
 
 `search_begin_input` remains an opaque CABT root token. It is validated and
 passed only to native `SearchBegin`; it is never treated as a Python search
 state or reusable descendant token.
+
+The compatibility properties `posterior_weight` and
+`posterior_weight_covered` retain older call sites but have conservative,
+documented meanings. New code should use `sample_weight`, `represented_mass`,
+`completed_mass`, `validation_mass`, `paired_validated_mass`, and
+`agreement_mass` directly. Native chance authority is similarly independent
+of analytic fixed-draw certificates: the latter cannot alter leaf chance,
+candidate order, aggregation, or override decisions.
 
 ## Shared-learning structures
 

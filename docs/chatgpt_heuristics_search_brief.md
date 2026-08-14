@@ -13,6 +13,15 @@ codebase.
 > [strategic_agent_future_path.md](strategic_agent_future_path.md) for current
 > next work. Statements below about missing modules describe the snapshot, not
 > today's tree.
+>
+> **2026-08-07 addendum:** the implementation has since added transition-aware
+> plan reachability, hierarchical heuristic/milestone ordering, an
+> open-world hierarchical opponent posterior, decision-conditioned world
+> strata with explicit mass semantics, root-safe successor projection, typed
+> chance/dependency override evidence, trace v10, a semantic decision lab, and
+> a seat-swapped battle telemetry harness. See
+> [changes_since_origin_labs_f02b001.md](changes_since_origin_labs_f02b001.md)
+> for the detailed change record and rationale.
 
 ## Suggested prompt
 
@@ -714,8 +723,11 @@ knowledge/redaction, typed native wrapper, belief/world sampler, semantic
 horizons, paired search/override gate, trace schema, authenticated
 trace-to-dataset bridge, reference prior/value models, advisor adapters,
 held-out gates, and self-play manifests now exist. A promoted learned artifact
-and a replacement tournament/evaluation runner still do not; the current next
-step is a reproducible empirical benchmark.
+still does not. A small policy-label-matched, seat-swapped legality and
+telemetry runner now exists, but it deliberately does not claim controlled
+simulator randomness or counterfactual rescue/harm labels. The current next
+step is to execute and freeze a reproducible empirical benchmark around that
+harness and the semantic decision lab.
 
 ## Source map inside the repository
 

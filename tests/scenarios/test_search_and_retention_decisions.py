@@ -97,7 +97,7 @@ def test_robust_choice_is_kept_over_higher_mean_brittle_world_line():
         assert terminal_by_world_and_candidate[
             (world.world_id, brittle_id)
         ] == ("loss" if 101 in world.opponent_hand else "win")
-    assert "terminal_loss_rate_increase" in (
+    assert "cross_stratum_disagreement" in (
         searched.override_decision.reason_codes
     )
     assert arena.close_count == 1
