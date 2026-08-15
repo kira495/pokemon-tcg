@@ -634,7 +634,22 @@ def load_discovery_traces(
     out_dir: Path,
     execution: HeuristicDiscoveryExecution,
     selected_results: Mapping[str, Mapping[str, Any]],
+    diagnostics: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], ...]:
+    """Load the decision traces belonging to each job's retained attempt.
+
+    A worker that dies mid-game is rebuilt and its job re-executed under the
+    *same* ``attempt_index`` -- the index only advances for attempts that
+    recorded a result row. The abandoned execution's envelopes stay in the
+    trace log, and because CABT match RNG is uncontrolled they describe a
+    different game than the one that was retained.
+
+    Such orphans are discarded rather than treated as corruption, but silently
+    dropping envelopes could hide genuine loss, so every fingerprint the
+    retained result telemetry declares must still be matched by exactly one
+    envelope. Pass ``diagnostics`` to receive the orphan count.
+    """
+
     known = {job.job_id for job in execution.jobs}
     selected_attempts = {
         job_id: int(row["attempt_index"])
@@ -642,6 +657,7 @@ def load_discovery_traces(
         if row.get("statuses")
     }
     traces: dict[tuple[str, int, str, int], dict[str, Any]] = {}
+    orphaned = 0
     required = {
         "envelope_version",
         "manifest_fingerprint",
@@ -676,9 +692,10 @@ def load_discovery_traces(
             or trace_data["trace_fingerprint"]
             != expected_fingerprints[decision_index]
         ):
-            raise HeuristicDiscoveryError(
-                "trace envelope differs from selected result telemetry"
-            )
+            # An abandoned execution reusing this attempt index; it does not
+            # describe the retained game. Completeness is checked below.
+            orphaned += 1
+            continue
         key = (job_id, attempt, role, decision_index)
         if key in traces:
             raise HeuristicDiscoveryError("duplicate selected trace envelope")
@@ -691,6 +708,27 @@ def load_discovery_traces(
             "category": _trace_category(trace_data),
             **_trace_decision_structure(trace_data),
         }
+
+    # Discarding orphans is only safe if nothing the retained telemetry
+    # declares went missing with them.
+    missing: list[tuple[str, str, int]] = []
+    for job_id, attempt in selected_attempts.items():
+        declared = selected_results[job_id].get("heuristic_trace_fingerprints", {})
+        for role, fingerprints in declared.items():
+            for decision_index in range(len(fingerprints)):
+                if (job_id, attempt, str(role), decision_index) not in traces:
+                    missing.append((job_id, str(role), decision_index))
+    if missing:
+        job_id, role, decision_index = missing[0]
+        raise HeuristicDiscoveryError(
+            f"{len(missing)} declared trace(s) have no matching envelope, "
+            f"first {job_id[:12]}… role {role} decision {decision_index}"
+        )
+
+    if diagnostics is not None:
+        diagnostics["orphaned_trace_envelopes"] = orphaned
+        diagnostics["retained_trace_envelopes"] = len(traces)
+
     return tuple(traces[key] for key in sorted(traces))
 
 
