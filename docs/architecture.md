@@ -913,6 +913,13 @@ Each catches a different failure class:
 Commands, ownership, promotion order, and evidence-interpretation rules are in
 [testing_framework.md](testing_framework.md).
 
+The contracts that carry a replay observation through to a promoted change --
+the evidence ladder, the per-evidence-kind authority map, the case lifecycle,
+and the precommitted promotion charter -- are in
+[evidence_improvement_loop.md](evidence_improvement_loop.md). They enforce the
+rule stated above: replay results are observational and cannot establish
+counterfactual action quality.
+
 ## Extension points
 
 ### Adding a new CABT wire value
