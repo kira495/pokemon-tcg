@@ -30,7 +30,7 @@ MIN_WORKERS=${MIN_WORKERS:-4}
 STATUS=/data/results/overnight_status.txt
 
 mkdir -p "$(dirname "$WORKERS_FILE")" "$OUT"
-[[ -f $WORKERS_FILE ]] || echo "${WORKERS:-16}" > "$WORKERS_FILE"
+if [[ ! -f $WORKERS_FILE ]]; then echo "${WORKERS:-16}" > "$WORKERS_FILE"; fi
 
 log() { echo "[$(date -Is)] shadow/$TIER: $*" ; }
 heartbeat() {
@@ -42,7 +42,7 @@ heartbeat() {
 step_down() {
   local cur; cur=$(cat "$WORKERS_FILE")
   local next=$(( cur - 2 ))
-  (( next < MIN_WORKERS )) && next=$MIN_WORKERS
+  if (( next < MIN_WORKERS )); then next=$MIN_WORKERS; fi
   echo "$next" > "$WORKERS_FILE"
   log "stepping workers $cur -> $next"
 }
@@ -134,5 +134,5 @@ while :; do
 
   sleep "$backoff"
   backoff=$(( backoff * 2 ))
-  (( backoff > 300 )) && backoff=300
+  if (( backoff > 300 )); then backoff=300; fi
 done

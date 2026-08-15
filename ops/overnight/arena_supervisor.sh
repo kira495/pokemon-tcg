@@ -30,11 +30,22 @@ cd "$TREE"
 
 log() { echo "[$(date -Is)] arena: $*" >> "$STATUS"; }
 
+# `cat glob | wc -l || echo 0` is a trap: under pipefail the failing cat makes
+# the pipeline fail, so BOTH wc's "0" and the fallback "0" are captured and the
+# result is the string "0\n0", which blows up in arithmetic. find never fails.
+# find exits nonzero on a missing directory, and heartbeat counts all three
+# deck dirs before the later two exist, so the missing case must be handled
+# explicitly rather than relying on find succeeding.
+count_rows() {
+  [[ -d $1 ]] || { echo 0; return 0; }
+  find "$1" -maxdepth 1 -name 'results-*.jsonl' -exec cat {} + 2>/dev/null | wc -l
+}
+
 heartbeat() {
   local n=0 d
   for d in "${DECKS[@]}"; do
     local tag; tag=$(basename "$d" .csv)
-    local c; c=$(cat "$BASE/$tag"/results-*.jsonl 2>/dev/null | wc -l || echo 0)
+    local c; c=$(count_rows "$BASE/$tag")
     n=$(( n + c ))
   done
   local free_gb; free_gb=$(free -g | awk '/^Mem:/{print $7}')
@@ -50,19 +61,19 @@ while :; do
     out="$BASE/$tag"
     mkdir -p "$out"
     resume=""
-    [[ -f "$out/manifest.json" ]] && resume="--resume"
+    if [[ -f "$out/manifest.json" ]]; then resume="--resume"; fi
 
     log "round $round deck=$tag ${resume:-fresh}"
     heartbeat
 
-    before=$(cat "$out"/results-*.jsonl 2>/dev/null | wc -l || echo 0)
+    before=$(count_rows "$out")
 
     # Stall watchdog: >= 2x match timeout with no new result row.
     (
       last=$before; idle=0; step=$(( MATCH_TIMEOUT / 2 ))
       while :; do
         sleep "$step"
-        now=$(cat "$out"/results-*.jsonl 2>/dev/null | wc -l || echo 0)
+        now=$(count_rows "$out")
         if (( now > last )); then last=$now; idle=0; else idle=$(( idle + step )); fi
         if (( idle >= 2 * MATCH_TIMEOUT )); then
           echo "[$(date -Is)] arena: $tag stalled ${idle}s -> kill -9 (torn tail is tolerated)" >> "$STATUS"
@@ -73,28 +84,38 @@ while :; do
       done
     ) & stall_pid=$!
 
+    # --resume reloads the frozen manifest and REFUSES schedule flags, so the
+    # fresh and resume invocations cannot share one argument list.
+    if [[ -n $resume ]]; then
+      sched=(--resume)
+    else
+      sched=(
+        --policies strategic strategic_search
+        --fallback-deck "strategic=$deck"
+        --fallback-deck "strategic_search=$deck"
+        --no-mirrors
+        --games-per-pairing "$GAMES"
+        --seed "$SEED"
+      )
+    fi
+
     set +e
     taskset -c "$CPUS" env \
       OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
       PYTHONPATH=src /data/venvs/pokemon/bin/python scripts/arena/run_tournament.py \
-        --policies strategic strategic_search \
-        --fallback-deck "strategic=$deck" \
-        --fallback-deck "strategic_search=$deck" \
-        --no-mirrors \
-        --games-per-pairing "$GAMES" \
+        "${sched[@]}" \
         --workers "$WORKERS" \
         --match-timeout "$MATCH_TIMEOUT" \
         --max-attempts "$MAX_ATTEMPTS" \
-        --seed "$SEED" \
-        --out "$out" $resume \
+        --out "$out" \
       >> "/data/results/overnight/arena-$tag.log" 2>&1
     rc=$?
     set -e
     kill "$stall_pid" 2>/dev/null || true
     wait "$stall_pid" 2>/dev/null || true
 
-    after=$(cat "$out"/results-*.jsonl 2>/dev/null | wc -l || echo 0)
-    (( after > before )) && progressed=1
+    after=$(count_rows "$out")
+    if (( after > before )); then progressed=1; fi
     if [[ $rc -eq 0 ]]; then
       log "deck=$tag complete for this pass (rows $before -> $after), rotating"
     else
