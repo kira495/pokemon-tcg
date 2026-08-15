@@ -32,6 +32,7 @@ from pokemon_tcg_ai.arena.executor import run_jobs
 from pokemon_tcg_ai.arena.reports import build_report, render_markdown
 from pokemon_tcg_ai.arena.results import (
     load_result_rows,
+    next_attempt_indices,
     read_manifest,
     write_manifest,
 )
@@ -204,6 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest = read_manifest(out_dir)
         rows = load_result_rows(out_dir, manifest)
         jobs = pending_jobs(manifest, rows)
+        attempt_indices = next_attempt_indices(rows)
         print(
             f"resuming {manifest.tournament_id}: "
             f"{len(jobs)} of {len(manifest.jobs)} jobs pending"
@@ -235,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         write_manifest(manifest, out_dir)
         jobs = manifest.jobs
+        attempt_indices = {}
         print(
             f"tournament {manifest.tournament_id}: "
             f"{len(manifest.policies)} policies, {len(jobs)} matches, "
@@ -273,6 +276,11 @@ def main(argv: list[str] | None = None) -> int:
         match_timeout_seconds=args.match_timeout,
         max_attempts=args.max_attempts,
         progress=progress,
+        initial_attempt_indices={
+            job.job_id: attempt_indices[job.job_id]
+            for job in jobs
+            if job.job_id in attempt_indices
+        },
     )
     print(
         f"executed {len(summary.results)} attempts in "

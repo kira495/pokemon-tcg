@@ -1,0 +1,53 @@
+{
+  "version": "heuristic-discovery-plan.v1",
+  "evaluation_id": "heuristic-discovery-v1",
+  "candidate_policy": "strategic",
+  "decks": [
+    "configs/decks/mega_lucario_ex.csv",
+    "configs/decks/dragapult_ex.csv",
+    "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+    "configs/decks/tournaments/086_feraligatr-tef.csv",
+    "configs/decks/tournaments/061_dudunsparce-control.csv",
+    "configs/decks/tournaments/112_iron-thorns-ex.csv",
+    "configs/decks/tournaments/055_joltik-box.csv",
+    "configs/decks/tournaments/046_mega-charizard-x-ex.csv"
+  ],
+  "specialist_native_decks": {
+    "lucario": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+    "dragapult": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+    "archaludon": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+    "alakazam": "notebook_splits/ryotasueyoshi-rule-based-not-psychic-alakazam-best-5th/generated/deck.csv",
+    "crustle": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+    "garchomp": "notebook_splits/masamikobayashi-a-sample-cynthia-garchomp-ex-deck/generated/deck.csv",
+    "library_out": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+    "kiyotah_dragapult": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+    "iono": "configs/decks/iono.csv",
+    "abomasnow": "configs/decks/mega_abomasnow_ex.csv",
+    "kiyotah_lucario": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv"
+  },
+  "representative_specialists": [
+    "lucario",
+    "dragapult",
+    "archaludon",
+    "crustle",
+    "library_out",
+    "iono"
+  ],
+  "full_policy_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "cross_policy_seeds": [10, 11, 12],
+  "floor_policy_seeds": [13],
+  "reserved_holdout_policy_seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
+  "simulator_rng_controlled": false,
+  "excluded_policies": ["strategic_search"],
+  "expected_suite_game_counts": {
+    "mirror_random": 160,
+    "mirror_generic": 160,
+    "cross_style_ring_generic": 160,
+    "native_specialist_mirror": 220,
+    "first_floor": 16,
+    "cross_archetype_discovery": 288
+  },
+  "expected_game_count": 1004,
+  "trace_format": "heuristic-arena-trace-envelope.v1",
+  "manifest_fingerprint": "0f8e6ef26d95d54fc7da6519db795cde2d117daf67fbec18ddf2ef099e507303"
+}

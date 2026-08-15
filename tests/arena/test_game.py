@@ -81,6 +81,30 @@ def test_draw_rewards_map_to_draw() -> None:
     assert result["legal_completion"] is True
 
 
+def test_terminal_metadata_reads_observed_finish_reason_and_turn() -> None:
+    manifest = small_manifest()
+    observation = {
+        "current": {"turn": 7},
+        "logs": [{"type": 23, "result": 0, "reason": 1}],
+    }
+    steps = [
+        (
+            SimpleNamespace(
+                status="DONE", reward=1, observation=observation
+            ),
+            SimpleNamespace(
+                status="DONE", reward=-1, observation=observation
+            ),
+        )
+    ]
+
+    result = _play(manifest.jobs[0], manifest, steps)
+
+    assert result["terminal_reason"] == "prizes_taken"
+    assert result["terminal_reason_available"] is True
+    assert result["final_turn"] == 7
+
+
 def test_invalid_rewards_and_statuses_are_flagged() -> None:
     manifest = small_manifest()
     result = _play(

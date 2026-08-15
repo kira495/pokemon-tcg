@@ -71,6 +71,9 @@ direct tests and experiments.
 - [`docs/testing_framework.md`](docs/testing_framework.md) — test-suite
   ownership, validation gates, heuristic grind, arena/replay evaluation, and
   evidence-interpretation rules.
+- [`docs/evaluation/heuristic_discovery_v1.md`](docs/evaluation/heuristic_discovery_v1.md)
+  — frozen 1,004-game heuristic discovery schedule, resumable execution,
+  analysis outputs, holdouts, and human failure-review loop.
 - [`docs/strategic_agent_future_path.md`](docs/strategic_agent_future_path.md)
   — recommended benchmark, search, supervised-learning, and RL path after the
   seven implementation phases.

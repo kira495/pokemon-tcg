@@ -187,6 +187,29 @@ reported separately from fallback, and the report manifest fingerprint matches
 the checked input. This is a heuristic-first evidence set; it must not be
 quietly widened to search during baseline calibration.
 
+### Heuristic discovery campaign
+
+The successor discovery plan at
+`configs/evaluation/heuristic_discovery_v1.json` preserves the 520-game core
+and expands it to 1,004 games: native mirrors for all eleven specialist
+policies, a minimal `first` floor, and a stratified eight-deck by six-specialist
+cross-archetype panel. Policy seeds 100–109 are reserved for confirmation and
+do not appear in discovery jobs.
+
+Prepare and validate its execution manifest without starting CABT:
+
+```bash
+PYTHONPATH=src:. .venv/bin/python \
+  scripts/arena/run_heuristic_discovery.py \
+  --prepare-only --out outputs/heuristic/discovery-v1
+```
+
+The discovery runner uses the arena's spawned-process isolation, append-only
+attempt records, watchdog, and strict resume behavior. It additionally writes
+full decision traces associated with job and attempt identities, matchup-cell
+analysis, and a deterministic loss/win review queue. See
+`docs/evaluation/heuristic_discovery_v1.md` for execution and interpretation.
+
 ## Arena tournament framework
 
 Arena schedules are immutable, self-fingerprinting manifests. Participant

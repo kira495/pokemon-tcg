@@ -14,6 +14,8 @@ import time
 from collections.abc import Callable, Mapping
 from typing import Any, Protocol
 
+from pokemon_tcg_ai.cabt_protocol import FinishReason
+from pokemon_tcg_ai.events import ResultEvent, parse_events
 from pokemon_tcg_ai.models import CardDefinition
 from pokemon_tcg_ai.policies import Policy, RUNNABLE_POLICIES
 
@@ -98,6 +100,41 @@ def make_policy(
     return policy_type(deck=deck, cards=cards, seed=seed, seat=seat)
 
 
+def _terminal_metadata(
+    final_agents: tuple[Any, ...],
+) -> tuple[str | None, int | None]:
+    """Extract CABT's observed finish reason and final turn when exposed."""
+
+    terminal_reason: str | None = None
+    final_turn: int | None = None
+    for agent in final_agents:
+        observation = getattr(agent, "observation", None)
+        if observation is None and isinstance(agent, Mapping):
+            observation = agent.get("observation")
+        if not isinstance(observation, Mapping):
+            continue
+        current = observation.get("current")
+        if isinstance(current, Mapping):
+            raw_turn = current.get("turn")
+            if isinstance(raw_turn, int) and not isinstance(raw_turn, bool):
+                final_turn = max(final_turn or raw_turn, raw_turn)
+        if terminal_reason is not None:
+            continue
+        for event in reversed(parse_events(observation.get("logs"))):
+            if not isinstance(event, ResultEvent):
+                continue
+            reason = event.reason
+            terminal_reason = (
+                reason.name.lower()
+                if isinstance(reason, FinishReason)
+                else f"unknown:{reason}"
+                if reason is not None
+                else None
+            )
+            break
+    return terminal_reason, final_turn
+
+
 def play_game(
     job: MatchJob,
     *,
@@ -107,6 +144,7 @@ def play_game(
     env_factory: Callable[..., Any] | None = None,
     observer: GameObserver | None = None,
     manifest_fingerprint: str = "",
+    collect_full_heuristic_traces: bool = False,
 ) -> dict[str, Any]:
     """Play one scheduled match and return its auditable result record."""
 
@@ -177,6 +215,7 @@ def play_game(
         final_agents = tuple(final)
     except TypeError:
         final_agents = ()
+    terminal_reason, final_turn = _terminal_metadata(final_agents)
     statuses = [
         str(getattr(agent, "status", "MISSING")) for agent in final_agents
     ]
@@ -224,6 +263,9 @@ def play_game(
         "rewards": rewards,
         "rewards_are_valid": rewards_are_valid,
         "outcome_a": outcome_a,
+        "terminal_reason": terminal_reason,
+        "terminal_reason_available": terminal_reason is not None,
+        "final_turn": final_turn,
         "step_count": len(steps),
         "episode_step_limit": job.episode_step_limit,
         "episode_limit_reached": episode_limit_reached,
@@ -234,6 +276,11 @@ def play_game(
         "telemetry_a": telemetry_by_role["a"].to_payload(),
         "telemetry_b": telemetry_by_role["b"].to_payload(),
     }
+    if collect_full_heuristic_traces:
+        result["_heuristic_trace_records_by_role"] = {
+            role: tuple(telemetry.heuristic_trace_records)
+            for role, telemetry in telemetry_by_role.items()
+        }
     if observer is not None:
         observer.on_complete(result)
     return result

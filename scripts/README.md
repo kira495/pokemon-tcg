@@ -13,6 +13,9 @@ Only commands expected to remain useful during normal development live here:
   fingerprinted per-deck policy and plan artifact library;
 - `arena/run_tournament.py`: build or strictly resume a fingerprinted,
   both-seat round-robin tournament and write reports;
+- `arena/run_heuristic_discovery.py`: prepare, run, strictly resume, or report
+  the frozen 1,004-game heuristic-only discovery campaign with job-associated
+  decision traces and a deterministic failure-review queue;
 - `arena/report_tournament.py`: regenerate reports from an authenticated arena
   manifest and append-only results;
 - `replays/download_replays.py`, `replays/ingest_replays.py`, and

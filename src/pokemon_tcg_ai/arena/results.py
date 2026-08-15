@@ -179,6 +179,22 @@ def select_job_results(
     return selected
 
 
+def next_attempt_indices(
+    rows: Sequence[Mapping[str, Any]],
+) -> dict[str, int]:
+    """Return the next unused attempt index for every recorded job."""
+
+    next_by_job: dict[str, int] = {}
+    for row in rows:
+        job_id = str(row["job_id"])
+        attempt_index = int(row["attempt_index"])
+        next_by_job[job_id] = max(
+            next_by_job.get(job_id, 0),
+            attempt_index + 1,
+        )
+    return next_by_job
+
+
 def append_result_row(path: Path, row: Mapping[str, Any]) -> None:
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, sort_keys=True) + "\n")
@@ -190,6 +206,7 @@ __all__ = [
     "append_result_row",
     "iter_result_rows",
     "load_result_rows",
+    "next_attempt_indices",
     "read_manifest",
     "select_job_results",
     "write_manifest",

@@ -12,6 +12,7 @@ watchdog terminates and rebuilds the whole pool on timeout.
 
 from __future__ import annotations
 
+import gzip
 import importlib
 import json
 import time
@@ -27,6 +28,7 @@ from .results import append_result_row
 from .schedule import ArenaValidationError, MatchJob
 
 _POOL_REBUILD_JOIN_SECONDS = 30.0
+HEURISTIC_TRACE_ENVELOPE_VERSION = "heuristic-arena-trace-envelope.v1"
 
 # Per-process state installed by _worker_init (spawn re-imports this module
 # in every worker, so plain module globals are process-local).
@@ -53,6 +55,7 @@ def _worker_init(
     env_factory_ref: str | None,
     out_dir: str,
     manifest_fingerprint: str,
+    capture_heuristic_traces: bool,
 ) -> None:
     import os
 
@@ -79,10 +82,57 @@ def _worker_init(
             "results_path": (
                 Path(out_dir) / f"results-{os.getpid()}.jsonl"
             ),
+            "traces_path": Path(out_dir) / f"traces-{os.getpid()}.jsonl.gz",
             "manifest_fingerprint": manifest_fingerprint,
             "worker_id": os.getpid(),
+            "capture_heuristic_traces": capture_heuristic_traces,
         }
     )
+
+
+def _persist_heuristic_traces(
+    result: dict[str, Any],
+    *,
+    path: Path,
+    manifest_fingerprint: str,
+    job_id: str,
+    attempt_index: int,
+) -> None:
+    records_by_role = result.pop("_heuristic_trace_records_by_role", {})
+    counts: dict[str, int] = {}
+    fingerprints: dict[str, list[str]] = {}
+    envelopes: list[dict[str, Any]] = []
+    for role, records in sorted(records_by_role.items()):
+        parsed = [json.loads(record) for record in records]
+        counts[role] = len(parsed)
+        fingerprints[role] = [
+            str(trace["trace_fingerprint"]) for trace in parsed
+        ]
+        envelopes.extend(
+            {
+                "envelope_version": HEURISTIC_TRACE_ENVELOPE_VERSION,
+                "manifest_fingerprint": manifest_fingerprint,
+                "job_id": job_id,
+                "attempt_index": attempt_index,
+                "role": role,
+                "decision_index": decision_index,
+                "trace": trace,
+            }
+            for decision_index, trace in enumerate(parsed)
+        )
+    result["heuristic_trace_counts"] = counts
+    result["heuristic_trace_fingerprints"] = fingerprints
+    if not envelopes:
+        return
+    opener = (
+        gzip.open(path, "at", encoding="utf-8", compresslevel=1)
+        if path.suffix == ".gz"
+        else path.open("a", encoding="utf-8")
+    )
+    with opener as handle:
+        for envelope in envelopes:
+            handle.write(json.dumps(envelope, sort_keys=True) + "\n")
+        handle.flush()
 
 
 def _execute_job(payload: Mapping[str, Any]) -> dict[str, Any]:
@@ -96,6 +146,9 @@ def _execute_job(payload: Mapping[str, Any]) -> dict[str, Any]:
         decks=_WORKER_STATE["decks"],
         env_factory=_WORKER_STATE["env_factory"],
         manifest_fingerprint=_WORKER_STATE["manifest_fingerprint"],
+        collect_full_heuristic_traces=_WORKER_STATE[
+            "capture_heuristic_traces"
+        ],
     )
     result["attempt_index"] = payload["attempt_index"]
     result["worker_id"] = _WORKER_STATE["worker_id"]
@@ -103,6 +156,13 @@ def _execute_job(payload: Mapping[str, Any]) -> dict[str, Any]:
     # Only non-returning attempts (timeout, crash) are retried, so retry
     # policy can never bias completed-game statistics.
     result["terminal_attempt"] = True
+    _persist_heuristic_traces(
+        result,
+        path=_WORKER_STATE["traces_path"],
+        manifest_fingerprint=_WORKER_STATE["manifest_fingerprint"],
+        job_id=job.job_id,
+        attempt_index=payload["attempt_index"],
+    )
     append_result_row(_WORKER_STATE["results_path"], result)
     return result
 
@@ -130,6 +190,9 @@ def _failure_row(
         "rewards": [],
         "rewards_are_valid": False,
         "outcome_a": None,
+        "terminal_reason": None,
+        "terminal_reason_available": False,
+        "final_turn": None,
         "step_count": 0,
         "episode_step_limit": job.episode_step_limit,
         "episode_limit_reached": False,
@@ -139,6 +202,8 @@ def _failure_row(
         "environment_exception": dict(error) if error else None,
         "telemetry_a": None,
         "telemetry_b": None,
+        "heuristic_trace_counts": {},
+        "heuristic_trace_fingerprints": {},
     }
 
 
@@ -176,6 +241,8 @@ def run_jobs(
     env_factory: Callable[..., Any] | None = None,
     mp_context: str = "spawn",
     progress: Callable[[int, int, Mapping[str, Any]], None] | None = None,
+    capture_heuristic_traces: bool = False,
+    initial_attempt_indices: Mapping[str, int] | None = None,
 ) -> ExecutionSummary:
     """Execute ``jobs``, appending rows under ``out_dir``; resumable.
 
@@ -186,10 +253,27 @@ def run_jobs(
 
     if max_attempts < 1:
         raise ArenaValidationError("max_attempts must be at least one")
+    initial_attempts = dict(initial_attempt_indices or {})
+    known_job_ids = {job.job_id for job in jobs}
+    if set(initial_attempts) - known_job_ids:
+        raise ArenaValidationError(
+            "initial attempt indices reference unknown jobs"
+        )
+    if any(
+        isinstance(index, bool)
+        or not isinstance(index, int)
+        or index < 0
+        or index >= max_attempts
+        for index in initial_attempts.values()
+    ):
+        raise ArenaValidationError(
+            "initial attempt indices must be below max_attempts"
+        )
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     summary = ExecutionSummary(total_jobs=len(jobs))
     started = time.perf_counter()
+    completed_job_ids: set[str] = set()
 
     def record(result: Mapping[str, Any]) -> None:
         summary.results.append(dict(result))
@@ -200,9 +284,10 @@ def run_jobs(
                 summary.illegal_completions += 1
             else:
                 summary.terminal_failures += 1
+        if result.get("terminal_attempt"):
+            completed_job_ids.add(str(result["job_id"]))
         if progress is not None:
-            done = len(summary.results)
-            progress(done, summary.total_jobs, result)
+            progress(len(completed_job_ids), summary.total_jobs, result)
 
     if workers == 0:
         _run_inline(
@@ -216,6 +301,8 @@ def run_jobs(
                 if env_factory is not None
                 else resolve_env_factory(env_factory_ref)
             ),
+            capture_heuristic_traces=capture_heuristic_traces,
+            initial_attempt_indices=initial_attempts,
             record=record,
         )
         summary.elapsed_seconds = time.perf_counter() - started
@@ -232,6 +319,7 @@ def run_jobs(
         env_factory_ref,
         str(out_path),
         manifest_fingerprint,
+        capture_heuristic_traces,
     )
 
     def make_pool() -> Any:
@@ -242,7 +330,9 @@ def run_jobs(
         )
 
     pool = make_pool()
-    queue: list[tuple[MatchJob, int]] = [(job, 0) for job in jobs]
+    queue: list[tuple[MatchJob, int]] = [
+        (job, initial_attempts.get(job.job_id, 0)) for job in jobs
+    ]
     in_flight: list[_Pending] = []
     try:
         while queue or in_flight:
@@ -362,6 +452,8 @@ def _run_inline(
     card_db_path: str,
     deck_paths: Mapping[str, str],
     env_factory: Callable[..., Any] | None,
+    capture_heuristic_traces: bool,
+    initial_attempt_indices: Mapping[str, int],
     record: Callable[[Mapping[str, Any]], None],
 ) -> None:
     from pokemon_tcg_ai.card_db import load_card_db
@@ -381,6 +473,7 @@ def _run_inline(
     definition_index = build_definition_link_index(cards)
     results_path = out_path / "results-inline.jsonl"
     for job in jobs:
+        attempt_index = initial_attempt_indices.get(job.job_id, 0)
         result = play_game(
             job,
             cards=cards,
@@ -388,16 +481,25 @@ def _run_inline(
             decks=decks,
             env_factory=env_factory,
             manifest_fingerprint=manifest_fingerprint,
+            collect_full_heuristic_traces=capture_heuristic_traces,
         )
-        result["attempt_index"] = 0
+        result["attempt_index"] = attempt_index
         result["worker_id"] = "inline"
         result["terminal_attempt"] = True
+        _persist_heuristic_traces(
+            result,
+            path=out_path / "traces-inline.jsonl.gz",
+            manifest_fingerprint=manifest_fingerprint,
+            job_id=job.job_id,
+            attempt_index=attempt_index,
+        )
         append_result_row(results_path, result)
         record(result)
 
 
 __all__ = [
     "ExecutionSummary",
+    "HEURISTIC_TRACE_ENVELOPE_VERSION",
     "resolve_env_factory",
     "run_jobs",
 ]

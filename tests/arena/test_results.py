@@ -10,6 +10,7 @@ import pytest
 from pokemon_tcg_ai.arena.results import (
     append_result_row,
     load_result_rows,
+    next_attempt_indices,
     read_manifest,
     select_job_results,
     write_manifest,
@@ -122,3 +123,18 @@ def test_select_job_results_prefers_earliest_played_terminal() -> None:
 
     selected = select_job_results([failure])
     assert selected[job.job_id]["completion_issues"] == ["worker_timeout"]
+
+
+def test_next_attempt_indices_continue_after_recorded_attempts() -> None:
+    manifest = small_manifest()
+    first, second = manifest.jobs[:2]
+    rows = [
+        result_row(first, manifest, attempt_index=0),
+        result_row(first, manifest, attempt_index=1),
+        result_row(second, manifest, attempt_index=4),
+    ]
+
+    assert next_attempt_indices(rows) == {
+        first.job_id: 2,
+        second.job_id: 5,
+    }
