@@ -20,6 +20,7 @@ unseeded symbol.
 from __future__ import annotations
 
 import ctypes
+import hashlib
 import json
 from pathlib import Path
 
@@ -85,11 +86,17 @@ def deck_array():
     return (ctypes.c_int * (DECK_SIZE * 2))(*both)
 
 
-def _opening_state(library, cards, seed: int | None) -> str:
-    """Start a battle and return its opening observation as JSON text.
+MAX_STEPS = 4000
 
-    The opening state already reflects the deck shuffle and opening draw, so it
-    is sufficient to detect whether randomness was controlled.
+
+def _play(library, cards, seed: int | None) -> str:
+    """Play one battle to completion and hash the whole trajectory.
+
+    The opening observation is *not* a usable probe: the first decision is the
+    who-goes-first prompt, which precedes any shuffle, so it is byte-identical
+    whether or not randomness was controlled. Randomness only becomes
+    observable once the battle is driven forward, so this always takes the
+    first legal option and digests every observation along the way.
     """
 
     start = (
@@ -99,24 +106,41 @@ def _opening_state(library, cards, seed: int | None) -> str:
     )
     assert start.errorType == 0, f"battle failed to start: {start.errorType}"
     assert start.battlePtr, "battle pointer is null"
+
+    digest = hashlib.sha256()
+    pointer = start.battlePtr
     try:
-        serial = library.GetBattleData(start.battlePtr)
-        assert serial.json, "battle produced no observation JSON"
-        return serial.json.decode("utf-8")
+        for _ in range(MAX_STEPS):
+            serial = library.GetBattleData(pointer)
+            observation = json.loads(serial.json.decode("utf-8"))
+            digest.update(json.dumps(observation, sort_keys=True).encode("utf-8"))
+
+            if (observation.get("current") or {}).get("result", -1) != -1:
+                break
+            prompt = observation.get("select")
+            options = (prompt or {}).get("option") or []
+            if not prompt or not options:
+                break
+
+            count = max(1, int(prompt.get("minCount", 1)))
+            choice = (ctypes.c_int * count)(*([0] * count))
+            if library.Select(pointer, choice, count) != 0:
+                break
     finally:
-        library.BattleFinish(start.battlePtr)
+        library.BattleFinish(pointer)
+    return digest.hexdigest()
 
 
-def test_same_seed_reproduces_the_opening_state(lib, deck_array) -> None:
-    first = _opening_state(lib, deck_array, 12345)
-    second = _opening_state(lib, deck_array, 12345)
+def test_same_seed_reproduces_the_battle(lib, deck_array) -> None:
+    first = _play(lib, deck_array, 12345)
+    second = _play(lib, deck_array, 12345)
     assert first == second
 
 
 def test_different_seeds_diverge(lib, deck_array) -> None:
     """Guards the opposite failure: a seed that is ignored, or a constant."""
 
-    states = {_opening_state(lib, deck_array, seed) for seed in range(8)}
+    states = {_play(lib, deck_array, seed) for seed in range(8)}
     assert len(states) > 1, "distinct seeds produced identical battles"
 
 
@@ -127,21 +151,26 @@ def test_high_and_low_halves_of_the_seed_both_matter(lib, deck_array) -> None:
     these two seeds together.
     """
 
-    low_only = _opening_state(lib, deck_array, 0x00000000_0000ABCD)
-    high_set = _opening_state(lib, deck_array, 0x12345678_0000ABCD)
+    low_only = _play(lib, deck_array, 0x00000000_0000ABCD)
+    high_set = _play(lib, deck_array, 0x12345678_0000ABCD)
     assert low_only != high_set
 
 
-def test_seeded_opening_state_is_well_formed(lib, deck_array) -> None:
-    payload = json.loads(_opening_state(lib, deck_array, 7))
-    assert isinstance(payload, dict)
-    assert payload, "opening observation is empty"
+def test_a_seeded_battle_actually_progresses(lib, deck_array) -> None:
+    """Guards a degenerate pass: a battle that dies at step 0 would make every
+    trajectory trivially equal."""
+
+    first = _play(lib, deck_array, 7)
+    assert len(first) == 64
+    # A different deck ordering must reach a different trajectory, proving the
+    # digest reflects real play rather than a constant prefix.
+    assert first != _play(lib, deck_array, 8)
 
 
 def test_unseeded_entry_point_still_works(lib, deck_array) -> None:
     """BattleStart must be untouched: it is the submission path."""
 
-    state = _opening_state(lib, deck_array, None)
+    state = _play(lib, deck_array, None)
     assert state
 
 
@@ -149,7 +178,7 @@ def test_unseeded_entry_point_remains_uncontrolled(lib, deck_array) -> None:
     """The default path must stay irreproducible, or parity with the shipped
     competition engine has silently changed."""
 
-    states = {_opening_state(lib, deck_array, None) for _ in range(12)}
+    states = {_play(lib, deck_array, None) for _ in range(12)}
     assert len(states) > 1, (
         "unseeded battles became reproducible; BattleStart no longer matches "
         "the shipped engine's behaviour"
