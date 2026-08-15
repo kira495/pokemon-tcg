@@ -519,7 +519,13 @@ def test_two_missing_current_energy_units_exceed_one_manual_window():
     assert attachment_obligation.obligation_id not in (
         annotation.obligations_completed
     )
-    assert annotation.component_values["current_attack_readiness"] == 0.5
+    # Half requirement progress, scaled by route pressure: strictly between
+    # the pressure-scale floor for half progress (0.225) and raw half (0.5).
+    assert (
+        0.225
+        <= annotation.component_values["current_attack_readiness"]
+        < 0.5
+    )
     assert not annotation.plans_enabled
 
 
@@ -641,7 +647,9 @@ def test_colorless_obligation_accepts_any_typed_energy():
     )
 
     assert energy_obligation.obligation_id in annotation.obligations_completed
-    assert annotation.component_values["current_attack_readiness"] == 1.0
+    # Full requirement progress, scaled by the route's prize pressure (the
+    # pressure-scale floor is 0.45, so a completing attachment stays > 0.45).
+    assert 0.45 <= annotation.component_values["current_attack_readiness"] <= 1.0
     assert "current_attacker_energy" in annotation.role_tags
 
 

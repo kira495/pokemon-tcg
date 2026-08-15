@@ -217,6 +217,19 @@ Account for:
 - attack side effects;
 - whether the action wins the game immediately.
 
+The current implementation of this fact is `heuristics/damage.py`: a
+conservative `DamageEstimate` interval (floor/likely/ceiling with confidence
+and provenance) resolved from printed damage plus exact Effect IR amounts
+against visible state only — attached cards, board counts, discard piles,
+prize and hand counts — with own-deck mill expectations drawn from the
+controlled deck list and explicitly `chance_driven`.  Weakness (×2) and
+resistance (−30) are applied per defender by `apply_defender_modifiers`.
+Unresolvable scaling keeps the printed floor and is tagged
+`scaling_unresolved` so coverage stays measurable.  Attack states,
+productivity, prize routes, END-forfeit signals, energy targeting, and probe
+eligibility all consume this interval; estimates remain soft evidence and
+never become certificates.
+
 Strong invariants:
 
 - Take a guaranteed game-winning attack.
@@ -577,7 +590,8 @@ calibration, and held-out match evidence remain quality targets.
 6. Joint plan graphs with complete alternative routes, shared allocation,
    compatibility certificates, and opportunity costs.
 7. Attack, Energy, bench, evolution, movement, information, tutor, discard,
-   gust, recovery, Tool, Stadium, disruption, and joint planners.
+   gust, recovery, Tool, Stadium, disruption, primitive-prompt,
+   damage-allocation, and joint planners.
 8. Opponent exact-list scenarios, threat envelopes, and conservative control
    projection without hidden-zone materialization.
 9. Masked plan-portfolio comparison and proof-gated risk posture.

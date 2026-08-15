@@ -39,6 +39,7 @@ class PolicyRegistryTest(unittest.TestCase):
                 "random",
                 "strategic",
                 "strategic_search",
+                "v1_lexicographic",
             },
         )
         self.assertEqual(len(PROMOTED_POLICIES), 12)
@@ -96,6 +97,31 @@ class PolicyRegistryTest(unittest.TestCase):
                     set(profile.attack_priority),
                     attacker_attack_ids,
                 )
+
+    def test_v1_comparator_is_registered_once_and_not_promoted(self) -> None:
+        """One key for both branches, and never a promotion candidate.
+
+        The frozen predictor is the same blob on ``v0-architecture-reset``, so
+        a second alias would be the same agent under two names — two rows in
+        every standings table and a skewed Bradley-Terry fit.  It also stays
+        out of ``PROMOTED_POLICIES``: it is evidence to measure against, not a
+        port of a reviewed notebook.
+        """
+
+        registration = POLICY_REGISTRY["v1_lexicographic"]
+        self.assertEqual(registration.status, "comparator")
+        self.assertEqual(registration.fidelity, "frozen_branch_agent")
+        self.assertNotIn(registration.key, PROMOTED_POLICIES)
+        self.assertEqual(
+            registration.policy_type.__module__,
+            "pokemon_tcg_ai.policies.v1_lexicographic",
+        )
+        aliases = [
+            key
+            for key, other in POLICY_REGISTRY.items()
+            if other.policy_type is registration.policy_type
+        ]
+        self.assertEqual(aliases, ["v1_lexicographic"])
 
     def test_kiyotah_agents_are_ordinary_canonical_ports(self) -> None:
         expected = {

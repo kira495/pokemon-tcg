@@ -216,6 +216,7 @@ src/pokemon_tcg_ai/
 │   ├── knowledge.py          persistent public evidence and resource ledger
 │   ├── redaction.py          opponent view + root-safe successor projection
 │   ├── facts.py              belief-independent observation facts
+│   ├── damage.py             effective-damage intervals from exact Effect IR
 │   ├── strategic_state.py    per-observation derived strategic view
 │   ├── plans.py              plans + deadline/transition reachability
 │   ├── plan_graphs.py        alternative routes + shared resource allocation
@@ -231,6 +232,7 @@ src/pokemon_tcg_ai/
 │   ├── baseline.py           complete reusable heuristic composition
 │   └── planners/
 │       ├── base.py           planner protocol and annotation composition
+│       ├── allocation.py     damage-counter allocation (knockout first)
 │       ├── turn.py           END-of-turn planner
 │       ├── attack.py
 │       ├── energy.py
@@ -238,6 +240,7 @@ src/pokemon_tcg_ai/
 │       ├── evolution.py
 │       ├── movement.py
 │       ├── information.py    draw/information sequencing
+│       ├── primitive.py      numeric/yes-no/setup-tempo prompt values
 │       ├── tutor.py
 │       ├── discard.py
 │       ├── gust.py
@@ -1196,6 +1199,7 @@ stranded_investment
 resource_exhaustion
 deck_out_risk
 action_window_cost
+primitive_preference
 ```
 
 Scores are comparable among candidates for the same prompt and evaluation
@@ -1624,6 +1628,16 @@ ResolutionIntent
 The intent stores stable component, subject, target, plan, and obligation
 references. It never stores a future prompt's raw `choice_index` as a reusable
 identity.
+
+When the root action is an attack, `role_targets` additionally carries a
+semantic attack-resolution payload (`attack_intent:*` entries): the damage
+still required against the visible defender, the per-discarded-card damage
+for self-scaling formulas, and whether the continuation should minimize its
+discard (`minimize_discard`, a knockout is reachable at the estimate ceiling)
+or press maximum damage (`max_pressure`).  The discard planner consumes this
+payload during `DISCARD_ENERGY*` continuations so the minimum sufficient set
+beats both the empty set and wasteful over-discards; counts and principles
+only, never option indices.
 
 At each subsequent real prompt:
 

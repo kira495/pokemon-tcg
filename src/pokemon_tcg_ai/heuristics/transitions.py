@@ -2918,6 +2918,9 @@ def _option_semantic_codes(
     attack_id = getattr(option, "attack_id", None)
     if type(attack_id) is int:
         codes.append(f"attack_id:{attack_id}")
+    number = getattr(option, "number", None)
+    if type(number) is int:
+        codes.append(f"number:{number}")
     return tuple(codes)
 
 

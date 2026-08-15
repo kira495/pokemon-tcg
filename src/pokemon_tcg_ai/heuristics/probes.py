@@ -11,6 +11,7 @@ from typing import Protocol
 from ..models import Zone
 from ..observation import ParsedObservation
 from .candidates import CandidateSelection
+from .damage import apply_defender_modifiers
 from .evaluator import HeuristicAssessment, LineOutcome, LineOutcomeClass
 from .strategic_state import StrategicState
 from .transitions import (
@@ -103,6 +104,22 @@ class TacticalProbeAdvisor(Protocol):
     def probe(self, request: TacticalProbeRequest) -> TacticalProbeResult: ...
 
 
+def definition_from_profiles(state: StrategicState, card_id: int | None):
+    if card_id is None:
+        return None
+    for profile in (
+        state.controlled_deck_profile,
+        state.actor_deck_profile,
+        state.opponent_deck_profile,
+    ):
+        if profile is None:
+            continue
+        for definition in profile.cards:
+            if definition.card_id == card_id:
+                return definition
+    return None
+
+
 def _printed_pressure(
     state: StrategicState,
     transition: BoundStrategicTransition,
@@ -111,6 +128,10 @@ def _printed_pressure(
         type(state.root_player)(1 - int(state.decision_player))
     )
     active_hp = opponent.active.hp if opponent.active is not None else None
+    defender_definition = definition_from_profiles(
+        state,
+        opponent.active.card_id if opponent.active is not None else None,
+    )
     attack_ids = {
         component.attack_id
         for component in transition.source_components
@@ -122,7 +143,24 @@ def _printed_pressure(
         if item.actor == state.decision_player
         and item.route.attack_id in attack_ids
     )
-    max_damage = max((item.route.base_damage for item in states), default=0)
+    # Probe eligibility is an optimistic gate: the executed CABT probe is the
+    # proof, so the damage ceiling (with weakness) decides whether a probe is
+    # worth attempting at all.
+    max_damage = 0
+    for item in states:
+        estimate = item.route.damage
+        if estimate is None:
+            max_damage = max(max_damage, item.route.base_damage)
+            continue
+        applied = apply_defender_modifiers(
+            estimate,
+            attacker_definition=definition_from_profiles(
+                state,
+                item.route.attack_card_id,
+            ),
+            defender_definition=defender_definition,
+        )
+        max_damage = max(max_damage, applied.ceiling)
     ko_pressure = active_hp is not None and max_damage >= active_hp
     own = state.observation.snapshot.player(state.decision_player)
     final_prize_pressure = own.prizes_left is not None and own.prizes_left <= 2
@@ -381,6 +419,7 @@ def probe_supplies_higher_authority_fact(
 
 
 __all__ = [
+    "definition_from_profiles",
     "TACTICAL_PROBE_VERSION",
     "MAX_PROBE_CANDIDATES",
     "MAX_PROBE_STEPS",

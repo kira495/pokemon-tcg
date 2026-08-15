@@ -43,6 +43,7 @@ from ..plans import (
     RequirementReachability,
     RequirementUse,
 )
+from ..intent import ResolutionIntent
 from ..plan_graphs import CandidatePlanImpact
 from ..strategic_state import StrategicState
 from ..transitions import ActionKind, BoundStrategicTransition
@@ -163,6 +164,11 @@ class PlannerContext:
     definitions: Mapping[int, CardDefinition]
     goal_certificates: tuple[GoalCertificate, ...] = ()
     bound_transitions: tuple[BoundStrategicTransition, ...] = ()
+    # Live dependent-prompt intent from the root action of the current effect
+    # resolution, when one exists.  Planners may read its semantic payload
+    # (never stored indices) to keep the root's resolution intent coherent
+    # across follow-up prompts.
+    active_intent: ResolutionIntent | None = None
 
     @property
     def observation(self):

@@ -47,10 +47,12 @@ def _baseline(
     config=None,
 ):
     cards, definitions, links = fixtures._definitions()
-    parsed = parse_observation(
-        fixtures._raw_main(list(options or _OPTIONS)),
-        definition_index=links,
-    )
+    raw = fixtures._raw_main(list(options or _OPTIONS))
+    # A floor-guaranteed knockout keeps the attack as the baseline choice
+    # (the lethal invariant disables setup-first preservation), preserving
+    # the decision shape these fixtures were written around.
+    raw["current"]["players"][1]["active"][0]["hp"] = 40
+    parsed = parse_observation(raw, definition_index=links)
     result = run_heuristic_baseline(
         parsed,
         definitions=definitions,

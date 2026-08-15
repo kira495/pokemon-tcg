@@ -49,22 +49,24 @@ from tests.heuristics import test_planners as fixtures
 
 def _baseline_inputs():
     cards, definitions, links = fixtures._definitions()
-    parsed = parse_observation(
-        fixtures._raw_main(
-            [
-                {"type": 13, "attackId": 1000},
-                {
-                    "type": 8,
-                    "area": 2,
-                    "index": 0,
-                    "inPlayArea": 5,
-                    "inPlayIndex": 0,
-                },
-                {"type": 14},
-            ]
-        ),
-        definition_index=links,
+    raw = fixtures._raw_main(
+        [
+            {"type": 13, "attackId": 1000},
+            {
+                "type": 8,
+                "area": 2,
+                "index": 0,
+                "inPlayArea": 5,
+                "inPlayIndex": 0,
+            },
+            {"type": 14},
+        ]
     )
+    # A floor-guaranteed knockout keeps the attack strictly dominant at the
+    # plan-portfolio tier (the lethal invariant disables setup-first
+    # preservation), which is the premise these advisor tests exercise.
+    raw["current"]["players"][1]["active"][0]["hp"] = 40
+    parsed = parse_observation(raw, definition_index=links)
     return cards, definitions, parsed, fixtures._profile(cards)
 
 

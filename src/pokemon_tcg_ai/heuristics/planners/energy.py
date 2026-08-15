@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..candidates import CandidateSelection
+from ..damage import apply_defender_modifiers
 from ..knowledge import (
     ActionWindow,
     ActionWindowQuery,
@@ -20,6 +21,34 @@ from .base import (
     signal,
     transition_has_action,
 )
+
+
+def _route_pressure(context: PlannerContext, state) -> float:
+    """Estimated prize pressure of one attack route against the defender."""
+
+    snapshot = context.snapshot
+    opponent = (
+        snapshot.player(1 - int(context.actor))
+        if snapshot is not None
+        else None
+    )
+    defender = opponent.active if opponent is not None else None
+    estimate = state.route.damage
+    if estimate is not None and defender is not None:
+        applied = apply_defender_modifiers(
+            estimate,
+            attacker_definition=context.definitions.get(
+                state.route.attack_card_id
+            ),
+            defender_definition=context.definitions.get(defender.card_id),
+        )
+        damage_value = applied.likely
+    else:
+        damage_value = state.route.effective_damage
+    if defender is not None and defender.hp is not None and defender.hp > 0:
+        return min(1.0, damage_value / defender.hp)
+    # No visible defender: normalize against a typical two-prize body.
+    return min(1.0, damage_value / 200.0)
 
 
 class EnergyPlanner:
@@ -92,16 +121,26 @@ class EnergyPlanner:
         confidence = candidate.generation_confidence
 
         if target_states:
-            best = min(
-                target_states,
-                key=lambda state: (
+            # Choose the route this attachment should advance by marginal
+            # prize value per remaining attachment, not by nearest attack:
+            # a two-Energy knockout route beats a one-Energy chip attack.
+            def _route_key(state):
+                missing = (
                     state.missing_energy_units
                     if state.missing_energy_units is not None
-                    else 10**6,
-                    state.timing != "current",
-                    -state.route.base_damage,
-                ),
-            )
+                    else 6
+                )
+                pressure = _route_pressure(context, state)
+                advances = missing > 0
+                return (
+                    advances,
+                    pressure / (missing + 1),
+                    state.timing == "current",
+                    -missing,
+                )
+
+            best = max(target_states, key=_route_key)
+            best_pressure = _route_pressure(context, best)
             confidence = min(confidence, best.confidence)
             missing = best.missing_energy_units
             target_key = (
@@ -182,14 +221,22 @@ class EnergyPlanner:
                     if best.timing == "current"
                     else "next_attack_readiness"
                 )
+                # Scale progress by the route's prize pressure.  The gentle
+                # slope keeps current-attacker timing dominant among non-KO
+                # routes (a documented anchor); only a knockout-reaching
+                # route earns the large bonus that can cross timings.
+                pressure_scale = 0.45 + 0.25 * best_pressure + (
+                    0.35 if best_pressure >= 1.0 else 0.0
+                )
                 signals.append(
                     signal(
                         component,
-                        best_progress,
+                        min(1.0, best_progress * pressure_scale),
                         best.confidence,
                         "compatible_attachment_advances_attack_cost",
                         f"missing_before={missing}",
                         f"timing={best.timing}",
+                        f"route_pressure={round(best_pressure, 2)}",
                     )
                 )
                 tags.append(

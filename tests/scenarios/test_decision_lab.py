@@ -1016,6 +1016,10 @@ def decision_lab_registry() -> tuple[RegisteredDecisionCase, ...]:
             {"type": 14},
         ]
     )
+    # The robust line is a floor-certain knockout: the lethal invariant keeps
+    # the attack selected over speculative bench investment, which is exactly
+    # the robust-versus-brittle contrast this anchor pins.
+    robust_raw["current"]["players"][1]["active"][0]["hp"] = 40
     robust = RegisteredDecisionCase(
         design_anchor="robust versus brittle choices across hidden worlds",
         case=_role_case(

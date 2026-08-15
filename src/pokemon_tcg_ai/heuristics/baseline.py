@@ -34,6 +34,7 @@ from .candidates import (
     retain_role_diverse,
 )
 from .contracts import DeckProfile
+from .damage import apply_defender_modifiers, primary_per_unit_damage
 from .evaluator import (
     AssessmentPreferenceExplanation,
     HardClassification,
@@ -69,6 +70,7 @@ from .probes import (
     TacticalProbeAdvisor,
     TacticalProbeResult,
     accepted_probe_line_outcomes,
+    definition_from_profiles,
     probe_supplies_higher_authority_fact,
     run_tactical_probes,
 )
@@ -77,7 +79,11 @@ from .trace import (
     HeuristicDecisionTrace,
     build_heuristic_decision_trace,
 )
-from .transitions import BoundStrategicTransition, bind_candidate_transitions
+from .transitions import (
+    ActionKind,
+    BoundStrategicTransition,
+    bind_candidate_transitions,
+)
 
 
 HEURISTIC_BASELINE_VERSION = "heuristic-baseline.v11"
@@ -322,6 +328,7 @@ def build_heuristic_context(
     opponent_deck_profile: DeckProfile | None = None,
     belief_summary: object = None,
     opponent_belief: object = None,
+    incoming_intent: ResolutionIntent | None = None,
     config: HeuristicBaselineConfig | None = None,
 ) -> HeuristicBaselineContext:
     """Build immutable strategic/candidate/planner context without deciding."""
@@ -364,6 +371,7 @@ def build_heuristic_context(
         strategic_state=state,
         definitions=definitions.cards,
         bound_transitions=bound_transitions,
+        active_intent=incoming_intent,
     )
     raw_annotations = annotate_candidates(
         planner_context,
@@ -392,6 +400,92 @@ def build_heuristic_context(
         risk_posture=risk_posture,
         risk_posture_decision=risk_posture_decision,
     )
+
+
+def _attack_resolution_targets(
+    state: StrategicState,
+    transition,
+) -> tuple[str, ...]:
+    """Semantic attack-resolution payload for the outgoing intent.
+
+    Encodes how the selected attack's later quantity/target prompts should
+    resolve: the damage still required against the visible defender, the
+    per-discarded-card damage for self-scaling formulas, and whether the
+    continuation should minimize its discard (a knockout is reachable) or
+    maximize pressure.  Counts and principles only — never option indices.
+    """
+
+    if ActionKind.ATTACK not in transition.action_kinds:
+        return ()
+    attack_ids = {
+        int(code.partition(":")[2])
+        for code in transition.semantic_codes
+        if code.startswith("attack_id:")
+    }
+    if not attack_ids:
+        return ()
+    best = None
+    for item in state.attack_states:
+        if (
+            item.actor == state.decision_player
+            and item.route.attack_id in attack_ids
+            and item.timing == "current"
+        ):
+            if best is None or (
+                item.route.effective_damage > best.route.effective_damage
+            ):
+                best = item
+    if best is None or best.route.damage is None:
+        return ()
+    snapshot = state.observation.snapshot
+    if snapshot is None:
+        return ()
+    opponent = snapshot.player(PlayerIndex(1 - int(state.decision_player)))
+    defender = opponent.active
+    if defender is None or defender.hp is None or defender.hp <= 0:
+        return ()
+    attacker_definition = definition_from_profiles(
+        state,
+        best.route.attack_card_id,
+    )
+    defender_definition = definition_from_profiles(state, defender.card_id)
+    applied = apply_defender_modifiers(
+        best.route.damage,
+        attacker_definition=attacker_definition,
+        defender_definition=defender_definition,
+    )
+    targets = [f"attack_intent:required_damage={defender.hp}"]
+    per_unit = (
+        primary_per_unit_damage(
+            attacker_definition.attacks[best.route.attack_index]
+        )
+        if attacker_definition is not None
+        and best.route.attack_index < len(attacker_definition.attacks)
+        else None
+    )
+    if per_unit is not None and per_unit > 0:
+        unit_value = per_unit * (
+            2 if "weakness_applied" in applied.provenance else 1
+        )
+        needed = defender.hp + (
+            30 if "resistance_applied" in applied.provenance else 0
+        )
+        targets.append(f"attack_intent:per_unit={per_unit}")
+        if applied.ceiling >= defender.hp:
+            required_units = max(1, math.ceil(needed / unit_value))
+            targets.append("attack_intent:principle=minimize_discard")
+            targets.append(
+                f"attack_intent:required_units={required_units}"
+            )
+        else:
+            targets.append("attack_intent:principle=max_pressure")
+    else:
+        targets.append(
+            "attack_intent:principle=knockout_available"
+            if applied.likely >= defender.hp
+            else "attack_intent:principle=max_pressure"
+        )
+    return tuple(targets)
 
 
 def finalize_heuristic_decision(
@@ -662,6 +756,11 @@ def finalize_heuristic_decision(
             else enabled_plan_ids
         )
     )
+    selected_transition = next(
+        transition
+        for transition in bound_transitions
+        if transition.candidate_id == selected.candidate_id
+    )
     outgoing_intent = create_resolution_intent(
         parsed,
         selected,
@@ -669,7 +768,10 @@ def finalize_heuristic_decision(
         chosen_plan_ids=chosen_annotation.plans_enabled,
         obligations_to_complete=chosen_annotation.obligations_completed,
         obligations_to_preserve=chosen_annotation.obligations_preserved,
-        role_targets=chosen_annotation.role_tags,
+        role_targets=(
+            *chosen_annotation.role_tags,
+            *_attack_resolution_targets(state, selected_transition),
+        ),
         chosen_goal_ids=chosen_goal_ids,
         chosen_route_ids=(
             chosen_allocation.route_ids
@@ -690,16 +792,7 @@ def finalize_heuristic_decision(
             selected.generation_confidence,
             selected_assessment.confidence,
         ),
-        root_transition=next(
-            transition
-            for transition in bound_transitions
-            if transition.candidate_id == selected.candidate_id
-        ),
-    )
-    selected_transition = next(
-        transition
-        for transition in bound_transitions
-        if transition.candidate_id == selected.candidate_id
+        root_transition=selected_transition,
     )
     if agenda_guides_candidate(
         active_agenda,
@@ -743,6 +836,19 @@ def finalize_heuristic_decision(
             f"{selected_assessment.line_outcome_availability.value}"
         ),
     )
+    if (
+        selection_deciding_level == PolicyDecisionLevel.STABLE_TIE_BREAK
+        and len(selectable) > 1
+        and all(
+            component.contribution == 0.0
+            for component in selected_assessment.components
+        )
+    ):
+        # Multiple real alternatives fell through to index order with no
+        # task-relevant evidence at all; discovery-v1 measured this at 40.6%
+        # of multi-choice decisions, so it stays a first-class countable
+        # diagnostic rather than a silent outcome.
+        reasons = (*reasons, "zero_coverage_stable_tie_break")
     result = HeuristicBaselineResult(
         strategic_state=state,
         generated_candidates=annotated_candidates,
@@ -806,6 +912,7 @@ def run_heuristic_baseline(
         opponent_deck_profile=opponent_deck_profile,
         belief_summary=belief_summary,
         opponent_belief=opponent_belief,
+        incoming_intent=incoming_intent,
         config=config,
     )
     return finalize_heuristic_decision(

@@ -1,5 +1,6 @@
 """Shared mechanic-general planner registry."""
 
+from .allocation import AllocationPlanner
 from .attack import AttackPlanner
 from .base import (
     PLANNER_ANNOTATION_VERSION,
@@ -24,6 +25,7 @@ from .gust import GustPlanner
 from .information import InformationPlanner
 from .joint import JointPlanPlanner
 from .movement import MovementPlanner
+from .primitive import PrimitivePlanner
 from .recovery import RecoveryPlanner
 from .stadium import StadiumPlanner
 from .tool import ToolPlanner
@@ -54,6 +56,7 @@ PHASE6_PLANNERS: tuple[Planner, ...] = (
 
 DEFAULT_PLANNERS: tuple[Planner, ...] = (
     JointPlanPlanner(),
+    AllocationPlanner(),
     AttackPlanner(),
     EnergyPlanner(),
     InformationPlanner(),
@@ -63,6 +66,7 @@ DEFAULT_PLANNERS: tuple[Planner, ...] = (
     BenchPlanner(),
     EvolutionPlanner(),
     MovementPlanner(),
+    PrimitivePlanner(),
     RecoveryPlanner(),
     ToolPlanner(),
     StadiumPlanner(),
@@ -72,6 +76,7 @@ DEFAULT_PLANNERS: tuple[Planner, ...] = (
 
 
 __all__ = [
+    "AllocationPlanner",
     "DEFAULT_PLANNERS",
     "PHASE3_PLANNERS",
     "PHASE6_PLANNERS",
@@ -93,6 +98,7 @@ __all__ = [
     "PlannerAnnotation",
     "PlannerContext",
     "PlannerSignal",
+    "PrimitivePlanner",
     "RecoveryPlanner",
     "StadiumPlanner",
     "ToolPlanner",

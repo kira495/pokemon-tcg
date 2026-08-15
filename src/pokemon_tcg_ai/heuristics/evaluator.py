@@ -1428,6 +1428,7 @@ DEFAULT_CANDIDATE_WEIGHTS: Mapping[str, float] = MappingProxyType(
         "resource_exhaustion": 0.06,
         "deck_out_risk": -0.20,
         "action_window_cost": -0.06,
+        "primitive_preference": 0.06,
     }
 )
 

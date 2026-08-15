@@ -11,11 +11,12 @@ readiness does not account for effects, prevention, status, or altered costs.
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 
 from ..actions import PlayOption
 from ..cabt_protocol import SelectContext
+from .damage import DamageEstimate, estimate_attack_damage
 from ..models import (
     CardDefinitionIndex,
     CardReference,
@@ -128,6 +129,10 @@ class AttackerRoute:
     `evolution_steps`, `energy`, and `requires_promotion` deliberately remain
     separate.  Combining them into "turns until attack" requires assumptions
     about draws, acceleration, switching, evolution effects, and turn order.
+
+    `base_damage` stays the printed CABT-executable value; `damage` is the
+    conservative effective-damage interval resolved from exact Effect IR and
+    visible state.  Valuation must prefer `effective_damage`.
     """
 
     board_pokemon: BoardPokemon
@@ -138,6 +143,7 @@ class AttackerRoute:
     attack_name: str
     base_damage: int
     energy: EnergyCostStatus
+    damage: DamageEstimate | None = None
 
     @property
     def evolution_steps(self) -> int:
@@ -146,6 +152,16 @@ class AttackerRoute:
     @property
     def requires_promotion(self) -> bool:
         return self.board_pokemon.position.zone == Zone.BENCH
+
+    @property
+    def effective_damage(self) -> int:
+        return self.damage.likely if self.damage is not None else self.base_damage
+
+    @property
+    def damage_ceiling(self) -> int:
+        return (
+            self.damage.ceiling if self.damage is not None else self.base_damage
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -399,14 +415,18 @@ def attacker_routes(
     *,
     player_index: WirePlayerIndex | None = None,
     allowed_evolution_card_ids: Collection[int] | None = None,
+    deck_card_counts: Mapping[int, int] | None = None,
 ) -> tuple[AttackerRoute, ...]:
     """Return structural printed-attack routes from the observed board.
 
     With no `allowed_evolution_card_ids`, only attacks on current forms are
     returned.  Supplying exact-deck or known-pool IDs adds compatible evolution
     routes without assuming that those cards are currently accessible.
+    `deck_card_counts` (the full controlled 60-card multiset) enables
+    own-deck mill expectations in the effective-damage estimate.
     """
 
+    resolved_player = _resolve_player_index(parsed, player_index)
     routes: list[AttackerRoute] = []
     for board_entry in board_pokemon(
         parsed,
@@ -441,6 +461,18 @@ def attacker_routes(
                         energy=energy_cost_status(
                             attack.cost_types,
                             board_entry.pokemon.energy_units,
+                        ),
+                        damage=(
+                            estimate_attack_damage(
+                                attack,
+                                snapshot=parsed.snapshot,
+                                actor=resolved_player,
+                                attacker=board_entry.pokemon,
+                                definitions=definitions.cards,
+                                deck_card_counts=deck_card_counts,
+                            )
+                            if resolved_player is not None
+                            else None
                         ),
                     )
                 )

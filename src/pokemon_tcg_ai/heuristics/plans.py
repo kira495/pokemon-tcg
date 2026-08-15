@@ -979,6 +979,9 @@ def build_attack_states(
         allowed_evolution_card_ids=(
             deck_profile.card_counts if deck_profile is not None else None
         ),
+        deck_card_counts=(
+            deck_profile.card_counts if deck_profile is not None else None
+        ),
     )
     snapshot = parsed.snapshot
     actor_selects_now = (
@@ -1025,7 +1028,7 @@ def build_attack_states(
                 route=route,
                 timing=timing,
                 printed_ready=route.energy.is_ready,
-                productive=route.base_damage > 0,
+                productive=route.effective_damage > 0,
                 required_evolution_cards=route.evolution_path.card_ids[1:],
                 missing_energy_units=(
                     route.energy.minimum_additional_units
@@ -1044,7 +1047,7 @@ def build_attack_states(
                 if state.missing_energy_units is not None
                 else 10**6,
                 state.route.evolution_steps,
-                -state.route.base_damage,
+                -state.route.effective_damage,
                 state.route.attack_card_id,
                 state.route.attack_index,
             ),
@@ -1201,7 +1204,7 @@ def build_prize_routes(
             prizes_required = 6
         best_damage = max(
             (
-                state.route.base_damage
+                state.route.effective_damage
                 for state in attack_states
                 if state.actor == actor and state.productive
             ),
@@ -1242,14 +1245,17 @@ def build_prize_routes(
                 target=target.reference,
                 target_zone=target.zone,
                 printed_damage_interval=(
-                    state.route.base_damage,
-                    state.route.base_damage,
+                    state.route.damage.floor
+                    if state.route.damage is not None
+                    else state.route.base_damage,
+                    state.route.damage_ceiling,
                 ),
                 target_hp=target.hp,
                 prize_value=target.prizes,
                 attacks_required_lower_bound=(
-                    max(1, math.ceil(target.hp / state.route.base_damage))
-                    if target.hp is not None and state.route.base_damage > 0
+                    max(1, math.ceil(target.hp / state.route.effective_damage))
+                    if target.hp is not None
+                    and state.route.effective_damage > 0
                     else None
                 ),
                 # Attack effects are not execution proof. Preserve an explicit
@@ -3078,7 +3084,7 @@ def build_plans(
             actor=actor,
             prizes_required=actor_route.prizes_required,
             targets=opponent_targets,
-            damage=state.route.base_damage,
+            damage=state.route.effective_damage,
         )
         if (
             one_attack_route.attack_count_lower_bound == 1

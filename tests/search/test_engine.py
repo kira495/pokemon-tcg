@@ -328,22 +328,24 @@ class LoopingArena(FakeArena):
 
 def _fixture():
     cards, definitions, links = fixtures._definitions()
-    parsed = parse_observation(
-        fixtures._raw_main(
-            [
-                {"type": 13, "attackId": 1000},
-                {
-                    "type": 8,
-                    "area": 2,
-                    "index": 0,
-                    "inPlayArea": 5,
-                    "inPlayIndex": 0,
-                },
-                {"type": 14},
-            ]
-        ),
-        definition_index=links,
+    raw = fixtures._raw_main(
+        [
+            {"type": 13, "attackId": 1000},
+            {
+                "type": 8,
+                "area": 2,
+                "index": 0,
+                "inPlayArea": 5,
+                "inPlayIndex": 0,
+            },
+            {"type": 14},
+        ]
     )
+    # A floor-guaranteed knockout keeps the baseline selecting the attack
+    # (the lethal invariant disables setup-first preservation), so these
+    # search-mechanics tests keep their original decision shape.
+    raw["current"]["players"][1]["active"][0]["hp"] = 40
+    parsed = parse_observation(raw, definition_index=links)
     profile = build_deck_profile(
         (100,) * 4 + (101,) * 4 + (300,) * 52,
         definitions,

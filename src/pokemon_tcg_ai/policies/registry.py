@@ -28,6 +28,7 @@ from .lucario_notebook import LucarioNotebookPolicy
 from .profiled import ProfiledArchetypePolicy
 from .strategic import StrategicHeuristicPolicy
 from .strategic_search import StrategicSearchPolicy
+from .v1_lexicographic import V1LexicographicPolicy
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -268,6 +269,21 @@ POLICY_REGISTRY = {
                 "generated/deck.csv"
             ),
             strategic_role="multi-attacker Lucario sequencing variant",
+        ),
+        PolicyRegistration(
+            key="v1_lexicographic",
+            policy_type=V1LexicographicPolicy,
+            status="comparator",
+            fidelity="frozen_branch_agent",
+            # One key covers two branches on purpose. The frozen predictor is
+            # the same blob at the same path on `v0-architecture-reset`, and
+            # that branch's feature layer is the strict subset this one was
+            # written against, so the two are behaviorally identical. A second
+            # alias would put a duplicate row in every standings table and
+            # skew the Bradley-Terry fit.
+            source="branch:v1 src/pokemon_tcg_ai/policy.py@ca6a0096",
+            default_deck="configs/decks/mega_lucario_ex.csv",
+            strategic_role="frozen cross-branch comparator for strategic",
         ),
     )
 }
