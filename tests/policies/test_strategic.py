@@ -197,6 +197,9 @@ def test_strategic_search_policy_defaults_to_heuristics_without_search():
         arena_factory=lambda: None,
         search_config=_config(),
     )
+    # The class default is now on; this test covers the gate-off path, which
+    # remains supported behaviour for taking search out of play.
+    policy.search_enabled = False
 
     expected = heuristic_policy.decide(parsed)
     with patch(

@@ -49,10 +49,10 @@ class StrategicSearchPolicy(StrategicHeuristicPolicy):
     """
 
     name = "strategic_search"
-    # Temporarily keep runtime decisions on the heuristic baseline while the
-    # baseline is being improved.  The search path below remains intact so it
-    # can be re-enabled later with a one-line change.
-    search_enabled = False
+    # Runtime search is on.  The gate remains so the search path can be taken
+    # out of play without unwiring it: an instance may still set it False, and
+    # the heuristic fallback below is then the behaviour.
+    search_enabled = True
 
     def __init__(
         self,
