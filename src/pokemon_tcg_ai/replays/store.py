@@ -82,6 +82,9 @@ def load_provenance(
 
 def iter_zip_episodes(
     zip_path: Path,
+    *,
+    start: int = 0,
+    limit: int | None = None,
 ) -> Iterator[tuple[str, dict[str, Any] | None, bytes]]:
     """Yield ``(episode_id, document, raw_bytes)`` straight from a zip.
 
@@ -90,12 +93,17 @@ def iter_zip_episodes(
     a member that fails to parse (or is not an object) yields ``None`` as
     its document so callers can count corruption instead of silently
     losing episodes.
+
+    ``start`` / ``limit`` select a contiguous range over the sorted JSON
+    member list so calibration can shard one archive without extracting it.
     """
 
     with zipfile.ZipFile(zip_path) as archive:
-        for name in sorted(archive.namelist()):
-            if not name.endswith(".json"):
-                continue
+        names = sorted(
+            name for name in archive.namelist() if name.endswith(".json")
+        )
+        selected = names[start:] if limit is None else names[start : start + limit]
+        for name in selected:
             episode_id = Path(name).stem
             payload = archive.read(name)
             try:
