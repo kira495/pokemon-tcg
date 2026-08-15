@@ -1,0 +1,2903 @@
+{
+  "candidate_decks": [
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 98,
+      "losses": 57,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.41836734693877553,
+      "step_count_p50": 196.0,
+      "step_count_p95": 251.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.41836734693877553,
+      "win_rate_ci95": [
+        0.32559186361349046,
+        0.5173011959982126
+      ],
+      "wins": 41
+    },
+    {
+      "candidate_deck": "configs/decks/iono.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 20,
+      "losses": 18,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.1,
+      "step_count_p50": 146.0,
+      "step_count_p95": 258.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.1,
+      "win_rate_ci95": [
+        0.027866481213768224,
+        0.3010336452284873
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/mega_abomasnow_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 9.0,
+      "legal_games": 20,
+      "losses": 18,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.1,
+      "step_count_p50": 56.0,
+      "step_count_p95": 107.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.1,
+      "win_rate_ci95": [
+        0.027866481213768224,
+        0.3010336452284873
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 18.0,
+      "legal_games": 98,
+      "losses": 54,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.4489795918367347,
+      "step_count_p50": 136.0,
+      "step_count_p95": 200.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.4489795918367347,
+      "win_rate_ci95": [
+        0.354283622838111,
+        0.5475245394192032
+      ],
+      "wins": 44
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 21.0,
+      "legal_games": 98,
+      "losses": 73,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.25510204081632654,
+      "step_count_p50": 145.0,
+      "step_count_p95": 230.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.25510204081632654,
+      "win_rate_ci95": [
+        0.1791746140210953,
+        0.34950456481401354
+      ],
+      "wins": 25
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 26.0,
+      "legal_games": 98,
+      "losses": 57,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.41836734693877553,
+      "step_count_p50": 173.0,
+      "step_count_p95": 285.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.41836734693877553,
+      "win_rate_ci95": [
+        0.32559186361349046,
+        0.5173011959982126
+      ],
+      "wins": 41
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 29.0,
+      "legal_games": 98,
+      "losses": 50,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.4897959183673469,
+      "step_count_p50": 179.0,
+      "step_count_p95": 273.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.4897959183673469,
+      "win_rate_ci95": [
+        0.3930921034542956,
+        0.5872695289971671
+      ],
+      "wins": 48
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 30.0,
+      "legal_games": 98,
+      "losses": 68,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.30612244897959184,
+      "step_count_p50": 174.0,
+      "step_count_p95": 251.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.30612244897959184,
+      "win_rate_ci95": [
+        0.2236265981656448,
+        0.40324441841214975
+      ],
+      "wins": 30
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 38.0,
+      "legal_games": 98,
+      "losses": 62,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.3673469387755102,
+      "step_count_p50": 226.0,
+      "step_count_p95": 315.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.3673469387755102,
+      "win_rate_ci95": [
+        0.2785887752216772,
+        0.46611244664734003
+      ],
+      "wins": 36
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 98,
+      "losses": 61,
+      "recorded_games": 98,
+      "scheduled_games": 98,
+      "score_rate": 0.37755102040816324,
+      "step_count_p50": 137.0,
+      "step_count_p95": 237.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.37755102040816324,
+      "win_rate_ci95": [
+        0.28790545146922036,
+        0.47643413794833406
+      ],
+      "wins": 37
+    },
+    {
+      "candidate_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 12.0,
+      "legal_games": 20,
+      "losses": 20,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.0,
+      "step_count_p50": 45.0,
+      "step_count_p95": 83.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 20,
+      "losses": 11,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.45,
+      "step_count_p50": 135.0,
+      "step_count_p95": 171.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.45,
+      "win_rate_ci95": [
+        0.2581978582556243,
+        0.6579146575496577
+      ],
+      "wins": 9
+    },
+    {
+      "candidate_deck": "notebook_splits/masamikobayashi-a-sample-cynthia-garchomp-ex-deck/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 20,
+      "losses": 12,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.4,
+      "step_count_p50": 190.0,
+      "step_count_p95": 255.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.21880653237281708,
+        0.6134184992377468
+      ],
+      "wins": 8
+    },
+    {
+      "candidate_deck": "notebook_splits/ryotasueyoshi-rule-based-not-psychic-alakazam-best-5th/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 14.0,
+      "legal_games": 20,
+      "losses": 12,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.4,
+      "step_count_p50": 191.0,
+      "step_count_p95": 215.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.21880653237281708,
+        0.6134184992377468
+      ],
+      "wins": 8
+    },
+    {
+      "candidate_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 33.0,
+      "legal_games": 20,
+      "losses": 4,
+      "recorded_games": 20,
+      "scheduled_games": 20,
+      "score_rate": 0.8,
+      "step_count_p50": 125.0,
+      "step_count_p95": 155.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.8,
+      "win_rate_ci95": [
+        0.5839825677481065,
+        0.9193423374202019
+      ],
+      "wins": 16
+    },
+    {
+      "candidate_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 40,
+      "losses": 30,
+      "recorded_games": 40,
+      "scheduled_games": 40,
+      "score_rate": 0.25,
+      "step_count_p50": 118.0,
+      "step_count_p95": 180.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.14187118639096302,
+        0.40193961420768026
+      ],
+      "wins": 10
+    },
+    {
+      "candidate_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 40,
+      "losses": 34,
+      "recorded_games": 40,
+      "scheduled_games": 40,
+      "score_rate": 0.15,
+      "step_count_p50": 163.0,
+      "step_count_p95": 236.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.15,
+      "win_rate_ci95": [
+        0.07061187717320358,
+        0.2907232436648971
+      ],
+      "wins": 6
+    }
+  ],
+  "candidate_seats": [
+    {
+      "candidate_seat": 0,
+      "draws": 0,
+      "final_turn_p50": 23.0,
+      "legal_games": 502,
+      "losses": 309,
+      "recorded_games": 502,
+      "scheduled_games": 502,
+      "score_rate": 0.3844621513944223,
+      "step_count_p50": 164.0,
+      "step_count_p95": 256.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.3844621513944223,
+      "win_rate_ci95": [
+        0.34293740085654545,
+        0.4277417359021546
+      ],
+      "wins": 193
+    },
+    {
+      "candidate_seat": 1,
+      "draws": 0,
+      "final_turn_p50": 21.0,
+      "legal_games": 502,
+      "losses": 332,
+      "recorded_games": 502,
+      "scheduled_games": 502,
+      "score_rate": 0.3386454183266932,
+      "step_count_p50": 152.0,
+      "step_count_p95": 269.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.3386454183266932,
+      "win_rate_ci95": [
+        0.2986114362139017,
+        0.38113011684566217
+      ],
+      "wins": 170
+    }
+  ],
+  "candidate_telemetry": {
+    "attack_selection_count": 4076,
+    "callback_errors": 0,
+    "decisions": 80447,
+    "fallback_count": 0,
+    "invalid_selections": 0,
+    "mean_decision_seconds": 0.5100962288077209
+  },
+  "evaluation_id": "heuristic-discovery-v1",
+  "execution_fingerprint": "2b5dd653e4cc933c782be92dac7bc464af6f6f015f3d3eca81a6e8e8c8cf6d11",
+  "health": {
+    "completion_issue_counts": {},
+    "legal_completion_rate": 1.0,
+    "legal_completions": 1004,
+    "recorded_games": 1004,
+    "scheduled_games": 1004
+  },
+  "macro_score_rate": 0.32307692307692304,
+  "matchup_cells": [
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 133.0,
+      "step_count_p95": 147.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 93.0,
+      "step_count_p95": 119.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 149.0,
+      "step_count_p95": 207.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 134.0,
+      "step_count_p95": 152.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 23.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 140.0,
+      "step_count_p95": 195.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 32.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 159.0,
+      "step_count_p95": 169.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 148.0,
+      "step_count_p95": 223.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 14.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 136.0,
+      "step_count_p95": 162.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 140.0,
+      "step_count_p95": 153.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 140.0,
+      "step_count_p95": 166.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 136.0,
+      "step_count_p95": 285.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 26.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 121.0,
+      "step_count_p95": 183.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 110.0,
+      "step_count_p95": 151.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 132.0,
+      "step_count_p95": 174.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 161.0,
+      "step_count_p95": 186.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 159.0,
+      "step_count_p95": 181.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 46.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 190.0,
+      "step_count_p95": 222.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 37.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 194.0,
+      "step_count_p95": 228.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 19.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 176.0,
+      "step_count_p95": 201.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 112.0,
+      "step_count_p95": 182.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 139.0,
+      "step_count_p95": 212.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 11.0,
+      "legal_games": 6,
+      "losses": 6,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.0,
+      "step_count_p50": 101.0,
+      "step_count_p95": 153.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.39033428790216534
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 12.0,
+      "legal_games": 20,
+      "losses": 20,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/biohack44-beating-the-day-2-new/generated/deck.csv",
+      "reference_policy": "crustle",
+      "scheduled_games": 20,
+      "score_rate": 0.0,
+      "step_count_p50": 45.0,
+      "step_count_p95": 83.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.16112515805281938
+      ],
+      "wins": 0
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 23.0,
+      "legal_games": 20,
+      "losses": 18,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.1,
+      "step_count_p50": 147.0,
+      "step_count_p95": 232.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.1,
+      "win_rate_ci95": [
+        0.027866481213768224,
+        0.3010336452284873
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/iono.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 20,
+      "losses": 18,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 20,
+      "score_rate": 0.1,
+      "step_count_p50": 146.0,
+      "step_count_p95": 258.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.1,
+      "win_rate_ci95": [
+        0.027866481213768224,
+        0.3010336452284873
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/mega_abomasnow_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 9.0,
+      "legal_games": 20,
+      "losses": 18,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/mega_abomasnow_ex.csv",
+      "reference_policy": "abomasnow",
+      "scheduled_games": 20,
+      "score_rate": 0.1,
+      "step_count_p50": 56.0,
+      "step_count_p95": 107.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.1,
+      "win_rate_ci95": [
+        0.027866481213768224,
+        0.3010336452284873
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 20,
+      "losses": 17,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/dragapult_ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.15,
+      "step_count_p50": 202.0,
+      "step_count_p95": 254.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.15,
+      "win_rate_ci95": [
+        0.052368745896216595,
+        0.36041886474075696
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 15.0,
+      "legal_games": 20,
+      "losses": 17,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 20,
+      "score_rate": 0.15,
+      "step_count_p50": 152.0,
+      "step_count_p95": 211.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.15,
+      "win_rate_ci95": [
+        0.052368745896216595,
+        0.36041886474075696
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 21.0,
+      "legal_games": 20,
+      "losses": 17,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "kiyotah_dragapult",
+      "scheduled_games": 20,
+      "score_rate": 0.15,
+      "step_count_p50": 171.0,
+      "step_count_p95": 244.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.15,
+      "win_rate_ci95": [
+        0.052368745896216595,
+        0.36041886474075696
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 14.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 177.0,
+      "step_count_p95": 222.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 232.0,
+      "step_count_p95": 255.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 26.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 154.0,
+      "step_count_p95": 166.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 33.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 156.0,
+      "step_count_p95": 171.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 15.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/zoli800-top-dragapult-ex-tempo-control-agent/generated/deck.csv",
+      "reference_policy": "dragapult",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 143.0,
+      "step_count_p95": 165.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 227.0,
+      "step_count_p95": 253.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 124.0,
+      "step_count_p95": 142.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 220.0,
+      "step_count_p95": 259.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 6,
+      "losses": 5,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.16666666666666666,
+      "step_count_p50": 93.0,
+      "step_count_p95": 148.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.16666666666666666,
+      "win_rate_ci95": [
+        0.03005336974830658,
+        0.5635028221864702
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 29.0,
+      "legal_games": 20,
+      "losses": 15,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.25,
+      "step_count_p50": 180.0,
+      "step_count_p95": 258.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "wins": 5
+    },
+    {
+      "candidate_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 20,
+      "losses": 15,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "kiyotah_lucario",
+      "scheduled_games": 20,
+      "score_rate": 0.25,
+      "step_count_p50": 118.0,
+      "step_count_p95": 189.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "wins": 5
+    },
+    {
+      "candidate_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 20,
+      "losses": 15,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 20,
+      "score_rate": 0.25,
+      "step_count_p50": 133.0,
+      "step_count_p95": 176.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "wins": 5
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 20,
+      "losses": 14,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.3,
+      "step_count_p50": 139.0,
+      "step_count_p95": 238.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3,
+      "win_rate_ci95": [
+        0.1454772448676043,
+        0.5189728183535235
+      ],
+      "wins": 6
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 23.0,
+      "legal_games": 20,
+      "losses": 14,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.3,
+      "step_count_p50": 133.0,
+      "step_count_p95": 181.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3,
+      "win_rate_ci95": [
+        0.1454772448676043,
+        0.5189728183535235
+      ],
+      "wins": 6
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 50.0,
+      "legal_games": 20,
+      "losses": 14,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.3,
+      "step_count_p50": 275.0,
+      "step_count_p95": 415.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3,
+      "win_rate_ci95": [
+        0.1454772448676043,
+        0.5189728183535235
+      ],
+      "wins": 6
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 35.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 206.0,
+      "step_count_p95": 256.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 27.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 161.0,
+      "step_count_p95": 204.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 15.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 135.0,
+      "step_count_p95": 176.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 130.0,
+      "step_count_p95": 204.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 39.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 160.0,
+      "step_count_p95": 220.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 32.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 168.0,
+      "step_count_p95": 170.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 160.0,
+      "step_count_p95": 233.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 18.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 176.0,
+      "step_count_p95": 228.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 28.0,
+      "legal_games": 6,
+      "losses": 4,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.3333333333333333,
+      "step_count_p50": 151.0,
+      "step_count_p95": 184.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 17.0,
+      "legal_games": 20,
+      "losses": 13,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/dragapult_ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.35,
+      "step_count_p50": 129.0,
+      "step_count_p95": 217.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.35,
+      "win_rate_ci95": [
+        0.18119182410108206,
+        0.5671457233147638
+      ],
+      "wins": 7
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 20,
+      "losses": 13,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/mega_lucario_ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.35,
+      "step_count_p50": 127.0,
+      "step_count_p95": 208.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.35,
+      "win_rate_ci95": [
+        0.18119182410108206,
+        0.5671457233147638
+      ],
+      "wins": 7
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 15.0,
+      "legal_games": 20,
+      "losses": 13,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.35,
+      "step_count_p50": 120.0,
+      "step_count_p95": 208.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.35,
+      "win_rate_ci95": [
+        0.18119182410108206,
+        0.5671457233147638
+      ],
+      "wins": 7
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 31.0,
+      "legal_games": 20,
+      "losses": 13,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.35,
+      "step_count_p50": 198.0,
+      "step_count_p95": 236.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.35,
+      "win_rate_ci95": [
+        0.18119182410108206,
+        0.5671457233147638
+      ],
+      "wins": 7
+    },
+    {
+      "candidate_deck": "notebook_splits/masamikobayashi-a-sample-cynthia-garchomp-ex-deck/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 20,
+      "losses": 12,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-cynthia-garchomp-ex-deck/generated/deck.csv",
+      "reference_policy": "garchomp",
+      "scheduled_games": 20,
+      "score_rate": 0.4,
+      "step_count_p50": 190.0,
+      "step_count_p95": 255.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.21880653237281708,
+        0.6134184992377468
+      ],
+      "wins": 8
+    },
+    {
+      "candidate_deck": "notebook_splits/ryotasueyoshi-rule-based-not-psychic-alakazam-best-5th/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 14.0,
+      "legal_games": 20,
+      "losses": 12,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/ryotasueyoshi-rule-based-not-psychic-alakazam-best-5th/generated/deck.csv",
+      "reference_policy": "alakazam",
+      "scheduled_games": 20,
+      "score_rate": 0.4,
+      "step_count_p50": 191.0,
+      "step_count_p95": 215.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.21880653237281708,
+        0.6134184992377468
+      ],
+      "wins": 8
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 49.0,
+      "legal_games": 20,
+      "losses": 11,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.45,
+      "step_count_p50": 267.0,
+      "step_count_p95": 318.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.45,
+      "win_rate_ci95": [
+        0.2581978582556243,
+        0.6579146575496577
+      ],
+      "wins": 9
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 44.0,
+      "legal_games": 20,
+      "losses": 11,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.45,
+      "step_count_p50": 221.0,
+      "step_count_p95": 277.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.45,
+      "win_rate_ci95": [
+        0.2581978582556243,
+        0.6579146575496577
+      ],
+      "wins": 9
+    },
+    {
+      "candidate_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 20,
+      "losses": 11,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 20,
+      "score_rate": 0.45,
+      "step_count_p50": 135.0,
+      "step_count_p95": 171.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.45,
+      "win_rate_ci95": [
+        0.2581978582556243,
+        0.6579146575496577
+      ],
+      "wins": 9
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 6,
+      "losses": 3,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.5,
+      "step_count_p50": 192.0,
+      "step_count_p95": 206.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.18761630648265054,
+        0.8123836935173494
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 19.0,
+      "legal_games": 6,
+      "losses": 3,
+      "recorded_games": 6,
+      "reference_deck": "configs/decks/iono.csv",
+      "reference_policy": "iono",
+      "scheduled_games": 6,
+      "score_rate": 0.5,
+      "step_count_p50": 170.0,
+      "step_count_p95": 220.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.18761630648265054,
+        0.8123836935173494
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 19.0,
+      "legal_games": 6,
+      "losses": 3,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.5,
+      "step_count_p50": 153.0,
+      "step_count_p95": 181.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.18761630648265054,
+        0.8123836935173494
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 6,
+      "losses": 3,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/yaroslavkholmirzayev-mega-lucario-v2-crustle-aware-best-submit/generated/deck.csv",
+      "reference_policy": "lucario",
+      "scheduled_games": 6,
+      "score_rate": 0.5,
+      "step_count_p50": 156.0,
+      "step_count_p95": 185.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.18761630648265054,
+        0.8123836935173494
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 30.0,
+      "legal_games": 6,
+      "losses": 3,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.5,
+      "step_count_p50": 165.0,
+      "step_count_p95": 175.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.18761630648265054,
+        0.8123836935173494
+      ],
+      "wins": 3
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 37.0,
+      "legal_games": 2,
+      "losses": 1,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/dragapult_ex.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 0.5,
+      "step_count_p50": 245.0,
+      "step_count_p95": 245.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 18.0,
+      "legal_games": 2,
+      "losses": 1,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/mega_lucario_ex.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 0.5,
+      "step_count_p50": 145.0,
+      "step_count_p95": 145.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 37.0,
+      "legal_games": 2,
+      "losses": 1,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 0.5,
+      "step_count_p50": 348.0,
+      "step_count_p95": 348.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 38.0,
+      "legal_games": 2,
+      "losses": 1,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 0.5,
+      "step_count_p50": 225.0,
+      "step_count_p95": 225.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 14.0,
+      "legal_games": 2,
+      "losses": 1,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 0.5,
+      "step_count_p50": 92.0,
+      "step_count_p95": 92.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ],
+      "wins": 1
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 26.0,
+      "legal_games": 20,
+      "losses": 9,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.55,
+      "step_count_p50": 155.0,
+      "step_count_p95": 219.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.55,
+      "win_rate_ci95": [
+        0.34208534245034233,
+        0.7418021417443759
+      ],
+      "wins": 11
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 44.0,
+      "legal_games": 20,
+      "losses": 9,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.55,
+      "step_count_p50": 258.0,
+      "step_count_p95": 292.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.55,
+      "win_rate_ci95": [
+        0.34208534245034233,
+        0.7418021417443759
+      ],
+      "wins": 11
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 37.0,
+      "legal_games": 20,
+      "losses": 9,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.55,
+      "step_count_p50": 208.0,
+      "step_count_p95": 242.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.55,
+      "win_rate_ci95": [
+        0.34208534245034233,
+        0.7418021417443759
+      ],
+      "wins": 11
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 20,
+      "losses": 7,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.65,
+      "step_count_p50": 183.0,
+      "step_count_p95": 251.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.65,
+      "win_rate_ci95": [
+        0.43285427668523624,
+        0.818808175898918
+      ],
+      "wins": 13
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 37.0,
+      "legal_games": 20,
+      "losses": 7,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.65,
+      "step_count_p50": 221.0,
+      "step_count_p95": 266.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.65,
+      "win_rate_ci95": [
+        0.43285427668523624,
+        0.818808175898918
+      ],
+      "wins": 13
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 31.0,
+      "legal_games": 20,
+      "losses": 7,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/dragapult_ex.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.65,
+      "step_count_p50": 213.0,
+      "step_count_p95": 256.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.65,
+      "win_rate_ci95": [
+        0.43285427668523624,
+        0.818808175898918
+      ],
+      "wins": 13
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 47.0,
+      "legal_games": 20,
+      "losses": 7,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.65,
+      "step_count_p50": 241.0,
+      "step_count_p95": 298.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.65,
+      "win_rate_ci95": [
+        0.43285427668523624,
+        0.818808175898918
+      ],
+      "wins": 13
+    },
+    {
+      "candidate_deck": "configs/decks/dragapult_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 29.0,
+      "legal_games": 6,
+      "losses": 2,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/masamikobayashi-a-sample-archaludon-75-wr-vs-my-1300-starmie/generated/deck.csv",
+      "reference_policy": "archaludon",
+      "scheduled_games": 6,
+      "score_rate": 0.6666666666666666,
+      "step_count_p50": 196.0,
+      "step_count_p95": 208.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.6666666666666666,
+      "win_rate_ci95": [
+        0.299993315138392,
+        0.9032285888942195
+      ],
+      "wins": 4
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 36.0,
+      "legal_games": 6,
+      "losses": 2,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.6666666666666666,
+      "step_count_p50": 170.0,
+      "step_count_p95": 184.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.6666666666666666,
+      "win_rate_ci95": [
+        0.299993315138392,
+        0.9032285888942195
+      ],
+      "wins": 4
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 32.0,
+      "legal_games": 6,
+      "losses": 2,
+      "recorded_games": 6,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 6,
+      "score_rate": 0.6666666666666666,
+      "step_count_p50": 135.0,
+      "step_count_p95": 178.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.6666666666666666,
+      "win_rate_ci95": [
+        0.299993315138392,
+        0.9032285888942195
+      ],
+      "wins": 4
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 20,
+      "losses": 6,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/mega_lucario_ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.7,
+      "step_count_p50": 143.0,
+      "step_count_p95": 161.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.7,
+      "win_rate_ci95": [
+        0.4810271816464765,
+        0.8545227551323956
+      ],
+      "wins": 14
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "draws": 0,
+      "final_turn_p50": 29.0,
+      "legal_games": 20,
+      "losses": 6,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/112_iron-thorns-ex.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.7,
+      "step_count_p50": 143.0,
+      "step_count_p95": 256.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.7,
+      "win_rate_ci95": [
+        0.4810271816464765,
+        0.8545227551323956
+      ],
+      "wins": 14
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 34.0,
+      "legal_games": 20,
+      "losses": 4,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.8,
+      "step_count_p50": 198.0,
+      "step_count_p95": 302.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.8,
+      "win_rate_ci95": [
+        0.5839825677481065,
+        0.9193423374202019
+      ],
+      "wins": 16
+    },
+    {
+      "candidate_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "draws": 0,
+      "final_turn_p50": 33.0,
+      "legal_games": 20,
+      "losses": 4,
+      "recorded_games": 20,
+      "reference_deck": "notebook_splits/soutasakurai-max-elo-1208-libraryout-w-crustle-great-tusk/generated/deck.csv",
+      "reference_policy": "library_out",
+      "scheduled_games": 20,
+      "score_rate": 0.8,
+      "step_count_p50": 125.0,
+      "step_count_p95": 155.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.8,
+      "win_rate_ci95": [
+        0.5839825677481065,
+        0.9193423374202019
+      ],
+      "wins": 16
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/055_joltik-box.csv",
+      "draws": 0,
+      "final_turn_p50": 38.0,
+      "legal_games": 20,
+      "losses": 3,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/tournaments/046_mega-charizard-x-ex.csv",
+      "reference_policy": "generic",
+      "scheduled_games": 20,
+      "score_rate": 0.85,
+      "step_count_p50": 244.0,
+      "step_count_p95": 343.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.85,
+      "win_rate_ci95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "wins": 17
+    },
+    {
+      "candidate_deck": "configs/decks/mega_lucario_ex.csv",
+      "draws": 0,
+      "final_turn_p50": 23.0,
+      "legal_games": 20,
+      "losses": 3,
+      "recorded_games": 20,
+      "reference_deck": "configs/decks/mega_lucario_ex.csv",
+      "reference_policy": "random",
+      "scheduled_games": 20,
+      "score_rate": 0.85,
+      "step_count_p50": 141.0,
+      "step_count_p95": 201.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.85,
+      "win_rate_ci95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "wins": 17
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 2,
+      "losses": 0,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/tournaments/012_raging-bolt-ogerpon.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 1.0,
+      "step_count_p50": 188.0,
+      "step_count_p95": 188.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "draws": 0,
+      "final_turn_p50": 36.0,
+      "legal_games": 2,
+      "losses": 0,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/tournaments/061_dudunsparce-control.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 1.0,
+      "step_count_p50": 212.0,
+      "step_count_p95": 212.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "wins": 2
+    },
+    {
+      "candidate_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "draws": 0,
+      "final_turn_p50": 42.0,
+      "legal_games": 2,
+      "losses": 0,
+      "recorded_games": 2,
+      "reference_deck": "configs/decks/tournaments/086_feraligatr-tef.csv",
+      "reference_policy": "first",
+      "scheduled_games": 2,
+      "score_rate": 1.0,
+      "step_count_p50": 258.0,
+      "step_count_p95": 258.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 1.0,
+      "win_rate_ci95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "wins": 2
+    }
+  ],
+  "overall": {
+    "draws": 0,
+    "final_turn_p50": 22.0,
+    "legal_games": 1004,
+    "losses": 641,
+    "recorded_games": 1004,
+    "scheduled_games": 1004,
+    "score_rate": 0.3615537848605578,
+    "step_count_p50": 158.0,
+    "step_count_p95": 261.0,
+    "terminal_reason_counts": {},
+    "win_rate": 0.3615537848605578,
+    "win_rate_ci95": [
+      0.33241477750996234,
+      0.3917481872431486
+    ],
+    "wins": 363
+  },
+  "plan_fingerprint": "0f8e6ef26d95d54fc7da6519db795cde2d117daf67fbec18ddf2ef099e507303",
+  "randomness_contract": {
+    "common_random_numbers": false,
+    "interpretation": "seat-balanced repetitions with uncontrolled CABT simulator RNG",
+    "policy_seeds_controlled": true,
+    "simulator_rng_controlled": false
+  },
+  "reference_policies": [
+    {
+      "draws": 0,
+      "final_turn_p50": 9.0,
+      "legal_games": 20,
+      "losses": 18,
+      "recorded_games": 20,
+      "reference_policy": "abomasnow",
+      "scheduled_games": 20,
+      "score_rate": 0.1,
+      "step_count_p50": 56.0,
+      "step_count_p95": 107.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.1,
+      "win_rate_ci95": [
+        0.027866481213768224,
+        0.3010336452284873
+      ],
+      "wins": 2
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 14.0,
+      "legal_games": 20,
+      "losses": 12,
+      "recorded_games": 20,
+      "reference_policy": "alakazam",
+      "scheduled_games": 20,
+      "score_rate": 0.4,
+      "step_count_p50": 191.0,
+      "step_count_p95": 215.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.21880653237281708,
+        0.6134184992377468
+      ],
+      "wins": 8
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 22.0,
+      "legal_games": 68,
+      "losses": 47,
+      "recorded_games": 68,
+      "reference_policy": "archaludon",
+      "scheduled_games": 68,
+      "score_rate": 0.3088235294117647,
+      "step_count_p50": 140.0,
+      "step_count_p95": 205.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.3088235294117647,
+      "win_rate_ci95": [
+        0.21172386467551985,
+        0.42636811693509546
+      ],
+      "wins": 21
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 68,
+      "losses": 68,
+      "recorded_games": 68,
+      "reference_policy": "crustle",
+      "scheduled_games": 68,
+      "score_rate": 0.0,
+      "step_count_p50": 103.0,
+      "step_count_p95": 188.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.053471336520070537
+      ],
+      "wins": 0
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 15.0,
+      "legal_games": 68,
+      "losses": 63,
+      "recorded_games": 68,
+      "reference_policy": "dragapult",
+      "scheduled_games": 68,
+      "score_rate": 0.07352941176470588,
+      "step_count_p50": 143.0,
+      "step_count_p95": 212.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.07352941176470588,
+      "win_rate_ci95": [
+        0.03181484425111798,
+        0.16085188395717748
+      ],
+      "wins": 5
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 16,
+      "losses": 5,
+      "recorded_games": 16,
+      "reference_policy": "first",
+      "scheduled_games": 16,
+      "score_rate": 0.6875,
+      "step_count_p50": 188.0,
+      "step_count_p95": 348.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.6875,
+      "win_rate_ci95": [
+        0.44404355834740666,
+        0.8583535614521796
+      ],
+      "wins": 11
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 20,
+      "losses": 12,
+      "recorded_games": 20,
+      "reference_policy": "garchomp",
+      "scheduled_games": 20,
+      "score_rate": 0.4,
+      "step_count_p50": 190.0,
+      "step_count_p95": 255.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.4,
+      "win_rate_ci95": [
+        0.21880653237281708,
+        0.6134184992377468
+      ],
+      "wins": 8
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 25.0,
+      "legal_games": 320,
+      "losses": 177,
+      "recorded_games": 320,
+      "reference_policy": "generic",
+      "scheduled_games": 320,
+      "score_rate": 0.446875,
+      "step_count_p50": 183.0,
+      "step_count_p95": 273.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.446875,
+      "win_rate_ci95": [
+        0.39335299654846256,
+        0.5016573578273641
+      ],
+      "wins": 143
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 18.0,
+      "legal_games": 68,
+      "losses": 58,
+      "recorded_games": 68,
+      "reference_policy": "iono",
+      "scheduled_games": 68,
+      "score_rate": 0.14705882352941177,
+      "step_count_p50": 162.0,
+      "step_count_p95": 258.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.14705882352941177,
+      "win_rate_ci95": [
+        0.08188817736343271,
+        0.24997394253308772
+      ],
+      "wins": 10
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 21.0,
+      "legal_games": 20,
+      "losses": 17,
+      "recorded_games": 20,
+      "reference_policy": "kiyotah_dragapult",
+      "scheduled_games": 20,
+      "score_rate": 0.15,
+      "step_count_p50": 171.0,
+      "step_count_p95": 244.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.15,
+      "win_rate_ci95": [
+        0.052368745896216595,
+        0.36041886474075696
+      ],
+      "wins": 3
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 13.0,
+      "legal_games": 20,
+      "losses": 15,
+      "recorded_games": 20,
+      "reference_policy": "kiyotah_lucario",
+      "scheduled_games": 20,
+      "score_rate": 0.25,
+      "step_count_p50": 118.0,
+      "step_count_p95": 189.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "wins": 5
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 32.0,
+      "legal_games": 68,
+      "losses": 32,
+      "recorded_games": 68,
+      "reference_policy": "library_out",
+      "scheduled_games": 68,
+      "score_rate": 0.5294117647058824,
+      "step_count_p50": 151.0,
+      "step_count_p95": 206.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.5294117647058824,
+      "win_rate_ci95": [
+        0.4124092208872794,
+        0.6432689357880106
+      ],
+      "wins": 36
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 15.0,
+      "legal_games": 68,
+      "losses": 51,
+      "recorded_games": 68,
+      "reference_policy": "lucario",
+      "scheduled_games": 68,
+      "score_rate": 0.25,
+      "step_count_p50": 140.0,
+      "step_count_p95": 192.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.25,
+      "win_rate_ci95": [
+        0.16235013970552148,
+        0.3643855285545139
+      ],
+      "wins": 17
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 35.0,
+      "legal_games": 160,
+      "losses": 66,
+      "recorded_games": 160,
+      "reference_policy": "random",
+      "scheduled_games": 160,
+      "score_rate": 0.5875,
+      "step_count_p50": 202.0,
+      "step_count_p95": 290.0,
+      "terminal_reason_counts": {},
+      "win_rate": 0.5875,
+      "win_rate_ci95": [
+        0.510041245495629,
+        0.6608556703493577
+      ],
+      "wins": 94
+    }
+  ],
+  "report_version": "heuristic-discovery-report.v2",
+  "suites": [
+    {
+      "draws": 0,
+      "final_turn_p50": 20.0,
+      "legal_games": 288,
+      "losses": 234,
+      "recorded_games": 288,
+      "scheduled_games": 288,
+      "score_rate": 0.1875,
+      "step_count_p50": 147.0,
+      "step_count_p95": 226.0,
+      "suite": "cross_archetype_discovery",
+      "terminal_reason_counts": {},
+      "win_rate": 0.1875,
+      "win_rate_ci95": [
+        0.146644567239422,
+        0.2365822000356447
+      ],
+      "wins": 54
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 160,
+      "losses": 85,
+      "recorded_games": 160,
+      "scheduled_games": 160,
+      "score_rate": 0.46875,
+      "step_count_p50": 179.0,
+      "step_count_p95": 265.0,
+      "suite": "cross_style_ring_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.46875,
+      "win_rate_ci95": [
+        0.39306810757121635,
+        0.5458972796270029
+      ],
+      "wins": 75
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 24.0,
+      "legal_games": 16,
+      "losses": 5,
+      "recorded_games": 16,
+      "scheduled_games": 16,
+      "score_rate": 0.6875,
+      "step_count_p50": 188.0,
+      "step_count_p95": 348.0,
+      "suite": "first_floor",
+      "terminal_reason_counts": {},
+      "win_rate": 0.6875,
+      "win_rate_ci95": [
+        0.44404355834740666,
+        0.8583535614521796
+      ],
+      "wins": 11
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 29.0,
+      "legal_games": 160,
+      "losses": 92,
+      "recorded_games": 160,
+      "scheduled_games": 160,
+      "score_rate": 0.425,
+      "step_count_p50": 197.0,
+      "step_count_p95": 279.0,
+      "suite": "mirror_generic",
+      "terminal_reason_counts": {},
+      "win_rate": 0.425,
+      "win_rate_ci95": [
+        0.35104349819846475,
+        0.5024734310772612
+      ],
+      "wins": 68
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 35.0,
+      "legal_games": 160,
+      "losses": 66,
+      "recorded_games": 160,
+      "scheduled_games": 160,
+      "score_rate": 0.5875,
+      "step_count_p50": 202.0,
+      "step_count_p95": 290.0,
+      "suite": "mirror_random",
+      "terminal_reason_counts": {},
+      "win_rate": 0.5875,
+      "win_rate_ci95": [
+        0.510041245495629,
+        0.6608556703493577
+      ],
+      "wins": 94
+    },
+    {
+      "draws": 0,
+      "final_turn_p50": 16.0,
+      "legal_games": 220,
+      "losses": 159,
+      "recorded_games": 220,
+      "scheduled_games": 220,
+      "score_rate": 0.2772727272727273,
+      "step_count_p50": 133.0,
+      "step_count_p95": 219.0,
+      "suite": "native_specialist_mirror",
+      "terminal_reason_counts": {},
+      "win_rate": 0.2772727272727273,
+      "win_rate_ci95": [
+        0.22232729775654103,
+        0.3398628321849285
+      ],
+      "wins": 61
+    }
+  ],
+  "trace_contract": {
+    "category_counts_by_outcome": {
+      "None": {},
+      "draw": {},
+      "loss": {
+        "resource": 10384,
+        "setup": 5498,
+        "strategic": 11489,
+        "tactical": 19784
+      },
+      "win": {
+        "resource": 6452,
+        "setup": 3148,
+        "strategic": 8879,
+        "tactical": 14813
+      }
+    },
+    "complete": true,
+    "decision_structure": {
+      "available_components": {
+        "action_window_cost": {
+          "count": 8528,
+          "rate": 0.10600768207639813
+        },
+        "board_redundancy": {
+          "count": 7479,
+          "rate": 0.09296804107051848
+        },
+        "current_attack_readiness": {
+          "count": 23293,
+          "rate": 0.2895446691610626
+        },
+        "deck_out_risk": {
+          "count": 302,
+          "rate": 0.0037540243887279824
+        },
+        "immediate_prizes": {
+          "count": 11619,
+          "rate": 0.14443049461135904
+        },
+        "information_gain": {
+          "count": 25171,
+          "rate": 0.31288923141944386
+        },
+        "mobility": {
+          "count": 16552,
+          "rate": 0.20575036980869393
+        },
+        "next_attack_readiness": {
+          "count": 7018,
+          "rate": 0.08723756013275821
+        },
+        "opponent_threat_denial": {
+          "count": 7187,
+          "rate": 0.08933832212512587
+        },
+        "primitive_preference": {
+          "count": 1478,
+          "rate": 0.01837234452496675
+        },
+        "prize_liability": {
+          "count": 8883,
+          "rate": 0.11042052531480354
+        },
+        "prize_route_progress": {
+          "count": 3188,
+          "rate": 0.039628575335313936
+        },
+        "resource_exhaustion": {
+          "count": 4924,
+          "rate": 0.061208000298333065
+        },
+        "resource_flexibility": {
+          "count": 29827,
+          "rate": 0.37076584583638916
+        },
+        "resource_sufficiency": {
+          "count": 13164,
+          "rate": 0.16363568560667272
+        },
+        "stranded_investment": {
+          "count": 9685,
+          "rate": 0.1203898218702997
+        },
+        "survival": {
+          "count": 9420,
+          "rate": 0.11709572762191256
+        }
+      },
+      "fallback_candidate_selected_count": 39201,
+      "fallback_candidate_selected_rate": 0.48728976841895905,
+      "fallback_candidate_selected_with_alternatives_count": 29360,
+      "fallback_candidate_selected_with_alternatives_rate": 0.41582868311474946,
+      "multi_legal_choice_count": 70606,
+      "multi_legal_choice_rate": 0.8776710132136686,
+      "selected_assessment_confidence_mean": 0.1107579110055896,
+      "selected_assessment_confidence_p50": 0.09722222222222222,
+      "selected_transition_unresolved_count": 27919,
+      "selected_transition_unresolved_rate": 0.3470483672480018
+    },
+    "expected_selected_attempt_trace_count": 80447,
+    "format": "heuristic-arena-trace-envelope.v1",
+    "loaded_trace_count": 80447
+  }
+}
