@@ -38,6 +38,7 @@ class PolicyRegistryTest(unittest.TestCase):
                 "profiled",
                 "random",
                 "strategic",
+                "strategic_ranker",
                 "strategic_search",
                 "v1_lexicographic",
             },

@@ -27,6 +27,7 @@ from .generic_notebook import GenericHeuristicPolicy
 from .lucario_notebook import LucarioNotebookPolicy
 from .profiled import ProfiledArchetypePolicy
 from .strategic import StrategicHeuristicPolicy
+from .strategic_ranker import StrategicRankerPolicy
 from .strategic_search import StrategicSearchPolicy
 from .v1_lexicographic import V1LexicographicPolicy
 
@@ -81,6 +82,18 @@ POLICY_REGISTRY = {
             default_deck=None,
             strategic_role=(
                 "belief-conditioned bounded-search strategic baseline"
+            ),
+        ),
+        PolicyRegistration(
+            key="strategic_ranker",
+            policy_type=StrategicRankerPolicy,
+            status="experimental",
+            fidelity="project_native",
+            source="project",
+            default_deck=None,
+            strategic_role=(
+                "strategic baseline reordered by the learned strong-play "
+                "candidate ranker"
             ),
         ),
         PolicyRegistration(

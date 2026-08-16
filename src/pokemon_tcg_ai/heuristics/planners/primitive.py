@@ -38,6 +38,15 @@ def deck_prefers_going_first(profile: DeckProfile) -> tuple[bool, str]:
     turn of evolution and attachment tempo.  Stage-2 lines want that tempo;
     decks with a productive one-Energy Basic attack want the turn-one attack;
     everything else keeps the observed first-player advantage.
+
+    The ``turn_one_attack -> go second`` branch was removed on 2026-08-16 on
+    replay evidence (it fired on 49.7% of IS_FIRST prompts while winning seats
+    of strong teams chose to go first on 93.0% of them) and **restored the same
+    day** when the arena refuted it: without the branch, the policy scored
+    0.425 [0.359, 0.494] head-to-head against this rule over 200 same-deck
+    games -- a significant regression.  Strong players preferring to go first
+    is a fact about their decks and their skill, not a counterfactual about
+    ours.  See docs/evaluation/2026-08-16/ranker_and_is_first.md.
     """
 
     has_stage2_line = any(

@@ -12,6 +12,8 @@ from .contracts import CandidateFeatures, ValuePrediction
 from .encoding import (
     encode_context,
     encode_leaf_features,
+    encode_ranker_candidate,
+    encode_ranker_context,
     encode_search_candidate,
 )
 from .prior import SparseLinearPolicyPrior
@@ -317,8 +319,99 @@ class SharedLeafValueAdvisor:
         )
 
 
+@dataclass(frozen=True, kw_only=True)
+class RankerCandidatePriorAdvisor:
+    """Serve the strong-play candidate ranker over live heuristic assessments.
+
+    Satisfies ``heuristics.baseline.CandidatePriorAdvisor``.  The shadow corpus
+    established that candidate *generation* is not the bottleneck -- retention
+    recall is 0.988 against 0.366 semantic agreement -- so this advisor only
+    reorders candidates the heuristic already produced.  It cannot introduce an
+    action, and ``candidate_prior_weight`` bounds how far it can move one.
+
+    Every feature comes from :func:`encode_ranker_candidate`, the same function
+    offline distillation uses, so the served vector matches the trained one.
+    """
+
+    model: SparseLinearPolicyPrior
+    version: str = LEARNING_ADVISOR_VERSION
+
+    @staticmethod
+    def _components(
+        assessment: HeuristicAssessment,
+    ) -> dict[str, dict[str, float]]:
+        return {
+            component.code: {
+                "normalized_value": float(component.normalized_value),
+                "confidence": float(component.confidence),
+                "contribution": float(component.contribution),
+                "missing": 1.0 if component.missing_inputs else 0.0,
+            }
+            for component in assessment.components
+        }
+
+    def score_candidates(
+        self,
+        state: StrategicState,
+        candidates: Sequence[CandidateSelection],
+        assessments: Sequence[HeuristicAssessment],
+    ) -> Mapping[str, float]:
+        if not candidates or not assessments:
+            return {}
+
+        by_id = {
+            assessment.candidate.candidate_id: assessment
+            for assessment in assessments
+        }
+        scored = [
+            candidate
+            for candidate in candidates
+            if candidate.candidate_id in by_id
+        ]
+        if not scored:
+            return {}
+
+        top_score = max(
+            by_id[candidate.candidate_id].total_score for candidate in scored
+        )
+        top_id = next(
+            candidate.candidate_id
+            for candidate in scored
+            if by_id[candidate.candidate_id].total_score == top_score
+        )
+
+        prompt = getattr(state.observation, "actionable_prompt", None)
+        context = encode_ranker_context(
+            select_context=getattr(prompt, "context", None),
+            select_type=getattr(prompt, "select_type", None),
+            candidate_count=len(scored),
+        )
+
+        results: dict[str, float] = {}
+        for candidate in scored:
+            assessment = by_id[candidate.candidate_id]
+            encoded = encode_ranker_candidate(
+                candidate.candidate_id,
+                roles=assessment.role_tags,
+                generation_reasons=candidate.generation_reasons,
+                components=self._components(assessment),
+                total_score=assessment.total_score,
+                assessment_confidence=assessment.confidence,
+                generation_confidence=candidate.generation_confidence,
+                unknown_semantics=candidate.unknown_semantics,
+                is_heuristic_top=candidate.candidate_id == top_id,
+                score_gap_to_top=assessment.total_score - top_score,
+                context=context,
+            )
+            results[candidate.candidate_id] = self.model.score(
+                context, encoded
+            )
+        return results
+
+
 __all__ = [
     "LEARNING_ADVISOR_VERSION",
+    "RankerCandidatePriorAdvisor",
     "SharedCandidatePriorAdvisor",
     "SharedLeafValueAdvisor",
 ]

@@ -734,6 +734,156 @@ def encode_leaf_features(
     )
 
 
+RANKER_COMPONENT_CODES = (
+    "terminal",
+    "immediate_prizes",
+    "prize_route_progress",
+    "current_attack_readiness",
+    "next_attack_readiness",
+    "survival",
+    "board_redundancy",
+    "resource_sufficiency",
+    "resource_flexibility",
+    "mobility",
+    "information_gain",
+    "opponent_threat_denial",
+    "prize_liability",
+    "stranded_investment",
+    "resource_exhaustion",
+    "deck_out_risk",
+    "action_window_cost",
+    "primitive_preference",
+)
+
+
+def ranker_prompt_token(value: object) -> str:
+    """Normalize a prompt enum the same way offline and online.
+
+    ``SelectContext.MAIN.value`` is ``0`` while the replay lake stores the
+    member *name* ``"MAIN"``.  Encoding the enum directly would therefore train
+    on ``main`` and serve ``0`` -- silently, since both are valid tokens.  Both
+    callers route through here instead.
+    """
+
+    if isinstance(value, Enum):
+        return str(value.name)
+    if value is None:
+        return "unknown"
+    return str(value)
+
+
+def encode_ranker_context(
+    *,
+    select_context: object,
+    select_type: object,
+    candidate_count: int,
+) -> SparseFeatures:
+    """Encode the prompt-level context shared by every candidate.
+
+    Deliberately small.  ``_combined_features`` crosses every context feature
+    with every candidate feature, so a wide context multiplies the parameter
+    count without adding prompt-level information -- the deck-conditioned
+    vector from :func:`encode_context` belongs in a later revision that can
+    afford to fit it.
+    """
+
+    categorical = encode_categorical_features(
+        "prompt",
+        {
+            "select_context": ranker_prompt_token(select_context),
+            "select_type": ranker_prompt_token(select_type),
+        },
+    )
+    numeric = encode_numeric_features(
+        "prompt",
+        {
+            "candidate_count": float(candidate_count),
+            "single_choice": 1.0 if candidate_count <= 1 else 0.0,
+            "wide_choice": 1.0 if candidate_count >= 8 else 0.0,
+        },
+    )
+    return categorical.combine(numeric)
+
+
+def encode_ranker_candidate(
+    candidate_id: str,
+    *,
+    roles: Iterable[object] = (),
+    generation_reasons: Iterable[object] = (),
+    components: Mapping[str, Mapping[str, float]] | None = None,
+    total_score: int | float = 0.0,
+    assessment_confidence: int | float = 0.0,
+    generation_confidence: int | float = 0.0,
+    unknown_semantics: bool = False,
+    is_heuristic_top: bool = False,
+    score_gap_to_top: int | float = 0.0,
+    context: SparseFeatures | None = None,
+) -> CandidateFeatures:
+    """Encode one retained candidate for the learned ranker.
+
+    Like :func:`encode_search_candidate`, this is the single definition used by
+    both offline distillation and the online advisor, so the trained vector and
+    the served vector cannot drift apart.
+
+    Every argument is reachable from ``CandidateSelection`` plus
+    ``HeuristicAssessment`` alone.  Trace-only facts -- transition action kinds,
+    Pareto front, probe disposition, unresolved transition fields -- are
+    deliberately excluded: the advisor is not handed them at serving time, so
+    training on them would train a vector that can never be served.
+
+    ``is_heuristic_top`` and ``score_gap_to_top`` are what let a linear model
+    express "follow the comparator except under these conditions" rather than
+    having to relearn the whole evaluator from scratch.
+    """
+
+    numeric: dict[str, float | None] = {
+        "total_score": float(total_score),
+        "assessment_confidence": float(assessment_confidence),
+        "generation_confidence": float(generation_confidence),
+        "unknown_semantics": float(unknown_semantics),
+        "is_heuristic_top": float(is_heuristic_top),
+        "score_gap_to_top": float(score_gap_to_top),
+    }
+
+    component_values: dict[str, float] = {}
+    for code in RANKER_COMPONENT_CODES:
+        entry = (components or {}).get(code)
+        token = _token(code)
+        if entry is None:
+            # Absent is not zero: a component the evaluator never produced is
+            # exactly the degeneracy the ranker exists to arbitrate.
+            component_values[f"candidate.component.absent.{token}"] = 1.0
+            continue
+        component_values[f"candidate.component.value.{token}"] = float(
+            entry.get("normalized_value", 0.0)
+        )
+        component_values[f"candidate.component.confidence.{token}"] = float(
+            entry.get("confidence", 0.0)
+        )
+        component_values[f"candidate.component.contribution.{token}"] = float(
+            entry.get("contribution", 0.0)
+        )
+        if entry.get("missing"):
+            component_values[f"candidate.component.missing.{token}"] = 1.0
+
+    result = encode_candidate(
+        candidate_id,
+        numeric=numeric,
+        roles=roles,
+        context=context,
+    )
+    extra: dict[str, float] = dict(component_values)
+    for reason in {_token(item) for item in generation_reasons}:
+        extra[f"candidate.generation.{reason}"] = 1.0
+
+    return CandidateFeatures(
+        candidate_id=result.candidate_id,
+        features=result.features.combine(
+            SparseFeatures.from_mapping(extra)
+        ),
+    )
+
+
 __all__ = [
     "DECK_PROFILE_FIXED_FEATURES",
     "OPPONENT_BELIEF_FIXED_FEATURES",
@@ -742,6 +892,7 @@ __all__ = [
     "OPPONENT_BELIEF_PROFILE_FIXED_FEATURES",
     "OPPONENT_BELIEF_SUMMARY_FEATURE",
     "OPPONENT_BELIEF_SUMMARY_FEATURES",
+    "RANKER_COMPONENT_CODES",
     "PUBLIC_HISTORY_AVAILABLE_FEATURE",
     "PUBLIC_HISTORY_FIXED_FEATURES",
     "PUBLIC_HISTORY_NUMERIC_FEATURES",
@@ -753,5 +904,8 @@ __all__ = [
     "encode_numeric_features",
     "encode_opponent_belief",
     "encode_public_history",
+    "encode_ranker_candidate",
+    "encode_ranker_context",
     "encode_search_candidate",
+    "ranker_prompt_token",
 ]

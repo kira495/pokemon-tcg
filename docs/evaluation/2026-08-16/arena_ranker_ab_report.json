@@ -1,0 +1,271 @@
+{
+  "game_length": {
+    "step_count_max": 291,
+    "step_count_p50": 212.0,
+    "step_count_p95": 260.0
+  },
+  "health": {
+    "completion_issue_counts": {},
+    "illegal_completions": 0,
+    "legal_completion_rate": 1.0,
+    "legal_completions": 1200,
+    "recorded_jobs": 1200,
+    "scheduled_jobs": 1200,
+    "unplayed_failures": 0
+  },
+  "manifest_fingerprint": "582497e27e8db71b8c9a8cef71cff783a7a2c93d0a50cf1dc9108dd33c814400",
+  "matchups": [
+    {
+      "condition": "default_decks",
+      "draws": 0,
+      "games": 200,
+      "losses": 47,
+      "policy_a": "generic",
+      "policy_b": "strategic",
+      "score_rate": 0.765,
+      "step_count_p50": 198.0,
+      "step_count_p95": 245.0,
+      "win_rate": 0.765,
+      "win_rate_ci95": [
+        0.7015863111723746,
+        0.8184256658476741
+      ],
+      "wins": 153
+    },
+    {
+      "condition": "default_decks",
+      "draws": 0,
+      "games": 200,
+      "losses": 59,
+      "policy_a": "generic",
+      "policy_b": "strategic_legacy_first",
+      "score_rate": 0.705,
+      "step_count_p50": 189.0,
+      "step_count_p95": 250.0,
+      "win_rate": 0.705,
+      "win_rate_ci95": [
+        0.6384128547538122,
+        0.7638605614315084
+      ],
+      "wins": 141
+    },
+    {
+      "condition": "default_decks",
+      "draws": 0,
+      "games": 200,
+      "losses": 56,
+      "policy_a": "generic",
+      "policy_b": "strategic_ranker",
+      "score_rate": 0.72,
+      "step_count_p50": 191.0,
+      "step_count_p95": 248.0,
+      "win_rate": 0.72,
+      "win_rate_ci95": [
+        0.6540769541334929,
+        0.7776311022605097
+      ],
+      "wins": 144
+    },
+    {
+      "condition": "default_decks",
+      "draws": 0,
+      "games": 200,
+      "losses": 115,
+      "policy_a": "strategic",
+      "policy_b": "strategic_legacy_first",
+      "score_rate": 0.425,
+      "step_count_p50": 227.0,
+      "step_count_p95": 262.0,
+      "win_rate": 0.425,
+      "win_rate_ci95": [
+        0.3585361254351385,
+        0.49429067352145145
+      ],
+      "wins": 85
+    },
+    {
+      "condition": "default_decks",
+      "draws": 0,
+      "games": 200,
+      "losses": 101,
+      "policy_a": "strategic",
+      "policy_b": "strategic_ranker",
+      "score_rate": 0.495,
+      "step_count_p50": 231.0,
+      "step_count_p95": 262.0,
+      "win_rate": 0.495,
+      "win_rate_ci95": [
+        0.4264584535990475,
+        0.5637299996647251
+      ],
+      "wins": 99
+    },
+    {
+      "condition": "default_decks",
+      "draws": 0,
+      "games": 200,
+      "losses": 115,
+      "policy_a": "strategic_legacy_first",
+      "policy_b": "strategic_ranker",
+      "score_rate": 0.425,
+      "step_count_p50": 237.0,
+      "step_count_p95": 267.0,
+      "win_rate": 0.425,
+      "win_rate_ci95": [
+        0.3585361254351385,
+        0.49429067352145145
+      ],
+      "wins": 85
+    }
+  ],
+  "report_version": "arena-tournament-report.v1",
+  "seat_advantage": {
+    "all_games_seat0": {
+      "draws": 0,
+      "games": 1200,
+      "losses": 571,
+      "score_rate": 0.5241666666666667,
+      "win_rate": 0.5241666666666667,
+      "win_rate_ci95": [
+        0.49587798467034466,
+        0.5523011169671899
+      ],
+      "wins": 629
+    },
+    "mirror_games_seat0": {
+      "draws": 0,
+      "games": 0,
+      "losses": 0,
+      "score_rate": null,
+      "win_rate": null,
+      "win_rate_ci95": null,
+      "wins": 0
+    }
+  },
+  "standings": [
+    {
+      "bradley_terry_strength": 2.1105612541149354,
+      "draws": 0,
+      "games": 600,
+      "losses": 162,
+      "match_points": 1314,
+      "policy": "generic",
+      "score_rate": 0.73,
+      "seat0_win_rate": 0.7433333333333333,
+      "seat1_win_rate": 0.7166666666666667,
+      "seat_win_gap": 0.026666666666666616,
+      "win_rate": 0.73,
+      "win_rate_ci95": [
+        0.6930962642114221,
+        0.7639773533222755
+      ],
+      "wins": 438
+    },
+    {
+      "bradley_terry_strength": 0.8574479777012229,
+      "draws": 0,
+      "games": 600,
+      "losses": 328,
+      "match_points": 816,
+      "policy": "strategic_ranker",
+      "score_rate": 0.4533333333333333,
+      "seat0_win_rate": 0.4633333333333333,
+      "seat1_win_rate": 0.44333333333333336,
+      "seat_win_gap": 0.019999999999999962,
+      "win_rate": 0.4533333333333333,
+      "win_rate_ci95": [
+        0.41392304686578707,
+        0.4933373785621584
+      ],
+      "wins": 272
+    },
+    {
+      "bradley_terry_strength": 0.8007776700830659,
+      "draws": 0,
+      "games": 600,
+      "losses": 341,
+      "match_points": 777,
+      "policy": "strategic_legacy_first",
+      "score_rate": 0.43166666666666664,
+      "seat0_win_rate": 0.46,
+      "seat1_win_rate": 0.4033333333333333,
+      "seat_win_gap": 0.0566666666666667,
+      "win_rate": 0.43166666666666664,
+      "win_rate_ci95": [
+        0.3925930467926714,
+        0.47160971901253446
+      ],
+      "wins": 259
+    },
+    {
+      "bradley_terry_strength": 0.6900527712380815,
+      "draws": 0,
+      "games": 600,
+      "losses": 369,
+      "match_points": 693,
+      "policy": "strategic",
+      "score_rate": 0.385,
+      "seat0_win_rate": 0.43,
+      "seat1_win_rate": 0.34,
+      "seat_win_gap": 0.08999999999999997,
+      "win_rate": 0.385,
+      "win_rate_ci95": [
+        0.34691372615333516,
+        0.42454946507981617
+      ],
+      "wins": 231
+    }
+  ],
+  "telemetry": {
+    "generic": {
+      "attack_selection_share": 0.076129978954685,
+      "callback_errors": 0,
+      "decisions": 51793,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {},
+      "invalid_selections": 0,
+      "mean_decision_seconds": 0.0001095392016249763,
+      "p95_decision_seconds_upper_bound": 0.0005301959899952635
+    },
+    "strategic": {
+      "attack_selection_share": 0.048798553096201874,
+      "callback_errors": 0,
+      "decisions": 58055,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {},
+      "invalid_selections": 0,
+      "mean_decision_seconds": 0.486111600656412,
+      "p95_decision_seconds_upper_bound": 2.294696191995172
+    },
+    "strategic_legacy_first": {
+      "attack_selection_share": 0.04935425917765499,
+      "callback_errors": 0,
+      "decisions": 59002,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {},
+      "invalid_selections": 0,
+      "mean_decision_seconds": 0.4851264619246009,
+      "p95_decision_seconds_upper_bound": 2.6023442529985914
+    },
+    "strategic_ranker": {
+      "attack_selection_share": 0.05018919848641211,
+      "callback_errors": 0,
+      "decisions": 58140,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {},
+      "invalid_selections": 0,
+      "mean_decision_seconds": 0.47422786064657746,
+      "p95_decision_seconds_upper_bound": 2.3865080300020054
+    }
+  },
+  "tournament_id": "ranker-ab",
+  "wall_time": {
+    "match_seconds_mean": 74.92031342518057,
+    "match_seconds_p95": 175.7317197109951,
+    "match_seconds_total": 89904.37611021668
+  }
+}

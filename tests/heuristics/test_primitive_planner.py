@@ -300,6 +300,10 @@ def test_deck_tempo_rule_branches() -> None:
     assert prefer is True
     assert reason == "deck_tempo_stage2_setup_prefers_first"
 
+    # Removing this branch on replay evidence (strong winning seats go first
+    # 93.0% of the time) cost 0.425 [0.359, 0.494] head-to-head over 200
+    # same-deck arena games. The branch stays until a rung-4 result says
+    # otherwise.
     turn_one = _profile(
         cards,
         attack_blueprints=(
