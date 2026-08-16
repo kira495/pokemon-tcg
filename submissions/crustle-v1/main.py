@@ -24,8 +24,10 @@ import sys
 import traceback
 from typing import Any
 
-_BASE = os.path.dirname(os.path.abspath(__file__))
 _KAGGLE = "/kaggle_simulations/agent"
+_BASE = os.path.dirname(
+    os.path.abspath(globals().get("__file__", os.path.join(_KAGGLE, "main.py")))
+)
 
 
 def _resolve(name: str) -> str:
