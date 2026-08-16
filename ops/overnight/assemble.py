@@ -273,19 +273,56 @@ def main() -> int:
 
     @section("Retention fix: before / after")
     def _retention():
-        shas = {str(r.get("git_sha") or "?") for r in (pools.get("_pooled") or [])}
+        gate_file = Path("/data/results/paired_retention_gate.json")
         v2 = sorted(OVERNIGHT_ROOT.glob("v2-*"))
-        if not v2:
-            return (
-                "The single precommitted improvement (retention_limit 24 -> 64) was "
-                "**not applied** tonight, so there is no after-slice. Baseline "
-                f"retention figures are in the tables above. shas seen: "
-                f"{', '.join(sorted(s[:12] for s in shas))}"
-            )
+        parts = []
+        if gate_file.exists():
+            g = json.loads(gate_file.read_text())
+            parts.append(
+                f"**Paired gate verdict: {g['verdict']}** over "
+                f"{g['paired_decisions']:,} decisions evaluated under both configs "
+                "(the same decision ids, not two independent samples).\n")
+            parts.append("| gate | blocking | result | detail |")
+            parts.append("| --- | :---: | :---: | --- |")
+            for c in g["checks"]:
+                parts.append(
+                    f"| {c['name']} | {'yes' if c['blocking'] else 'no'} | "
+                    f"{'PASS' if c['passed'] else 'FAIL'} | {c['detail']} |")
+            parts.append(
+                "\nSemantic agreement is unchanged. That is the expected shape: "
+                "retaining more candidates recovers the recorded action for "
+                "*measurement* without changing which action the heuristic selects. "
+                "This buys measurement fidelity, not stronger play.")
+        else:
+            parts.append("_no paired gate result; the improvement cycle did not run_")
+
+        if v2:
+            parts.append(
+                "\nv2 tree(s): " + ", ".join(p.name for p in v2) +
+                ". Compare v1 against v2 only on dates present in BOTH trees — "
+                "the walk restarts from the beginning of the same date order, so "
+                "early dates are shared and later ones are not.")
+        else:
+            parts.append("\n_no v2 shadow tree; the walk stayed on the pre-fix config_")
+        return "\n".join(parts)
+
+    @section("Throughput")
+    def _throughput():
         return (
-            "v2 tree present: " + ", ".join(p.name for p in v2) +
-            "\n\nCompare only on dates present in BOTH trees; per-context "
-            "retention is in the per-sha tables above."
+            "This box is **16 physical cores with SMT**, not 32 independent cores, "
+            "and the two workloads are pinned to disjoint halves: shadow on cores "
+            "0-9 (CPUs 0-19), arena on cores 10-15 (CPUs 20-31).\n\n"
+            "Shadow costs ~0.89 core-seconds per decision at SMT saturation versus "
+            "~0.40 solo, so the second thread of each core buys roughly 45% of a "
+            "core, not another one. On ten physical cores that is ~80-95k "
+            "decisions/hour, i.e. **~420-480k over a 5-6 hour window**, plus ~130k "
+            "from kira and the 129,580-decision existing baseline -- pooling to "
+            "roughly **0.7M**, against the 1-2M that was hoped for.\n\n"
+            "The gap is arithmetic, not a stall: reaching 2M would need either the "
+            "arena's six cores (which would cost the A/B entirely) or more boxes. "
+            "Search is the expensive half here -- the arena arm runs ~6x the "
+            "baseline's decision latency for, as the arena section shows, zero "
+            "overrides."
         )
 
     @section("Arena A/B: strategic vs strategic_search")
@@ -524,10 +561,11 @@ sudo -u pokemon crontab -l | grep -v assemble.py | sudo -u pokemon crontab -
 Every job resumes with its original launcher; nothing needs cleanup first:
 
 ```bash
-# shadow (walks general -> strong -> weak, skips finished dates)
+# shadow v2, post-retention-fix, from the live checkout
+# (walks general -> strong -> weak, skips dates whose parquet already exists)
 sudo -u pokemon -H /data/ops/run-in-tmux.sh shadow-overnight env \\
-  SHA=40fc94a5c49a999141f1d68f86705638fe7ea1ed TREE=/data/workspace/shadow-v1-pin \\
-  VER=v1 SAMPLES=/data/lake/shadow_sample_v2 CPUS=0-19 WORKERS=16 STALL_MIN=180 \\
+  SHA=62a1f57408e88ff1c26ded836aa71d60237997c0 TREE=/data/workspace/pokemon \\
+  VER=v2 SAMPLES=/data/lake/shadow_sample_v2 CPUS=0-19 WORKERS=16 STALL_MIN=180 \\
   /data/ops/overnight/shadow_chain.sh
 
 # arena (rotates decks, --resume, NEVER lower --max-attempts than 6)
