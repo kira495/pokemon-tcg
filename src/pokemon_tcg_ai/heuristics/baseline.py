@@ -94,7 +94,12 @@ class HeuristicBaselineConfig:
     candidate_generation: CandidateGenerationConfig = (
         CandidateGenerationConfig()
     )
-    retention_limit: int = 24
+    # Raised from 24. Measured candidate ranks in the replay shadow put the
+    # recorded action outside the top 24 for ATTACH_TO, TO_DECK and TO_BENCH:
+    # a limit of 48 recovers ATTACH_TO fully and 64 also covers TO_DECK and
+    # TO_BENCH. Retention was the binding constraint for those contexts --
+    # unlike DISCARD, whose defect is in generation and is untouched by this.
+    retention_limit: int = 64
     planners: tuple[Planner, ...] = DEFAULT_PLANNERS
     intent_seed_bonus: float = 0.10
     agenda_progress_bonus: float = 0.08
