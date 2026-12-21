@@ -1,13 +1,21 @@
 # Pokémon TCG AI Labs
 
-`labs` is the current foundation for building Pokémon TCG agents. It keeps the
-stable game-data contracts and a native local simulator. A reviewed policy
-package exercises those contracts. The previous monolithic stack is not part
-of the active architecture; it has been replaced by separate heuristic/search,
-learning-contract, arena-tournament, and replay-analysis packages. No learned
-artifact has been promoted yet.
+This Python toolkit helps you build Pokémon TCG agents, test them in the local
+CABT simulator, and compare their play with games from the Kaggle ladder.
+
+- **Local tournament** — 14 agents played 10,080 games with zero illegal moves.
+  Crustle led the field with an 83.4% score rate.
+- **Kaggle ladder** — 9,219 replays captured 1.51 million decisions.
+
+**Start with these two docs**
+1. [Evaluation findings](docs/insights/arena_stage1_and_ladder_2026-08-15.md) — which strategies performed best and how to interpret the results.
+2. [System architecture](docs/architecture.md) — how agents turn game observations into moves.
 
 ## Active workspace
+
+`labs` separates game data and the native simulator from the packages for
+heuristics, search, learning, tournaments, and replay analysis. No learned
+model has been promoted yet.
 
 - `src/pokemon_tcg_ai/` — canonical representation plus reviewed policy
   consumers
